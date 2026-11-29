@@ -85,6 +85,41 @@
       flex-wrap: wrap;
     }
 
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-kembali {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--white);
+      color: var(--primary-900);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 6px 13px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-kembali:hover {
+      background: #fef3c7;
+      transform: translateX(-2px);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .brand-group {
       display: flex;
       align-items: center;
@@ -883,11 +918,18 @@
   <!-- Top Utility Bar -->
   <div class="topbar">
     <div class="container topbar-inner">
-      <div class="brand-group">
-        <span class="badge-dtsen">DTSEN</span>
-        <span class="topbar-subtitle">Pencarian Data Penerima Manfaat Bansos &bull; Portal Perlinsos</span>
+      <div class="topbar-left">
+        <a href="https://wanilumbumpetigo.desa.id/" class="btn-kembali" aria-label="Kembali ke website Desa Wani Lumbumpetigo">
+          &lsaquo; KEMBALI
+        </a>
+        <div class="brand-group">
+          <span class="badge-dtsen">DTSEN</span>
+          <span class="topbar-subtitle">Pencarian Data Penerima Manfaat Bansos &bull; Portal Perlinsos</span>
+        </div>
       </div>
-      <div class="meta-pill">Pembaruan Arsip: 2026-11-27 18:44:57</div>
+      <div class="topbar-right">
+        <div class="meta-pill">Pembaruan Arsip: 2026-11-27 18:44:57</div>
+      </div>
     </div>
   </div>
 
