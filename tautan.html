@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Direktori Tautan & Artikel — Desa Wani Lumbumpetigo</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            surface: '#f5f7fa',
+            card: '#ffffff',
+            iconbg: '#eef4fc',
+            brandblue: '#1d5fd6',
+          },
+          boxShadow: {
+            card: '0 1px 2px rgba(15, 23, 42, 0.03)',
+            cardHover: '0 6px 18px rgba(15, 23, 42, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #f5f7fa;
+      color: #0f172a;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    /* Smooth clamp for 2-3 line descriptions */
+    .line-clamp-2-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#f5f7fa] text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
+  <!-- Main Responsive Container -->
+  <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+    <!-- Top Header & Search/Filter Controls -->
+    <header class="mb-6">
+      <div class="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1d5fd6]">
+            SITEMAP RESMI DESA WANI LUMPUMPETIGO
+          </span>
+          <h1 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            Direktori Tautan &amp; Artikel Desa
+          </h1>
+          <p class="mt-1 text-sm text-slate-600">
+            Kumpulan halaman utama dan publikasi artikel resmi dari <span class="font-medium text-slate-800">wanilumbumpetigo.desa.id</span>.
+          </p>
+        </div>
+        <div id="resultCountBadge" class="inline-flex shrink-0 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 shadow-card">
+          <span class="h-2 w-2 rounded-full bg-[#1d5fd6]"></span>
+          <span id="resultCountText">Memuat 71 tautan...</span>
+        </div>
+      </div>
+
+      <!-- Search Input & Year Filter Bar -->
+      <div class="rounded-xl border border-slate-200/90 bg-white p-3.5 shadow-card sm:p-4">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <!-- Live Search Input -->
+          <div class="relative flex-1">
+            <span class="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-slate-400">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Cari judul artikel, regulasi, APBDes, BLT-DD, atau tautan..."
+              aria-label="Cari tautan atau artikel"
+              class="w-full rounded-lg border border-slate-200 bg-[#f8fafc] py-2.5 pl-10 pr-10 text-sm text-slate-900 placeholder-slate-400 transition focus:border-[#1d5fd6] focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/15"
+            />
+            <button
+              id="clearSearchBtn"
+              type="button"
+              title="Hapus pencarian"
+              aria-label="Hapus pencarian"
+              class="hidden absolute inset-y-0 right-2.5 my-auto flex h-7 w-7 items-center justify-center rounded-md text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Year Filter & Reset -->
+          <div class="flex items-center gap-2 sm:w-auto">
+            <label for="yearFilter" class="sr-only">Filter berdasarkan tahun</label>
+            <div class="relative w-full sm:w-44">
+              <select
+                id="yearFilter"
+                class="w-full appearance-none rounded-lg border border-slate-200 bg-[#f8fafc] py-2.5 pl-3.5 pr-9 text-sm font-medium text-slate-700 transition focus:border-[#1d5fd6] focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/15"
+              >
+                <option value="ALL">Semua Tahun (71)</option>
+                <option value="BERANDA">Beranda Utama (1)</option>
+                <option value="2026">Tahun 2026</option>
+                <option value="2025">Tahun 2025</option>
+                <option value="2024">Tahun 2024</option>
+              </select>
+              <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-400">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </div>
+
+            <button
+              id="resetFiltersBtn"
+              type="button"
+              class="hidden shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-xs font-medium text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Cards List Container -->
+    <main id="linksContainer" class="space-y-4" aria-live="polite"></main>
+
+    <!-- Empty State Message -->
+    <div
+      id="emptyState"
+      class="hidden rounded-xl border border-slate-200/90 bg-white px-6 py-12 text-center shadow-card"
+    >
+      <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-[#eef4fc] text-[#1d5fd6]">
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </div>
+      <h2 class="text-base font-semibold text-slate-900">Tidak ada tautan yang cocok</h2>
+      <p class="mx-auto mt-1 max-w-md text-sm text-slate-500">
+        Coba gunakan kata kunci pencarian yang berbeda atau ubah filter tahun untuk melihat tautan lainnya.
+      </p>
+      <button
+        id="emptyResetBtn"
+        type="button"
+        class="mt-4 inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-800 transition hover:bg-slate-50"
+      >
+        Tampilkan semua tautan
+      </button>
+    </div>
+
+    <!-- Footer Note -->
+    <footer class="mt-8 pb-4 text-center text-xs text-slate-500">
+      Sumber data: XML Sitemap <span class="font-medium text-slate-700">https://wanilumbumpetigo.desa.id/</span> &bull; Seluruh tautan dibuka pada tab baru.
+    </footer>
+  </div>
+
+  <script>
+    /**
+     * Raw sitemap entries parsed directly from the provided XML document (71 URLs total).
+     * Each item contains:
+     * - loc: exact URL from <loc>
+     * - lastmod: exact date string from <lastmod> (or null for homepage)
+     * - isHome: boolean flag for https://wanilumbumpetigo.desa.id/
+     */
+    const SITEMAP_ENTRIES = [
+      { loc: "https://wanilumbumpetigo.desa.id/", lastmod: null, isHome: true },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/02/pelantikan-dan-pengambilan-sumpah-jabatan-kades-paw", lastmod: "2025-07-02" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/02/kepmendesa-pdt-nomor-3-tahun-2025", lastmod: "2025-07-02" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/02/parameter-siskeudes", lastmod: "2025-07-02" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/02/susunan-organisasi-dan-tata-kerja-pemerintah-desa", lastmod: "2025-07-02" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/02/permendagri-no-84-tahun-2015", lastmod: "2025-07-02" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/02/pembagian-bidang-kegiatan-dan-tupoksi-pelaksana-kegiatan-anggaran-pemerintahan-desa", lastmod: "2025-07-02" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/02/musyawarah-desa-khusus", lastmod: "2025-07-02" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/04/peraturan-daerah-kabupaten-donggala-nomor-16-tahun-2011", lastmod: "2025-07-04" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/04/sipades-ver-30", lastmod: "2025-07-04" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/04/bimtek-penguatan-kelembagaan-dalam-penataan-aset-melalui-aplikasi-sipades-oleh-pemda-kabdonggala", lastmod: "2025-07-04" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/05/sejarah-singkat-desa-wani-lumbumpetigo", lastmod: "2025-07-05" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/05/10-program-pokok-pkk-dan-penjelasannya", lastmod: "2025-07-05" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/05/identitas-desa-wani-lumbumpetigo", lastmod: "2025-07-05" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/05/tv-online", lastmod: "2025-07-05" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/06/pagu-earmark-tahun-2025", lastmod: "2025-07-06" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/06/laporan-realisasi-dds-tahun-2024", lastmod: "2025-07-06" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/06/radio-rri-online", lastmod: "2025-07-06" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/06/radio-online", lastmod: "2025-07-06" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/06/ketahanan-pangan-desa-panduan-mekanisme-efektif-penggunaan-dana-desa", lastmod: "2025-07-06" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/08/pelatihan-pengurus-bumdes-wani-lumbumpetigo", lastmod: "2025-07-08" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/09/laporan-apbdes-tahun-2025", lastmod: "2025-07-09" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/09/efek-foto", lastmod: "2025-07-09" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/10/profil-perangkat-desa-wani-lumbumpetigo", lastmod: "2025-07-10" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/13/data-umkm-tahun-2025", lastmod: "2025-07-13" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/17/kalender", lastmod: "2025-07-17" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/17/token-listrik", lastmod: "2025-07-17" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/18/dasar-hukum-ppid", lastmod: "2025-07-18" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/20/kalkulator", lastmod: "2025-07-20" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/20/input-dokumen", lastmod: "2025-07-20" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/20/sk-bunda-paud", lastmod: "2025-07-20" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/20/profil-desa-wani-lumbumpetigo", lastmod: "2025-07-20" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/24/tema-logo-dan-panduan-identitas-visual-peringatan-hut-ke-80-kemerdekaan-ri-tahun-2025", lastmod: "2025-07-24" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/31/pengukuhan-bunda-paud-tahun-2025", lastmod: "2025-07-31" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/31/tidak-sepenuhnya-dana-desa-jadi-jaminan-pinjaman-kopdes-mendes-hanya-30", lastmod: "2025-07-31" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/31/peluncuran-program-koperasi-desa-merah-putih-tahun-2025", lastmod: "2025-07-31" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/08/02/pdf-html", lastmod: "2025-08-02" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/08/02/rembuk-stunting-tahun-2025", lastmod: "2025-08-02" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/08/03/pmk-nomor-32-tahun-2025-tentang-standar-biaya-masukan-tahun-anggaran-2026", lastmod: "2025-08-03" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/08/08/astrologi", lastmod: "2025-08-08" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/08/14/data-penduduk-v25", lastmod: "2025-08-14" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/08/25/kabupaten-donggala-dapat-penghargaan-kabupaten-layak-anak-tingkat-nasional", lastmod: "2025-08-25" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/08/29/tupoksi", lastmod: "2025-08-29" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/08/30/nama-desa-se-indonesia", lastmod: "2025-08-30" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/09/14/undang-undang-republik-indonesia-nomor-3-tahun-2024", lastmod: "2025-09-14" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/10/09/tugas-dan-fungsi-bpd", lastmod: "2025-10-09" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/11/18/baliho-transparansi-apbdes-tahun-2025", lastmod: "2025-11-18" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/12/19/pelatihan-dan-penyuluhan-pemberdayaan-perempuan", lastmod: "2025-12-19" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2026/01/23/petunjuk-operasional-atas-fokus-penggunaan-dana-desa-tahun-2026", lastmod: "2026-01-23" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2026/01/23/baliho-transparansi-apbdes-perubahan-tahun-2025", lastmod: "2026-01-23" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2026/01/26/verifikasi-dan-validasi-data-kemiskinan-dan-kemiskinan-ekstrem-tahun-2026", lastmod: "2026-01-26" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2026/01/29/pos-bantuan-hukum-posbakum", lastmod: "2026-01-29" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2026/02/16/pmk-nomor-7-tahun-2026-tentang-pengelolaan-dana-desa-tahun-anggaran-2026", lastmod: "2026-02-16" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2026/02/17/keterbukaan-informasi-publik-kip-di-tingkat-desa", lastmod: "2026-02-17" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2026/03/13/pencegahan-stunting-pada-anak", lastmod: "2026-03-13" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2026/03/18/peta-wilayah-desa-wani-lumbumpetigo", lastmod: "2026-03-18" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2026/04/16/cara-membuat-ikd-pengganti-e-ktp", lastmod: "2026-04-16" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2026/05/11/cek-data-bansos", lastmod: "2026-05-11" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2026/05/11/infografis-apbdes-2026", lastmod: "2026-05-11" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2026/05/11/pemutakhiran-data-profil-desa-wani-lumbumpetigo-tahun-2026", lastmod: "2026-05-11" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2026/05/20/pemutakhiran-data-profil-desa-wani-lumbumpetigo-tahun-2026-1", lastmod: "2026-05-20" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2026/05/20/mengenal-tingkatan-keluarga-sejahtera-di-indonesia", lastmod: "2026-05-20" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2026/05/22/syam-digital", lastmod: "2026-05-22" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2026/06/29/layanan-pengecekan-dan-pendaftaran-bantuan-sosial-seperti-pkh-dan-bpnt", lastmod: "2026-06-29" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2026/08/13/portal-agen-perlinsos", lastmod: "2026-08-13" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2026/08/18/pelaksanaan-in-depth-interview-desa-wani-lumbumpetigo-tahun-2026", lastmod: "2026-08-18" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2026/08/24/kegiatan-padat-karya-tunai-dana-desa-tahun-2026", lastmod: "2026-08-24" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/09/04/rembug-stunting-tahun-2025", lastmod: "2025-09-04" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2026/11/02/pp-16-tahun-2026-revolusi-tata-kelola-desa", lastmod: "2026-11-02" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2026/11/03/hari-desa-nasional-2027-desa-kuat-indonesia-hebat", lastmod: "2026-11-03" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2026/06/29/rembug-stunting-desa-wani-lumbumpetigo-tahun-2026", lastmod: "2026-06-29" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2026/11/06/status-idm-tahun-2024", lastmod: "2026-11-06" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2026/11/06/profil-desa-wani-lumbumpetigo-1", lastmod: "2026-11-06" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2026/11/16/scor-sdgs-desa-wani-lumbumpetigo", lastmod: "2026-11-16" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2026/11/17/profil-sekretaris-desa", lastmod: "2026-11-17" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/06/11/susunan-organisasi-dan-tata-kerja-sotk-pemerintah-desa", lastmod: "2025-06-11" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/08/15/visi-dan-misi", lastmod: "2025-08-15" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/04/23/struktur-organisasi-badan-permusyawaratan-desa", lastmod: "2025-04-23" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2024/12/18/tugas-pokok-dan-fungsi-kepala-desa-dan-perangkat-desa", lastmod: "2024-12-18" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2024/02/15/blt-dd-tahun-2020", lastmod: "2024-02-15" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2024/11/21/blt-dd-tahun-2022", lastmod: "2024-11-21" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2024/10/23/blt-dd-tahun-2023", lastmod: "2024-10-23" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2026/11/19/surat-tugas", lastmod: "2026-11-19" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2026/11/20/lagu-indonesia-raya", lastmod: "2026-11-20" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2024/08/07/wilayah-administrasi", lastmod: "2024-08-07" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/06/20/pelantikan-dan-pengambilan-sumpah-jabatan-kepala-desa-terpilih-hasil-pilkades-pengganti-antar-waktu", lastmod: "2025-06-20" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2024/02/21/penyaluran-blt-dd-triwulan-ke-empat-tahun-anggaran-2022", lastmod: "2024-02-21" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/11/21/kegiatan-kader-posyandu", lastmod: "2025-11-21" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2024/11/21/blt-dd-tahun-2021", lastmod: "2024-11-21" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2024/11/21/rekam-kehadiran-pemdes", lastmod: "2024-11-21" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2026/11/22/bimtek-peningkatan-kapasitas-kelembagaan-desa-dalam-rangka-optimalisasi-pengelolaan-aplikasi-e-hdw", lastmod: "2026-11-22" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/10/22/sk-admin-dan-operator-e-hdw", lastmod: "2025-10-22" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2024/07/17/domain-resmi-pemerintah-desa-wani-lumbumpetigo-telah-aktif", lastmod: "2024-07-17" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2026/11/26/ringkasan-alur-pengelolaan-akun-ehdw-learning", lastmod: "2026-11-26" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2026/11/28/manfaat-website-untuk-desa", lastmod: "2026-11-28" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2026/11/29/musyawarah-desa-pembahasan-apbdesa-perubahan-tahun-anggaran-2026", lastmod: "2026-11-29" },
+      { loc: "https://wanilumbumpetigo.desa.id/artikel/2026/11/29/laporan-keuangan-tahun-2026", lastmod: "2026-11-29" }
+    ];
+
+    /**
+     * Special token formatting map for Indonesian acronyms and proper names
+     * so generated titles read naturally and cleanly.
+     */
+    const TOKEN_MAP = {
+      paw: "PAW",
+      kades: "Kades",
+      kepmendesa: "Kepmendesa",
+      pdt: "PDT",
+      siskeudes: "Siskeudes",
+      permendagri: "Permendagri",
+      tupoksi: "Tupoksi",
+      sipades: "SIPADES",
+      ver: "Ver.",
+      "30": "3.0",
+      bimtek: "Bimtek",
+      pemda: "Pemda",
+      kabdonggala: "Kab. Donggala",
+      pkk: "PKK",
+      dds: "DDS",
+      rri: "RRI",
+      bumdes: "BUMDes",
+      apbdes: "APBDes",
+      apbdesa: "APBDesa",
+      umkm: "UMKM",
+      ppid: "PPID",
+      sk: "SK",
+      paud: "PAUD",
+      hut: "HUT",
+      ri: "RI",
+      kopdes: "Kopdes",
+      mendes: "Mendes",
+      "30%": "30%",
+      pdf: "PDF",
+      html: "HTML",
+      pmk: "PMK",
+      v25: "v25",
+      bpd: "BPD",
+      kip: "KIP",
+      ikd: "IKD",
+      "e-ktp": "e-KTP",
+      pkh: "PKH",
+      bpnt: "BPNT",
+      pp: "PP",
+      idm: "IDM",
+      scor: "Skor",
+      sdgs: "SDGs",
+      sotk: "SOTK",
+      "blt-dd": "BLT-DD",
+      pemdes: "Pemdes",
+      "e-hdw": "e-HDW",
+      ehdw: "e-HDW"
+    };
+
+    const MONTHS_ID = [
+      "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+      "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+    ];
+
+    /**
+     * Formats a YYYY-MM-DD date string into Indonesian readable format, e.g. "2 Juli 2025".
+     */
+    function formatIndonesianDate(isoDate) {
+      if (!isoDate) return null;
+      const parts = isoDate.split("-");
+      if (parts.length !== 3) return isoDate;
+      const year = parseInt(parts[0], 10);
+      const monthIndex = parseInt(parts[1], 10) - 1;
+      const day = parseInt(parts[2], 10);
+      if (Number.isNaN(year) || Number.isNaN(monthIndex) || Number.isNaN(day) || !MONTHS_ID[monthIndex]) {
+        return isoDate;
+      }
+      return `${day} ${MONTHS_ID[monthIndex]} ${year}`;
+    }
+
+    /**
+     * Converts a URL slug into a readable Indonesian title.
+     */
+    function slugToTitle(slug) {
+      // Handle trailing "-1" duplicate suffix cleanly while keeping clarity
+      let cleanedSlug = slug.replace(/-1$/, "");
+
+      // Handle special pattern "hanya-30" at the end
+      cleanedSlug = cleanedSlug.replace(/-hanya-30$/, "-hanya-30%");
+
+      const words = cleanedSlug.split("-").filter(Boolean);
+      const formattedWords = words.map((word, idx) => {
+        const lower = word.toLowerCase();
+        if (TOKEN_MAP[lower]) {
+          return TOKEN_MAP[lower];
+        }
+        // Keep roman or numeric tokens clean
+        if (/^\d+$/.test(word)) {
+          return word;
+        }
+        // Capitalize first letter
+        const cap = lower.charAt(0).toUpperCase() + lower.slice(1);
+        // Keep minor connectors lowercase except at start
+        const minorWords = ["dan", "di", "ke", "dari", "untuk", "atas", "dalam", "pada", "oleh", "seperti"];
+        if (idx > 0 && minorWords.includes(lower)) {
+          return lower;
+        }
+        return cap;
+      });
+
+      let title = formattedWords.join(" ");
+      if (slug.endsWith("-1")) {
+        title += " (Bagian 2)";
+      }
+      return title;
+    }
+
+    /**
+     * Generates a concise 2-3 line description tailored to each entry's topic and date.
+     */
+    function buildDescription(entry, title) {
+      if (entry.isHome) {
+        return "Portal informasi resmi Pemerintah Desa Wani Lumbumpetigo yang menyajikan profil desa, layanan publik, transparansi anggaran, serta berita dan dokumen desa terkini.";
+      }
+
+      const formattedDate = formatIndonesianDate(entry.lastmod);
+      const slug = entry.slug;
+
+      if (slug.includes("apbdes") || slug.includes("laporan-keuangan") || slug.includes("realisasi-dds") || slug.includes("pagu-earmark") || slug.includes("blt-dd")) {
+        return `Dokumen transparansi keuangan dan program anggaran desa terkait "${title}", dipublikasikan pada ${formattedDate} sebagai bentuk keterbukaan informasi publik.`;
+      }
+      if (slug.includes("pmk") || slug.includes("permendagri") || slug.includes("kepmendesa") || slug.includes("undang-undang") || slug.includes("peraturan-daerah") || slug.includes("pp-16") || slug.includes("dasar-hukum-ppid")) {
+        return `Referensi regulasi dan ketentuan kebijakan terkait "${title}", diperbarui pada ${formattedDate} untuk mendukung tata kelola pemerintahan dan administrasi desa.`;
+      }
+      if (slug.includes("profil") || slug.includes("sejarah") || slug.includes("identitas") || slug.includes("visi-dan-misi") || slug.includes("wilayah-administrasi") || slug.includes("peta-wilayah") || slug.includes("sotk") || slug.includes("tupoksi") || slug.includes("struktur-organisasi")) {
+        return `Informasi kelembagaan dan profil resmi mengenai "${title}" di Desa Wani Lumbumpetigo, tercatat pada ${formattedDate} untuk rujukan warga dan perangkat desa.`;
+      }
+      if (slug.includes("stunting") || slug.includes("posyandu") || slug.includes("bansos") || slug.includes("pkh") || slug.includes("kemiskinan") || slug.includes("perlinsos") || slug.includes("ikd") || slug.includes("posbakum")) {
+        return `Informasi layanan masyarakat dan program kesejahteraan sosial mengenai "${title}", diperbarui pada ${formattedDate} guna memudahkan akses layanan warga desa.`;
+      }
+      if (slug.includes("e-hdw") || slug.includes("sipades") || slug.includes("siskeudes") || slug.includes("bimtek") || slug.includes("musyawarah") || slug.includes("pelantikan") || slug.includes("bumdes") || slug.includes("koperasi")) {
+        return `Catatan kegiatan, penguatan kapasitas, dan agenda kelembagaan mengenai "${title}" yang dipublikasikan pada ${formattedDate} di portal Desa Wani Lumbumpetigo.`;
+      }
+
+      return `Publikasi dan informasi resmi mengenai "${title}" dari Desa Wani Lumbumpetigo, diperbarui pada ${formattedDate} untuk kemudahan akses informasi masyarakat.`;
+    }
+
+    /**
+     * Enriches raw sitemap entries with parsed metadata for rendering, search, and filtering.
+     */
+    function enrichEntries(rawEntries) {
+      return rawEntries.map((entry, index) => {
+        const isHome = Boolean(entry.isHome);
+        let slug = "";
+        let pathYear = entry.lastmod ? entry.lastmod.slice(0, 4) : null;
+
+        if (!isHome) {
+          // Expected format: https://wanilumbumpetigo.desa.id/artikel/YYYY/MM/DD/slug
+          const urlObj = new URL(entry.loc);
+          const segments = urlObj.pathname.split("/").filter(Boolean);
+          // segments: ['artikel', '2025', '07', '02', 'pelantikan-...']
+          if (segments.length >= 5) {
+            pathYear = segments[1];
+            slug = segments.slice(4).join("/");
+          } else {
+            slug = segments[segments.length - 1] || "";
+          }
+        }
+
+        const title = isHome ? "Beranda Resmi Desa Wani Lumbumpetigo" : slugToTitle(slug);
+        const category = isHome ? "HALAMAN UTAMA" : "ARTIKEL DESA";
+        const ctaLabel = isHome ? "Buka tautan" : "Buka artikel";
+        const description = buildDescription({ ...entry, isHome, slug }, title);
+        const formattedDate = formatIndonesianDate(entry.lastmod);
+
+        return {
+          id: index + 1,
+          loc: entry.loc,
+          slug,
+          isHome,
+          year: isHome ? "BERANDA" : pathYear,
+          lastmod: entry.lastmod,
+          formattedDate,
+          title,
+          category,
+          ctaLabel,
+          description,
+          searchText: `${title} ${slug} ${entry.loc} ${formattedDate || ""} ${entry.lastmod || ""} ${category}`.toLowerCase()
+        };
+      });
+    }
+
+    /**
+     * Returns inline SVG icon markup for the left 48x48 (#eef4fc) square container.
+     * Uses clean grid/portal icon for homepage and document/globe-style icon for articles.
+     */
+    function getLeftIconSvg(isHome) {
+      if (isHome) {
+        return `
+          <svg class="h-5 w-5 text-[#1d5fd6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.2"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.2"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.2"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.2"></rect>
+          </svg>
+        `;
+      }
+      return `
+        <svg class="h-5 w-5 text-[#1d5fd6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+        </svg>
+      `;
+    }
+
+    /**
+     * Escapes HTML special characters to prevent XSS when injecting dynamic text.
+     */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    const ALL_LINKS = enrichEntries(SITEMAP_ENTRIES);
+
+    // DOM elements
+    const linksContainer = document.getElementById("linksContainer");
+    const emptyState = document.getElementById("emptyState");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const yearFilter = document.getElementById("yearFilter");
+    const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+    const emptyResetBtn = document.getElementById("emptyResetBtn");
+    const resultCountText = document.getElementById("resultCountText");
+
+    /**
+     * Renders the filtered list of cards matching the reference card aesthetic.
+     */
+    function renderLinks() {
+      const query = searchInput.value.trim().toLowerCase();
+      const selectedYear = yearFilter.value;
+
+      clearSearchBtn.classList.toggle("hidden", query.length === 0);
+      const isFiltered = query.length > 0 || selectedYear !== "ALL";
+      resetFiltersBtn.classList.toggle("hidden", !isFiltered);
+
+      const filtered = ALL_LINKS.filter((item) => {
+        const matchesYear = selectedYear === "ALL" || item.year === selectedYear;
+        const matchesQuery = !query || item.searchText.includes(query);
+        return matchesYear && matchesQuery;
+      });
+
+      if (selectedYear === "ALL" && !query) {
+        resultCountText.textContent = `Menampilkan seluruh ${filtered.length} tautan`;
+      } else {
+        resultCountText.textContent = `Menampilkan ${filtered.length} dari ${ALL_LINKS.length} tautan`;
+      }
+
+      if (filtered.length === 0) {
+        linksContainer.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      const cardsHtml = filtered
+        .map((item) => {
+          const dateBadgeHtml = item.formattedDate
+            ? `
+              <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                <svg class="h-3.5 w-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <time datetime="${escapeHtml(item.lastmod || "")}">${escapeHtml(item.formattedDate)}</time>
+              </span>
+            `
+            : `
+              <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                <svg class="h-3.5 w-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+                <span>Portal Utama Desa</span>
+              </span>
+            `;
+
+          return `
+            <article class="rounded-xl border border-slate-200/90 bg-white px-5 py-5 shadow-card transition duration-150 hover:border-slate-300 hover:shadow-cardHover sm:px-6 sm:py-6">
+              <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+                <!-- Left Icon + Content -->
+                <div class="flex items-start gap-4 sm:gap-5">
+                  <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#eef4fc]">
+                    ${getLeftIconSvg(item.isHome)}
+                  </div>
+
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <span class="text-[11px] font-bold uppercase tracking-[0.07em] text-[#1d5fd6]">
+                        ${escapeHtml(item.category)}
+                      </span>
+                      <span class="text-slate-300" aria-hidden="true">&bull;</span>
+                      ${dateBadgeHtml}
+                    </div>
+
+                    <h2 class="mt-1 text-base font-bold leading-snug text-slate-900 sm:text-lg">
+                      <a
+                        href="${escapeHtml(item.loc)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="transition hover:text-[#1d5fd6]"
+                      >
+                        ${escapeHtml(item.title)}
+                      </a>
+                    </h2>
+
+                    <p class="line-clamp-2-3 mt-1.5 text-sm leading-relaxed text-slate-500">
+                      ${escapeHtml(item.description)}
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Right Action Button -->
+                <div class="flex shrink-0 items-center justify-end sm:self-center">
+                  <a
+                    href="${escapeHtml(item.loc)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-slate-200/90 bg-white px-4 py-2.5 text-sm font-medium text-slate-900 transition hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500/20 sm:w-auto"
+                  >
+                    <span>${escapeHtml(item.ctaLabel)}</span>
+                    <svg class="h-4 w-4 text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                      <polyline points="15 3 21 3 21 9"></polyline>
+                      <line x1="10" y1="14" x2="21" y2="3"></line>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      linksContainer.innerHTML = cardsHtml;
+    }
+
+    function resetAllFilters() {
+      searchInput.value = "";
+      yearFilter.value = "ALL";
+      renderLinks();
+      searchInput.focus();
+    }
+
+    // Event listeners
+    searchInput.addEventListener("input", renderLinks);
+    yearFilter.addEventListener("change", renderLinks);
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      renderLinks();
+      searchInput.focus();
+    });
+    resetFiltersBtn.addEventListener("click", resetAllFilters);
+    emptyResetBtn.addEventListener("click", resetAllFilters);
+
+    // Initial render
+    document.addEventListener("DOMContentLoaded", renderLinks);
+    if (document.readyState === "interactive" || document.readyState === "complete") {
+      renderLinks();
+    }
+  </script>
+</body>
+</html>
