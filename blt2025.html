@@ -25,6 +25,9 @@
     .glass-header {
       background: linear-gradient(135deg, #064e3b 0%, #047857 55%, #0d9488 100%);
     }
+    .sop-ikm-banner {
+      background: linear-gradient(95deg, #081c29 0%, #0d4a46 48%, #0277a8 100%);
+    }
     @keyframes blinkGlow {
       0%, 100% {
         opacity: 1;
@@ -140,6 +143,89 @@
 
   <!-- MAIN CONTENT -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- BANNER STANDAR SOP & SURVEI KEPUASAN (IKM) -->
+    <section class="sop-ikm-banner rounded-3xl shadow-lg border border-teal-700/40 p-5 sm:p-6 mb-6 text-white">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+
+        <!-- KIRI: Standar & SOP Layanan BLT-DD -->
+        <div class="lg:col-span-7 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <i data-lucide="clipboard-check" class="w-5 h-5 text-emerald-300 shrink-0"></i>
+              <h2 class="font-bold text-base sm:text-lg tracking-tight">Standar &amp; SOP Penyaluran BLT-DD</h2>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-xs font-bold">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-300"></i>
+              <span>GRATIS (Rp 0)</span>
+            </span>
+          </div>
+
+          <!-- Alur Step -->
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs font-semibold">
+            <span class="px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-slate-100">1. Musdesus &amp; Validasi</span>
+            <span class="text-teal-300 font-bold">&rsaquo;</span>
+            <span class="px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-slate-100">2. SK Kepala Desa</span>
+            <span class="text-teal-300 font-bold">&rsaquo;</span>
+            <span class="px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-slate-100">3. Undangan &amp; KTP/KK</span>
+            <span class="text-teal-300 font-bold">&rsaquo;</span>
+            <span class="px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-slate-100">4. Penyaluran Rp 300rb/Bln</span>
+          </div>
+
+          <!-- Estimasi & Tombol Detail SOP -->
+          <div class="flex flex-wrap items-center gap-3 pt-0.5">
+            <div class="inline-flex items-center gap-1.5 text-xs text-slate-200">
+              <i data-lucide="clock" class="w-3.5 h-3.5 text-teal-300"></i>
+              <span>Estimasi Pencairan: 15 Menit (Saat Jadwal Penyaluran)</span>
+            </div>
+            <button type="button" onclick="openSopModal()"
+                    class="px-3.5 py-1.5 rounded-full bg-white hover:bg-slate-100 text-slate-900 text-xs font-extrabold shadow-sm transition active:scale-95">
+              Detail SOP &amp; Syarat
+            </button>
+          </div>
+        </div>
+
+        <!-- KANAN: Survei Kepuasan (IKM) -->
+        <div class="lg:col-span-5 lg:border-l lg:border-white/15 lg:pl-6 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <i data-lucide="star" class="w-5 h-5 text-emerald-300 fill-emerald-300 shrink-0"></i>
+              <h2 class="font-bold text-base sm:text-lg tracking-tight">Survei Kepuasan (IKM)</h2>
+            </div>
+            <span id="ikmPercent" class="text-xs sm:text-sm font-bold text-sky-200">97.1% Puas</span>
+          </div>
+
+          <!-- Pilihan Penilaian -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="voteIkm('sangat_puas')" id="btnIkm_sangat_puas"
+                    class="ikm-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold transition active:scale-95">
+              <span>😍</span>
+              <span>Sangat Puas (<span id="cnt_sangat_puas">553</span>)</span>
+            </button>
+            <button type="button" onclick="voteIkm('puas')" id="btnIkm_puas"
+                    class="ikm-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold transition active:scale-95">
+              <span>😊</span>
+              <span>Puas (<span id="cnt_puas">160</span>)</span>
+            </button>
+            <button type="button" onclick="voteIkm('cukup')" id="btnIkm_cukup"
+                    class="ikm-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold transition active:scale-95">
+              <span>😐</span>
+              <span>Cukup (<span id="cnt_cukup">4</span>)</span>
+            </button>
+            <button type="button" onclick="voteIkm('perbaiki')" id="btnIkm_perbaiki"
+                    class="ikm-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold transition active:scale-95">
+              <span>🛠️</span>
+              <span>Perbaiki (<span id="cnt_perbaiki">17</span>)</span>
+            </button>
+          </div>
+
+          <p class="text-[11px] sm:text-xs text-sky-100/90">
+            Klik penilaian Anda untuk meningkatkan layanan desa (<span id="ikmTotalResp" class="font-bold">734</span> responden)
+          </p>
+        </div>
+
+      </div>
+    </section>
 
     <!-- SEARCH & FILTER BAR -->
     <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5 mb-6">
@@ -258,6 +344,60 @@
     </div>
   </footer>
 
+  <!-- MODAL DETAIL SOP & SYARAT -->
+  <div id="sopModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white w-full max-w-xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="sop-ikm-banner px-6 py-5 text-white flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center">
+            <i data-lucide="file-check-2" class="w-5 h-5 text-emerald-300"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-base sm:text-lg">Standar &amp; SOP Penyaluran BLT-DD</h3>
+            <p class="text-xs text-teal-100">Pemerintah Desa Wani Lumbumpetigo • Tanpa Pungutan (Rp 0)</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeSopModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/25 text-white transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 overflow-y-auto custom-scrollbar space-y-4 text-sm text-slate-700">
+        <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-medium">
+          Seluruh tahapan pendataan, verifikasi, hingga penyaluran BLT Dana Desa Tahun 2025 adalah <strong>GRATIS (Rp 0)</strong> dan bebas dari potongan dalam bentuk apa pun.
+        </div>
+
+        <div>
+          <h4 class="font-bold text-slate-900 mb-2">Persyaratan Pengambilan Bantuan:</h4>
+          <ul class="space-y-1.5 text-xs sm:text-sm list-disc pl-5 text-slate-600">
+            <li>Terdaftar dalam SK Kepala Desa tentang Penetapan KPM BLT-DD Tahun 2025.</li>
+            <li>Membawa <strong>KTP Elektronik (e-KTP) asli</strong> dan fotokopi 1 lembar.</li>
+            <li>Membawa <strong>Kartu Keluarga (KK) asli</strong> dan fotokopi 1 lembar.</li>
+            <li>Membawa Surat Undangan penyaluran dari Pemerintah Desa.</li>
+            <li>Jika berhalangan hadir karena sakit/lansia, dapat diwakilkan anggota keluarga dalam satu KK dengan membawa Surat Kuasa &amp; KTP/KK asli.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-slate-900 mb-2">Alur Pelayanan Penyaluran:</h4>
+          <ol class="space-y-1.5 text-xs sm:text-sm list-decimal pl-5 text-slate-600">
+            <li><strong>Musdesus &amp; Validasi:</strong> Penetapan calon KPM miskin ekstrem melalui Musyawarah Desa Khusus.</li>
+            <li><strong>SK Kepala Desa:</strong> Penerbitan SK penetapan KPM resmi oleh Kepala Desa.</li>
+            <li><strong>Verifikasi Berkas:</strong> Pemeriksaan KTP, KK, dan tanda terima oleh petugas penyalur desa.</li>
+            <li><strong>Penyaluran Tunai/Non-Tunai:</strong> Penerimaan bantuan sebesar Rp 300.000/bulan sesuai tahap pencairan.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="bg-slate-50 border-t border-slate-200 px-5 py-3.5 flex justify-end">
+        <button type="button" onclick="closeSopModal()"
+                class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+          Mengerti &amp; Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL RINCIAN KPM -->
   <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-slate-900/60 backdrop-blur-sm transition-opacity">
     <div id="printableModalArea" class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden transform transition-all max-h-[92vh] flex flex-col">
@@ -338,6 +478,83 @@
 
     lucide.createIcons();
 
+    // --- SURVEI KEPUASAN (IKM) ---
+    const IKM_STORAGE_KEY = "ikm_bltdd_2025_wlpt";
+    const IKM_USER_VOTE_KEY = "ikm_bltdd_2025_voted";
+    const defaultIkm = {
+      sangat_puas: 553,
+      puas: 160,
+      cukup: 4,
+      perbaiki: 17
+    };
+
+    function getIkmCounts() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(IKM_STORAGE_KEY));
+        if (saved && typeof saved.sangat_puas === "number") return saved;
+      } catch (e) {}
+      return { ...defaultIkm };
+    }
+
+    function renderIkm() {
+      const counts = getIkmCounts();
+      const total = counts.sangat_puas + counts.puas + counts.cukup + counts.perbaiki;
+      const satisfied = counts.sangat_puas + counts.puas;
+      const pct = total > 0 ? ((satisfied / total) * 100).toFixed(1) : "100.0";
+
+      document.getElementById("cnt_sangat_puas").textContent = counts.sangat_puas.toLocaleString("id-ID");
+      document.getElementById("cnt_puas").textContent = counts.puas.toLocaleString("id-ID");
+      document.getElementById("cnt_cukup").textContent = counts.cukup.toLocaleString("id-ID");
+      document.getElementById("cnt_perbaiki").textContent = counts.perbaiki.toLocaleString("id-ID");
+      document.getElementById("ikmTotalResp").textContent = total.toLocaleString("id-ID");
+      document.getElementById("ikmPercent").textContent = `${pct}% Puas`;
+
+      const votedKey = localStorage.getItem(IKM_USER_VOTE_KEY);
+      document.querySelectorAll(".ikm-btn").forEach(btn => {
+        btn.classList.remove("ring-2", "ring-amber-300", "bg-white/25");
+      });
+      if (votedKey) {
+        const activeBtn = document.getElementById("btnIkm_" + votedKey);
+        if (activeBtn) activeBtn.classList.add("ring-2", "ring-amber-300", "bg-white/25");
+      }
+    }
+
+    function voteIkm(type) {
+      const counts = getIkmCounts();
+      const prevVote = localStorage.getItem(IKM_USER_VOTE_KEY);
+
+      if (prevVote === type) {
+        showToast("Terima kasih! Penilaian Anda sudah tercatat.");
+        return;
+      }
+
+      if (prevVote && counts[prevVote] > 0) {
+        counts[prevVote] -= 1;
+      }
+      counts[type] = (counts[type] || 0) + 1;
+
+      localStorage.setItem(IKM_STORAGE_KEY, JSON.stringify(counts));
+      localStorage.setItem(IKM_USER_VOTE_KEY, type);
+      renderIkm();
+      showToast("Terima kasih atas penilaian layanan Desa Wani Lumbumpetigo!");
+    }
+
+    function openSopModal() {
+      const m = document.getElementById("sopModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+      document.body.style.overflow = "hidden";
+      lucide.createIcons();
+    }
+
+    function closeSopModal() {
+      const m = document.getElementById("sopModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    // --- DATA KPM BLT-DD ---
     function detectColumnIndices(hdrs) {
       nameColIdx = hdrs.findIndex(h => /nama/i.test(h));
       if (nameColIdx === -1) nameColIdx = hdrs.length > 2 ? 2 : (hdrs.length > 1 ? 1 : 0);
@@ -789,10 +1006,17 @@
     document.getElementById("detailModal").addEventListener("click", (e) => {
       if (e.target.id === "detailModal") closeModal();
     });
+    document.getElementById("sopModal").addEventListener("click", (e) => {
+      if (e.target.id === "sopModal") closeSopModal();
+    });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeModal();
+      if (e.key === "Escape") {
+        closeModal();
+        closeSopModal();
+      }
     });
 
+    renderIkm();
     fetchSheetData(false);
   </script>
 </body>
