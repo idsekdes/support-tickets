@@ -170,7 +170,7 @@
 
     /* 3. Hero Section Ala Scalev */
     .hero {
-        padding: 24px 20px 20px;
+        padding: 22px 20px;
         text-align: center;
         background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%);
         border-bottom: 1px solid var(--garis);
@@ -185,56 +185,15 @@
         font-weight: 700;
         padding: 5px 12px;
         border-radius: 999px;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
     }
     .hero h1 {
-        margin: 0 0 10px;
+        margin: 0;
         font-size: clamp(1.35rem, 4vw, 1.75rem);
         font-weight: 800;
         line-height: 1.25;
         letter-spacing: -0.02em;
         color: #0f172a;
-    }
-    .hero p {
-        margin: 0 auto 18px;
-        max-width: 520px;
-        font-size: 0.92rem;
-        color: #475569;
-    }
-
-    /* Grid Keunggulan Singkat */
-    .usp-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 8px;
-        margin-top: 16px;
-        text-align: left;
-    }
-    .usp-card {
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 12px;
-        padding: 10px;
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
-    }
-    .usp-card i {
-        color: var(--hijau);
-        font-size: 1rem;
-        margin-bottom: 5px;
-        display: block;
-    }
-    .usp-card b {
-        display: block;
-        font-size: 0.78rem;
-        color: var(--ink);
-        line-height: 1.2;
-    }
-    .usp-card span {
-        display: block;
-        font-size: 0.7rem;
-        color: var(--mut);
-        margin-top: 2px;
-        line-height: 1.25;
     }
 
     /* 4. Section Container */
@@ -257,7 +216,7 @@
         color: var(--mut);
     }
 
-    /* 5. Widget Chat Interaktif (Core Component) */
+    /* 5. Widget Chat Interaktif Ala WhatsApp */
     .chat-widget {
         border: 1.5px solid #cbd5e1;
         border-radius: 18px;
@@ -380,13 +339,15 @@
 
     /* Area Chat */
     .chat {
-        height: 430px;
+        height: 460px;
         overflow-y: auto;
         padding: 16px 14px 20px;
         overscroll-behavior: contain;
         background-color: var(--bg-chat);
         background-image: radial-gradient(rgba(0,0,0,.04) 1.2px, transparent 1.3px);
         background-size: 22px 22px;
+        display: flex;
+        flex-direction: column;
     }
     .tgl { text-align: center; margin: 0 0 10px; }
     .tgl span {
@@ -395,7 +356,7 @@
         color: var(--mut);
         font-size: 0.72rem;
         font-weight: 600;
-        padding: 3px 12px;
+        padding: 4px 13px;
         border-radius: 999px;
         box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
     }
@@ -406,9 +367,10 @@
         font-size: 0.78rem;
         line-height: 1.45;
         text-align: center;
-        padding: 8px 12px;
+        padding: 8px 14px;
         border-radius: 10px;
         margin-bottom: 14px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
     .info i { color: #d97706; margin-right: 4px; }
 
@@ -481,71 +443,65 @@
     .out .sp { width: 60px; }
     .meta i { color: var(--biru); }
 
-    /* Pill Pertanyaan Cepat Ala Scalev */
-    .saran-wrap {
-        background: #f8fafc;
-        border-top: 1px solid var(--garis);
-        padding: 10px 12px;
-    }
-    .saran-label {
-        font-size: 0.72rem;
-        font-weight: 700;
-        color: var(--mut);
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-        margin-bottom: 8px;
-        display: flex;
-        align-items: center;
-        gap: 5px;
-    }
+    /* Pill Pertanyaan Cepat di Dalam Area Chat (Ala WhatsApp) */
     .saran {
         display: flex;
         flex-wrap: wrap;
-        gap: 6px;
+        justify-content: flex-end;
+        gap: 7px;
+        margin-top: 12px;
+        padding-left: 34px;
     }
     .saran button {
         background: #ffffff;
-        border: 1px solid #cbd5e1;
+        border: 1px solid rgba(0, 128, 105, 0.28);
         color: var(--hijau-gelap);
-        font-size: 0.76rem;
+        font-size: 0.78rem;
         font-weight: 600;
-        padding: 6px 11px;
+        line-height: 1.3;
+        padding: 7px 14px;
         border-radius: 999px;
         cursor: pointer;
         font-family: inherit;
-        transition: all 0.15s ease;
+        text-align: left;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+        transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
     }
-    .saran button:hover {
-        background: #ecfdf5;
+    .saran button:hover,
+    .saran button:focus-visible {
+        background: #f0fdf4;
         border-color: var(--hijau2);
-        color: var(--hijau);
+        box-shadow: 0 0 0 2px rgba(0, 168, 132, 0.16);
+        outline: none;
     }
-    .saran button:active { transform: scale(0.97); }
+    .saran button:active {
+        transform: scale(0.97);
+    }
 
-    /* Input Bar */
+    /* Input Bar Ala WhatsApp */
     .kaki {
         display: flex;
         align-items: flex-end;
         gap: 8px;
         padding: 10px 12px;
-        background: #f1f5f9;
-        border-top: 1px solid var(--garis);
+        background: var(--bg-chat);
     }
     .kotak {
         flex: 1;
         display: flex;
         align-items: flex-end;
         background: #fff;
-        border: 1px solid #cbd5e1;
-        border-radius: 22px;
-        padding: 3px 12px;
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        border-radius: 999px;
+        padding: 4px 14px;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
         min-width: 0;
     }
     .kotak:focus-within {
         border-color: var(--hijau2);
-        box-shadow: 0 0 0 3px rgba(0, 168, 132, 0.14);
+        box-shadow: 0 0 0 2px rgba(0, 168, 132, 0.14);
     }
-    .kotak i { color: #94a3b8; font-size: 1.1rem; padding: 8px 8px 8px 0; }
+    .kotak i { color: #94a3b8; font-size: 1.15rem; padding: 8px 9px 8px 0; }
     textarea {
         flex: 1;
         border: 0;
@@ -561,8 +517,8 @@
         min-width: 0;
     }
     .kirim {
-        width: 40px;
-        height: 40px;
+        width: 42px;
+        height: 42px;
         border-radius: 50%;
         border: 0;
         background: var(--hijau2);
@@ -573,10 +529,11 @@
         font-size: 0.95rem;
         cursor: pointer;
         flex-shrink: 0;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
         transition: background 0.15s, transform 0.12s;
     }
     .kirim:hover:not(:disabled) { background: var(--hijau); }
-    .kirim:disabled { background: #94a3b8; cursor: not-allowed; }
+    .kirim:disabled { background: #8696a0; box-shadow: none; cursor: not-allowed; }
 
     /* 6. Footer Info Desa */
     .footer-desa {
@@ -597,11 +554,9 @@
     @media (max-width: 480px) {
         .desa-banner { padding: 14px 16px; }
         .desa-emblem { width: 46px; height: 46px; border-radius: 11px; }
-        .usp-grid { grid-template-columns: 1fr; }
-        .usp-card { display: flex; align-items: center; gap: 10px; }
-        .usp-card i { margin-bottom: 0; font-size: 1.15rem; }
         .btn-hapus-top span { display: none; }
-        .chat { height: 390px; }
+        .chat { height: 420px; }
+        .saran { padding-left: 16px; }
     }
 </style>
 </head>
@@ -634,38 +589,13 @@
     <header class="hero">
         <div class="hero-eyebrow"><i class="fa-solid fa-bolt"></i> Cek Syarat Surat Tanpa Antre</div>
         <h1>Pusat Informasi &amp; Persyaratan Surat Desa Wani Lumbumpetigo</h1>
-        <p>Cek kelengkapan berkas SKTM, SKU, Domisili, Ahli Waris, hingga Surat Tanah secara otomatis dalam hitungan detik sebelum ke kantor desa.</p>
-
-        <div class="usp-grid">
-            <div class="usp-card">
-                <i class="fa-solid fa-file-circle-check"></i>
-                <div>
-                    <b>Syarat Akurat</b>
-                    <span>Daftar berkas lengkap sesuai standar desa</span>
-                </div>
-            </div>
-            <div class="usp-card">
-                <i class="fa-solid fa-hand-holding-heart"></i>
-                <div>
-                    <b>Tanpa Biaya</b>
-                    <span>Seluruh pengurusan surat gratis (Rp 0)</span>
-                </div>
-            </div>
-            <div class="usp-card">
-                <i class="fa-solid fa-clock"></i>
-                <div>
-                    <b>Senin – Jumat</b>
-                    <span>Pelayanan pukul 08.00 – 15.00 WITA</span>
-                </div>
-            </div>
-        </div>
     </header>
 
     <!-- Interactive Assistant Section -->
     <section class="section" id="asisten-surat">
         <div class="section-title">
             <h2>Tanya Asisten Surat Otomatis</h2>
-            <p>Pilih tombol jenis surat di bawah atau ketik kata kunci surat yang Anda butuhkan</p>
+            <p>Pilih tombol jenis surat di dalam chat atau ketik kata kunci surat yang Anda butuhkan</p>
         </div>
 
         <div class="chat-widget">
@@ -686,13 +616,9 @@
 
             <div class="chat" id="chat" aria-live="polite">
                 <div class="tgl"><span>Hari ini</span></div>
-                <div class="info"><i class="fa-solid fa-circle-info"></i>Klik pilihan surat di bawah kolom chat atau ketik nama surat (contoh: <b>SKTM</b>, <b>SKU</b>, <b>Domisili</b>).</div>
+                <div class="info"><i class="fa-solid fa-circle-info"></i>Klik pilihan surat di dalam chat atau ketik nama surat (contoh: <b>SKTM</b>, <b>SKU</b>, <b>Domisili</b>).</div>
                 <div id="pesan"></div>
-            </div>
-
-            <!-- Pilihan Pertanyaan Cepat -->
-            <div class="saran-wrap">
-                <div class="saran-label"><i class="fa-solid fa-hand-pointer"></i> Pilih Topik / Jenis Surat:</div>
+                <!-- Pilihan Pertanyaan Cepat di Dalam Area Chat -->
                 <div class="saran" id="saran"></div>
             </div>
 
@@ -933,7 +859,7 @@
         gelembung('model', cariJawaban(bersih));
     }
 
-    // Render tombol pertanyaan dari array FAQ
+    // Render tombol pertanyaan di dalam area chat
     FAQ.forEach(function (item) {
         var btn = document.createElement('button');
         btn.type = 'button';
