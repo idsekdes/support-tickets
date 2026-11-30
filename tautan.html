@@ -54,6 +54,20 @@
   <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
     <!-- Top Header & Search/Filter Controls -->
     <header class="mb-6">
+      <!-- Tombol Kembali ke Website Utama -->
+      <div class="mb-4">
+        <a
+          href="https://wanilumbumpetigo.desa.id/"
+          class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-card transition hover:border-[#1d5fd6]/40 hover:bg-[#eef4fc]/60 hover:text-[#1d5fd6] focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>KEMBALI KE BERANDA DESA</span>
+        </a>
+      </div>
+
       <div class="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1d5fd6]">
@@ -164,20 +178,27 @@
       </button>
     </div>
 
-    <!-- Footer Note -->
-    <footer class="mt-8 pb-4 text-center text-xs text-slate-500">
-      Sumber data: XML Sitemap <span class="font-medium text-slate-700">https://wanilumbumpetigo.desa.id/</span> &bull; Seluruh tautan dibuka pada tab baru.
+    <!-- Footer Note & Tombol Kembali Bawah -->
+    <footer class="mt-8 pb-6 text-center">
+      <div class="mb-4">
+        <a
+          href="https://wanilumbumpetigo.desa.id/"
+          class="inline-flex items-center gap-2 rounded-lg bg-[#1d5fd6] px-5 py-2.5 text-xs font-semibold text-white shadow-card transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>KEMBALI KE WEBSITE DESA</span>
+        </a>
+      </div>
+      <p class="text-xs text-slate-500">
+        Sumber data: XML Sitemap <span class="font-medium text-slate-700">https://wanilumbumpetigo.desa.id/</span> &bull; Seluruh tautan dibuka pada tab baru.
+      </p>
     </footer>
   </div>
 
   <script>
-    /**
-     * Raw sitemap entries parsed directly from the provided XML document (71 URLs total).
-     * Each item contains:
-     * - loc: exact URL from <loc>
-     * - lastmod: exact date string from <lastmod> (or null for homepage)
-     * - isHome: boolean flag for https://wanilumbumpetigo.desa.id/
-     */
     const SITEMAP_ENTRIES = [
       { loc: "https://wanilumbumpetigo.desa.id/", lastmod: null, isHome: true },
       { loc: "https://wanilumbumpetigo.desa.id/artikel/2025/07/02/pelantikan-dan-pengambilan-sumpah-jabatan-kades-paw", lastmod: "2025-07-02" },
@@ -278,10 +299,6 @@
       { loc: "https://wanilumbumpetigo.desa.id/artikel/2026/11/29/laporan-keuangan-tahun-2026", lastmod: "2026-11-29" }
     ];
 
-    /**
-     * Special token formatting map for Indonesian acronyms and proper names
-     * so generated titles read naturally and cleanly.
-     */
     const TOKEN_MAP = {
       paw: "PAW",
       kades: "Kades",
@@ -337,9 +354,6 @@
       "Juli", "Agustus", "September", "Oktober", "November", "Desember"
     ];
 
-    /**
-     * Formats a YYYY-MM-DD date string into Indonesian readable format, e.g. "2 Juli 2025".
-     */
     function formatIndonesianDate(isoDate) {
       if (!isoDate) return null;
       const parts = isoDate.split("-");
@@ -353,14 +367,8 @@
       return `${day} ${MONTHS_ID[monthIndex]} ${year}`;
     }
 
-    /**
-     * Converts a URL slug into a readable Indonesian title.
-     */
     function slugToTitle(slug) {
-      // Handle trailing "-1" duplicate suffix cleanly while keeping clarity
       let cleanedSlug = slug.replace(/-1$/, "");
-
-      // Handle special pattern "hanya-30" at the end
       cleanedSlug = cleanedSlug.replace(/-hanya-30$/, "-hanya-30%");
 
       const words = cleanedSlug.split("-").filter(Boolean);
@@ -369,13 +377,10 @@
         if (TOKEN_MAP[lower]) {
           return TOKEN_MAP[lower];
         }
-        // Keep roman or numeric tokens clean
         if (/^\d+$/.test(word)) {
           return word;
         }
-        // Capitalize first letter
         const cap = lower.charAt(0).toUpperCase() + lower.slice(1);
-        // Keep minor connectors lowercase except at start
         const minorWords = ["dan", "di", "ke", "dari", "untuk", "atas", "dalam", "pada", "oleh", "seperti"];
         if (idx > 0 && minorWords.includes(lower)) {
           return lower;
@@ -390,9 +395,6 @@
       return title;
     }
 
-    /**
-     * Generates a concise 2-3 line description tailored to each entry's topic and date.
-     */
     function buildDescription(entry, title) {
       if (entry.isHome) {
         return "Portal informasi resmi Pemerintah Desa Wani Lumbumpetigo yang menyajikan profil desa, layanan publik, transparansi anggaran, serta berita dan dokumen desa terkini.";
@@ -420,9 +422,6 @@
       return `Publikasi dan informasi resmi mengenai "${title}" dari Desa Wani Lumbumpetigo, diperbarui pada ${formattedDate} untuk kemudahan akses informasi masyarakat.`;
     }
 
-    /**
-     * Enriches raw sitemap entries with parsed metadata for rendering, search, and filtering.
-     */
     function enrichEntries(rawEntries) {
       return rawEntries.map((entry, index) => {
         const isHome = Boolean(entry.isHome);
@@ -430,10 +429,8 @@
         let pathYear = entry.lastmod ? entry.lastmod.slice(0, 4) : null;
 
         if (!isHome) {
-          // Expected format: https://wanilumbumpetigo.desa.id/artikel/YYYY/MM/DD/slug
           const urlObj = new URL(entry.loc);
           const segments = urlObj.pathname.split("/").filter(Boolean);
-          // segments: ['artikel', '2025', '07', '02', 'pelantikan-...']
           if (segments.length >= 5) {
             pathYear = segments[1];
             slug = segments.slice(4).join("/");
@@ -465,10 +462,6 @@
       });
     }
 
-    /**
-     * Returns inline SVG icon markup for the left 48x48 (#eef4fc) square container.
-     * Uses clean grid/portal icon for homepage and document/globe-style icon for articles.
-     */
     function getLeftIconSvg(isHome) {
       if (isHome) {
         return `
@@ -490,9 +483,6 @@
       `;
     }
 
-    /**
-     * Escapes HTML special characters to prevent XSS when injecting dynamic text.
-     */
     function escapeHtml(str) {
       return String(str)
         .replace(/&/g, "&amp;")
@@ -504,7 +494,6 @@
 
     const ALL_LINKS = enrichEntries(SITEMAP_ENTRIES);
 
-    // DOM elements
     const linksContainer = document.getElementById("linksContainer");
     const emptyState = document.getElementById("emptyState");
     const searchInput = document.getElementById("searchInput");
@@ -514,9 +503,6 @@
     const emptyResetBtn = document.getElementById("emptyResetBtn");
     const resultCountText = document.getElementById("resultCountText");
 
-    /**
-     * Renders the filtered list of cards matching the reference card aesthetic.
-     */
     function renderLinks() {
       const query = searchInput.value.trim().toLowerCase();
       const selectedYear = yearFilter.value;
@@ -637,7 +623,6 @@
       searchInput.focus();
     }
 
-    // Event listeners
     searchInput.addEventListener("input", renderLinks);
     yearFilter.addEventListener("change", renderLinks);
     clearSearchBtn.addEventListener("click", () => {
@@ -648,7 +633,6 @@
     resetFiltersBtn.addEventListener("click", resetAllFilters);
     emptyResetBtn.addEventListener("click", resetAllFilters);
 
-    // Initial render
     document.addEventListener("DOMContentLoaded", renderLinks);
     if (document.readyState === "interactive" || document.readyState === "complete") {
       renderLinks();
