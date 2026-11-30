@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Syam Digital - Sistem Informasi Desa</title>
 
-  <!-- Stylesheets -->
+  <!-- CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
@@ -15,14 +15,13 @@
   <link href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" rel="stylesheet">
   <link href="https://cdn.datatables.net/responsive/2.2.9/css/responsive.dataTables.min.css" rel="stylesheet">
 
-  <!-- Scripts -->
+  <!-- JS -->
   <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="https://cdn.jsdelivr.net/npm/pdfmake@0.2.7/build/pdfmake.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.4/vfs_fonts.min.js"></script>
   <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
   <script src="https://cdn.datatables.net/responsive/2.2.9/js/dataTables.responsive.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/js-loading-overlay@1.1.0/dist/js-loading-overlay.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
 
   <?!= include('visit') ?>
@@ -69,6 +68,11 @@
     }
 
     .hide, #btnprint {
+      display: none !important;
+    }
+
+    /* Cegah overlay / spinner nyangkut */
+    #overlay, #spinner {
       display: none !important;
     }
 
@@ -739,52 +743,121 @@
     let dataFile = [];
     let isDataLoaded = false;
 
+    function forceCleanOverlay() {
+      $('#overlay, #spinner').remove();
+      $('.modal-backdrop').remove();
+    }
+
     function loadInitialData(callback) {
       let completed = 0;
+      let doneCalled = false;
+
       function checkDone() {
         completed++;
-        if (completed >= 2) {
+        if (completed >= 2 && !doneCalled) {
+          doneCalled = true;
           isDataLoaded = true;
+          forceCleanOverlay();
           if (typeof callback === 'function') callback();
         }
       }
 
-      google.script.run.withSuccessHandler((res) => {
-        dataSTD = Array.isArray(res) ? res : [];
-        checkDone();
-      }).getData('Data');
+      const timer = setTimeout(() => {
+        if (!doneCalled) {
+          doneCalled = true;
+          isDataLoaded = true;
+          forceCleanOverlay();
+          if (typeof callback === 'function') callback();
+        }
+      }, 4000);
 
-      google.script.run.withSuccessHandler((res) => {
-        dataFile = Array.isArray(res) ? res : [];
+      try {
+        google.script.run
+          .withSuccessHandler((res) => {
+            clearTimeout(timer);
+            dataSTD = Array.isArray(res) ? res : [];
+            checkDone();
+          })
+          .withFailureHandler(() => {
+            clearTimeout(timer);
+            checkDone();
+          })
+          .getData('Data');
+
+        google.script.run
+          .withSuccessHandler((res) => {
+            clearTimeout(timer);
+            dataFile = Array.isArray(res) ? res : [];
+            checkDone();
+          })
+          .withFailureHandler(() => {
+            clearTimeout(timer);
+            checkDone();
+          })
+          .getData('Dokumen');
+      } catch (e) {
+        clearTimeout(timer);
         checkDone();
-      }).getData('Dokumen');
+      }
     }
 
-    $(document).ready(function () {
-      loadInitialData();
+    window.searchLogin = function () {
+      forceCleanOverlay();
+      const id = String($('#searchID').val() || '').trim();
+      if (!id) {
+        Swal.fire('Masukkan NIK terlebih dahulu', '', 'info');
+        return;
+      }
 
-      // Animasi border input
-      $(document).on('focus', 'input', function () {
-        const parentBox = $(this).closest('.box');
-        if (parentBox.length) parentBox.addClass('box-animation');
-      });
+      if (!isDataLoaded || dataSTD.length === 0) {
+        loadInitialData(() => {
+          processLogin(id);
+        });
+        return;
+      }
 
-      $(document).on('blur', 'input', function () {
-        const parentBox = $(this).closest('.box');
-        if (parentBox.length) parentBox.removeClass('box-animation');
-      });
+      processLogin(id);
+    };
 
-      // Toggle panel login / informasi
-      $('#multiple-btn button').on('click', function () {
-        $('#form_section').toggleClass('left-right');
-      });
+    function processLogin(id) {
+      forceCleanOverlay();
+      const item = (dataSTD || []).filter(r => String(r[1] || '').trim() === id);
+      const item2 = (dataFile || []).filter(r => String(r[1] || '').trim() === id);
 
-      // Toggle sidebar
-      $('#sidebar-toggle').on('click', function (e) {
-        e.preventDefault();
-        $('#wrapper').toggleClass('toggled');
-      });
-    });
+      if (item.length > 0) {
+        document.body.classList.remove('login-mode');
+        $('#formLogSection').hide();
+        $('#formLog').hide();
+        $('#wrapper').show();
+
+        const nik = item[0][1] || '';
+        const nama = item[0][2] || '';
+        const foto = item[0][26] || 'https://via.placeholder.com/200x240?text=No+Photo';
+
+        $('#idSTD2').val(nik);
+        $('#idSTD3').val(nik);
+        $('#stdname').text(nama);
+        $('#imgSTD').attr('src', foto);
+        $('#roomname').text('NIK : ' + nik);
+        $('#stdID').text('Nama : ' + nama);
+
+        createTable(item);
+        tableAll(item2);
+
+        try {
+          google.script.run
+            .withSuccessHandler(tableAllGread)
+            .withFailureHandler(() => {})
+            .search(nik);
+        } catch (e) {}
+      } else {
+        Swal.fire({
+          icon: 'error',
+          title: 'Data tidak ditemukan',
+          text: 'NIK ' + id + ' tidak ditemukan pada sheet Data.'
+        });
+      }
+    }
 
     function tableAllGread(result) {
       const rows = Array.isArray(result) ? result : [];
@@ -881,9 +954,7 @@
         cancelButtonText: 'Batal'
       }).then((result) => {
         if (result.isConfirmed) {
-          JsLoadingOverlay.show();
           google.script.run.withSuccessHandler(() => {
-            JsLoadingOverlay.hide();
             Swal.fire('Berhasil dihapus', '', 'success');
             google.script.run.withSuccessHandler((res) => {
               dataFile = Array.isArray(res) ? res : [];
@@ -985,7 +1056,6 @@
       $('#TabelSiswa').html(result);
     }
 
-    // Tombol Edit Identitas
     $(document).on('click', '.edit', function () {
       $('#TabelSiswa .form-data').each(function () {
         const currentText = $(this).text().trim();
@@ -994,7 +1064,6 @@
       $(this).closest('.titleSTD').find('.add, .edit').toggle();
     });
 
-    // Tombol Simpan Identitas
     $(document).on('click', '.add', function () {
       const $title = $(this).closest('.titleSTD');
       Swal.fire({
@@ -1005,14 +1074,12 @@
         cancelButtonText: 'Batal'
       }).then((result) => {
         if (result.isConfirmed) {
-          JsLoadingOverlay.show();
           const datax = [];
           $('#TabelSiswa .form-input').each(function () {
             datax.push($(this).val());
           });
 
           google.script.run.withSuccessHandler(() => {
-            JsLoadingOverlay.hide();
             Swal.fire('Berhasil Diedit', '', 'success');
             $title.find('.add, .edit').toggle();
             loadInitialData(() => searchLogin());
@@ -1024,58 +1091,9 @@
       });
     });
 
-    function searchLogin() {
-      const id = String($('#searchID').val() || '').trim();
-      if (!id) {
-        Swal.fire('Masukkan NIK terlebih dahulu', '', 'info');
-        return;
-      }
-
-      if (!isDataLoaded) {
-        JsLoadingOverlay.show();
-        loadInitialData(() => {
-          JsLoadingOverlay.hide();
-          processLogin(id);
-        });
-        return;
-      }
-
-      processLogin(id);
-    }
-
-    function processLogin(id) {
-      const item = dataSTD.filter(r => String(r[1]).trim() === id);
-      const item2 = dataFile.filter(r => String(r[1]).trim() === id);
-
-      if (item.length > 0) {
-        $('body').removeClass('login-mode');
-        $('#formLogSection').hide();
-        $('#wrapper').show();
-
-        const nik = item[0][1] || '';
-        const nama = item[0][2] || '';
-        const foto = item[0][26] || 'https://via.placeholder.com/200x240?text=No+Photo';
-
-        $('#idSTD2').val(nik);
-        $('#idSTD3').val(nik);
-        $('#stdname').text(nama);
-        $('#imgSTD').attr('src', foto);
-        $('#roomname').text('NIK : ' + nik);
-        $('#stdID').text('Nama : ' + nama);
-
-        google.script.run.withSuccessHandler(tableAllGread).search(nik);
-        createTable(item);
-        tableAll(item2);
-      } else {
-        Swal.fire('NIK tidak ditemukan!', '', 'error');
-      }
-    }
-
     function saveForm(obj, event) {
       if (event) event.preventDefault();
-      JsLoadingOverlay.show();
       google.script.run.withSuccessHandler(() => {
-        JsLoadingOverlay.hide();
         Swal.fire('Berhasil disimpan.', '', 'success');
         const modalEl = document.getElementById('exampleModal');
         const modalInstance = bootstrap.Modal.getInstance(modalEl);
@@ -1091,9 +1109,7 @@
 
     function formEditIMG(obj, event) {
       if (event) event.preventDefault();
-      JsLoadingOverlay.show();
       google.script.run.withSuccessHandler((newUrl) => {
-        JsLoadingOverlay.hide();
         Swal.fire('Foto berhasil diperbarui.', '', 'success');
         if (newUrl) {
           $('#imgSTD').attr('src', newUrl);
@@ -1117,6 +1133,31 @@
       $('#input3').val('');
       $('#file1').val('');
     }
+
+    $(document).ready(function () {
+      forceCleanOverlay();
+      loadInitialData();
+
+      $(document).on('focus', 'input', function () {
+        const parentBox = $(this).closest('.box');
+        if (parentBox.length) parentBox.addClass('box-animation');
+      });
+
+      $(document).on('blur', 'input', function () {
+        const parentBox = $(this).closest('.box');
+        if (parentBox.length) parentBox.removeClass('box-animation');
+      });
+
+      $('#multiple-btn button').on('click', function () {
+        $('#form_section').toggleClass('left-right');
+      });
+
+      $('#sidebar-toggle').on('click', function (e) {
+        e.preventDefault();
+        $('#wrapper').toggleClass('toggled');
+      });
+    });
   </script>
 </body>
+
 </html>
