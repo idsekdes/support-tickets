@@ -6,8 +6,7 @@
 <meta name="theme-color" content="#008069">
 <meta name="robots" content="noindex">
 <title>Layanan Info Surat - Desa Wani Lumbumpetigo</title>
-<!-- FAVICON -->
-  <link rel="icon" type="image/png" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEggGbqNiUbZmqKIaxT_qPDDMbBes9Hsy-XX88Cr7Ql-DBbrxNMX5RDrLlK2J8gk7_4KybGYVYiK09F7eo2MTHGszfppclIU_ZvW8iaQKhwq2sM_s61fSM2l0SD03me9okqbnUaZikaPXw4LnOUsXZBNHmoCv-FKjSiTMDWPP3nHhTmeOp_6WyQQZqKUMMlO/s120/logo%20donggala-fix-2025.png">
+<link rel="icon" href="https://res.cloudinary.com/di8stbg60/image/upload/v1796062563/Logo_Resmi_Desa_Wani_Lumbumpetigo_kdl4jy.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
     :root {
@@ -48,9 +47,28 @@
     }
 
     /* bilah atas (header) */
-    .top { background:var(--hijau); color:#fff; display:flex; align-items:center; gap:10px; padding:10px 14px 10px 10px; flex-shrink:0; z-index:5; position:relative; }
-    .top a, .top button { color:#fff; background:none; border:0; width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.05rem; cursor:pointer; text-decoration:none; flex-shrink:0; }
-    .top a:hover, .top button:hover { background:rgba(255,255,255,.12); }
+    .top { background:var(--hijau); color:#fff; display:flex; align-items:center; gap:10px; padding:10px 12px 10px 10px; flex-shrink:0; z-index:5; position:relative; }
+    .top a, .top button.icon-btn { color:#fff; background:none; border:0; width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.05rem; cursor:pointer; text-decoration:none; flex-shrink:0; }
+    .top a:hover, .top button.icon-btn:hover { background:rgba(255,255,255,.12); }
+    .btn-hapus-top {
+        color:#fff;
+        background:rgba(255,255,255,.12);
+        border:1px solid rgba(255,255,255,.22);
+        border-radius:999px;
+        padding:6px 12px;
+        display:inline-flex;
+        align-items:center;
+        gap:7px;
+        font-family:inherit;
+        font-size:.82rem;
+        font-weight:600;
+        cursor:pointer;
+        flex-shrink:0;
+        white-space:nowrap;
+        transition:background .15s ease, transform .12s ease;
+    }
+    .btn-hapus-top:hover { background:rgba(255,255,255,.22); }
+    .btn-hapus-top:active { transform:scale(.96); }
     .ava {
         width:40px;
         height:40px;
@@ -176,9 +194,11 @@
 
     @media (max-width:600px) {
         .logo-banner img { max-height:110px; }
+        .btn-hapus-top { padding:7px 9px; border-radius:50%; }
+        .btn-hapus-top span { display:none; }
     }
     @media (min-width:721px) { .app { height:calc(100vh - 32px); margin-top:16px; border-radius:10px; overflow:hidden; } }
-    @media (prefers-reduced-motion: reduce) { .bub, .bub .t a.wa-chip { animation:none; transition:none; } }
+    @media (prefers-reduced-motion: reduce) { .bub, .bub .t a.wa-chip, .btn-hapus-top { animation:none; transition:none; } }
 </style>
 </head>
 <body>
@@ -191,7 +211,8 @@
         <a href="index.php" aria-label="Kembali ke beranda" id="btnKembali"><i class="fa-solid fa-arrow-left"></i></a>
         <div class="ava" role="img" aria-label="Foto Admin"></div>
         <div class="nm"><b>Admin Desa Wani Lumbumpetigo</b><small id="status">online &middot; Desa WANI LUMBUMPETIGO</small></div>
-        <button type="button" id="btnMenu" aria-label="Menu" aria-haspopup="true"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+        <button type="button" class="btn-hapus-top" id="btnHapusTop" aria-label="Hapus Pesan" title="Hapus Pesan"><i class="fa-solid fa-eraser"></i><span>Hapus Pesan</span></button>
+        <button type="button" class="icon-btn" id="btnMenu" aria-label="Menu" aria-haspopup="true"><i class="fa-solid fa-ellipsis-vertical"></i></button>
         <div class="menu" id="menu" role="menu">
             <button type="button" id="btnHapus" role="menuitem"><i class="fa-solid fa-trash-can"></i>Hapus percakapan</button>
             <a id="linkWaMenu" href="https://wa.me/6285150531572?text=Halo%20Admin%20Desa%20Wani%20Lumbumpetigo%2C%20saya%20ingin%20bertanya%20mengenai%20layanan%20dan%20persyaratan%20surat." target="_blank" rel="noopener" role="menuitem"><i class="fa-brands fa-whatsapp"></i>Chat petugas desa (WhatsApp)</a>
@@ -458,13 +479,21 @@
         }
     });
 
-    var menu = document.getElementById('menu');
-    document.getElementById('btnMenu').addEventListener('click', function (e) { e.stopPropagation(); menu.classList.toggle('on'); });
-    document.addEventListener('click', function (e) { if (!menu.contains(e.target)) menu.classList.remove('on'); });
-    document.getElementById('btnHapus').addEventListener('click', function () {
+    function resetPercakapan() {
         wadah.innerHTML = '';
         terakhir = null;
         gelembung('model', SAPAAN);
+    }
+
+    var menu = document.getElementById('menu');
+    document.getElementById('btnMenu').addEventListener('click', function (e) { e.stopPropagation(); menu.classList.toggle('on'); });
+    document.addEventListener('click', function (e) { if (!menu.contains(e.target)) menu.classList.remove('on'); });
+    document.getElementById('btnHapusTop').addEventListener('click', function () {
+        resetPercakapan();
+        menu.classList.remove('on');
+    });
+    document.getElementById('btnHapus').addEventListener('click', function () {
+        resetPercakapan();
         menu.classList.remove('on');
     });
     document.getElementById('btnKembali').addEventListener('click', function (e) {
