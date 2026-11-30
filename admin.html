@@ -6,7 +6,8 @@
 <meta name="theme-color" content="#008069">
 <meta name="robots" content="noindex">
 <title>Layanan Info Surat - Desa Wani Lumbumpetigo</title>
-<link rel="icon" href="https://res.cloudinary.com/di8stbg60/image/upload/v1796062011/Logo_Resmi_Desa_Wani_Lumbumpetigo_wdjzdt.png">
+<!-- FAVICON -->
+  <link rel="icon" type="image/png" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEggGbqNiUbZmqKIaxT_qPDDMbBes9Hsy-XX88Cr7Ql-DBbrxNMX5RDrLlK2J8gk7_4KybGYVYiK09F7eo2MTHGszfppclIU_ZvW8iaQKhwq2sM_s61fSM2l0SD03me9okqbnUaZikaPXw4LnOUsXZBNHmoCv-FKjSiTMDWPP3nHhTmeOp_6WyQQZqKUMMlO/s120/logo%20donggala-fix-2025.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
     :root {
@@ -26,25 +27,24 @@
     html, body { margin:0; height:100%; background:#d1d7db; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); }
     .app { max-width:960px; margin:0 auto; height:100vh; height:100dvh; display:flex; flex-direction:column; background:var(--bg); position:relative; box-shadow:0 0 40px rgba(0,0,0,.12); }
 
-    /* banner logo resmi di atas header */
+    /* banner logo resmi di atas header menyesuaikan lebar layar */
     .logo-banner {
-        background:#ffffff;
-        display:flex;
-        align-items:center;
-        justify-content:center;
-        padding:8px 14px;
-        padding-top:calc(8px + env(safe-area-inset-top));
-        border-bottom:1px solid rgba(0,0,0,.08);
+        width:100%;
+        background:#0b192c;
+        padding:0;
+        padding-top:env(safe-area-inset-top);
+        line-height:0;
         flex-shrink:0;
         z-index:6;
+        overflow:hidden;
     }
     .logo-banner img {
         display:block;
-        max-height:54px;
-        max-width:100%;
-        width:auto;
+        width:100%;
         height:auto;
-        object-fit:contain;
+        max-height:150px;
+        object-fit:cover;
+        object-position:center;
     }
 
     /* bilah atas (header) */
@@ -195,9 +195,8 @@
     .kirim:active { transform:scale(.92); }
     .kirim:disabled { background:#8696a0; cursor:not-allowed; }
 
-    @media (max-width:480px) {
-        .logo-banner { padding:6px 10px; padding-top:calc(6px + env(safe-area-inset-top)); }
-        .logo-banner img { max-height:46px; }
+    @media (max-width:600px) {
+        .logo-banner img { max-height:110px; }
     }
     @media (min-width:721px) { .app { height:calc(100vh - 32px); margin-top:16px; border-radius:10px; overflow:hidden; } }
     @media (prefers-reduced-motion: reduce) { .bub, .wa-float, .bub .t a.wa-chip { animation:none; transition:none; } }
@@ -206,7 +205,7 @@
 <body>
 <div class="app">
     <div class="logo-banner">
-        <img src="https://res.cloudinary.com/di8stbg60/image/upload/v1796062011/Logo_Resmi_Desa_Wani_Lumbumpetigo_wdjzdt.png" alt="Logo Resmi Desa Wani Lumbumpetigo">
+        <img src="https://res.cloudinary.com/di8stbg60/image/upload/v1796062563/Logo_Resmi_Desa_Wani_Lumbumpetigo_kdl4jy.png" alt="Logo Resmi Desa Wani Lumbumpetigo">
     </div>
 
     <div class="top">
