@@ -61,7 +61,7 @@
 
     /* 1. Top Announcement Bar */
     .top-bar {
-        background: #0b192c;
+        background: #07111f;
         color: #f8fafc;
         font-size: 0.78rem;
         font-weight: 600;
@@ -70,6 +70,7 @@
         align-items: center;
         justify-content: space-between;
         gap: 8px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
     .top-bar a {
         color: #cbd5e1;
@@ -91,20 +92,80 @@
         letter-spacing: 0.02em;
     }
 
-    /* 2. Banner Logo Resmi */
-    .logo-banner {
-        width: 100%;
-        background: #0b192c;
-        line-height: 0;
-        border-bottom: 1px solid var(--garis);
+    /* 2. Banner Identitas Resmi Desa (HTML + CSS Ringan) */
+    .desa-banner {
+        position: relative;
+        background: linear-gradient(135deg, #0b192c 0%, #102a43 55%, #005c4b 100%);
+        color: #ffffff;
+        padding: 18px 20px;
+        border-bottom: 3px solid #f59e0b;
+        overflow: hidden;
     }
-    .logo-banner img {
-        display: block;
+    .desa-banner::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+        background-size: 16px 16px;
+        pointer-events: none;
+    }
+    .desa-banner-inner {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+    .desa-emblem {
+        width: 54px;
+        height: 54px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        padding: 6px;
+    }
+    .desa-emblem img {
         width: 100%;
-        height: auto;
-        max-height: 150px;
-        object-fit: cover;
-        object-position: center;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+    }
+    .desa-title-group {
+        min-width: 0;
+        flex: 1;
+    }
+    .desa-kab {
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: #fbbf24;
+        margin-bottom: 2px;
+    }
+    .desa-nama {
+        font-size: clamp(1.05rem, 3.5vw, 1.32rem);
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        line-height: 1.2;
+        color: #ffffff;
+        margin: 0;
+    }
+    .desa-sub {
+        font-size: 0.74rem;
+        color: #cbd5e1;
+        margin-top: 3px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+    .desa-sub i {
+        color: #34d399;
+        font-size: 0.72rem;
     }
 
     /* 3. Hero Section Ala Scalev */
@@ -534,6 +595,8 @@
     }
 
     @media (max-width: 480px) {
+        .desa-banner { padding: 14px 16px; }
+        .desa-emblem { width: 46px; height: 46px; border-radius: 11px; }
         .usp-grid { grid-template-columns: 1fr; }
         .usp-card { display: flex; align-items: center; gap: 10px; }
         .usp-card i { margin-bottom: 0; font-size: 1.15rem; }
@@ -551,9 +614,20 @@
         <span class="badge-gratis"><i class="fa-solid fa-check-circle"></i> 100% LAYANAN GRATIS</span>
     </div>
 
-    <!-- Banner Resmi Desa -->
-    <div class="logo-banner">
-        <img src="https://res.cloudinary.com/di8stbg60/image/upload/v1796067635/Logo_Resmi_Desa_Wani_Lumbumpetigo_1_abn8v0.png" alt="Logo Resmi Desa Wani Lumbumpetigo">
+    <!-- Banner Identitas Resmi Desa (HTML + CSS Ringan) -->
+    <div class="desa-banner">
+        <div class="desa-banner-inner">
+            <div class="desa-emblem">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEggGbqNiUbZmqKIaxT_qPDDMbBes9Hsy-XX88Cr7Ql-DBbrxNMX5RDrLlK2J8gk7_4KybGYVYiK09F7eo2MTHGszfppclIU_ZvW8iaQKhwq2sM_s61fSM2l0SD03me9okqbnUaZikaPXw4LnOUsXZBNHmoCv-FKjSiTMDWPP3nHhTmeOp_6WyQQZqKUMMlO/s120/logo%20donggala-fix-2025.png" alt="Lambang Kabupaten Donggala">
+            </div>
+            <div class="desa-title-group">
+                <div class="desa-kab">Pemerintah Kabupaten Donggala</div>
+                <p class="desa-nama">DESA WANI LUMBUMPETIGO</p>
+                <div class="desa-sub">
+                    <span><i class="fa-solid fa-location-dot"></i> Kec. Tanantovea &bull; Sulawesi Tengah</span>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- Hero Section -->
