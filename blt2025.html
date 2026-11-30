@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pencarian Data KPM BLT-DD 2025 — Desa Wani Lumbumpetigo</title>
+
+  <!-- FAVICON -->
+  <link rel="icon" type="image/png" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEggGbqNiUbZmqKIaxT_qPDDMbBes9Hsy-XX88Cr7Ql-DBbrxNMX5RDrLlK2J8gk7_4KybGYVYiK09F7eo2MTHGszfppclIU_ZvW8iaQKhwq2sM_s61fSM2l0SD03me9okqbnUaZikaPXw4LnOUsXZBNHmoCv-FKjSiTMDWPP3nHhTmeOp_6WyQQZqKUMMlO/s120/logo%20donggala-fix-2025.png">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- PapaParse untuk parsing CSV Google Sheets yang akurat -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f1f5f9;
+    }
+    .glass-header {
+      background: linear-gradient(135deg, #064e3b 0%, #047857 55%, #0d9488 100%);
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printableModalArea, #printableModalArea * {
+        visibility: visible;
+      }
+      #printableModalArea {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #fff;
+        padding: 20px;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header class="glass-header text-white shadow-lg relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10 pointer-events-none"
+         style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 20px 20px;"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 relative z-10">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center shrink-0 shadow-inner">
+            <i data-lucide="hand-coins" class="w-8 h-8 text-amber-300"></i>
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/50 border border-emerald-400/30 text-emerald-200 text-xs font-semibold tracking-wide mb-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              PEMERINTAH DESA WANI LUMBUMPETIGO
+            </div>
+            <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight leading-tight">
+              Data Penerima KPM BLT-DD Tahun 2025
+            </h1>
+            <p class="text-emerald-100/90 text-xs sm:text-sm mt-1">
+              Kecamatan Tanantovea, Kabupaten Donggala, Provinsi Sulawesi Tengah
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 self-start md:self-center">
+          <button type="button" onclick="fetchSheetData(true)"
+                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-sm font-semibold transition active:scale-95">
+            <i data-lucide="refresh-cw" id="refreshIcon" class="w-4 h-4"></i>
+            <span>Perbarui Data</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- STAT CARDS -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5">
+          <div class="text-emerald-200 text-xs font-medium">Total KPM Terdaftar</div>
+          <div id="statTotal" class="text-2xl font-extrabold mt-0.5">-</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5">
+          <div class="text-emerald-200 text-xs font-medium">Hasil Pencarian</div>
+          <div id="statFiltered" class="text-2xl font-extrabold mt-0.5">-</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5">
+          <div class="text-emerald-200 text-xs font-medium">Sumber Anggaran</div>
+          <div class="text-lg sm:text-xl font-bold mt-1 text-amber-300">Dana Desa 2025</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5">
+          <div class="text-emerald-200 text-xs font-medium">Status Sinkronisasi</div>
+          <div id="statSync" class="text-xs sm:text-sm font-semibold mt-1.5 text-emerald-100">Memuat...</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- SEARCH & FILTER BAR -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5 mb-6">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-center">
+        <!-- Input Search -->
+        <div class="md:col-span-7 relative">
+          <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input type="text" id="searchInput"
+                 placeholder="Ketik Nama KPM, NIK, Nomor KK, atau Alamat..."
+                 class="w-full pl-11 pr-10 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/15 outline-none text-sm sm:text-base transition" />
+          <button id="clearSearchBtn" type="button" onclick="clearSearch()"
+                  class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">
+            <i data-lucide="x-circle" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Dynamic Filter Dropdown (Dusun / Wilayah) -->
+        <div class="md:col-span-3">
+          <div class="relative">
+            <i data-lucide="map-pin" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <select id="filterRegion"
+                    class="w-full pl-10 pr-8 py-3 rounded-xl border border-slate-300 bg-white focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/15 outline-none text-sm font-medium text-slate-700 transition">
+              <option value="">Semua Wilayah / Dusun</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Rows per page -->
+        <div class="md:col-span-2">
+          <select id="rowsPerPage"
+                  class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-white focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/15 outline-none text-sm font-medium text-slate-700 transition">
+            <option value="15">15 baris</option>
+            <option value="30" selected>30 baris</option>
+            <option value="50">50 baris</option>
+            <option value="100">100 baris</option>
+            <option value="9999">Semua data</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mt-3.5 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2.5 text-xs text-slate-500">
+        <div class="flex items-center gap-1.5">
+          <i data-lucide="info" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+          <span>Klik pada <strong class="text-emerald-700">Nama Penerima (KPM)</strong> untuk membuka kartu rincian lengkap.</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span id="activeFilterLabel" class="font-medium text-emerald-700"></span>
+          <button type="button" onclick="shareSearchWhatsApp()"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition active:scale-95">
+            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+            <span>Share WhatsApp</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOADING STATE -->
+    <div id="loadingBox" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-12 text-center">
+      <div class="w-12 h-12 border-4 border-emerald-200 border-t-emerald-600 rounded-full animate-spin mx-auto mb-4"></div>
+      <h3 class="font-bold text-slate-800 text-base">Mengambil Data KPM BLT-DD 2025...</h3>
+      <p class="text-slate-500 text-sm mt-1">Menghubungkan ke database Google Spreadsheet Desa Wani Lumbumpetigo</p>
+    </div>
+
+    <!-- ERROR STATE -->
+    <div id="errorBox" class="hidden bg-rose-50 border border-rose-200 rounded-2xl p-6 text-center">
+      <i data-lucide="alert-triangle" class="w-10 h-10 text-rose-600 mx-auto mb-2"></i>
+      <h3 class="font-bold text-rose-900">Gagal Memuat Data Spreadsheet</h3>
+      <p id="errorMessage" class="text-rose-700 text-sm mt-1 max-w-xl mx-auto"></p>
+      <button type="button" onclick="fetchSheetData(true)"
+              class="mt-4 px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition">
+        Coba Muat Ulang
+      </button>
+    </div>
+
+    <!-- DATA TABLE CARD -->
+    <div id="tableCard" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+      <div class="overflow-x-auto custom-scrollbar">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr id="tableHeadRow" class="bg-slate-800 text-white text-xs uppercase tracking-wider">
+              <!-- Diisi otomatis via JS -->
+            </tr>
+          </thead>
+          <tbody id="tableBody" class="divide-y divide-slate-200 text-sm">
+            <!-- Diisi otomatis via JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- EMPTY SEARCH STATE -->
+      <div id="emptyState" class="hidden p-12 text-center">
+        <div class="w-14 h-14 rounded-full bg-slate-100 flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="search-x" class="w-7 h-7 text-slate-400"></i>
+        </div>
+        <h4 class="font-bold text-slate-700">Data KPM Tidak Ditemukan</h4>
+        <p class="text-slate-500 text-sm mt-1">Coba kata kunci nama atau NIK yang berbeda, atau atur ulang filter.</p>
+        <button type="button" onclick="clearSearch()"
+                class="mt-4 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+          Reset Pencarian
+        </button>
+      </div>
+
+      <!-- PAGINATION -->
+      <div id="paginationBar" class="bg-slate-50 border-t border-slate-200 px-4 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div id="pageInfo" class="text-xs text-slate-600 font-medium"></div>
+        <div id="pageButtons" class="flex items-center gap-1.5 flex-wrap justify-center"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 mt-10 py-5 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4">
+      <p class="font-semibold text-slate-700">Sistem Informasi Transparansi Publik — Pemerintah Desa Wani Lumbumpetigo</p>
+      <p class="mt-1">Pengelolaan Data KPM BLT Dana Desa Tahun 2025 • <span class="text-emerald-700 font-medium">Syam Digital</span></p>
+    </div>
+  </footer>
+
+  <!-- MODAL RINCIAN KPM -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-slate-900/60 backdrop-blur-sm transition-opacity">
+    <div id="printableModalArea" class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden transform transition-all max-h-[92vh] flex flex-col">
+
+      <!-- Modal Header -->
+      <div class="glass-header px-6 py-5 text-white flex items-start justify-between gap-4 shrink-0">
+        <div class="flex items-center gap-3.5">
+          <div id="modalAvatar" class="w-12 h-12 rounded-2xl bg-white/20 border border-white/30 flex items-center justify-center font-extrabold text-lg text-amber-200 shrink-0">
+            KPM
+          </div>
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[11px] font-bold uppercase tracking-wider mb-1">
+              Rincian Penerima BLT-DD 2025
+            </span>
+            <h2 id="modalNama" class="text-lg sm:text-xl font-extrabold leading-snug">-</h2>
+            <p id="modalSub" class="text-emerald-100 text-xs mt-0.5">Desa Wani Lumbumpetigo</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal()" class="no-print p-2 rounded-xl bg-white/10 hover:bg-white/25 text-white transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 sm:p-6 overflow-y-auto custom-scrollbar flex-1 space-y-4">
+        <div id="modalFieldsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Diisi otomatis seluruh kolom data KPM -->
+        </div>
+      </div>
+
+      <!-- Modal Footer Actions -->
+      <div class="no-print bg-slate-50 border-t border-slate-200 px-5 py-4 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="btnCopyNik" type="button" onclick="copyModalNik()"
+                  class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Salin NIK</span>
+          </button>
+          <a id="btnShareWa" href="#" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+            <span>Share WhatsApp</span>
+          </a>
+          <button type="button" onclick="window.print()"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+            <span>Cetak</span>
+          </button>
+        </div>
+        <button type="button" onclick="closeModal()"
+                class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold transition">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastText">Tersalin!</span>
+  </div>
+
+  <script>
+    // URL Google Spreadsheet yang dipublikasikan (konversi otomatis dari pubhtml ke CSV)
+    const PUBHTML_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSGUaiypj0Ke2TMUpUcJpMqzZVs2lgNOkaxBhDWBifG0lRVwj7qgP4QwVQNAe_TnrlloYx3fmWjsN8K/pubhtml?gid=165065815&single=true";
+    const CSV_URL = PUBHTML_URL.replace("/pubhtml", "/pub").replace("single=true", "single=true&output=csv");
+
+    let headers = [];
+    let allRows = [];
+    let filteredRows = [];
+    let currentPage = 1;
+    let nameColIdx = -1;
+    let nikColIdx = -1;
+    let regionColIdx = -1;
+    let statusColIdx = -1;
+    let currentSelectedRow = null;
+
+    lucide.createIcons();
+
+    function detectColumnIndices(hdrs) {
+      nameColIdx = hdrs.findIndex(h => /nama/i.test(h));
+      if (nameColIdx === -1) nameColIdx = hdrs.length > 2 ? 2 : (hdrs.length > 1 ? 1 : 0);
+
+      nikColIdx = hdrs.findIndex(h => /\bnik\b|nomor induk/i.test(h));
+      regionColIdx = hdrs.findIndex(h => /dusun|alamat|wilayah|rt|banjar/i.test(h));
+      statusColIdx = hdrs.findIndex(h => /status|keterangan|ket\b|penyaluran|tahap/i.test(h));
+    }
+
+    function normalizeRows(rawMatrix) {
+      let headerRowIndex = rawMatrix.findIndex(row => row.filter(c => String(c || "").trim() !== "").length >= 3);
+      if (headerRowIndex === -1) headerRowIndex = 0;
+
+      const rawHeaders = rawMatrix[headerRowIndex].map((h, i) => {
+        const clean = String(h || "").replace(/\s+/g, " ").trim();
+        return clean || `Kolom ${i + 1}`;
+      });
+
+      let lastValidCol = rawHeaders.length - 1;
+      while (lastValidCol > 0 && /^Kolom \d+$/.test(rawHeaders[lastValidCol])) {
+        const hasAnyData = rawMatrix.slice(headerRowIndex + 1).some(r => String(r[lastValidCol] || "").trim() !== "");
+        if (!hasAnyData) lastValidCol--;
+        else break;
+      }
+
+      headers = rawHeaders.slice(0, lastValidCol + 1);
+      detectColumnIndices(headers);
+
+      const rows = [];
+      for (let i = headerRowIndex + 1; i < rawMatrix.length; i++) {
+        const row = rawMatrix[i].slice(0, lastValidCol + 1).map(c => String(c || "").trim());
+        const nonEmptyCount = row.filter(c => c !== "").length;
+        if (nonEmptyCount < 2) continue;
+        if (row[nameColIdx] && row[nameColIdx].toLowerCase() === headers[nameColIdx].toLowerCase()) continue;
+        if (/^(jumlah|total)\b/i.test(row[0]) || /^(jumlah|total)\b/i.test(row[nameColIdx] || "")) continue;
+        rows.push(row);
+      }
+
+      return rows;
+    }
+
+    function populateRegionFilter() {
+      const select = document.getElementById("filterRegion");
+      select.innerHTML = `<option value="">Semua Wilayah / Dusun</option>`;
+      if (regionColIdx === -1) return;
+
+      const uniqueRegions = [...new Set(
+        allRows.map(r => (r[regionColIdx] || "").trim()).filter(Boolean)
+      )].sort((a, b) => a.localeCompare(b, "id"));
+
+      uniqueRegions.forEach(reg => {
+        const opt = document.createElement("option");
+        opt.value = reg;
+        opt.textContent = reg;
+        select.appendChild(opt);
+      });
+    }
+
+    function getVisibleColumnIndices() {
+      const candidates = headers
+        .map((h, idx) => ({ h, idx }))
+        .filter(({ h, idx }) => !(idx === 0 && /^no\.?$/i.test(h)));
+
+      if (candidates.length <= 6) {
+        return candidates.map(c => c.idx);
+      }
+
+      const priority = [];
+      [nikColIdx, nameColIdx, regionColIdx, statusColIdx].forEach(idx => {
+        if (idx !== -1 && !priority.includes(idx)) priority.push(idx);
+      });
+      candidates.forEach(c => {
+        if (priority.length < 6 && !priority.includes(c.idx)) {
+          priority.push(c.idx);
+        }
+      });
+      return priority.sort((a, b) => a - b);
+    }
+
+    function renderTableHeader() {
+      const headRow = document.getElementById("tableHeadRow");
+      const visibleIndices = getVisibleColumnIndices();
+
+      let html = `<th class="py-3.5 px-4 w-12 text-center">No</th>`;
+      visibleIndices.forEach(idx => {
+        html += `<th class="py-3.5 px-4 whitespace-nowrap">${escapeHtml(headers[idx])}</th>`;
+      });
+      html += `<th class="py-3.5 px-4 text-center whitespace-nowrap">Rincian</th>`;
+      headRow.innerHTML = html;
+    }
+
+    function maskNik(val) {
+      const s = String(val || "").trim();
+      if (/^\d{16}$/.test(s)) {
+        return s.slice(0, 6) + "******" + s.slice(12);
+      }
+      return s;
+    }
+
+    function applyFilter() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const region = document.getElementById("filterRegion").value;
+
+      document.getElementById("clearSearchBtn").classList.toggle("hidden", query === "");
+
+      filteredRows = allRows.filter(row => {
+        const matchRegion = !region || (regionColIdx !== -1 && (row[regionColIdx] || "") === region);
+        if (!matchRegion) return false;
+        if (!query) return true;
+        return row.some(cell => String(cell || "").toLowerCase().includes(query));
+      });
+
+      document.getElementById("statFiltered").textContent = filteredRows.length.toLocaleString("id-ID");
+
+      const filterLabel = document.getElementById("activeFilterLabel");
+      if (query || region) {
+        filterLabel.textContent = `Menampilkan ${filteredRows.length} dari ${allRows.length} KPM`;
+      } else {
+        filterLabel.textContent = "";
+      }
+
+      currentPage = 1;
+      renderTableBody();
+    }
+
+    function renderTableBody() {
+      const tbody = document.getElementById("tableBody");
+      const emptyState = document.getElementById("emptyState");
+      const paginationBar = document.getElementById("paginationBar");
+      const perPage = parseInt(document.getElementById("rowsPerPage").value, 10) || 30;
+
+      if (filteredRows.length === 0) {
+        tbody.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        paginationBar.classList.add("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      paginationBar.classList.remove("hidden");
+
+      const totalPages = Math.ceil(filteredRows.length / perPage);
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const startIdx = (currentPage - 1) * perPage;
+      const endIdx = Math.min(startIdx + perPage, filteredRows.length);
+      const pageItems = filteredRows.slice(startIdx, endIdx);
+      const visibleIndices = getVisibleColumnIndices();
+
+      let html = "";
+      pageItems.forEach((row, i) => {
+        const globalNumber = startIdx + i + 1;
+        const originalIndex = allRows.indexOf(row);
+
+        html += `<tr class="hover:bg-emerald-50/70 transition-colors group">`;
+        html += `<td class="py-3.5 px-4 text-center font-semibold text-slate-500">${globalNumber}</td>`;
+
+        visibleIndices.forEach(colIdx => {
+          const rawVal = row[colIdx] || "-";
+          if (colIdx === nameColIdx) {
+            html += `
+              <td class="py-3.5 px-4">
+                <button type="button"
+                        onclick="openDetailModal(${originalIndex})"
+                        class="text-left font-bold text-emerald-700 hover:text-emerald-900 hover:underline focus:outline-none inline-flex items-center gap-1.5">
+                  <span>${escapeHtml(rawVal)}</span>
+                  <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 shrink-0"></i>
+                </button>
+              </td>`;
+          } else if (colIdx === nikColIdx) {
+            html += `<td class="py-3.5 px-4 font-mono text-xs sm:text-sm text-slate-600 whitespace-nowrap">${escapeHtml(maskNik(rawVal))}</td>`;
+          } else if (colIdx === statusColIdx) {
+            const isPositive = /tersalur|cair|aktif|ya|sudah|diterima/i.test(rawVal);
+            const badgeClass = isPositive
+              ? "bg-emerald-100 text-emerald-800 border-emerald-200"
+              : "bg-amber-100 text-amber-800 border-amber-200";
+            html += `
+              <td class="py-3.5 px-4 whitespace-nowrap">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${badgeClass}">
+                  ${escapeHtml(rawVal)}
+                </span>
+              </td>`;
+          } else {
+            html += `<td class="py-3.5 px-4 text-slate-700">${escapeHtml(rawVal)}</td>`;
+          }
+        });
+
+        html += `
+          <td class="py-3.5 px-4 text-center">
+            <button type="button"
+                    onclick="openDetailModal(${originalIndex})"
+                    class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 hover:border-emerald-600 text-xs font-semibold transition">
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              <span>Detail</span>
+            </button>
+          </td>
+        `;
+        html += `</tr>`;
+      });
+
+      tbody.innerHTML = html;
+      lucide.createIcons();
+      renderPagination(startIdx + 1, endIdx, filteredRows.length, totalPages);
+    }
+
+    function renderPagination(from, to, total, totalPages) {
+      document.getElementById("pageInfo").textContent =
+        `Menampilkan ${from.toLocaleString("id-ID")} – ${to.toLocaleString("id-ID")} dari ${total.toLocaleString("id-ID")} KPM`;
+
+      const container = document.getElementById("pageButtons");
+      if (totalPages <= 1) {
+        container.innerHTML = "";
+        return;
+      }
+
+      let btns = "";
+      btns += `<button type="button" onclick="goPage(${currentPage - 1})" ${currentPage === 1 ? "disabled" : ""}
+                class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold disabled:opacity-40 hover:bg-slate-100">
+                Sebelumnya
+              </button>`;
+
+      const startPage = Math.max(1, currentPage - 2);
+      const endPage = Math.min(totalPages, currentPage + 2);
+
+      for (let p = startPage; p <= endPage; p++) {
+        const active = p === currentPage
+          ? "bg-emerald-600 text-white border-emerald-600"
+          : "bg-white text-slate-700 border-slate-300 hover:bg-slate-100";
+        btns += `<button type="button" onclick="goPage(${p})" class="px-3 py-1.5 rounded-lg border text-xs font-bold ${active}">${p}</button>`;
+      }
+
+      btns += `<button type="button" onclick="goPage(${currentPage + 1})" ${currentPage === totalPages ? "disabled" : ""}
+                class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold disabled:opacity-40 hover:bg-slate-100">
+                Berikutnya
+              </button>`;
+
+      container.innerHTML = btns;
+    }
+
+    function goPage(p) {
+      currentPage = p;
+      renderTableBody();
+      document.getElementById("tableCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function buildWaMessageForRow(row) {
+      const lines = [
+        "*INFO KPM BLT-DD TAHUN 2025*",
+        "*Desa Wani Lumbumpetigo*",
+        "Kec. Tanantovea, Kab. Donggala",
+        ""
+      ];
+
+      headers.forEach((label, idx) => {
+        if (idx === 0 && /^no\.?$/i.test(label)) return;
+        const val = row[idx] || "-";
+        lines.push(`• *${label}:* ${val}`);
+      });
+
+      lines.push("");
+      lines.push("_Portal Data KPM BLT-DD 2025 Desa Wani Lumbumpetigo_");
+      return lines.join("\n");
+    }
+
+    function openDetailModal(rowIndex) {
+      const row = allRows[rowIndex];
+      if (!row) return;
+      currentSelectedRow = row;
+
+      const nama = row[nameColIdx] || "Penerima KPM";
+      const initials = nama
+        .split(" ")
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(w => w[0].toUpperCase())
+        .join("") || "KPM";
+
+      document.getElementById("modalAvatar").textContent = initials;
+      document.getElementById("modalNama").textContent = nama;
+
+      const regionText = regionColIdx !== -1 && row[regionColIdx] ? row[regionColIdx] : "Desa Wani Lumbumpetigo";
+      document.getElementById("modalSub").textContent = `${regionText} • BLT Dana Desa 2025`;
+
+      const grid = document.getElementById("modalFieldsGrid");
+      let gridHtml = "";
+
+      headers.forEach((label, idx) => {
+        if (idx === 0 && /^no\.?$/i.test(label)) return;
+        const val = row[idx] || "-";
+        const isHighlight = idx === nameColIdx || idx === nikColIdx;
+        gridHtml += `
+          <div class="p-3.5 rounded-2xl border ${isHighlight ? "bg-emerald-50/70 border-emerald-200" : "bg-slate-50 border-slate-200/80"}">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">${escapeHtml(label)}</div>
+            <div class="text-sm font-bold text-slate-800 mt-1 break-words">${escapeHtml(val)}</div>
+          </div>
+        `;
+      });
+
+      grid.innerHTML = gridHtml;
+
+      const copyBtn = document.getElementById("btnCopyNik");
+      if (nikColIdx !== -1 && row[nikColIdx]) {
+        copyBtn.classList.remove("hidden");
+      } else {
+        copyBtn.classList.add("hidden");
+      }
+
+      const waMessage = buildWaMessageForRow(row);
+      document.getElementById("btnShareWa").href = `https://wa.me/?text=${encodeURIComponent(waMessage)}`;
+
+      const modal = document.getElementById("detailModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+      lucide.createIcons();
+    }
+
+    function shareSearchWhatsApp() {
+      const query = document.getElementById("searchInput").value.trim();
+      const region = document.getElementById("filterRegion").value;
+
+      const lines = [
+        "*REKAP PENCARIAN KPM BLT-DD 2025*",
+        "*Desa Wani Lumbumpetigo*",
+        ""
+      ];
+
+      if (query) lines.push(`• *Kata Kunci:* ${query}`);
+      if (region) lines.push(`• *Wilayah/Dusun:* ${region}`);
+      lines.push(`• *Jumlah Ditemukan:* ${filteredRows.length} KPM dari ${allRows.length} total`);
+
+      if (filteredRows.length > 0) {
+        lines.push("");
+        lines.push("*Daftar KPM (maks. 10 baris pertama):*");
+        filteredRows.slice(0, 10).forEach((r, i) => {
+          const nm = r[nameColIdx] || "-";
+          const wil = regionColIdx !== -1 && r[regionColIdx] ? ` (${r[regionColIdx]})` : "";
+          lines.push(`${i + 1}. ${nm}${wil}`);
+        });
+        if (filteredRows.length > 10) {
+          lines.push(`_...dan ${filteredRows.length - 10} data lainnya._`);
+        }
+      }
+
+      const url = `https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("detailModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function copyModalNik() {
+      if (!currentSelectedRow || nikColIdx === -1) return;
+      const nik = currentSelectedRow[nikColIdx] || "";
+      if (!nik) return;
+      navigator.clipboard.writeText(nik).then(() => {
+        showToast("NIK berhasil disalin: " + nik);
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastText").textContent = msg;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 2600);
+    }
+
+    function clearSearch() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("filterRegion").value = "";
+      applyFilter();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function fetchSheetData(isManual = false) {
+      const loadingBox = document.getElementById("loadingBox");
+      const errorBox = document.getElementById("errorBox");
+      const tableCard = document.getElementById("tableCard");
+      const refreshIcon = document.getElementById("refreshIcon");
+
+      if (isManual) refreshIcon.classList.add("animate-spin");
+      loadingBox.classList.remove("hidden");
+      errorBox.classList.add("hidden");
+      tableCard.classList.add("hidden");
+
+      try {
+        const cacheBuster = CSV_URL + "&t=" + Date.now();
+        const response = await fetch(cacheBuster);
+        if (!response.ok) throw new Error(`HTTP ${response.status} — Gagal mengakses Google Sheets.`);
+        const csvText = await response.text();
+
+        const parsed = Papa.parse(csvText, {
+          skipEmptyLines: true
+        });
+
+        if (!parsed.data || parsed.data.length < 2) {
+          throw new Error("Data pada sheet kosong atau belum dipublikasikan sebagai CSV.");
+        }
+
+        allRows = normalizeRows(parsed.data);
+        filteredRows = [...allRows];
+
+        document.getElementById("statTotal").textContent = allRows.length.toLocaleString("id-ID");
+        document.getElementById("statFiltered").textContent = filteredRows.length.toLocaleString("id-ID");
+        const now = new Date();
+        document.getElementById("statSync").textContent =
+          "Terhubung • " + now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+
+        populateRegionFilter();
+        renderTableHeader();
+        applyFilter();
+
+        loadingBox.classList.add("hidden");
+        tableCard.classList.remove("hidden");
+        if (isManual) showToast("Data berhasil diperbarui!");
+      } catch (err) {
+        loadingBox.classList.add("hidden");
+        errorBox.classList.remove("hidden");
+        document.getElementById("errorMessage").textContent = err.message || "Terjadi kesalahan saat membaca data.";
+        document.getElementById("statSync").textContent = "Gagal terhubung";
+      } finally {
+        refreshIcon.classList.remove("animate-spin");
+        lucide.createIcons();
+      }
+    }
+
+    document.getElementById("searchInput").addEventListener("input", applyFilter);
+    document.getElementById("filterRegion").addEventListener("change", applyFilter);
+    document.getElementById("rowsPerPage").addEventListener("change", () => {
+      currentPage = 1;
+      renderTableBody();
+    });
+
+    document.getElementById("detailModal").addEventListener("click", (e) => {
+      if (e.target.id === "detailModal") closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    fetchSheetData(false);
+  </script>
+</body>
+</html>
