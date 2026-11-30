@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#008069">
+<meta name="robots" content="noindex">
+<title>Layanan Info Surat - Desa Wani Lumbumpetigo</title>
+<link rel="icon" href="https://res.cloudinary.com/di8stbg60/image/upload/v1796062011/Logo_Resmi_Desa_Wani_Lumbumpetigo_wdjzdt.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+    :root {
+        --hijau:#008069;
+        --hijau2:#00a884;
+        --wa:#25d366;
+        --wa-hover:#1ebe5d;
+        --bg:#efeae2;
+        --masuk:#ffffff;
+        --keluar:#d9fdd3;
+        --ink:#111b21;
+        --mut:#667781;
+        --biru:#53bdeb;
+        --foto-admin:url("https://res.cloudinary.com/di8stbg60/image/upload/v1751214851/SYAM-DIGITAL_qp3cfw.png");
+    }
+    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    html, body { margin:0; height:100%; background:#d1d7db; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); }
+    .app { max-width:960px; margin:0 auto; height:100vh; height:100dvh; display:flex; flex-direction:column; background:var(--bg); position:relative; box-shadow:0 0 40px rgba(0,0,0,.12); }
+
+    /* banner logo resmi di atas header */
+    .logo-banner {
+        background:#ffffff;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        padding:8px 14px;
+        padding-top:calc(8px + env(safe-area-inset-top));
+        border-bottom:1px solid rgba(0,0,0,.08);
+        flex-shrink:0;
+        z-index:6;
+    }
+    .logo-banner img {
+        display:block;
+        max-height:54px;
+        max-width:100%;
+        width:auto;
+        height:auto;
+        object-fit:contain;
+    }
+
+    /* bilah atas (header) */
+    .top { background:var(--hijau); color:#fff; display:flex; align-items:center; gap:10px; padding:10px 14px 10px 10px; flex-shrink:0; z-index:5; position:relative; }
+    .top a, .top button { color:#fff; background:none; border:0; width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.05rem; cursor:pointer; text-decoration:none; flex-shrink:0; }
+    .top a:hover, .top button:hover { background:rgba(255,255,255,.12); }
+    .ava {
+        width:40px;
+        height:40px;
+        border-radius:50%;
+        background-color:#fff;
+        background-image:var(--foto-admin);
+        background-position:center;
+        background-size:cover;
+        background-repeat:no-repeat;
+        flex-shrink:0;
+        position:relative;
+        border:1.5px solid rgba(255,255,255,.4);
+    }
+    .ava::after { content:''; position:absolute; right:-1px; bottom:-1px; width:11px; height:11px; border-radius:50%; background:#25d366; border:2px solid var(--hijau); }
+    .nm { flex:1; min-width:0; line-height:1.2; }
+    .nm b { display:block; font-size:1rem; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .nm small { font-size:.78rem; opacity:.85; }
+    .menu { position:absolute; top:56px; right:12px; background:#fff; border-radius:8px; box-shadow:0 6px 24px rgba(0,0,0,.18); padding:6px 0; display:none; z-index:20; min-width:210px; }
+    .menu.on { display:block; }
+    .menu button, .menu a { display:flex; align-items:center; gap:12px; width:100%; padding:11px 18px; background:none; border:0; text-align:left; font-size:.92rem; color:var(--ink); cursor:pointer; text-decoration:none; }
+    .menu button:hover, .menu a:hover { background:#f5f6f6; }
+    .menu i { width:16px; color:var(--mut); }
+
+    /* pembungkus tengah agar tombol wa melayang tepat di sudut bawah area chat */
+    .tengah { flex:1; min-height:0; display:flex; flex-direction:column; position:relative; }
+
+    /* area pesan */
+    .chat { flex:1; min-height:0; overflow-y:auto; padding:14px 3.5% 58px; overscroll-behavior:contain;
+        background-color:var(--bg);
+        background-image:radial-gradient(rgba(0,0,0,.035) 1.2px, transparent 1.3px), radial-gradient(rgba(0,0,0,.025) 1.2px, transparent 1.3px);
+        background-size:26px 26px, 26px 26px; background-position:0 0, 13px 13px; }
+    .tgl { text-align:center; margin:4px 0 10px; }
+    .tgl span { display:inline-block; background:#fff; color:var(--mut); font-size:.75rem; padding:5px 12px; border-radius:8px; box-shadow:0 1px .5px rgba(11,20,26,.13); }
+    .info { max-width:640px; margin:0 auto 12px; background:#ffeecd; color:#54656f; font-size:.78rem; line-height:1.45; text-align:center; padding:8px 14px; border-radius:8px; box-shadow:0 1px .5px rgba(11,20,26,.13); }
+    .info i { color:#8a6d3b; margin-right:4px; }
+
+    .b { display:flex; align-items:flex-start; gap:6px; margin:2px 0; }
+    .b.out { justify-content:flex-end; }
+    .b + .b.ganti { margin-top:10px; }
+    .bub-ava {
+        width:28px;
+        height:28px;
+        border-radius:50%;
+        background-color:#fff;
+        background-image:var(--foto-admin);
+        background-position:center;
+        background-size:cover;
+        background-repeat:no-repeat;
+        flex-shrink:0;
+        margin-top:2px;
+        box-shadow:0 1px .5px rgba(11,20,26,.13);
+        border:1px solid rgba(0,0,0,.08);
+    }
+    .bub-ava-spacer { width:28px; flex-shrink:0; }
+    .bub { position:relative; max-width:calc(78% - 34px); padding:7px 10px 9px 11px; border-radius:8px; font-size:.93rem; line-height:1.45; box-shadow:0 1px .5px rgba(11,20,26,.13); overflow-wrap:break-word; animation:muncul .15s ease-out; }
+    .out .bub { max-width:78%; }
+    .out .bub .t { white-space:pre-wrap; }
+    @keyframes muncul { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:none; } }
+    .in .bub { background:var(--masuk); border-top-left-radius:0; }
+    .out .bub { background:var(--keluar); border-top-right-radius:0; }
+    .b.ganti.in .bub::before { content:''; position:absolute; top:0; left:-8px; border:8px solid transparent; border-top-color:var(--masuk); border-right-color:var(--masuk); border-width:0 8px 10px 0; }
+    .b.ganti.out .bub::before { content:''; position:absolute; top:0; right:-8px; border-style:solid; border-color:var(--keluar) transparent transparent var(--keluar); border-width:0 0 10px 8px; }
+    .b:not(.ganti) .bub { border-radius:8px; }
+    .bub .t { white-space:normal; }
+    .bub .t p { margin:0 0 6px; }
+    .bub .t p:last-child { margin:0; }
+    .bub .t ul, .bub .t ol { margin:4px 0 6px; padding-left:20px; }
+    .bub .t li { margin:2px 0; }
+    .bub .t a { color:#027eb5; }
+    .bub .t a.wa-chip {
+        display:inline-flex;
+        align-items:center;
+        gap:6px;
+        margin-top:4px;
+        padding:5px 11px;
+        border-radius:999px;
+        background:var(--wa);
+        color:#fff;
+        font-size:.8rem;
+        font-weight:600;
+        text-decoration:none;
+        box-shadow:0 1px 3px rgba(0,0,0,.16);
+        transition:background .15s ease, transform .12s ease;
+    }
+    .bub .t a.wa-chip:hover { background:var(--wa-hover); transform:translateY(-1px); }
+    .bub .t a.wa-chip:active { transform:scale(.97); }
+    .bub .t code { background:rgba(0,0,0,.06); border-radius:4px; padding:0 4px; font-size:.86em; }
+    .meta { position:absolute; right:8px; bottom:4px; font-size:.68rem; color:var(--mut); display:flex; align-items:center; gap:3px; white-space:nowrap; line-height:1; }
+    .sp { display:inline-block; width:44px; height:1px; }
+    .out .sp { width:62px; }
+    .meta i { color:var(--biru); font-size:.72rem; }
+    .meta i.abu { color:#8696a0; }
+
+    /* tombol pertanyaan skala kecil */
+    .saran { display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-end; margin:8px 0 2px; }
+    .saran button {
+        background:#fff;
+        border:1px solid #d1d7db;
+        color:var(--hijau);
+        font-size:.73rem;
+        line-height:1.25;
+        padding:5px 10px;
+        border-radius:12px;
+        cursor:pointer;
+        text-align:left;
+        box-shadow:0 1px .5px rgba(11,20,26,.08);
+        font-family:inherit;
+        transition:background .15s, border-color .15s;
+    }
+    .saran button:hover { background:#f0faf7; border-color:var(--hijau2); }
+    .saran button:active { transform:scale(.97); }
+
+    /* tombol whatsapp melayang tepat di atas bilah bawah */
+    .wa-float {
+        position:absolute;
+        right:14px;
+        bottom:10px;
+        z-index:10;
+        display:inline-flex;
+        align-items:center;
+        gap:7px;
+        background:var(--wa);
+        color:#fff;
+        text-decoration:none;
+        font-size:.8rem;
+        font-weight:600;
+        padding:8px 14px;
+        border-radius:999px;
+        box-shadow:0 4px 14px rgba(0,0,0,.22);
+        transition:transform .15s ease, background .15s ease, box-shadow .15s ease;
+    }
+    .wa-float i { font-size:1.05rem; }
+    .wa-float:hover { background:var(--wa-hover); transform:translateY(-2px); box-shadow:0 6px 18px rgba(0,0,0,.26); }
+    .wa-float:active { transform:scale(.95); }
+
+    /* bilah bawah */
+    .kaki { display:flex; align-items:flex-end; gap:8px; padding:6px 10px calc(8px + env(safe-area-inset-bottom)); background:transparent; flex-shrink:0; }
+    .kotak { flex:1; display:flex; align-items:flex-end; background:#fff; border-radius:24px; padding:4px 8px 4px 14px; box-shadow:0 1px .5px rgba(11,20,26,.13); min-width:0; }
+    .kotak i.fa-face-smile { color:#8696a0; font-size:1.25rem; padding:9px 8px 9px 0; }
+    textarea { flex:1; border:0; outline:0; resize:none; font:inherit; font-size:.97rem; line-height:1.35; max-height:120px; padding:9px 0; background:transparent; color:var(--ink); min-width:0; }
+    .kirim { width:46px; height:46px; border-radius:50%; border:0; background:var(--hijau2); color:#fff; display:flex; align-items:center; justify-content:center; font-size:1.05rem; cursor:pointer; flex-shrink:0; box-shadow:0 1px 3px rgba(0,0,0,.2); transition:transform .12s, background .2s; }
+    .kirim:active { transform:scale(.92); }
+    .kirim:disabled { background:#8696a0; cursor:not-allowed; }
+
+    @media (max-width:480px) {
+        .logo-banner { padding:6px 10px; padding-top:calc(6px + env(safe-area-inset-top)); }
+        .logo-banner img { max-height:46px; }
+    }
+    @media (min-width:721px) { .app { height:calc(100vh - 32px); margin-top:16px; border-radius:10px; overflow:hidden; } }
+    @media (prefers-reduced-motion: reduce) { .bub, .wa-float, .bub .t a.wa-chip { animation:none; transition:none; } }
+</style>
+</head>
+<body>
+<div class="app">
+    <div class="logo-banner">
+        <img src="https://res.cloudinary.com/di8stbg60/image/upload/v1796062011/Logo_Resmi_Desa_Wani_Lumbumpetigo_wdjzdt.png" alt="Logo Resmi Desa Wani Lumbumpetigo">
+    </div>
+
+    <div class="top">
+        <a href="index.php" aria-label="Kembali ke beranda" id="btnKembali"><i class="fa-solid fa-arrow-left"></i></a>
+        <div class="ava" role="img" aria-label="Foto Admin"></div>
+        <div class="nm"><b>Admin Desa Wani Lumbumpetigo</b><small id="status">online &middot; Desa WANI LUMBUMPETIGO</small></div>
+        <button type="button" id="btnMenu" aria-label="Menu" aria-haspopup="true"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+        <div class="menu" id="menu" role="menu">
+            <button type="button" id="btnHapus" role="menuitem"><i class="fa-solid fa-trash-can"></i>Hapus percakapan</button>
+            <a id="linkWaMenu" href="https://wa.me/6285150531572?text=Halo%20Admin%20Desa%20Wani%20Lumbumpetigo%2C%20saya%20ingin%20bertanya%20mengenai%20layanan%20dan%20persyaratan%20surat." target="_blank" rel="noopener" role="menuitem"><i class="fa-brands fa-whatsapp"></i>Chat petugas desa (WhatsApp)</a>
+            <a href="https://wanilumbumpetigo.desa.id/" role="menuitem"><i class="fa-solid fa-house"></i>Beranda website</a>
+        </div>
+    </div>
+
+    <div class="tengah">
+        <div class="chat" id="chat" aria-live="polite">
+            <div class="tgl"><span>Hari ini</span></div>
+            <div class="info"><i class="fa-solid fa-circle-info"></i>Informasi layanan & persyaratan surat otomatis. Klik pilihan pertanyaan di bawah atau ketik nama surat / kata kunci.</div>
+            <div id="pesan"></div>
+            <div class="saran" id="saran"></div>
+        </div>
+
+        <a id="linkWaFloat" href="https://wa.me/6285150531572?text=Halo%20Admin%20Desa%20Wani%20Lumbumpetigo%2C%20saya%20ingin%20bertanya%20mengenai%20layanan%20dan%20persyaratan%20surat." target="_blank" rel="noopener" class="wa-float" aria-label="Chat WhatsApp Petugas Desa">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>WhatsApp Desa</span>
+        </a>
+    </div>
+
+    <form class="kaki" id="form" autocomplete="off">
+        <div class="kotak"><i class="fa-regular fa-face-smile" aria-hidden="true"></i><textarea id="masukan" rows="1" maxlength="1000" placeholder="Ketik nama surat atau kata kunci..." aria-label="Ketik pertanyaan" enterkeyhint="send"></textarea></div>
+        <button type="submit" class="kirim" id="kirim" aria-label="Kirim" disabled><i class="fa-solid fa-paper-plane"></i></button>
+    </form>
+</div>
+
+<script>
+(function () {
+    var NO_WA = "6285150531572";
+    var PESAN_WA = "Halo Admin Desa Wani Lumbumpetigo, saya ingin bertanya mengenai layanan dan persyaratan surat.";
+    var URL_WA = "https://wa.me/" + NO_WA + "?text=" + encodeURIComponent(PESAN_WA);
+
+    var linkWaMenu = document.getElementById('linkWaMenu');
+    var linkWaFloat = document.getElementById('linkWaFloat');
+    if (linkWaMenu) linkWaMenu.href = URL_WA;
+    if (linkWaFloat) linkWaFloat.href = URL_WA;
+
+    // =========================================================================
+    // DAFTAR JENIS SURAT, PERSYARATAN & INFO LAYANAN DESA
+    // =========================================================================
+    var FAQ = [
+        {
+            q: "Daftar Jenis Surat",
+            kataKunci: ["daftar surat", "jenis surat", "macam surat", "surat apa saja", "layanan surat", "persyaratan surat"],
+            a: "**Daftar Jenis Surat yang Umum Dilayani Desa:**\n- **SKTM** (Surat Keterangan Tidak Mampu)\n- **SKU** (Surat Keterangan Usaha)\n- **Surat Keterangan Domisili**\n- **Surat Keterangan Kelahiran & Kematian**\n- **Surat Keterangan Pindah Penduduk**\n- **Surat Keterangan Belum Menikah**\n- **Surat Keterangan Penghasilan**\n- **Surat Keterangan Ahli Waris**\n\nKlik tombol surat yang ingin dilihat syaratnya atau ketik nama suratnya."
+        },
+        {
+            q: "Syarat SKTM (Tidak Mampu)",
+            kataKunci: ["sktm", "tidak mampu", "beasiswa", "kip", "kis", "bpjs", "sekolah", "rumah sakit"],
+            a: "**Persyaratan Surat Keterangan Tidak Mampu (SKTM):**\n- Fotokopi / foto **KTP** pemohon\n- Fotokopi / foto **Kartu Keluarga (KK)**\n- Surat pengantar RT/Dusun setempat\n- Keterangan tujuan pembuatan surat *(misalnya untuk pendidikan/beasiswa atau layanan kesehatan)*"
+        },
+        {
+            q: "Syarat SKU (Keterangan Usaha)",
+            kataKunci: ["sku", "usaha", "dagang", "toko", "warung", "keterangan usaha"],
+            a: "**Persyaratan Surat Keterangan Usaha (SKU):**\n- Fotokopi / foto **KTP** pemohon\n- Fotokopi / foto **Kartu Keluarga (KK)**\n- Keterangan jenis usaha & lokasi usaha (Dusun/RT)\n- Foto kegiatan atau tempat usaha *(jika diperlukan petugas)*"
+        },
+        {
+            q: "Syarat Surat Domisili",
+            kataKunci: ["domisili", "tinggal", "alamat", "menetap"],
+            a: "**Persyaratan Surat Keterangan Domisili:**\n- Fotokopi / foto **KTP** dan **KK**\n- Surat pengantar RT/Dusun *(jika diminta)*\n- Keterangan alamat tempat tinggal saat ini di Desa Wani Lumbumpetigo"
+        },
+        {
+            q: "Syarat Surat Kelahiran / Kematian",
+            kataKunci: ["kelahiran", "lahir", "bayi", "akta lahir", "kematian", "meninggal", "akta kematian"],
+            a: "**Persyaratan Surat Kelahiran / Kematian:**\n- Fotokopi **KTP** dan **KK** terkait\n- Surat keterangan lahir dari bidan/RS atau data waktu & tempat meninggal\n- Data saksi / pelapor sesuai ketentuan pencatatan"
+        },
+        {
+            q: "Syarat Surat Pindah Penduduk",
+            kataKunci: ["pindah", "pindah penduduk", "pindah domisili", "skpwni"],
+            a: "**Persyaratan Surat Keterangan Pindah Penduduk:**\n- Fotokopi **KTP** dan **Kartu Keluarga (KK)** asli/fotokopi sesuai ketentuan\n- Data alamat tujuan pindah lengkap\n- Kelengkapan data anggota keluarga yang ikut pindah *(jika ada)*"
+        },
+        {
+            q: "Syarat Surat Belum Menikah",
+            kataKunci: ["belum menikah", "belum kawin", "janda", "duda", "status perkawinan"],
+            a: "**Persyaratan Surat Keterangan Belum Menikah:**\n- Fotokopi / foto **KTP** dan **KK** yang bersangkutan\n- Surat pengantar RT/Dusun\n- Keterangan keperluan surat *(misalnya administrasi pekerjaan atau pendaftaran)*"
+        },
+        {
+            q: "Syarat Surat Penghasilan",
+            kataKunci: ["penghasilan", "gaji", "pendapatan", "ukt", "keringanan biaya"],
+            a: "**Persyaratan Surat Keterangan Penghasilan:**\n- Fotokopi / foto **KTP** dan **KK** orang tua / pemohon\n- Surat pengantar RT/Dusun\n- Informasi perkiraan penghasilan & keperluan pembuatan surat"
+        },
+        {
+            q: "Syarat Surat Ahli Waris",
+            kataKunci: ["waris", "ahli waris", "saksi waris"],
+            a: "**Persyaratan Surat Keterangan Ahli Waris:**\n- Fotokopi **KTP** dan **KK** pewaris / pemohon\n- Fotokopi **KTP** seluruh ahli waris & saksi\n- Dokumen pendukung terkait *(pastikan kelengkapan berkas ke kantor desa)*"
+        },
+        {
+            q: "Bagaimana cara mengajukan surat?",
+            kataKunci: ["bagaimana cara mengajukan surat", "cara mengajukan surat", "cara mengajukan", "ajukan surat", "buat surat", "prosedur", "alur"],
+            a: "**Cara Mengajukan Surat:**\n1. Siapkan data diri (**KTP/KK**) serta dokumen pendukung sesuai jenis surat.\n2. Datang langsung ke **Kantor Desa Wani Lumbumpetigo** pada jam kerja atau hubungi petugas desa melalui WhatsApp.\n3. Sampaikan jenis surat dan keperluannya agar diperiksa dan diproses oleh petugas desa.\n4. Setelah selesai diproses/disahkan, ambil berkas atau ikuti informasi status dari petugas."
+        },
+        {
+            q: "Jam berapa kantor desa buka?",
+            kataKunci: ["jam", "buka", "tutup", "pelayanan", "hari kerja", "kantor"],
+            a: "**Jam Pelayanan Kantor Desa Wani Lumbumpetigo:**\n- **Senin - Jumat:** 08.00 - 15.00 WITA\n- **Sabtu, Minggu & Hari Libur Nasional:** Tutup\n\n*Catatan: Jam pelayanan dapat menyesuaikan apabila ada kegiatan/musyawarah desa.*"
+        }
+    ];
+
+    var SAPAAN = "Halo! Asisten Info Desa Wani Lumbumpetigo siap membantu. Klik salah satu daftar surat atau pertanyaan di bawah ini:";
+    var JAWABAN_DEFAULT = "Maaf, saya belum menemukan jawaban otomatis untuk kata kunci tersebut. Klik **Daftar Jenis Surat** atau hubungi **Petugas Desa**:\n[Chat WhatsApp Petugas Desa](" + URL_WA + ")";
+
+    var chat = document.getElementById('chat'),
+        wadah = document.getElementById('pesan'),
+        form = document.getElementById('form'),
+        masukan = document.getElementById('masukan'),
+        kirim = document.getElementById('kirim'),
+        saran = document.getElementById('saran');
+
+    function esc(s) {
+        return String(s)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function inline(s) {
+        s = esc(s);
+        s = s.replace(/\[([^\]]{1,120})\]\(((?:https?:\/\/|[a-z0-9_\-]+\.php)[^\s)]*)\)/gi, function (m, t, u) {
+            var amanUrl = u.replace(/&amp;/g, '&');
+            if (/wa\.me|whatsapp\.com/i.test(amanUrl)) {
+                return '<a href="' + amanUrl + '" class="wa-chip" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>' + t + '</span></a>';
+            }
+            return '<a href="' + amanUrl + '" target="_blank" rel="noopener">' + t + '</a>';
+        });
+        s = s.replace(/(^|[\s(])((?:https?:\/\/)[^\s<)]+)/g, function (m, a, u) {
+            var amanUrl = u.replace(/&amp;/g, '&');
+            return a + '<a href="' + amanUrl + '" target="_blank" rel="noopener">' + u + '</a>';
+        });
+        s = s.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+             .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<i>$2</i>')
+             .replace(/`([^`]+)`/g, '<code>$1</code>');
+        return s;
+    }
+
+    function format(teks) {
+        var baris = String(teks).replace(/\r/g, '').split('\n'), html = '', daftar = null, para = [];
+        function tutupPara() { if (para.length) { html += '<p>' + para.map(inline).join('<br>') + '</p>'; para = []; } }
+        function tutupDaftar() { if (daftar) { html += '</' + daftar + '>'; daftar = null; } }
+        baris.forEach(function (b) {
+            var u = b.match(/^\s*[-*•]\s+(.*)$/), o = b.match(/^\s*\d+[.)]\s+(.*)$/), h = b.match(/^\s*#{1,4}\s+(.*)$/);
+            if (u || o) {
+                tutupPara();
+                var jenis = u ? 'ul' : 'ol';
+                if (daftar !== jenis) { tutupDaftar(); html += '<' + jenis + '>'; daftar = jenis; }
+                html += '<li>' + inline((u || o)[1]) + '</li>';
+            } else if (h) {
+                tutupPara(); tutupDaftar(); html += '<p><b>' + inline(h[1]) + '</b></p>';
+            } else if (!b.trim()) {
+                tutupPara(); tutupDaftar();
+            } else {
+                tutupDaftar(); para.push(b);
+            }
+        });
+        tutupPara(); tutupDaftar();
+        return html || '<p></p>';
+    }
+
+    function jam() {
+        var d = new Date();
+        return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    }
+
+    function bawah() {
+        chat.scrollTop = chat.scrollHeight;
+    }
+
+    var terakhir = null;
+    function gelembung(peran, teks) {
+        var gantiPeran = terakhir !== peran;
+        var b = document.createElement('div');
+        b.className = 'b ' + (peran === 'user' ? 'out' : 'in') + (gantiPeran ? ' ganti' : '');
+
+        if (peran !== 'user') {
+            if (gantiPeran) {
+                var ava = document.createElement('div');
+                ava.className = 'bub-ava';
+                ava.setAttribute('role', 'img');
+                ava.setAttribute('aria-label', 'Admin');
+                b.appendChild(ava);
+            } else {
+                var spc = document.createElement('div');
+                spc.className = 'bub-ava-spacer';
+                b.appendChild(spc);
+            }
+        }
+
+        var bub = document.createElement('div');
+        bub.className = 'bub';
+        var t = document.createElement('div');
+        t.className = 't';
+        if (peran === 'user') t.textContent = teks;
+        else t.innerHTML = format(teks);
+
+        var meta = document.createElement('span');
+        meta.className = 'meta';
+        meta.innerHTML = jam() + (peran === 'user' ? ' <i class="fa-solid fa-check-double"></i>' : '');
+
+        var ujung = t.lastElementChild && /^(P|UL|OL)$/.test(t.lastElementChild.tagName)
+            ? (t.lastElementChild.tagName === 'P' ? t.lastElementChild : (t.lastElementChild.lastElementChild || t))
+            : t;
+        var sp = document.createElement('span');
+        sp.className = 'sp';
+        ujung.appendChild(sp);
+
+        bub.appendChild(t);
+        bub.appendChild(meta);
+        b.appendChild(bub);
+        wadah.appendChild(b);
+        terakhir = peran;
+        bawah();
+    }
+
+    function cariJawaban(teks) {
+        var rendah = teks.toLowerCase().trim();
+        for (var i = 0; i < FAQ.length; i++) {
+            if (FAQ[i].q.toLowerCase() === rendah) return FAQ[i].a;
+        }
+        for (var j = 0; j < FAQ.length; j++) {
+            var keys = FAQ[j].kataKunci || [];
+            for (var k = 0; k < keys.length; k++) {
+                if (rendah.indexOf(keys[k].toLowerCase()) !== -1) {
+                    return FAQ[j].a;
+                }
+            }
+        }
+        return JAWABAN_DEFAULT;
+    }
+
+    function jawabLangsung(pertanyaan) {
+        var bersih = String(pertanyaan || '').trim();
+        if (!bersih) return;
+        gelembung('user', bersih);
+        gelembung('model', cariJawaban(bersih));
+    }
+
+    // Render tombol pertanyaan skala kecil dari array FAQ
+    FAQ.forEach(function (item) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = item.q;
+        btn.addEventListener('click', function () {
+            jawabLangsung(item.q);
+        });
+        saran.appendChild(btn);
+    });
+
+    // Tampilkan sapaan awal
+    gelembung('model', SAPAAN);
+
+    function aturTombol() { kirim.disabled = !masukan.value.trim(); }
+    function tinggi() { masukan.style.height = 'auto'; masukan.style.height = Math.min(masukan.scrollHeight, 120) + 'px'; }
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var t = masukan.value;
+        masukan.value = '';
+        tinggi();
+        aturTombol();
+        jawabLangsung(t);
+    });
+
+    masukan.addEventListener('input', function () { tinggi(); aturTombol(); });
+    masukan.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && !e.shiftKey && window.matchMedia('(pointer:fine)').matches) {
+            e.preventDefault();
+            if (form.requestSubmit) form.requestSubmit();
+            else form.dispatchEvent(new Event('submit'));
+        }
+    });
+
+    var menu = document.getElementById('menu');
+    document.getElementById('btnMenu').addEventListener('click', function (e) { e.stopPropagation(); menu.classList.toggle('on'); });
+    document.addEventListener('click', function (e) { if (!menu.contains(e.target)) menu.classList.remove('on'); });
+    document.getElementById('btnHapus').addEventListener('click', function () {
+        wadah.innerHTML = '';
+        terakhir = null;
+        gelembung('model', SAPAAN);
+        menu.classList.remove('on');
+    });
+    document.getElementById('btnKembali').addEventListener('click', function (e) {
+        if (document.referrer && document.referrer.indexOf(location.host) !== -1 && history.length > 1) {
+            e.preventDefault();
+            history.back();
+        }
+    });
+    if (window.matchMedia('(pointer:fine)').matches) masukan.focus();
+})();
+</script>
+</body>
+</html>
