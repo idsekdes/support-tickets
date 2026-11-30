@@ -7,478 +7,760 @@
 <meta name="robots" content="noindex">
 <title>Layanan Info Surat - Desa Wani Lumbumpetigo</title>
 <link rel="icon" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEggGbqNiUbZmqKIaxT_qPDDMbBes9Hsy-XX88Cr7Ql-DBbrxNMX5RDrLlK2J8gk7_4KybGYVYiK09F7eo2MTHGszfppclIU_ZvW8iaQKhwq2sM_s61fSM2l0SD03me9okqbnUaZikaPXw4LnOUsXZBNHmoCv-FKjSiTMDWPP3nHhTmeOp_6WyQQZqKUMMlO/s120/logo%20donggala-fix-2025.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
     :root {
-        --hijau:#008069;
-        --hijau-gelap:#005c4b;
-        --hijau2:#00a884;
-        --wa:#25d366;
-        --wa-hover:#1ebe5d;
-        --bg:#efeae2;
-        --permukaan:#f8fafc;
-        --masuk:#ffffff;
-        --keluar:#d9fdd3;
-        --ink:#0f172a;
-        --mut:#64748b;
-        --biru:#53bdeb;
-        --garis:rgba(15,23,42,.08);
-        --foto-admin:url("https://res.cloudinary.com/di8stbg60/image/upload/v1751214851/SYAM-DIGITAL_qp3cfw.png");
+        --hijau: #008069;
+        --hijau-gelap: #005c4b;
+        --hijau2: #00a884;
+        --wa: #25d366;
+        --wa-hover: #1ebe5d;
+        --bg-page: #f1f5f9;
+        --bg-chat: #efeae2;
+        --permukaan: #ffffff;
+        --masuk: #ffffff;
+        --keluar: #d9fdd3;
+        --ink: #0f172a;
+        --mut: #64748b;
+        --biru: #53bdeb;
+        --garis: #e2e8f0;
+        --foto-admin: url("https://res.cloudinary.com/di8stbg60/image/upload/v1751214851/SYAM-DIGITAL_qp3cfw.png");
     }
-    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-    html, body {
-        margin:0;
-        min-height:100%;
-        background:radial-gradient(circle at top, #e8eef5 0%, #f4f7fb 50%, #ebf0f5 100%);
-        font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-        color:var(--ink);
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html {
+        scroll-behavior: smooth;
     }
+
     body {
-        padding:clamp(0px, 2vw, 32px) clamp(0px, 1.5vw, 20px);
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg-page);
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        color: var(--ink);
+        line-height: 1.55;
+        padding-bottom: calc(76px + env(safe-area-inset-bottom));
     }
 
-    /* kontainer utama ala landing page scalev */
-    .app {
-        width:100%;
-        max-width:1040px;
-        min-height:100dvh;
-        margin:0 auto;
-        display:flex;
-        flex-direction:column;
-        background:var(--bg);
-        position:relative;
-        border:1px solid var(--garis);
-        box-shadow:0 18px 48px rgba(15,23,42,.09);
-        overflow:clip;
+    /* Kanvas Utama Ala Scalev (Centered Single-Column Funnel) */
+    .scalev-canvas {
+        width: 100%;
+        max-width: 640px;
+        margin: 0 auto;
+        background: var(--permukaan);
+        min-height: 100vh;
+        box-shadow: 0 10px 40px rgba(15, 23, 42, 0.07);
+        border-left: 1px solid var(--garis);
+        border-right: 1px solid var(--garis);
+        overflow-x: clip;
     }
 
-    /* banner logo resmi di atas header menyesuaikan lebar layar */
+    /* 1. Top Announcement Bar */
+    .top-bar {
+        background: #0b192c;
+        color: #f8fafc;
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 8px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+    }
+    .top-bar a {
+        color: #cbd5e1;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: color 0.15s;
+    }
+    .top-bar a:hover { color: #ffffff; }
+    .badge-gratis {
+        background: rgba(37, 211, 102, 0.18);
+        color: #4ade80;
+        border: 1px solid rgba(74, 222, 128, 0.35);
+        padding: 2px 10px;
+        border-radius: 999px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+    }
+
+    /* 2. Banner Logo Resmi */
     .logo-banner {
-        width:100%;
-        background:#0b192c;
-        padding:0;
-        padding-top:env(safe-area-inset-top);
-        line-height:0;
-        flex-shrink:0;
-        z-index:6;
-        overflow:hidden;
-        border-bottom:1px solid rgba(255,255,255,.08);
+        width: 100%;
+        background: #0b192c;
+        line-height: 0;
+        border-bottom: 1px solid var(--garis);
     }
     .logo-banner img {
-        display:block;
-        width:100%;
-        height:clamp(76px, 14vw, 156px);
-        object-fit:cover;
-        object-position:center;
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 150px;
+        object-fit: cover;
+        object-position: center;
     }
 
-    /* bilah atas (header) */
-    .top {
-        background:var(--hijau);
-        color:#fff;
-        display:flex;
-        align-items:center;
-        gap:clamp(8px, 1.3vw, 14px);
-        padding:clamp(10px, 1.3vw, 13px) clamp(12px, 2.2vw, 24px);
-        flex-shrink:0;
-        z-index:5;
-        position:relative;
+    /* 3. Hero Section Ala Scalev */
+    .hero {
+        padding: 24px 20px 20px;
+        text-align: center;
+        background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%);
+        border-bottom: 1px solid var(--garis);
     }
-    .top a, .top button.icon-btn {
-        color:#fff;
-        background:none;
-        border:0;
-        width:38px;
-        height:38px;
-        border-radius:50%;
-        display:flex;
-        align-items:center;
-        justify-content:center;
-        font-size:1.02rem;
-        cursor:pointer;
-        text-decoration:none;
-        flex-shrink:0;
-        transition:background .15s ease;
+    .hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #d1fae5;
+        color: var(--hijau-gelap);
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 5px 12px;
+        border-radius: 999px;
+        margin-bottom: 12px;
     }
-    .top a:hover, .top button.icon-btn:hover { background:rgba(255,255,255,.14); }
-    .btn-hapus-top {
-        color:#fff;
-        background:rgba(255,255,255,.14);
-        border:1px solid rgba(255,255,255,.24);
-        border-radius:999px;
-        padding:6px 14px;
-        display:inline-flex;
-        align-items:center;
-        gap:7px;
-        font-family:inherit;
-        font-size:clamp(.76rem, .92vw, .84rem);
-        font-weight:600;
-        cursor:pointer;
-        flex-shrink:0;
-        white-space:nowrap;
-        transition:background .15s ease, transform .12s ease;
+    .hero h1 {
+        margin: 0 0 10px;
+        font-size: clamp(1.35rem, 4vw, 1.75rem);
+        font-weight: 800;
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+        color: #0f172a;
     }
-    .btn-hapus-top:hover { background:rgba(255,255,255,.24); }
-    .btn-hapus-top:active { transform:scale(.96); }
+    .hero p {
+        margin: 0 auto 18px;
+        max-width: 520px;
+        font-size: 0.92rem;
+        color: #475569;
+    }
 
+    /* Grid Keunggulan Singkat */
+    .usp-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-top: 16px;
+        text-align: left;
+    }
+    .usp-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 10px;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+    .usp-card i {
+        color: var(--hijau);
+        font-size: 1rem;
+        margin-bottom: 5px;
+        display: block;
+    }
+    .usp-card b {
+        display: block;
+        font-size: 0.78rem;
+        color: var(--ink);
+        line-height: 1.2;
+    }
+    .usp-card span {
+        display: block;
+        font-size: 0.7rem;
+        color: var(--mut);
+        margin-top: 2px;
+        line-height: 1.25;
+    }
+
+    /* 4. Section Container */
+    .section {
+        padding: 20px 16px;
+    }
+    .section-title {
+        text-align: center;
+        margin-bottom: 14px;
+    }
+    .section-title h2 {
+        margin: 0 0 4px;
+        font-size: 1.12rem;
+        font-weight: 800;
+        color: var(--ink);
+    }
+    .section-title p {
+        margin: 0;
+        font-size: 0.82rem;
+        color: var(--mut);
+    }
+
+    /* 5. Widget Chat Interaktif (Core Component) */
+    .chat-widget {
+        border: 1.5px solid #cbd5e1;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+        background: var(--bg-chat);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .chat-header {
+        background: var(--hijau);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 11px 14px;
+        position: relative;
+        z-index: 5;
+    }
     .ava {
-        width:clamp(38px, 4vw, 44px);
-        height:clamp(38px, 4vw, 44px);
-        border-radius:50%;
-        background-color:#fff;
-        background-image:var(--foto-admin);
-        background-position:center;
-        background-size:cover;
-        background-repeat:no-repeat;
-        flex-shrink:0;
-        position:relative;
-        border:2px solid rgba(255,255,255,.45);
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: #fff;
+        background-image: var(--foto-admin);
+        background-position: center;
+        background-size: cover;
+        flex-shrink: 0;
+        position: relative;
+        border: 2px solid rgba(255, 255, 255, 0.5);
     }
     .ava::after {
-        content:'';
-        position:absolute;
-        right:-1px;
-        bottom:-1px;
-        width:11px;
-        height:11px;
-        border-radius:50%;
-        background:#25d366;
-        border:2px solid var(--hijau);
+        content: '';
+        position: absolute;
+        right: -1px;
+        bottom: -1px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #25d366;
+        border: 2px solid var(--hijau);
     }
-    .nm { flex:1; min-width:0; line-height:1.25; }
+    .nm { flex: 1; min-width: 0; line-height: 1.25; }
     .nm b {
-        display:block;
-        font-size:clamp(.95rem, 1.25vw, 1.08rem);
-        font-weight:600;
-        letter-spacing:-0.01em;
-        white-space:nowrap;
-        overflow:hidden;
-        text-overflow:ellipsis;
+        display: block;
+        font-size: 0.94rem;
+        font-weight: 700;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
-    .nm small { font-size:clamp(.72rem, .9vw, .82rem); opacity:.88; }
+    .nm small { font-size: 0.74rem; opacity: 0.9; display: block; }
+
+    .btn-hapus-top {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 999px;
+        padding: 5px 11px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-family: inherit;
+        font-size: 0.75rem;
+        font-weight: 600;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background 0.15s;
+    }
+    .btn-hapus-top:hover { background: rgba(255, 255, 255, 0.28); }
+
+    .icon-btn {
+        color: #fff;
+        background: none;
+        border: 0;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.16); }
 
     .menu {
-        position:absolute;
-        top:calc(100% + 6px);
-        right:clamp(12px, 2.2vw, 24px);
-        background:#fff;
-        border:1px solid var(--garis);
-        border-radius:12px;
-        box-shadow:0 12px 30px rgba(15,23,42,.16);
-        padding:6px 0;
-        display:none;
-        z-index:20;
-        min-width:220px;
+        position: absolute;
+        top: calc(100% + 6px);
+        right: 12px;
+        background: #fff;
+        border: 1px solid var(--garis);
+        border-radius: 12px;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+        padding: 6px 0;
+        display: none;
+        z-index: 20;
+        min-width: 220px;
     }
-    .menu.on { display:block; }
+    .menu.on { display: block; }
     .menu button, .menu a {
-        display:flex;
-        align-items:center;
-        gap:12px;
-        width:100%;
-        padding:11px 18px;
-        background:none;
-        border:0;
-        text-align:left;
-        font-size:.9rem;
-        color:var(--ink);
-        cursor:pointer;
-        text-decoration:none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        padding: 10px 16px;
+        background: none;
+        border: 0;
+        text-align: left;
+        font-family: inherit;
+        font-size: 0.85rem;
+        color: var(--ink);
+        cursor: pointer;
+        text-decoration: none;
     }
-    .menu button:hover, .menu a:hover { background:#f8fafc; }
-    .menu i { width:16px; color:var(--mut); }
+    .menu button:hover, .menu a:hover { background: #f8fafc; }
+    .menu i { width: 16px; color: var(--mut); }
 
-    /* pembungkus tengah */
-    .tengah {
-        flex:1;
-        min-height:400px;
-        display:flex;
-        flex-direction:column;
-        position:relative;
-    }
-
-    /* area pesan */
+    /* Area Chat */
     .chat {
-        flex:1;
-        min-height:360px;
-        max-height:65dvh;
-        overflow-y:auto;
-        padding:clamp(16px, 2.4vw, 28px) clamp(14px, 4.5vw, 48px) 28px;
-        overscroll-behavior:contain;
-        background-color:var(--bg);
-        background-image:radial-gradient(rgba(0,0,0,.035) 1.2px, transparent 1.3px), radial-gradient(rgba(0,0,0,.025) 1.2px, transparent 1.3px);
-        background-size:26px 26px, 26px 26px;
-        background-position:0 0, 13px 13px;
+        height: 430px;
+        overflow-y: auto;
+        padding: 16px 14px 20px;
+        overscroll-behavior: contain;
+        background-color: var(--bg-chat);
+        background-image: radial-gradient(rgba(0,0,0,.04) 1.2px, transparent 1.3px);
+        background-size: 22px 22px;
     }
-    .tgl { text-align:center; margin:0 0 10px; }
+    .tgl { text-align: center; margin: 0 0 10px; }
     .tgl span {
-        display:inline-block;
-        background:#fff;
-        color:var(--mut);
-        font-size:.75rem;
-        font-weight:500;
-        padding:4px 14px;
-        border-radius:999px;
-        border:1px solid var(--garis);
-        box-shadow:0 1px 2px rgba(15,23,42,.05);
+        display: inline-block;
+        background: #fff;
+        color: var(--mut);
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 3px 12px;
+        border-radius: 999px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
     }
     .info {
-        max-width:720px;
-        margin:0 auto 18px;
-        background:#fffbeb;
-        border:1px solid #fde68a;
-        color:#475569;
-        font-size:clamp(.76rem, .95vw, .85rem);
-        line-height:1.5;
-        text-align:center;
-        padding:10px 16px;
-        border-radius:12px;
-        box-shadow:0 1px 2px rgba(15,23,42,.04);
+        background: #fffbeb;
+        border: 1px solid #fde68a;
+        color: #78350f;
+        font-size: 0.78rem;
+        line-height: 1.45;
+        text-align: center;
+        padding: 8px 12px;
+        border-radius: 10px;
+        margin-bottom: 14px;
     }
-    .info i { color:#d97706; margin-right:5px; }
+    .info i { color: #d97706; margin-right: 4px; }
 
-    .b { display:flex; align-items:flex-start; gap:8px; margin:3px 0; }
-    .b.out { justify-content:flex-end; }
-    .b + .b.ganti { margin-top:12px; }
+    .b { display: flex; align-items: flex-start; gap: 7px; margin: 4px 0; }
+    .b.out { justify-content: flex-end; }
+    .b + .b.ganti { margin-top: 10px; }
     .bub-ava {
-        width:clamp(28px, 2.8vw, 32px);
-        height:clamp(28px, 2.8vw, 32px);
-        border-radius:50%;
-        background-color:#fff;
-        background-image:var(--foto-admin);
-        background-position:center;
-        background-size:cover;
-        background-repeat:no-repeat;
-        flex-shrink:0;
-        margin-top:2px;
-        box-shadow:0 1px 2px rgba(15,23,42,.1);
-        border:1px solid var(--garis);
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background-color: #fff;
+        background-image: var(--foto-admin);
+        background-position: center;
+        background-size: cover;
+        flex-shrink: 0;
+        margin-top: 2px;
+        border: 1px solid rgba(0, 0, 0, 0.08);
     }
-    .bub-ava-spacer { width:clamp(28px, 2.8vw, 32px); flex-shrink:0; }
+    .bub-ava-spacer { width: 28px; flex-shrink: 0; }
     .bub {
-        position:relative;
-        max-width:min(74%, 640px);
-        padding:9px 14px 11px 14px;
-        border-radius:12px;
-        font-size:clamp(.88rem, 1.05vw, .96rem);
-        line-height:1.52;
-        border:1px solid var(--garis);
-        box-shadow:0 2px 6px rgba(15,23,42,.05);
-        overflow-wrap:break-word;
-        animation:muncul .15s ease-out;
+        position: relative;
+        max-width: 82%;
+        padding: 8px 12px 10px;
+        border-radius: 12px;
+        font-size: 0.88rem;
+        line-height: 1.5;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.07);
+        overflow-wrap: break-word;
+        animation: muncul 0.15s ease-out;
     }
-    .out .bub { max-width:min(74%, 580px); }
-    .out .bub .t { white-space:pre-wrap; }
-    @keyframes muncul { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:none; } }
-    .in .bub { background:var(--masuk); border-top-left-radius:2px; }
-    .out .bub { background:var(--keluar); border-top-right-radius:2px; }
-    .b.ganti.in .bub::before {
-        content:'';
-        position:absolute;
-        top:0;
-        left:-8px;
-        border:8px solid transparent;
-        border-top-color:var(--masuk);
-        border-right-color:var(--masuk);
-        border-width:0 8px 10px 0;
-    }
-    .b.ganti.out .bub::before {
-        content:'';
-        position:absolute;
-        top:0;
-        right:-8px;
-        border-style:solid;
-        border-color:var(--keluar) transparent transparent var(--keluar);
-        border-width:0 0 10px 8px;
-    }
-    .b:not(.ganti) .bub { border-radius:12px; }
-    .bub .t { white-space:normal; }
-    .bub .t p { margin:0 0 7px; }
-    .bub .t p:last-child { margin:0; }
-    .bub .t ul, .bub .t ol { margin:4px 0 8px; padding-left:20px; }
-    .bub .t li { margin:3px 0; }
-    .bub .t a { color:#027eb5; }
+    @keyframes muncul { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    .in .bub { background: var(--masuk); border-top-left-radius: 2px; }
+    .out .bub { background: var(--keluar); border-top-right-radius: 2px; }
+    .out .bub .t { white-space: pre-wrap; }
+    .bub .t p { margin: 0 0 6px; }
+    .bub .t p:last-child { margin: 0; }
+    .bub .t ul, .bub .t ol { margin: 4px 0 8px; padding-left: 18px; }
+    .bub .t li { margin: 3px 0; }
+    .bub .t a { color: #027eb5; }
     .bub .t a.wa-chip {
-        display:inline-flex;
-        align-items:center;
-        gap:4px;
-        margin-top:4px;
-        padding:4px 9px;
-        border-radius:999px;
-        background:var(--wa);
-        color:#fff;
-        font-size:.58rem;
-        line-height:1.15;
-        font-weight:600;
-        text-decoration:none;
-        box-shadow:0 1px 2px rgba(0,0,0,.15);
-        transition:background .15s ease, transform .12s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        margin-top: 6px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: var(--wa);
+        color: #fff;
+        font-size: 0.76rem;
+        font-weight: 700;
+        text-decoration: none;
+        box-shadow: 0 2px 5px rgba(37, 211, 102, 0.3);
     }
-    .bub .t a.wa-chip i { font-size:.76rem; }
-    .bub .t a.wa-chip:hover { background:var(--wa-hover); transform:translateY(-1px); }
-    .bub .t a.wa-chip:active { transform:scale(.97); }
-    .bub .t code { background:rgba(15,23,42,.06); border-radius:5px; padding:1px 5px; font-size:.86em; }
+    .bub .t a.wa-chip:hover { background: var(--wa-hover); }
     .meta {
-        position:absolute;
-        right:10px;
-        bottom:5px;
-        font-size:.69rem;
-        color:var(--mut);
-        display:flex;
-        align-items:center;
-        gap:3px;
-        white-space:nowrap;
-        line-height:1;
+        position: absolute;
+        right: 9px;
+        bottom: 4px;
+        font-size: 0.66rem;
+        color: var(--mut);
+        display: flex;
+        align-items: center;
+        gap: 3px;
     }
-    .sp { display:inline-block; width:46px; height:1px; }
-    .out .sp { width:64px; }
-    .meta i { color:var(--biru); font-size:.73rem; }
+    .sp { display: inline-block; width: 44px; height: 1px; }
+    .out .sp { width: 60px; }
+    .meta i { color: var(--biru); }
 
-    /* tombol pertanyaan ala pill scalev */
+    /* Pill Pertanyaan Cepat Ala Scalev */
+    .saran-wrap {
+        background: #f8fafc;
+        border-top: 1px solid var(--garis);
+        padding: 10px 12px;
+    }
+    .saran-label {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--mut);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
     .saran {
-        display:flex;
-        flex-wrap:wrap;
-        gap:8px;
-        justify-content:flex-start;
-        margin:16px 0 4px;
-        padding-top:14px;
-        border-top:1px solid rgba(15,23,42,.08);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
     }
     .saran button {
-        background:#fff;
-        border:1px solid #cbd5e1;
-        color:var(--hijau-gelap);
-        font-size:clamp(.74rem, .88vw, .82rem);
-        font-weight:600;
-        line-height:1.25;
-        padding:7px 14px;
-        border-radius:999px;
-        cursor:pointer;
-        text-align:left;
-        box-shadow:0 1px 2px rgba(15,23,42,.05);
-        font-family:inherit;
-        transition:background .15s, border-color .15s, transform .12s, box-shadow .15s;
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        color: var(--hijau-gelap);
+        font-size: 0.76rem;
+        font-weight: 600;
+        padding: 6px 11px;
+        border-radius: 999px;
+        cursor: pointer;
+        font-family: inherit;
+        transition: all 0.15s ease;
     }
     .saran button:hover {
-        background:#ecfdf5;
-        border-color:var(--hijau2);
-        box-shadow:0 3px 8px rgba(0,168,132,.12);
-        transform:translateY(-1px);
+        background: #ecfdf5;
+        border-color: var(--hijau2);
+        color: var(--hijau);
     }
-    .saran button:active { transform:scale(.97); }
+    .saran button:active { transform: scale(0.97); }
 
-    /* bilah bawah */
+    /* Input Bar */
     .kaki {
-        display:flex;
-        align-items:flex-end;
-        gap:10px;
-        padding:clamp(10px, 1.4vw, 15px) clamp(12px, 3vw, 36px) calc(12px + env(safe-area-inset-bottom));
-        background:var(--permukaan);
-        border-top:1px solid var(--garis);
-        flex-shrink:0;
+        display: flex;
+        align-items: flex-end;
+        gap: 8px;
+        padding: 10px 12px;
+        background: #f1f5f9;
+        border-top: 1px solid var(--garis);
     }
     .kotak {
-        flex:1;
-        display:flex;
-        align-items:flex-end;
-        background:#fff;
-        border:1px solid #cbd5e1;
-        border-radius:999px;
-        padding:4px 12px 4px 16px;
-        box-shadow:0 1px 2px rgba(15,23,42,.04);
-        min-width:0;
-        transition:border-color .15s, box-shadow .15s;
+        flex: 1;
+        display: flex;
+        align-items: flex-end;
+        background: #fff;
+        border: 1px solid #cbd5e1;
+        border-radius: 22px;
+        padding: 3px 12px;
+        min-width: 0;
     }
     .kotak:focus-within {
-        border-color:var(--hijau2);
-        box-shadow:0 0 0 3px rgba(0,168,132,.14);
+        border-color: var(--hijau2);
+        box-shadow: 0 0 0 3px rgba(0, 168, 132, 0.14);
     }
-    .kotak i.fa-face-smile { color:#94a3b8; font-size:1.2rem; padding:9px 10px 9px 0; }
+    .kotak i { color: #94a3b8; font-size: 1.1rem; padding: 8px 8px 8px 0; }
     textarea {
-        flex:1;
-        border:0;
-        outline:0;
-        resize:none;
-        font:inherit;
-        font-size:clamp(.9rem, 1vw, .96rem);
-        line-height:1.4;
-        max-height:120px;
-        padding:9px 0;
-        background:transparent;
-        color:var(--ink);
-        min-width:0;
+        flex: 1;
+        border: 0;
+        outline: 0;
+        resize: none;
+        font: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        max-height: 100px;
+        padding: 8px 0;
+        background: transparent;
+        color: var(--ink);
+        min-width: 0;
     }
     .kirim {
-        width:44px;
-        height:44px;
-        border-radius:50%;
-        border:0;
-        background:var(--hijau2);
-        color:#fff;
-        display:flex;
-        align-items:center;
-        justify-content:center;
-        font-size:1rem;
-        cursor:pointer;
-        flex-shrink:0;
-        box-shadow:0 4px 12px rgba(0,168,132,.25);
-        transition:transform .12s, background .2s;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 0;
+        background: var(--hijau2);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.95rem;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background 0.15s, transform 0.12s;
     }
-    .kirim:hover:not(:disabled) { background:var(--hijau); }
-    .kirim:active { transform:scale(.92); }
-    .kirim:disabled { background:#94a3b8; box-shadow:none; cursor:not-allowed; }
+    .kirim:hover:not(:disabled) { background: var(--hijau); }
+    .kirim:disabled { background: #94a3b8; cursor: not-allowed; }
 
-    @media (max-width:600px) {
-        body { padding:0; }
-        .app { border-radius:0; border-left:0; border-right:0; min-height:100dvh; }
-        .chat { max-height:none; flex:1; }
-        .bub, .out .bub { max-width:85%; }
-        .btn-hapus-top { padding:7px 9px; border-radius:50%; }
-        .btn-hapus-top span { display:none; }
+    /* 6. Section Alur Pengajuan (Scalev Step Cards) */
+    .steps-section {
+        background: #f8fafc;
+        border-top: 1px solid var(--garis);
+        border-bottom: 1px solid var(--garis);
+        padding: 24px 20px;
     }
-    @media (min-width:601px) {
-        .app {
-            min-height:auto;
-            border-radius:20px;
-        }
+    .step-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
     }
-    @media (prefers-reduced-motion: reduce) {
-        .bub, .bub .t a.wa-chip, .btn-hapus-top, .saran button, .kotak { animation:none; transition:none; }
+    .step-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        background: #ffffff;
+        border: 1px solid var(--garis);
+        border-radius: 12px;
+        padding: 12px 14px;
+    }
+    .step-num {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--hijau);
+        color: #fff;
+        font-size: 0.82rem;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin-top: 1px;
+    }
+    .step-item b {
+        display: block;
+        font-size: 0.88rem;
+        color: var(--ink);
+        margin-bottom: 2px;
+    }
+    .step-item p {
+        margin: 0;
+        font-size: 0.8rem;
+        color: var(--mut);
+    }
+
+    /* 7. Footer Info Desa */
+    .footer-desa {
+        padding: 22px 20px;
+        text-align: center;
+        font-size: 0.8rem;
+        color: var(--mut);
+    }
+    .footer-desa strong {
+        display: block;
+        color: var(--ink);
+        font-size: 0.9rem;
+        margin-bottom: 4px;
+    }
+
+    /* 8. Sticky Bottom CTA Bar Ala Scalev */
+    .sticky-cta {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(8px);
+        border-top: 1px solid var(--garis);
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        z-index: 30;
+        display: flex;
+        justify-content: center;
+    }
+    .sticky-cta-inner {
+        width: 100%;
+        max-width: 608px;
+        display: flex;
+        gap: 10px;
+    }
+    .btn-cta-wa {
+        flex: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: var(--wa);
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 0.9rem;
+        padding: 12px 18px;
+        border-radius: 12px;
+        text-decoration: none;
+        box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
+        transition: background 0.15s, transform 0.12s;
+    }
+    .btn-cta-wa:hover {
+        background: var(--wa-hover);
+        transform: translateY(-1px);
+    }
+    .btn-cta-wa i { font-size: 1.15rem; }
+
+    @media (max-width: 480px) {
+        .usp-grid { grid-template-columns: 1fr; }
+        .usp-card { display: flex; align-items: center; gap: 10px; }
+        .usp-card i { margin-bottom: 0; font-size: 1.15rem; }
+        .btn-hapus-top span { display: none; }
+        .chat { height: 390px; }
     }
 </style>
 </head>
 <body>
-<div class="app">
+
+<main class="scalev-canvas">
+    <!-- Top Navigation Bar -->
+    <div class="top-bar">
+        <a href="index.php" id="btnKembali"><i class="fa-solid fa-arrow-left"></i> Beranda Desa</a>
+        <span class="badge-gratis"><i class="fa-solid fa-check-circle"></i> 100% LAYANAN GRATIS</span>
+    </div>
+
+    <!-- Banner Resmi Desa -->
     <div class="logo-banner">
         <img src="https://res.cloudinary.com/di8stbg60/image/upload/v1796067635/Logo_Resmi_Desa_Wani_Lumbumpetigo_1_abn8v0.png" alt="Logo Resmi Desa Wani Lumbumpetigo">
     </div>
 
-    <div class="top">
-        <a href="index.php" aria-label="Kembali ke beranda" id="btnKembali"><i class="fa-solid fa-arrow-left"></i></a>
-        <div class="ava" role="img" aria-label="Foto Admin"></div>
-        <div class="nm"><b>Admin Desa Wani Lumbumpetigo</b><small id="status">online &middot; Desa WANI LUMBUMPETIGO</small></div>
-        <button type="button" class="btn-hapus-top" id="btnHapusTop" aria-label="Hapus Pesan" title="Hapus Pesan"><i class="fa-solid fa-eraser"></i><span>Hapus Pesan</span></button>
-        <button type="button" class="icon-btn" id="btnMenu" aria-label="Menu" aria-haspopup="true"><i class="fa-solid fa-ellipsis-vertical"></i></button>
-        <div class="menu" id="menu" role="menu">
-            <button type="button" id="btnHapus" role="menuitem"><i class="fa-solid fa-trash-can"></i>Hapus percakapan</button>
-            <a id="linkWaMenu" href="https://wa.me/6285150531572?text=Halo%20Admin%20Desa%20Wani%20Lumbumpetigo%2C%20saya%20ingin%20bertanya%20mengenai%20layanan%20dan%20persyaratan%20surat." target="_blank" rel="noopener" role="menuitem"><i class="fa-brands fa-whatsapp"></i>Chat petugas desa (WhatsApp)</a>
-            <a href="https://wanilumbumpetigo.desa.id/" role="menuitem"><i class="fa-solid fa-house"></i>Beranda website</a>
-        </div>
-    </div>
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-eyebrow"><i class="fa-solid fa-bolt"></i> Cek Syarat Surat Tanpa Antre</div>
+        <h1>Pusat Informasi &amp; Persyaratan Surat Desa Wani Lumbumpetigo</h1>
+        <p>Cek kelengkapan berkas SKTM, SKU, Domisili, Ahli Waris, hingga Surat Tanah secara otomatis dalam hitungan detik sebelum ke kantor desa.</p>
 
-    <div class="tengah">
-        <div class="chat" id="chat" aria-live="polite">
-            <div class="tgl"><span>Hari ini</span></div>
-            <div class="info"><i class="fa-solid fa-circle-info"></i>Informasi layanan & persyaratan surat otomatis. Klik pilihan pertanyaan di bawah atau ketik nama surat / kata kunci.</div>
-            <div id="pesan"></div>
-            <div class="saran" id="saran"></div>
+        <div class="usp-grid">
+            <div class="usp-card">
+                <i class="fa-solid fa-file-circle-check"></i>
+                <div>
+                    <b>Syarat Akurat</b>
+                    <span>Daftar berkas lengkap sesuai standar desa</span>
+                </div>
+            </div>
+            <div class="usp-card">
+                <i class="fa-solid fa-hand-holding-heart"></i>
+                <div>
+                    <b>Tanpa Biaya</b>
+                    <span>Seluruh pengurusan surat gratis (Rp 0)</span>
+                </div>
+            </div>
+            <div class="usp-card">
+                <i class="fa-solid fa-clock"></i>
+                <div>
+                    <b>Senin – Jumat</b>
+                    <span>Pelayanan pukul 08.00 – 15.00 WITA</span>
+                </div>
+            </div>
         </div>
-    </div>
+    </header>
 
-    <form class="kaki" id="form" autocomplete="off">
-        <div class="kotak"><i class="fa-regular fa-face-smile" aria-hidden="true"></i><textarea id="masukan" rows="1" maxlength="1000" placeholder="Ketik nama surat atau kata kunci..." aria-label="Ketik pertanyaan" enterkeyhint="send"></textarea></div>
-        <button type="submit" class="kirim" id="kirim" aria-label="Kirim" disabled><i class="fa-solid fa-paper-plane"></i></button>
-    </form>
+    <!-- Interactive Assistant Section -->
+    <section class="section" id="asisten-surat">
+        <div class="section-title">
+            <h2>Tanya Asisten Surat Otomatis</h2>
+            <p>Pilih tombol jenis surat di bawah atau ketik kata kunci surat yang Anda butuhkan</p>
+        </div>
+
+        <div class="chat-widget">
+            <div class="chat-header">
+                <div class="ava" role="img" aria-label="Foto Admin"></div>
+                <div class="nm">
+                    <b>Admin Desa Wani Lumbumpetigo</b>
+                    <small id="status">online &middot; Respon Otomatis 24 Jam</small>
+                </div>
+                <button type="button" class="btn-hapus-top" id="btnHapusTop" title="Reset Chat"><i class="fa-solid fa-rotate-right"></i><span>Reset</span></button>
+                <button type="button" class="icon-btn" id="btnMenu" aria-label="Menu" aria-haspopup="true"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                <div class="menu" id="menu" role="menu">
+                    <button type="button" id="btnHapus" role="menuitem"><i class="fa-solid fa-trash-can"></i>Hapus percakapan</button>
+                    <a id="linkWaMenu" href="https://wa.me/6285150531572?text=Halo%20Admin%20Desa%20Wani%20Lumbumpetigo%2C%20saya%20ingin%20bertanya%20mengenai%20layanan%20dan%20persyaratan%20surat." target="_blank" rel="noopener" role="menuitem"><i class="fa-brands fa-whatsapp"></i>Chat petugas desa (WhatsApp)</a>
+                    <a href="https://wanilumbumpetigo.desa.id/" role="menuitem"><i class="fa-solid fa-house"></i>Beranda website</a>
+                </div>
+            </div>
+
+            <div class="chat" id="chat" aria-live="polite">
+                <div class="tgl"><span>Hari ini</span></div>
+                <div class="info"><i class="fa-solid fa-circle-info"></i>Klik pilihan surat di bawah kolom chat atau ketik nama surat (contoh: <b>SKTM</b>, <b>SKU</b>, <b>Domisili</b>).</div>
+                <div id="pesan"></div>
+            </div>
+
+            <!-- Pilihan Pertanyaan Cepat -->
+            <div class="saran-wrap">
+                <div class="saran-label"><i class="fa-solid fa-hand-pointer"></i> Pilih Topik / Jenis Surat:</div>
+                <div class="saran" id="saran"></div>
+            </div>
+
+            <form class="kaki" id="form" autocomplete="off">
+                <div class="kotak">
+                    <i class="fa-regular fa-face-smile" aria-hidden="true"></i>
+                    <textarea id="masukan" rows="1" maxlength="1000" placeholder="Ketik nama surat atau kata kunci..." aria-label="Ketik pertanyaan" enterkeyhint="send"></textarea>
+                </div>
+                <button type="submit" class="kirim" id="kirim" aria-label="Kirim" disabled><i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Alur Pelayanan -->
+    <section class="steps-section">
+        <div class="section-title">
+            <h2>Alur Pengurusan Surat di Kantor Desa</h2>
+            <p>3 langkah mudah agar berkas Anda langsung diproses tanpa bolak-balik</p>
+        </div>
+        <div class="step-list">
+            <div class="step-item">
+                <div class="step-num">1</div>
+                <div>
+                    <b>Cek &amp; Siapkan Persyaratan</b>
+                    <p>Gunakan asisten chat di atas untuk memastikan fotokopi KTP, KK, dan pengantar RT/Dusun sudah lengkap.</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-num">2</div>
+                <div>
+                    <b>Kunjungi Kantor Desa / Konfirmasi WA</b>
+                    <p>Datang pada jam pelayanan (Senin–Jumat, 08.00–15.00 WITA) atau konfirmasi lebih dulu via WhatsApp petugas.</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-num">3</div>
+                <div>
+                    <b>Verifikasi &amp; Pengesahan Surat</b>
+                    <p>Petugas memverifikasi data kependudukan dan menerbitkan surat resmi secara gratis.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-desa">
+        <strong>Pemerintah Desa Wani Lumbumpetigo</strong>
+        Kecamatan Tanantovea, Kabupaten Donggala, Sulawesi Tengah<br>
+        Website Resmi: <a href="https://wanilumbumpetigo.desa.id/" style="color:var(--hijau);text-decoration:none;font-weight:600;">wanilumbumpetigo.desa.id</a>
+    </footer>
+</main>
+
+<!-- Sticky Bottom CTA Ala Scalev -->
+<div class="sticky-cta">
+    <div class="sticky-cta-inner">
+        <a id="stickyWaBtn" href="https://wa.me/6285150531572?text=Halo%20Admin%20Desa%20Wani%20Lumbumpetigo%2C%20saya%20ingin%20bertanya%20mengenai%20layanan%20dan%20persyaratan%20surat." target="_blank" rel="noopener" class="btn-cta-wa">
+            <i class="fa-brands fa-whatsapp"></i> Konsultasi Langsung Petugas Desa
+        </a>
+    </div>
 </div>
 
 <script>
@@ -488,7 +770,9 @@
     var URL_WA = "https://wa.me/" + NO_WA + "?text=" + encodeURIComponent(PESAN_WA);
 
     var linkWaMenu = document.getElementById('linkWaMenu');
+    var stickyWaBtn = document.getElementById('stickyWaBtn');
     if (linkWaMenu) linkWaMenu.href = URL_WA;
+    if (stickyWaBtn) stickyWaBtn.href = URL_WA;
 
     // =========================================================================
     // DAFTAR JENIS SURAT, PERSYARATAN & INFO LAYANAN DESA
@@ -695,7 +979,7 @@
         gelembung('model', cariJawaban(bersih));
     }
 
-    // Render tombol pertanyaan skala kecil dari array FAQ
+    // Render tombol pertanyaan dari array FAQ
     FAQ.forEach(function (item) {
         var btn = document.createElement('button');
         btn.type = 'button';
@@ -710,7 +994,7 @@
     gelembung('model', SAPAAN);
 
     function aturTombol() { kirim.disabled = !masukan.value.trim(); }
-    function tinggi() { masukan.style.height = 'auto'; masukan.style.height = Math.min(masukan.scrollHeight, 120) + 'px'; }
+    function tinggi() { masukan.style.height = 'auto'; masukan.style.height = Math.min(masukan.scrollHeight, 100) + 'px'; }
 
     form.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -753,7 +1037,6 @@
             history.back();
         }
     });
-    if (window.matchMedia('(pointer:fine)').matches) masukan.focus();
 })();
 </script>
 </body>
