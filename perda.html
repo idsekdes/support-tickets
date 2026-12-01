@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Peraturan Daerah Kabupaten Donggala Nomor 16 Tahun 2011 — Pembentukan 19 Desa</title>
+  <link rel="icon" type="image/png" href="https://wanilumbumpetigo.desa.id/desa/upload/media/Logo-donggala-2026-by-dwebsite_desa-wani-lumbumpetigo.png?1796134073561" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -97,9 +98,20 @@
 
   <!-- Bilah Navigasi Atas (Sticky) -->
   <header class="no-print sticky top-0 z-40 border-b border-slate-200/90 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85 shadow-sm">
-    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-      <!-- Kiri: Tombol Menu Mobile & Identitas Dokumen -->
-      <div class="flex min-w-0 items-center gap-3">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-2.5 px-4 py-3 sm:gap-3 sm:px-6">
+      <!-- Kiri: Tombol Kembali, Tombol Menu Mobile & Identitas Dokumen -->
+      <div class="flex min-w-0 items-center gap-2 sm:gap-3">
+        <a
+          href="https://wanilumbumpetigo.desa.id/artikel/2025/07/05/sejarah-singkat-desa-wani-lumbumpetigo"
+          title="Kembali ke Artikel Sejarah Singkat Desa Wani Lumbumpetigo"
+          class="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl border border-slate-200 bg-stonewarm-50 px-2.5 text-xs font-semibold text-navy-900 shadow-2xs transition hover:border-navy-700 hover:bg-navy-900 hover:text-white active:scale-[0.99] sm:px-3 sm:text-sm"
+        >
+          <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          <span>Kembali</span>
+        </a>
+
         <button
           id="menuToggleBtn"
           type="button"
@@ -111,16 +123,17 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
+
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <span class="hidden sm:inline-flex items-center rounded-md bg-navy-900 px-2 py-0.5 text-[11px] font-semibold tracking-wider text-amber-300 uppercase">
+            <span class="hidden md:inline-flex items-center rounded-md bg-navy-900 px-2 py-0.5 text-[11px] font-semibold tracking-wider text-amber-300 uppercase">
               Perda No. 16 / 2011
             </span>
             <p class="truncate text-sm font-semibold text-navy-950 sm:text-base">
               Pembentukan 19 Desa di Kab. Donggala
             </p>
           </div>
-          <p class="hidden truncate text-xs text-slate-500 md:block">
+          <p class="hidden truncate text-xs text-slate-500 lg:block">
             Bupati Donggala • Ditetapkan &amp; Diundangkan 30 Desember 2011
           </p>
         </div>
@@ -128,11 +141,11 @@
 
       <!-- Tengah / Kanan: Pencarian & Cetak -->
       <div class="flex items-center gap-2 sm:gap-3">
-        <div class="relative w-40 sm:w-64 md:w-72">
+        <div class="relative w-32 sm:w-56 md:w-64 lg:w-72">
           <input
             id="searchInput"
             type="search"
-            placeholder="Cari desa, pasal, kec..."
+            placeholder="Cari desa, pasal..."
             aria-label="Cari kata kunci dalam peraturan daerah"
             class="w-full rounded-xl border border-slate-300 bg-stonewarm-50 py-2 pr-8 pl-9 text-xs text-slate-800 placeholder-slate-400 transition focus:border-navy-700 focus:bg-white focus:ring-2 focus:ring-navy-700/15 focus:outline-none sm:text-sm"
           />
@@ -331,10 +344,11 @@
 
       <!-- Kop / Header Resmi Dokumen -->
       <header class="border-b-2 border-double border-navy-900 pb-7 text-center">
-        <div class="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-2xl border border-stonewarm-200 bg-stonewarm-50 p-2 shadow-xs sm:h-32 sm:w-32">
+        <div class="mx-auto mb-4 flex h-24 w-24 items-center justify-center rounded-2xl border border-stonewarm-200 bg-stonewarm-50 p-2 shadow-xs sm:h-28 sm:w-28">
           <img
-            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHMAAAB5CAYAAAAK2B6AAAAABmJLR0QA/wD/AP+gvaeTAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAgAElEQVR4nOy7d3Sd1bHG/XveUyQd9S7ZkmXJlmTLlnvv3WBjG2N6CTWEkoQUekkIIQmQHkoIJFRjmk3HDRfAuPfebbnI6rJ6O+e88/0hQm5uchOS3HzfWt/N88dZZ52y98x+3pk9M3sP/IuYOnUMe/cszV+96pUon8/7rw73H/wL+KdXf9bUmfTu2ZucHmmYWZaZVQGt/4uy/Qf/IPRlfpSVlcHvnv5RwHVdu+fuX7T+8I7vB/CSEiH/zxO6vnvra29vrFy48CxnzlT8u+X9/yWioqIYO25Y8oD+vXzB9vby3/zmRcJm//A4zpf5kdfrpVu3zMHZ2Zm9IyIiSElJ75eRGbfytwuemFc8ZOfjZ8/W/IfIfwGRgQiOnjr9lM/rbC/du3t8l9R4pC9lZ3+GL+VmKyqquenmB9ZgUFlVy85jR6KON+0KnKw4SkvLDCcU/gio+ocn/w860bVrV+ZdOMvZ9umCjBMn3QXD+mZfe0HOpI+b2mI7/vDqi196nC9lma2tbaxdu5UNG3fwzW9+M2LT5p2j+ndb3SU2ulWtwRRcN/afVuT/Ovx+H0P6FzN28BjOyYXlCzxdhhVWvDVr1vQtBUWBfyim+VJkAhQUFHDhnEs4dqKka3To6IM9AkfwKmRRvhCOgv+4Fv8BAJmZaXzztisHtTTU9d1+rI2EuFIGzWoNbNjxevzBg8eVEB//pcf60mTGRMczdfr0X1qTb0mgcLOnrzcErUEinF14OPtPKfIfgOu67Nl/9NhvXn37ZGxzC0rDxk1s06pPDmW0hxp/k5cXHxnp932psf6uGUuisKAQl2DOb59/eoQ/6nj+yl/XU71TpMa1qWnXRtpq2v5lpf6v4tSpMm79+vfqEuLjG4YMDKIoyTUjZBX+MeMbb9y1OTY4Y3S3e0ubW5o2bir7m2P9Xct0HIfhw4Z3ye2W++b55x4c4fPWyONHy9415sTLPvzY5VTpf9zsvwI3GEJumO4OQGdK4vUaaVltTkdsx9cvvbn/s5On9PD+vQj375KZkJCg5pZDxZVntg3un9TI0FwHPJAS71ifCxyeXRxB2BvA7/vHQ+n/AHzeSLom5yfEQNzkyw05QDPEuzC0Mcyq+XV6Y8HuyXm5/brPnTPib471N8lMCWTQLbGLv7r6zHMLf+ZqcK2xb2cYzJhwjsmTJtLiYwof+3rv4syUiP9NHf/vQC6uP3R+l/bWqTFDXAM4sQhuHAXvfwKpBUZCW0PKqG5tvxo9OI/ExP85IPqbZEZHxdIrYeijs0aRkpRVppYeHoJesGYRKIJlvw1zyYiq4nUfnx5MyP1f1vLfi0BUgMgIP1GRDjHR/9/I4DgO46dNcDLyLZCZ0iGvkCR7ehOkZTqkFscgjK8OO6tn3jw2Or/f8KseefRmJy7ur6eC/yOZfr8Xb3wwe2PFRyMuuqDC52TDs0vCXDYM2/uJmeM3m5jlEmFBquva+vzmkuSAz/Nv0/svMKBPf0YMGk5aStqX/k90IJq+vfqRk53HT+79Sew937xm2m8eyZyydGG6/58ouPzLKMjLJ9rv7dEjIennt93pkpAC1mCKj5aFvMasic0A7FztUhHakvDxyk9/H4jKuOp737v1r/L2P0azcYkxJOTWz0472To8IiMEgglFkNKOHn8He3aWyPmuacUVHaR0i/r2/mr/7786JvbgU580/ptU/xMcx+Gi8+YlDOhbfMWiZa//tvT0WSpqasF/lJy0EBEGFVVQUhpDsD2dQCieDtXRpUeYr19/3blvfrhz3ivLXktKVOTse+4d2xqX3JIL71X+2wX/b5g4eoJ35KCcu498/JOImK5BI0JsWm0aViB2LDEGXANmsDgS7vlKm333W6v85812HmusPPuGpC8ONezzOu5ffR49Hg+ZXdIKPbFt635xXmNSXir0vQ2CjfDW9SI5E0beh0UlwIm30TNvxdjYnJidK/a0Dvvdqupgx7/J46anp9AtO4+B/YekVpSf6Xmm4vCS4YMC9aP7XMKzb71Hj4F7GNQlkgiFOXXU5dMjkYQbi8l1Myi1MpS4kyvmBeIG9m1M2F1Vx9bDI2zuoNlXeaNDr44cdZf7T9S2/2lMmDCBmZMnZ3+y/K3NN43fmz75G4YTgCXPQ0eJMemrEN9T7P+VESr2kno4BGkOS1cFKiP7z+ydkT89LGgE0p5/fmH5Kwve+0vLzM3uQVp6qqcjfHLe+L7hxAEzxU9+aDx1G3hjRPoE7MAGU8f7EZpxTRD1dLlwZBNPr/F3zzTOuWH2gPcXrD5EXX3Lv6ywJGadN4lAIIoNG3dwx3dvjamurb7i4L6yqwtyto+Y07OWK7/TGr9r+y4WL43C4202M49EC4aXe1UHlP9xOMOFsv3o59cai6vga1cFqaiMGuJE6i1Q6x/Tgn83HMdLW3ML1Q01T2SEKtNyhhreJKziKBzYjXolgUUBDcarp2UXjQprXaNjc4pdvbk1EJUn9+FrR8YcifL6n/bIOzc6JvBbgL/Y5QryCrlg+iW/KCnbdselY2u9WzYaA7qLvF7CGwdJWajyM9mWE9BjgEtOL+n0PqNotBu1/Xj+tEkzxx5YtWbfwcamf/1o0+v18sQTD2bOnDnhqzu2799w/NjZzHDrsSWXzl7d7arr6jV4bFBKgdRsrHmj9P53QpS1BdW9KISnNWh0IIUBjxFqRw6Sa1jqAJTfz8OOA8mhaecOL2xs4vevvfZB878s8JfU6dvXf0eOdVyUGbvy5nMKKwJDv2q4QfjgISklG7ILofsQbN1nyBwpeQ+M/Jpku80O1oYiTle0DB1eFP64qTrrk2/f/cPNGzdup6mp5c8DIL/Pj0OIt1c93+fB+8/4d59xiY8Bp83skScN2iAuA8s51zQyKcyD1xuhSrNBX4GSfe3MHn8w+f0Pl4/tmpkcKOzZjbTU5H9JcTNj955D5Vu37X3KE45hz+5DKHIvk+e2q7nCNevA3BPY4jmm59/vMH8/yb8ybJgZAaQYsAisZT188A1s5++M+ExTx8fYW887Nru4Y3GoYevAw4cOVdn/Sz7WG+nFzarqNXZU3IuF1CaP+IaBsAML4Vh3rw3uJ4qmi2ALlH8EXXwuTTlmkXEuz2+C869st6NbT/HJWt/3Y2NPF2/fvouyss4Tqz+zzKT4ROaMnjKxT0LpDRHVlfERUcZl3xWPPoJGDBKeRCM1Q0qOF/v2GpE90KF1aNA0qShfNH8QoiMxNNLc9O533PWN9Ib6xi179h39pxU3M5YvX8+q1fvCfbvnOQWpQ+/fe3LHqH37WhW1RWoqgRNJKKlYtmOTo7t+79qM76DC/kgmEEYragqLY1WoKQsK+0DGSOnDJbHqV1hQGJPSdfkttz19pLX131fF8nl93PKVm+jVsw/R8a2+upoTDw6M3TZi1o1tCmRB62F4Zn6UrhocVEMYug4yqtdLK1o8dK12GTRbCgTE6ytQXxdl9IKesZUeU8WzC949Xh4Kdz6If0am4zi0uaELvnLzsYuOLmtXzxxwU8SwXuKzJSLrpMgcauZLk1KTpfAhWXsr2l8m6z0QGqNQZFSQzeVN/br6M2P6FRV/dNEVl8cUFBY3r1mz5h9ehG/d8E1GDBmckZTkXljvP/b6g9/YOn3eNbXeIUOMnqNESQnqPxm6dJMyHI9dewsMn2ryeQUdgIPkg6qN8PgqmCDIHgehkFjxbh6zzz33peZQ6m/PmzvXrrhiTtyRoyfbSkvL/65cfw0xMQESEuLw+/20tbX/2Xd+n5/7bruvZ1Ji7A37Dpbc8pVxR67sO7rdkzXAJdwCi34Lqb1N+w+4Nv1rqL0e+95jaN5QiEqSdR8h9qw3RXbA9lVw0/3YtmVhln589pltR5rK3c8Dzi/crCOH3NRsKs5W4U/q0GUPiFWrofoQ5I2GEaNdllS7vLUUmRkpxdiY2VBscPqA8eoLUDAOYhJc5vRsZnfpsnFeN3wiITbmZ0lxkV+u7P/fcPDYIV9SYvSGWTOP/+EPNzb0rC6v9FVtClvyUUgMwMSbZHFxon4HtO0OylPhcvRdI1zbGdKbMAtC9ky44nzxqYsRFhEOfGf0EZYtWFi34I3XW5KT49JycrrMDkRF/lNEAtz41UtZ8dFLk3/5y/v/Iqh0nBgWLF9W++Hy1f3GTz5xiVmLt3hyCBxjw0KzU2eljDKXK26RPILXHkDXXewluBf6zQA3aJzYYeZpgsQc8LimE2dDbD4RyZAh/b+Yx/unCR2G9CzuUdlUewNUEJVlXNIP3nrZKBgHA+eKpuOw4SkYk2aWOQn5C0ETxOR9pld2hXnkEYe77kYeL7gHT2rbwVec9MpRiY1lrREDsnM6dpw68aUXp7B/Aek9fb63lr7pGdzHtcj+TR1xXc6h8VDiuvY2v/vSs+9OcTw1+lou9BoH8UmirR11NMnKdkpZ4wwTMm+nt02og9v6IoLgeCDqHLPag4E5V83KeekH3//5tsaW8Et79x7+UrL5fF4kEQqFcT83C9d1CYXCDW44/MXm6/V6iYyMoCAnIfZAyYb5vbqfPmdsUY1GzzYwswMLUVlDpGZ1bSd1GkRniE/egrYisWFViPFXgC8Gla6Ej9fCyD4w6xrhjTLqWlu58uq5P07yVM1dv2FHG/wXNxsTGUNKmnWvjThy38jMZvUaLg41YJ5T6L2F2OyrUegsnDmDbToo9YiDhB6Q0sPYtwEbMU468D7sroZz5gp5XJrPntXuusoe3jPRo6rDLUvDjrc5MTGe+vq/X1jo2acHU+aNve/iCWTmFc18ZduJ2nkl1aFlB063f3K2IzA8VHys4JJJLXh6yH78JngGetS/0HhrqTHxauQThNtgzxNmLSXw4lI04Rbw+4TaIT7WVeypxviNG9231+w+c3TT1gO0tv79ozxJvPzSz73f+ta13evqGs7u238EgO079jF//jtnPly82oLBENlpXfnZDx8JpKUFitsbj79wzbjSyefMCTnDp3ZgQbHpGVP5fiyvq6uOfMgbCTvXw2erAsyRj2EXhyxrgNRyEvvJr9BF00VkjGg9zezoFtPCZ019Mo8mnarm1/tLGoLNLe1/IrN31z5+j6O7Lrq0bNj21SENmwK9eqGWatjbIrWcxcZdixo7wErQJ4ex4nYRXQR5o0XNCdQnJGs2acVnZrPGoFAERB1tUrceld3r8Q6+4KJrswbn99q0f/vBcEPH305dzIz2urKPS8s8zxbkFa5Yvfps247NTVfmFxW9EBOxprB90ym9/Cr409Cd90O3CNMn72OX3IVi4gVecPxm0T2lLfvRxbdBYoo6rSYCKRLbesol5A6ySeOLP3pr8fYvFQFJ4uqrL4jKyEgdt2799n27dx8EIBwOg8EVc6+ge7cc+nfNifDFuT+v9h549vIh5bl9hzVpwOQOMxe99oRIivOSlA+tSWjoOdjht9CaDV4KBnRwqCRI71ngD6FF34eRMx2VfWoUz5PFJcOR7Y7Shju89amfebOmVkRGR27ZuPXYn8iMCkRGJqe3PH/TuLpAv66w6EUYeZFI7IEdWixt+hDFZ8P4WZLfL9wz4rdvGBP7IF8qSsvDvBmOOlaJxN7Gbx6Bcb1RwVTMtzeoHduac3ccqR0fXd7Uq7B/0ccXzr26Y9veHa5rLqFQ6C8WrbGukUP7yygtbWbixJlTtu/Y81rzWRsa1ZGTunbfUV1zVY1dcpOjSemYb7GHcIHUa4wRF4/qy4W3DZpDEBODsvoIX6sItqBgAwobNJeg/EEu+7aFewWV/0q3HkU1h4+U4Pf7aG/v+JuErlu3Lbhw4ZJ9O3fso629A6/XS3Qghu9+93aNHTx+QnSCb+6Krau+Yc2br5o6+qAz46ow6flha9koHnoQJoxFmSWuRRagwjFi9Qdo926HYdOM7euNS++CQJS07ANRF4maNsK4r4vMIlNdBXrq99iYNOn9Jfiuvm5k7J59FS9s2Hqik8zs7GzikuL8CSkN3x44siWqvR02lUNmusjOl/IGGSvXObb9XSk3F+t/LnLbUUSF9MEbUFOO5Q5FcV2wLlnG4WOo9wBYtha11EoZGZCUY3bXY6Yo/7Giso68b5+p6ug4d8YMb3ZKdsnefXsJW/ivLpzX6yIuTbXn5qeu3T96z+5jbxOzZ+Z3+WfL7/SQnJ+PxePD7/fh8v27c+HVycvL3x+375x/6z++02WxEREQEdOvWLTAwMIC6ujpsNhu9evVCs9mM1+vFMAxsNptYLBZ8Ph9RUVEsX74cbW1t5ObmIjk5GVarlX379mEwDK5Zs4bo6GgOHjxIWloaMTEx7NixAyMjIwkKCsJgGEyePJmYmBg+/vhjwsLC6NKlC7W1tYSFheHz+XA4HGRkZMBms/HRRx+RlJSEYRj4fD46d+5MWFgYkZGRHDlyhLi4OJKSkmCz2Zg/fz6hoaG4XC6sVisjR46kR48efPjhh3Tp0oU+ffqwZs0asrOzGTlyJIWFhZw+fZqBAwdSUFDA+fPnWbZsGQMHDuSFF17g8OHDXLhwgUGDBpGQkEBJSQlpaWlER0fjcrkYOHAgw4cP56effuLixYsMHTqU1atXExoaSkhICK+99hohISH85z//ITo6mnnz5hEZGcmRI0eYNm0ab775Jr1792bw4MEUFxeTnp6O3+8nMzOT5cuXs3DhQvr160fPnj0ZNGgQTz/9NH/729+IiIjgu+++Y+7cuaSkpBAfH8/+/fvp0qULffv2Zd26dWzevJlx48YxevRoTpw4QceOHevatSvfffcd8fHxPPfcczz//PMcPXqUjIwMWq0WmpqaWLZsGbm5uZw7dw6fz0daWhqJiYmoqalh8uTJhIaGsnHjRrZu3cqECROYOnUqKSkpdOvWjVOnTvHuu+/i8XgICQnhmWeeYcKECQQHB/Puu++SmJjIjBkzmD59OteuXaO8vJy+ffuSkpLCmTNn6NmzJ5GRkSQmJtKtWzfOnTtHeXk533zzDcnJyezatYvZs2ezbt063nzzTTp27MikSZMoKCggODiYgIAAQkJCWLlyJSaTiQULFhATE8OGDRvYunUrU6dOpUePHixZsoSysjJOnjzJoEGDmDhxIgUFBTQ2NhIREYHL5SI5OZnZs2fz4IMP8tRTT/HRRx8RHR3N2LFj6dWrF0eOHCExMZHY2FgmTZpEXFwc3bp1Y8aMGWRlZdHc3Ex4eDgGwyAyMpLt27czdOhQxo8fz9KlSzl8+DCJiYkkJiZSVlbG7Nmz6devH0OHDqWwsBCXy0VGRgYul4s+ffqQlJTE7Nmz8ff3p7S0lOTkZJYsWcLkyZP5/e9/z6hRo2hoaCAuLg5/f3927NjB6NGjWbJkCaGhoRw5coRly5bx5JNP0r17dzZu3EhFRQULFizglVdeITo6mo4dO3Lo0CEuXbrEpEmT6Nq1K926dWPBggVs3bqVV199lc6dOzNhwgR27NhBaWkp+/btY8iQIaxdu5azZ8/y+uuvs2bNGv7yl78wYcIEpk6dymuvvUbHjh1ZuHAhISEh3HnnnRw+fJj4+HhqamqIj4/no48+IiwsjDvvvJPdu3dz7Ngx+vTpw4gRIygsLOTixYssW7aMcePGMWXKFK5cuUJJSQnjxo2jZ8+eHDhwgOzsbEaPHk1GRgbt7e0EBQURExPD9OnTWbJkCSaTiZdffpmoqCiWLVvGmDFjGD9+POnp6VRWVuLxeIiOjqaqqorExES2bt1KYmIi7777LjabjZdeegnTNFm4cCEmk4lBgwZRWVnJnj17mD9/PmPGjKF3796cOHGCgoICAgMDWbFiBQMGDGDTpk3079+f0aNHM3ToUI4dO8amTZvYtGkTPXr0YPXq1SxbtozU1FR69+5NXV0daWlp/OEPf6Bjx45MmDCBHTt2sGPHDurq6oJ+aP5/m5mZ0ev1OD74C889+0T72J699w8f7p4+e2rG78aN5I23/126t2v/588s+v+7b79n626efvPj6W232+w4/9uyf7n7w0e898eSDrV0G939/xcqVn63Z9NPfnnv+H2/8vP6T1Z+uXLn61LPPvvDa44+1duvfc+Cll994c9WW7/5v+5Yt6z5d+cna1atWnf797595/tl/tQ0d2H305ZVf/GLV9+s+X/nZyhXf/f7p55/5V/vIYZ0H9uzbf+Dll964ePHy9f/L//0f6f8/8f8C1R13+a7uW8TAAAAAElFTkSuQmCC"
+            src="https://res.cloudinary.com/di8stbg60/image/upload/v1795848832/Logo-donggala-2026_gxcuql.png"
             alt="Lambang Daerah Kabupaten Donggala"
+            onerror="this.onerror=null;this.src='https://placehold.co/112x112/f3f0ea/10203a?text=DONGGALA';"
             class="h-full w-full object-contain"
           />
         </div>
@@ -1419,6 +1433,25 @@
           </div>
         </section>
       </article>
+
+      <!-- Tombol Kembali di Bagian Bawah Dokumen -->
+      <footer class="no-print mt-12 border-t border-slate-200 pt-6">
+        <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
+          <a
+            href="https://wanilumbumpetigo.desa.id/artikel/2025/07/05/sejarah-singkat-desa-wani-lumbumpetigo"
+            class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-navy-900/20 bg-stonewarm-50 px-5 py-3 text-sm font-semibold text-navy-900 shadow-2xs transition hover:border-navy-900 hover:bg-navy-900 hover:text-white sm:w-auto"
+          >
+            <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            <span>Kembali ke Artikel Sejarah Desa Wani Lumbumpetigo</span>
+          </a>
+
+          <p class="text-center text-xs text-slate-500 sm:text-right">
+            Arsip Peraturan Daerah Kabupaten Donggala Nomor 16 Tahun 2011
+          </p>
+        </div>
+      </footer>
     </main>
   </div>
 
