@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peraturan Daerah Kabupaten Donggala Nomor 16 Tahun 2011 — Pembentukan 19 Desa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'Times New Roman', 'serif'],
+          },
+          colors: {
+            navy: {
+              950: '#0b1526',
+              900: '#10203a',
+              800: '#172d50',
+              700: '#213f6e',
+            },
+            stonewarm: {
+              50: '#faf9f6',
+              100: '#f3f0ea',
+              200: '#e6e0d5',
+            },
+            gold: {
+              500: '#b88b2a',
+              600: '#99701c',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Tipografi dan tata letak khusus naskah peraturan daerah */
+    .legal-doc {
+      font-family: 'Newsreader', 'Georgia', 'Times New Roman', serif;
+      color: #161d29;
+      line-height: 1.72;
+    }
+
+    .legal-justify {
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    /* Sorotan pencarian kata kunci */
+    mark.search-hit {
+      background-color: #fde68a;
+      color: #1e1b0a;
+      padding: 0.05em 0.2em;
+      border-radius: 0.2rem;
+      box-shadow: inset 0 -1px 0 rgba(180, 139, 42, 0.45);
+    }
+
+    mark.search-hit.active-hit {
+      background-color: #f59e0b;
+      color: #ffffff;
+      outline: 2px solid #b45309;
+    }
+
+    /* Pengaturan cetak resmi */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .print-container {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .legal-doc {
+        font-size: 11.5pt;
+        line-height: 1.55;
+      }
+      h2, h3, .keep-together {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-stonewarm-100 text-slate-800 antialiased selection:bg-amber-200 selection:text-navy-950">
+
+  <!-- Bilah Navigasi Atas (Sticky) -->
+  <header class="no-print sticky top-0 z-40 border-b border-slate-200/90 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85 shadow-sm">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <!-- Kiri: Tombol Menu Mobile & Identitas Dokumen -->
+      <div class="flex min-w-0 items-center gap-3">
+        <button
+          id="menuToggleBtn"
+          type="button"
+          aria-label="Buka atau tutup daftar isi"
+          aria-expanded="false"
+          class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-stonewarm-50 text-navy-900 transition hover:border-navy-700 hover:bg-slate-100 lg:hidden"
+        >
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="hidden sm:inline-flex items-center rounded-md bg-navy-900 px-2 py-0.5 text-[11px] font-semibold tracking-wider text-amber-300 uppercase">
+              Perda No. 16 / 2011
+            </span>
+            <p class="truncate text-sm font-semibold text-navy-950 sm:text-base">
+              Pembentukan 19 Desa di Kab. Donggala
+            </p>
+          </div>
+          <p class="hidden truncate text-xs text-slate-500 md:block">
+            Bupati Donggala • Ditetapkan &amp; Diundangkan 30 Desember 2011
+          </p>
+        </div>
+      </div>
+
+      <!-- Tengah / Kanan: Pencarian & Cetak -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="relative w-40 sm:w-64 md:w-72">
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Cari desa, pasal, kec..."
+            aria-label="Cari kata kunci dalam peraturan daerah"
+            class="w-full rounded-xl border border-slate-300 bg-stonewarm-50 py-2 pr-8 pl-9 text-xs text-slate-800 placeholder-slate-400 transition focus:border-navy-700 focus:bg-white focus:ring-2 focus:ring-navy-700/15 focus:outline-none sm:text-sm"
+          />
+          <svg class="pointer-events-none absolute top-1/2 left-2.5 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+          </svg>
+          <button
+            id="clearSearchBtn"
+            type="button"
+            title="Hapus pencarian"
+            class="hidden absolute top-1/2 right-2 h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full text-slate-400 hover:bg-slate-200 hover:text-slate-700"
+          >
+            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <button
+          id="printBtn"
+          type="button"
+          class="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-navy-900 px-3 py-2 text-xs font-medium text-white shadow-sm transition hover:bg-navy-800 active:scale-[0.99] sm:px-3.5 sm:text-sm"
+        >
+          <svg class="h-4 w-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" />
+          </svg>
+          <span class="hidden sm:inline">Cetak</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bilah Status Hasil Pencarian -->
+    <div id="searchStatusBar" class="hidden border-t border-amber-200/80 bg-amber-50/95 px-4 py-2 text-xs text-slate-700 sm:px-6">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span id="searchCountText" class="font-medium text-navy-950"></span>
+          <span id="searchFilterHint" class="text-slate-500"></span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button
+            id="prevHitBtn"
+            type="button"
+            class="rounded-lg border border-amber-300 bg-white px-2.5 py-1 font-medium text-navy-900 transition hover:bg-amber-100 disabled:opacity-40"
+          >
+            Sebelumnya
+          </button>
+          <button
+            id="nextHitBtn"
+            type="button"
+            class="rounded-lg border border-amber-300 bg-white px-2.5 py-1 font-medium text-navy-900 transition hover:bg-amber-100 disabled:opacity-40"
+          >
+            Berikutnya
+          </button>
+          <label class="ml-2 inline-flex cursor-pointer items-center gap-1.5 select-none">
+            <input id="filterSectionsCheckbox" type="checkbox" class="rounded border-amber-400 text-navy-900 focus:ring-navy-700" />
+            <span>Sembunyikan bagian tanpa kecocokan</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Overlay Backdrop Sidebar Mobile -->
+  <div
+    id="sidebarBackdrop"
+    class="no-print fixed inset-0 z-40 hidden bg-navy-950/50 backdrop-blur-[1px] transition-opacity lg:hidden"
+  ></div>
+
+  <!-- Tata Letak Utama: Sidebar + Kertas Dokumen -->
+  <div class="mx-auto flex max-w-7xl items-start gap-6 px-4 py-6 sm:px-6 lg:py-8">
+
+    <!-- Sidebar Navigasi Bab / Bagian / Penjelasan -->
+    <aside
+      id="sidebarNav"
+      aria-label="Navigasi Struktur Peraturan Daerah"
+      class="no-print fixed top-0 left-0 z-50 flex h-full w-80 max-w-[85vw] -translate-x-full flex-col border-r border-slate-200 bg-white shadow-xl transition-transform duration-200 ease-out lg:sticky lg:top-20 lg:z-10 lg:h-[calc(100vh-6rem)] lg:w-72 lg:max-w-none lg:shrink-0 lg:translate-x-0 lg:rounded-2xl lg:border lg:shadow-sm"
+    >
+      <div class="flex items-center justify-between border-b border-slate-100 px-4 py-3.5">
+        <div>
+          <p class="text-[11px] font-bold tracking-wider text-gold-600 uppercase">Struktur Dokumen</p>
+          <h2 class="text-sm font-semibold text-navy-950">Daftar Isi &amp; Pasal</h2>
+        </div>
+        <button
+          id="closeSidebarBtn"
+          type="button"
+          aria-label="Tutup navigasi"
+          class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 lg:hidden"
+        >
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 space-y-1 overflow-y-auto px-3 py-3 text-xs">
+        <a href="#sec-pembukaan" class="nav-link block rounded-lg px-3 py-2 font-medium text-slate-700 transition hover:bg-stonewarm-100 hover:text-navy-900">
+          Pembukaan &amp; Konsiderans
+        </a>
+        <a href="#sec-bab-1" class="nav-link block rounded-lg px-3 py-2 font-medium text-slate-700 transition hover:bg-stonewarm-100 hover:text-navy-900">
+          BAB I — Ketentuan Umum (Ps. 1)
+        </a>
+        <a href="#sec-bab-2" class="nav-link block rounded-lg px-3 py-2 font-medium text-slate-700 transition hover:bg-stonewarm-100 hover:text-navy-900">
+          BAB II — Tujuan (Ps. 2)
+        </a>
+
+        <div class="pt-1">
+          <a href="#sec-bab-3" class="nav-link block rounded-lg px-3 py-2 font-semibold text-navy-900 transition hover:bg-stonewarm-100">
+            BAB III — Pembentukan, Wilayah, Batas &amp; Penduduk
+          </a>
+          <div class="mt-0.5 space-y-0.5 border-l-2 border-slate-200/80 pl-3 ml-2">
+            <a href="#sec-bab-3-bag-1" class="nav-link block rounded-md px-2.5 py-1.5 text-slate-600 transition hover:bg-stonewarm-100 hover:text-navy-900">
+              Bagian Kesatu: Umum (Ps. 3)
+            </a>
+            <a href="#sec-bab-3-bag-2" class="nav-link block rounded-md px-2.5 py-1.5 text-slate-600 transition hover:bg-stonewarm-100 hover:text-navy-900">
+              Bagian Kedua: Luas &amp; Batas (Ps. 4–22)
+            </a>
+            <a href="#sec-bab-3-bag-3" class="nav-link block rounded-md px-2.5 py-1.5 text-slate-600 transition hover:bg-stonewarm-100 hover:text-navy-900">
+              Bagian Ketiga: Penduduk (Ps. 23–41)
+            </a>
+          </div>
+        </div>
+
+        <div class="pt-1">
+          <a href="#sec-bab-4" class="nav-link block rounded-lg px-3 py-2 font-semibold text-navy-900 transition hover:bg-stonewarm-100">
+            BAB IV — Pemerintahan Desa
+          </a>
+          <div class="mt-0.5 space-y-0.5 border-l-2 border-slate-200/80 pl-3 ml-2">
+            <a href="#sec-bab-4-bag-1" class="nav-link block rounded-md px-2.5 py-1.5 text-slate-600 transition hover:bg-stonewarm-100 hover:text-navy-900">
+              Bagian Kesatu: Umum (Ps. 42)
+            </a>
+            <a href="#sec-bab-4-bag-2" class="nav-link block rounded-md px-2.5 py-1.5 text-slate-600 transition hover:bg-stonewarm-100 hover:text-navy-900">
+              Bagian Kedua: Pemerintah Desa (Ps. 43)
+            </a>
+            <a href="#sec-bab-4-bag-3" class="nav-link block rounded-md px-2.5 py-1.5 text-slate-600 transition hover:bg-stonewarm-100 hover:text-navy-900">
+              Bagian Ketiga: BPD (Ps. 44–45)
+            </a>
+          </div>
+        </div>
+
+        <a href="#sec-bab-5" class="nav-link block rounded-lg px-3 py-2 font-medium text-slate-700 transition hover:bg-stonewarm-100 hover:text-navy-900">
+          BAB V — Lembaga Kemasyarakatan (Ps. 46)
+        </a>
+
+        <div class="pt-1">
+          <a href="#sec-bab-6" class="nav-link block rounded-lg px-3 py-2 font-semibold text-navy-900 transition hover:bg-stonewarm-100">
+            BAB VI — Potensi, Sarpras &amp; Kekayaan
+          </a>
+          <div class="mt-0.5 space-y-0.5 border-l-2 border-slate-200/80 pl-3 ml-2">
+            <a href="#sec-bab-6-bag-1" class="nav-link block rounded-md px-2.5 py-1.5 text-slate-600 transition hover:bg-stonewarm-100 hover:text-navy-900">
+              Bagian Kesatu: Potensi Desa (Ps. 47–49)
+            </a>
+            <a href="#sec-bab-6-bag-2" class="nav-link block rounded-md px-2.5 py-1.5 text-slate-600 transition hover:bg-stonewarm-100 hover:text-navy-900">
+              Bagian Kedua: Sarana &amp; Prasarana (Ps. 50)
+            </a>
+            <a href="#sec-bab-6-bag-3" class="nav-link block rounded-md px-2.5 py-1.5 text-slate-600 transition hover:bg-stonewarm-100 hover:text-navy-900">
+              Bagian Ketiga: Kekayaan Desa (Ps. 51)
+            </a>
+          </div>
+        </div>
+
+        <a href="#sec-bab-7" class="nav-link block rounded-lg px-3 py-2 font-medium text-slate-700 transition hover:bg-stonewarm-100 hover:text-navy-900">
+          BAB VII — Penjabat Kepala Desa (Ps. 52–54)
+        </a>
+        <a href="#sec-bab-8" class="nav-link block rounded-lg px-3 py-2 font-medium text-slate-700 transition hover:bg-stonewarm-100 hover:text-navy-900">
+          BAB VIII — Pembiayaan (Ps. 55)
+        </a>
+        <a href="#sec-bab-9" class="nav-link block rounded-lg px-3 py-2 font-medium text-slate-700 transition hover:bg-stonewarm-100 hover:text-navy-900">
+          BAB IX — Ketentuan Penutup (Ps. 56–57)
+        </a>
+        <a href="#sec-pengesahan" class="nav-link block rounded-lg px-3 py-2 font-medium text-slate-700 transition hover:bg-stonewarm-100 hover:text-navy-900">
+          Penetapan, Pengundangan &amp; Salinan
+        </a>
+
+        <div class="my-2 border-t border-slate-200 pt-2">
+          <a href="#sec-penjelasan" class="nav-link block rounded-lg bg-stonewarm-100/80 px-3 py-2 font-semibold text-navy-950 transition hover:bg-amber-100/70">
+            PENJELASAN PERDA NO. 16 / 2011
+          </a>
+          <div class="mt-0.5 space-y-0.5 border-l-2 border-gold-500/60 pl-3 ml-2">
+            <a href="#sec-penjelasan-umum" class="nav-link block rounded-md px-2.5 py-1.5 text-slate-600 transition hover:bg-stonewarm-100 hover:text-navy-900">
+              I. Penjelasan Umum
+            </a>
+            <a href="#sec-penjelasan-pasal" class="nav-link block rounded-md px-2.5 py-1.5 text-slate-600 transition hover:bg-stonewarm-100 hover:text-navy-900">
+              II. Penjelasan Pasal demi Pasal
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="border-t border-slate-100 bg-stonewarm-50 px-4 py-2.5 text-[11px] text-slate-500">
+        Lembaran Daerah Kab. Donggala Thn. 2011 No. 16
+      </div>
+    </aside>
+
+    <!-- Kertas Dokumen Utama -->
+    <main id="top" class="print-container min-w-0 flex-1 rounded-2xl border border-slate-200/80 bg-white px-5 py-8 shadow-sm sm:px-10 sm:py-12 lg:px-14">
+
+      <!-- Kop / Header Resmi Dokumen -->
+      <header class="border-b-2 border-double border-navy-900 pb-7 text-center">
+        <div class="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-2xl border border-stonewarm-200 bg-stonewarm-50 p-2 shadow-xs sm:h-32 sm:w-32">
+          <img
+            src="data:image/png;base64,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"
+            alt="Lambang Daerah Kabupaten Donggala"
+            class="h-full w-full object-contain"
+          />
+        </div>
+        <h1 class="text-2xl font-bold tracking-wide text-navy-950 uppercase sm:text-3xl">
+          BUPATI DONGGALA
+        </h1>
+        <div class="mx-auto mt-3 max-w-2xl space-y-1 text-sm font-bold tracking-wide text-navy-900 uppercase sm:text-base">
+          <p>PERATURAN DAERAH KABUPATEN DONGGALA NOMOR 16 TAHUN 2011</p>
+          <p class="text-xs font-semibold tracking-widest text-gold-600">TENTANG</p>
+          <p>PEMBENTUKAN 19 (SEMBILAN BELAS) DESA DI KABUPATEN DONGGALA</p>
+        </div>
+      </header>
+
+      <!-- Naskah Peraturan Daerah -->
+      <article class="legal-doc mt-8 space-y-8">
+
+        <!-- Pembukaan & Konsiderans -->
+        <section id="sec-pembukaan" data-section class="scroll-mt-24 space-y-6">
+          <p class="text-center font-bold tracking-wide text-navy-950 uppercase">
+            DENGAN RAHMAT TUHAN YANG MAHA ESA BUPATI DONGGALA,
+          </p>
+
+          <!-- Menimbang -->
+          <div class="space-y-3">
+            <div class="grid grid-cols-1 gap-1 sm:grid-cols-[120px_18px_1fr] sm:gap-2">
+              <span class="font-bold text-navy-950">Menimbang</span>
+              <span class="hidden font-bold sm:inline">:</span>
+              <div class="space-y-2.5 legal-justify">
+                <p><strong class="font-semibold">a.</strong> bahwa dalam rangka mengefektifkan penyelenggaraan pemerintahan desa dan untuk meningkatkan peyanan publik guna terwujusnya kesejahteraan masyarakat pedesaan di Kabupaten Donggala, maka dipandang perlu melakukan pemekaran dan membentuk desa;</p>
+                <p><strong class="font-semibold">b.</strong> bahwa sesuai dengan ketentuan Pasal 216 ayat (1) Undang-Undang Nomor 32 Tahun 2004 tentang Pemerintahan Daerah dan ketentuan Pasal 2 ayat (1) dan ayat (2) Peraturan Pemerintah Nomor 72 Tahun 2005 tentang Desa, dipandang perlu adanya pembentukan desa baru;</p>
+                <p><strong class="font-semibold">c.</strong> bahwa berdasarkan pertimbangan sebagaimana dimaksud pada huruf a dan huruf b, perlu menetapkan Peraturan Daerah Kabupaten Donggala tentang Pembentukan 19 (sembilan belas) Desa di Kabupaten Donggala;</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mengingat -->
+          <div class="space-y-3">
+            <div class="grid grid-cols-1 gap-1 sm:grid-cols-[120px_18px_1fr] sm:gap-2">
+              <span class="font-bold text-navy-950">Mengingat</span>
+              <span class="hidden font-bold sm:inline">:</span>
+              <ol class="list-decimal space-y-2 pl-5 legal-justify">
+                <li>Pasal 18 ayat (6) Undang-Undang Dasar Negara Republik Indonesia Tahun 1945;</li>
+                <li>Undang-Undang Nomor 29 Tahun 1959 tentang Pembentukan Daerah Tingkat II di Sulawesi (Lembaran Negara Republik Indonesia Tahun 1959 Nomor 74, Lembaran Negara Republik Indonesia Nomor 1822);</li>
+                <li>Undang-Undang Nomor 32 Tahun 2004 tentang Pemerintahan Daerah (Lembaran Negara Republik Indonesia Tahun 2004 Nomor 125, Tambahan Lembaran Negara Republik Indonesia Nomor 4437); sebagaimana telah diubah terakhir dengan Undang-undang Nomor 12 Tahun 2008 tentang Perubahan Kedua atas Undang-undang Nomor 32 tahun2004 tentang Pemerintahan Daerah (Lembaran Negara Republik Indonesia Tahun 2008 Nomor 59, Tambahan Lembaran Negara Republik Indonesia Nomor 4844);</li>
+                <li>Undang-Undang Nomor 12 Tahun 2011 tentang Pembentukan Peraturan Perundang-undangan (Lembaran Negara Republik Indonesia Tahun 2011 Nomor 82, Tambahan Lembaran Negara Republik Indonesia Nomor 5234</li>
+                <li>Peraturan Pemerintah Nomor 71 Tahun 1999 tentang Pemindahan Ibu Kota Daerah Kabupaten Donggala dari Wilayah Daerah Kota Palu ke Wilayah Kota Donggala Kecamatan Banawa (Lembaran Negara Republik Indonesia Tahun 1999 Nomor 135,Tambahan Lembaran Negara Republik Indonesia Nomor 3669);</li>
+                <li>Peraturan pemerintah Nomor 72 Tahun 2005 tentang Desa (Lembaran Negara Republik Indonesia Tahun 2005 Nomor 158,Tambahan Lembaran Negara Republik Indonesia Nomor 4587);</li>
+                <li>Peraturan Daerah Kabupaten Donggala Nomor 9 Tahun 2003 tentang Perimbangan Keuangan antara Pemerintah Kabupaten dan Pemerintah Desa (Lembaran Daerah Kabupaten Donggala Tahun 2003 Seri E Nomor 9,Tambahan Lembaran Daerah Nomor 15);</li>
+                <li>Peraturan Daerah Kabupaten Donggala Nomor 10 Tahun 2005 tentang Pengawasan atas Penyelenggaraan Pemerintah Daerah Kabupaten Donggala (Lembaran Daerah Kabupaten Donggala Tahun 2005 Seri E Nomor 10,Tambahan Lembaran Daerah Nomor 9);</li>
+                <li>Peraturan Daerah Kabupaten Donggala Nomor 3 Tahun 2008 tentang Urusan Pemerintahan yang Menjadi Kewenangan Daerah Kabupaten Donggala (Lembaran Daerah Kabupaten Donggala Tahun 2008 Nomor 3, Tambahan Lembaran Daerah Kabupaten Donggala Nomor 3);</li>
+                <li>Peraturan Daerah Kabupaten Donggala Nomor 4 Tahun 2008 tentang Desa (Lembaran Daerah Kabupaten Donggala Tahun 2008 Nomor 4);</li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Persetujuan Bersama & Memutuskan -->
+          <div class="rounded-xl border border-stonewarm-200 bg-stonewarm-50/70 p-5 text-center space-y-1.5">
+            <p class="font-bold text-navy-950">Dengan Persetujuan Bersama</p>
+            <p class="font-bold text-navy-950 uppercase">DEWAN PERWAKILAN RAKYAT DAERAH KABUPATEN DONGGALA</p>
+            <p class="font-bold text-navy-950">dan</p>
+            <p class="font-bold text-navy-950 uppercase">BUPATI DONGGALA</p>
+          </div>
+
+          <div class="space-y-2 pt-1">
+            <p class="text-center font-bold tracking-wider text-navy-950 uppercase">MEMUTUSKAN :</p>
+            <div class="grid grid-cols-1 gap-1 sm:grid-cols-[120px_18px_1fr] sm:gap-2">
+              <span class="font-bold text-navy-950">Menetapkan</span>
+              <span class="hidden font-bold sm:inline">:</span>
+              <p class="font-bold text-navy-950 uppercase legal-justify">
+                PERATURAN DAERAH KABUPATEN DONGGALA TENTANG PEMBENTUKAN 19 (SEMBILAN BELAS) DESA DI KABUPATEN DONGGALA.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- BAB I -->
+        <section id="sec-bab-1" data-section class="scroll-mt-24 border-t border-slate-200 pt-8 space-y-4">
+          <div class="keep-together text-center space-y-1">
+            <h2 class="text-base font-bold tracking-wider text-navy-950 uppercase">BAB I</h2>
+            <p class="font-bold text-navy-900 uppercase">KETENTUAN UMUM</p>
+            <p class="pt-1 font-bold text-navy-950">Pasal 1</p>
+          </div>
+
+          <p class="legal-justify">Dalam Peraturan ini yang dimaksud dengan :</p>
+
+          <ol class="list-decimal space-y-2.5 pl-6 legal-justify">
+            <li>Daerah adalah Kabupaten Donggala.</li>
+            <li>Pemerintah Daerah adalah Bupati dan perangkat daerah sebagai unsur penyelenggara pemerintahan daerah Kabupaten Donggala.</li>
+            <li>Kepala Daerah adalah Bupati Dongggala.</li>
+            <li>Pimipinan Dewan Perwakilan Rakyat Daerah, yang Selanjutnya disebut Pimpinan DPRD, adalah Ketua dan Para Wakil Ketua Dewan Perwakilan Rakyat Daerah Kabupaten Donggala.</li>
+            <li>Sekretaris Daerah adalah Sekretaris Daerah Kabupaten Donggala.</li>
+            <li>Kecamatan adalah wilayah kerja Camat sebagai Perangkat Daerah Kabupaten Donggala.</li>
+            <li>Desa atua yang disebut dengan nama lain, selanjutnya disebut Desa, adalah kesatuan masyarakat hukum yang memilik batas-batas wilayah yang berwenang untuk mengatur dan mengurus kepentingan masyarakat setempat yang diakui dan dihormati dalam sistem Pemerintahan Negara Kesatuan Republik Indonesia.</li>
+            <li>Pembentukan Desa adalah penggabungan beberapa desa, atau bagian desa yang bersandingan, atau pemekaran dari satu desa menjadi dua desa atau lebih, atau pembentukan desa diluar desa yang telah ada.</li>
+            <li>Pemerintahan Desa adalah penyelenggaraan urusan pemerintahan oleh Pemerintah Desa dan badan Permusyawaratan Desa dalam mengatur dan mengurus kepentingan masyarakat setempat berdasarkan asal usul dan adat istiadat setempat yang diakui dan dihormati dalam sistem pemerintahan Negara Kesatuan Republik Indonesia.</li>
+            <li>Pemerintah Desa atau yang disebut dengan nama lain adalah Kepala Desa dan Perangkat Desa sebagai unsur penyelenggara pmerintahan desa.</li>
+            <li>Badan Permusyawaratan Desa atau yang disebut dengan nama lainnya, selanjutnya disingkat BPD, adalah lembaga yang merupakan perwujudan demokrasi dalam penyelenggaraan pemerintahan desa sebagai unsur penyelenggara Pemerintahan desa.</li>
+            <li>Lembaga Kemasyarakatan atau yang disebut dengan lain adalah lembaga yang dibentuk oleh masyarakat sesuai dengan kebutuhan dan merupakan mitra pemerintah desa dalam memberdayakan masyarakat.</li>
+            <li>Peraturan Desa adalah peraturan perundang-undangan yang dibuat oleh Badan Permusyawaratan Desa bersama Kepala Desa.</li>
+          </ol>
+        </section>
+
+        <!-- BAB II -->
+        <section id="sec-bab-2" data-section class="scroll-mt-24 border-t border-slate-200 pt-8 space-y-4">
+          <div class="keep-together text-center space-y-1">
+            <h2 class="text-base font-bold tracking-wider text-navy-950 uppercase">BAB II TUJUAN</h2>
+            <p class="pt-1 font-bold text-navy-950">Pasal 2</p>
+          </div>
+          <p class="legal-justify">
+            Pembentukan desa didasarkan pada aspirasi masyarakat dengan tujuan meningkatkan kemampuan penyelenggaraan pemerintahan desa dan pelayanan terhadap masyarakat serta menumbuhkan partisipasi masyarakat dalam pembangunan desa sehingga dapat meningkatkan kesejahteraan masyarakat desa
+          </p>
+        </section>
+
+        <!-- BAB III -->
+        <section id="sec-bab-3" data-section class="scroll-mt-24 border-t border-slate-200 pt-8 space-y-8">
+          <div class="keep-together text-center space-y-1">
+            <h2 class="text-base font-bold tracking-wider text-navy-950 uppercase">BAB III</h2>
+            <p class="font-bold text-navy-900 uppercase">PEMBENTUKAN, LUAS WILAYAH, BATAS DESA DAN JUMLAH PENDUDUK</p>
+          </div>
+
+          <!-- Bagian Kesatu -->
+          <div id="sec-bab-3-bag-1" data-section class="scroll-mt-24 space-y-4">
+            <div class="keep-together text-center space-y-1">
+              <h3 class="text-sm font-bold text-navy-900 uppercase">Bagian Pertama Umum</h3>
+              <p class="font-bold text-navy-950">Pasal 3</p>
+            </div>
+
+            <div class="space-y-3 legal-justify">
+              <p><strong class="font-semibold">(1)</strong> Dengan Peraturan Daerah ini dibentuk 19 (sembilan belas) Desa yang berada di 11 (sebelas) Kecamatan dalam Daerah.</p>
+              <p><strong class="font-semibold">(2)</strong> Nama-nama Desa yang dibentuk sebagaimana sebagaimana dimaksud pada ayat (1) adalah sebagai berikut :</p>
+              <ol class="list-[lower-alpha] space-y-1.5 pl-8">
+                <li>Desa Kanagalongga sebagai hasil dari pemekaran Desa Tamodo Kecamatan Pinembani;</li>
+                <li>Desa Karavia sebagai hasil dari pemekaran Desa Palintuma Kecamatan Pinembani;</li>
+                <li>Desa Kaliburu Kata sebagai hasil dari pemekaran Desa Kaliburu Kecamatan Sindue Tombusabora;</li>
+                <li>Desa Lampo sebagai hasil dari pemekaran Desa Lumbudolo Kecamatan Banawa Tengah;</li>
+                <li>Desa Wani Tiga sebagai hasil dari pemekaran Desa Wani Satu Kecamatan Tanantovea;</li>
+                <li>Desa Wani Lumbumpetigo sebagai hasil dari pemekaran Desa Wani Satu Kecamatan Tanantovea;</li>
+                <li>Desa Lembasada sebagai hasil dari pemekaran Desa Tolongano Kecamatan Banawa Selatan;</li>
+                <li>Desa Sarombaya sebagai hasil dari pemekaran Desa Bambarimi Kecamatan Banawa Selatan;</li>
+                <li>Desa Salusumpu sebagai hasil dari pemekaran Desa Lalombi Kecamatan Banawa Selatan;</li>
+                <li>Desa Long sebagai hasil dari pemekaran Desa Rerang Kecamatan Damsol;</li>
+                <li>Desa Labuan Lumbubaka sebagai hasil dari pemekaran Desa Labuan Kungguma Kecamatan Labuan;</li>
+                <li>Desa Kavaya sebagai hasil dari pemekaran Desa Marana Kecamatan Sindue;</li>
+                <li>Desa Sipure sebagai hasil dari pemekaran Desa Sibayu Kecamatan Balaesang;</li>
+                <li>Desa Kampung Baru Sibayu sebagai hasil dari pemekaran Desa Sibayu Kecamatan Balaesang;</li>
+                <li>Desa Simagaya sebagai hasil dari pemekaran Desa Sibualong Kecamatan Balaesang;</li>
+                <li>Desa Bengkoli sebagai hasil dari pemekaran Desa Ogoamas I Kecamatan Sojol Utara.</li>
+                <li>Desa Sindosa sebagai hasil dari pemekaran Desa Tamarenja Kecamatan Sindue Tobata.</li>
+                <li>Desa Tavanggeli sebagai hasil dari pemekaran Desa Tamodo Kecamatan Pinembani;</li>
+                <li>Desa Tanampulu sebagai hasil dari pemekaran Desa Malino Kecamatan Banawa Selatan.</li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Bagian Kedua: Luas Wilayah dan Batas Desa -->
+          <div id="sec-bab-3-bag-2" data-section class="scroll-mt-24 border-t border-slate-100 pt-6 space-y-6">
+            <div class="keep-together text-center space-y-1">
+              <p class="font-bold text-navy-900 uppercase">Bagian Kedua</p>
+              <h3 class="text-sm font-bold text-navy-900">Luas Wilayah dan Batas Desa</h3>
+            </div>
+
+            <!-- Paragraf 1 -->
+            <div data-section class="rounded-xl border border-stonewarm-200/80 bg-stonewarm-50/40 p-4 sm:p-5 space-y-2.5">
+              <div class="keep-together text-center">
+                <p class="font-bold text-navy-950">Paragraf 1 — Desa Kanagalongga</p>
+                <p class="font-semibold text-navy-800">Pasal 4</p>
+              </div>
+              <p class="legal-justify"><strong class="font-semibold">(1)</strong> Luas wilayah Desa Kanagalongga, Kecamatan Pinembani adalah 2.221,67 Ha, dengan batas administrasi sebagai berikut :</p>
+              <ol class="list-[lower-alpha] space-y-1 pl-8 legal-justify">
+                <li>Sebelah utara berbatasan dengan Desa Induk Tamodo;</li>
+                <li>Sebelah selatan berbatasan dengan Desa Palintuma;</li>
+                <li>Sebelah timur berbatasan dengan Desa Induk Tamodo; dan</li>
+                <li>Sebelah barat berbatasan dengan Desa Gimpubia.</li>
+              </ol>
+              <p class="legal-justify"><strong class="font-semibold">(2)</strong> Batas-batas wilayah sebagaimana dimaksud pada ayat (1) dituangkan dalam bentuk Peta Desa sebagaimana tercantum dalam lampiran I, dan merupakan bagian tidak terpisahkan dari Peraturan Daerah ini.</p>
+            </div>
+
+            <!-- Paragraf 2 -->
+            <div data-section class="rounded-xl border border-stonewarm-200/80 bg-stonewarm-50/40 p-4 sm:p-5 space-y-2.5">
+              <div class="keep-together text-center">
+                <p class="font-bold text-navy-950">Paragraf 2 — Desa Karavia</p>
+                <p class="font-semibold text-navy-800">Pasal 5</p>
+              </div>
+              <p class="legal-justify"><strong class="font-semibold">(1)</strong> Luas wilayah Desa Karavia, Kecamatan Pinembani adalah 7.664,62 Ha, dengan batas wilayah :</p>
+              <ol class="list-[lower-alpha] space-y-1 pl-8 legal-justify">
+                <li>Sebelah utara berbatasan dengan Desa Gimpubia;</li>
+                <li>Sebelah selatan berbatasan dengan Desa Induk Palintuma;</li>
+                <li>Sebelah timur berbatasan dengan Desa Baluase Kecamatan Dolo Selatan Kabubaten Sigi; dan</li>
+                <li>Sebelah barat berbatasan dengan Desa Bambakanini, .</li>
+              </ol>
+              <p class="legal-justify"><strong class="font-semibold">(2)</strong> Batas-batas wilayah sebagaimana dimaksud pada ayat (1) dituangkan dalam bentuk Peta Desa sebagaimana tercantum dalam lampiran II, dan merupakan bagian tidak terpisahkan dari Peraturan Daerah ini.</p>
+            </div>
+
+            <!-- Paragraf 3 -->
+            <div data-section class="rounded-xl border border-stonewarm-200/80 bg-stonewarm-50/40 p-4 sm:p-5 space-y-2.5">
+              <div class="keep-together text-center">
+                <p class="font-bold text-navy-950">Paragraf 3 — Desa Kaliburu Kata</p>
+                <p class="font-semibold text-navy-800">Pasal 6</p>
+              </div>
+              <p class="legal-justify"><strong class="font-semibold">(1)</strong> Luas wilayah Desa Kaliburu Kata, Kecamatan Sindue Tombusabora adalah 1.912,4 Ha dengan batas wilayah :</p>
+              <ol class="list-[lower-alpha] space-y-1 pl-8 legal-justify">
+                <li>Sebelah utara berbatasan dengan Desa Batusuya dan DesaTamarenja;</li>
+                <li>Sebelah selatan berbatasan dengan Desa Induk Kaliburu;</li>
+                <li>Sebelah timur berbatasan dengan Kabupaten Parigi Moutong; dan</li>
+                <li>Sebelah barat berbatasan dengan Selat Makassar.</li>
+              </ol>
+              <p class="legal-justify"><strong class="font-semibold">(2)</strong> Batas-batas wilayah sebagaimana dimaksud pada ayat (1) dituangkan dalam bentuk Peta Desa sebagaimana tercantum dalam lampiran III, dan merupakan bagian tidak terpisahkan dari Peraturan Daerah ini</p>
+            </div>
+
+            <!-- Paragraf 4 -->
+            <div data-section class="rounded-xl border border-stonewarm-200/80 bg-stonewarm-50/40 p-4 sm:p-5 space-y-2.5">
+              <div class="keep-together text-center">
+                <p class="font-bold text-navy-950">Paragraf 4 — Desa Lampo</p>
+                <p class="font-semibold text-navy-800">Pasal 7</p>
+              </div>
+              <p class="legal-justify"><strong class="font-semibold">(1)</strong> Luas wilayah Desa Lampo, Kecamatan Banawa Tengah adalah 645,24 Ha, dengan batas wilayah :</p>
+              <ol class="list-[lower-alpha] space-y-1 pl-8 legal-justify">
+                <li>Sebelah utara berbatasan dengan Desa Induk Lumbudolo;</li>
+                <li>Sebelah selatan berbatasan dengan Desa Powelua;</li>
+                <li>Sebelah timur berbatasan dengan Desa Loli Dondo; dan</li>
+                <li>Sebelah barat berbatasan dengan Desa Tosale.</li>
+              </ol>
+              <p class="legal-justify"><strong class="font-semibold">(2)</strong> Batas-batas wilayah sebagaimana dimaksud pada ayat (1) dituangkan dalam bentuk Peta Desa sebagaimana tercantum dalam lampiran IV, dan merupakan bagian tidak terpisahkan dari Peraturan Daerah ini.</p>
+            </div>
+
+            <!-- Paragraf 5 -->
+            <div data-section class="rounded-xl border border-stonewarm-200/80 bg-stonewarm-50/40 p-4 sm:p-5 space-y-2.5">
+              <div class="keep-together text-center">
+                <p class="font-bold text-navy-950">Paragraf 5 — Desa Wani Tiga</p>
+                <p class="font-semibold text-navy-800">Pasal 8</p>
+              </div>
+              <p class="legal-justify"><strong class="font-semibold">(1)</strong> Luas wilayah Desa Wani III, Kecamatan Tanantovea adalah 4.000 Ha dengan batas wilayah :</p>
+              <ol class="list-[lower-alpha] space-y-1 pl-8 legal-justify">
+                <li>Sebelah utara berbatasan dengan Sungai Kaili/Desa Labuan Kungguma Kecamatan Labuan;</li>
+                <li>Sebelah selatan berbatasan dengan Desa Induk Wani Satu;</li>
+                <li>Sebelah timur berbatasan dengan Desa Induk Wani Satu; dan</li>
+                <li>Sebelah barat berbatasan dengan Desa Labuan Kungguma Kecamatan Labuan.</li>
+              </ol>
+              <p class="legal-justify"><strong class="font-semibold">(2)</strong> Batas-batas wilayah sebagaimana dimaksud pada ayat (1) dituangkan dalam bentuk Peta Desa sebagaimana tercantum dalam lampiran V, dan merupakan bagian tidak terpisahkan dari Peraturan Daerah ini</p>
+            </div>
+
+            <!-- Paragraf 6 -->
+            <div data-section class="rounded-xl border border-stonewarm-200/80 bg-stonewarm-50/40 p-4 sm:p-5 space-y-2.5">
+              <div class="keep-together text-center">
+                <p class="font-bold text-navy-950">Paragraf 6 — Desa Wani Lumbumpetigo</p>
+                <p class="font-semibold text-navy-800">Pasal 9</p>
+              </div>
+              <p class="legal-justify"><strong class="font-semibold">(1)</strong> Luas wilayah Desa Wani Lumbumpetigo, Kecamatan Tanantovea adalah 181 Ha, dengan batas wilayah:</p>
+              <ol class="list-[lower-alpha] space-y-1 pl-8 legal-justify">
+                <li>Sebelah utara berbatasan dengan Desa Labuan Kungguma Kecamatan Labuan;</li>
+                <li>Sebelah selatan berbatasan dengan Desa Induk Wani Satu;</li>
+                <li>Sebelah timur berbatasan dengan Desa Induk Wani Satu dan Desa Wani Dua; dan</li>
+                <li>Sebelah barat berbatasan dengan Desa Labuan Lelea Kecamatan Labuan dan Desa Wani Dua.</li>
+              </ol>
+              <p class="legal-justify"><strong class="font-semibold">(2)</strong> Batas-batas wilayah sebagaimana dimaksud pada ayat (1) dituangkan dalam bentuk Peta Desa sebagaimana tercantum dalam lampiran VI, dan merupakan bagian tidak terpisahkan dari Peraturan Daerah ini</p>
+            </div>
+
+            <!-- Paragraf 7 -->
+            <div data-section class="rounded-xl border border-stonewarm-200/80 bg-stonewarm-50/40 p-4 sm:p-5 space-y-2.5">
+              <div class="keep-together text-center">
+                <p class="font-bold text-navy-950">Paragraf 7 — Desa Lembasada</p>
+                <p class="font-semibold text-navy-800">Pasal 10</p>
+              </div>
+              <p class="legal-justify"><strong class="font-semibold">(1)</strong> Luas wilayah Desa Lembasada, Kecamatan Banawa Selatan adalah 472 Ha, dengan batas wilayah :</p>
+              <ol class="list-[lower-alpha] space-y-1 pl-8 legal-justify">
+                <li>Sebelah utara berbatasan dengan Selat Makassar;</li>
+                <li>Sebelah selatan berbatasan dengan Desa Lumbu Tarombo;</li>
+                <li>Sebelah timur berbatasan dengan Desa Induk Tolongano; dan</li>
+                <li>Sebelah barat berbatasan dengan Desa Tanahmea.</li>
+              </ol>
+              <p class="legal-justify"><strong class="font-semibold">(2)</strong> Batas-batas wilayah sebagaimana dimaksud pada ayat (1) dituangkan dalam bentuk Peta Desa sebagaimana tercantum dalam lampiran VII, dan merupakan bagian tidak terpisahkan dari Peraturan Daerah ini</p>
+            </div>
+
+            <!-- Paragraf 8 -->
+            <div data-section class="rounded-xl border border-stonewarm-200/80 bg-stonewarm-50/40 p-4 sm:p-5 space-y-2.5">
+              <div class="keep-together text-center">
+                <p class="font-bold text-navy-950">Paragraf 8 — Desa Sarombaya</p>
+                <p class="font-semibold text-navy-800">Pasal 11</p>
+              </div>
+              <p class="legal-justify"><strong class="font-semibold">(1)</strong> Luas wilayah Desa Sarombaya, Kecamatan Banawa Selatan adalah 1.090 Ha, dengan batas wilayah :</p>
+              <ol class="list-[lower-alpha] space-y-1 pl-8 legal-justify">
+                <li>Sebelah utara berbatasan dengan Desa Induk Bambarimi;</li>
+                <li>Sebelah selatan berbatasan dengan Desa Induk Bambarimi.;</li>
+                <li>Sebelah timur berbatasan dengan Desa Induk Bambarimi dan Desa Salungkaenu; dan</li>
+                <li>Sebelah barat berbatasan dengan Desa Induk Bambarimi.</li>
+              </ol>
+              <p class="legal-justify"><strong class="font-semibold">(2)</strong> Batas-batas wilayah sebagaimana dimaksud pada ayat (1) dituangkan dalam bentuk Peta Desa sebagaimana tercantum dalam lampiran VIII, dan merupakan bagian tidak terpisahkan dari Peraturan Daerah ini</p>
+            </div>
+
+            <!-- Paragraf 9 -->
+            <div data-section class="rounded-xl border border-stonewarm-200/80 bg-stonewarm-50/40 p-4 sm:p-5 space-y-2.5">
+              <div class="keep-together text-center">
+                <p class="font-bold text-navy-950">Paragraf 9 — Desa Salusumpu</p>
+                <p class="font-semibold text-navy-800">Pasal 12</p>
+              </div>
+              <p class="legal-justify"><strong class="font-semibold">(1)</strong> Luas wilayah Desa Salusumpu, Kecamatan Banawa Selatan adalah 1.065 Ha, dengan batas wilayah:</p>
+              <ol class="list-[lower-alpha] space-y-1 pl-8 legal-justify">
+                <li>Sebelah utara berbatasan dengan Desa Tanahmea;</li>
+                <li>Sebelah selatan berbatasan dengan Desa Induk Lalombi;</li>
+                <li>Sebelah timur berbatasan dengan Desa Salumpaku dan Desa Bambarimi; dan</li>
+                <li>Sebelah barat berbatasan dengan Desa Induk Lalombi.</li>
+              </ol>
+              <p class="legal-justify"><strong class="font-semibold">(2)</strong> Batas-batas wilayah sebagaimana dimaksud pada ayat (1) dituangkan dalam bentuk Peta Desa sebagaimana tercantum dalam lampiran IX, dan merupakan bagian tidak terpisahkan dari Peraturan Daerah ini</p>
+            </div>
+
+            <!-- Paragraf 10 -->
+            <div data-section class="rounded-xl border border-stonewarm-200/80 bg-stonewarm-50/40 p-4 sm:p-5 space-y-2.5">
+              <div class="keep-together text-center">
+                <p class="font-bold text-navy-950">Paragraf 10 — Desa Long</p>
+                <p class="font-semibold text-navy-800">Pasal 13</p>
+              </div>
+              <p class="legal-justify"><strong class="font-semibold">(1)</strong> Luas wilayah Desa Long, Kecamatan Damsol adalah 2.691 Ha, dengan batas wilayah :</p>
+              <ol class="list-[lower-alpha] space-y-1 pl-8 legal-justify">
+                <li>Sebelah utara berbatasan dengan Desa Induk Rerang (Dusun Bayang);</li>
+                <li>Sebelah selatan berbatasan dengan Desa Induk Rerang (Gunung Merah);</li>
+                <li>Sebelah timur berbatasan dengan Desa Lemba Mukti; dan</li>
+                <li>Sebelah barat berbatasan dengan Selat Makassar.</li>
+              </ol>
+              <p class="legal-justify"><strong class="font-semibold">(2)</strong> Batas-batas wilayah sebagaimana dimaksud pada ayat (1) dituangkan dalam bentuk peta sebagaimana tercantum dalam lampiran X, dan merupakan bagian tidak terpisahkan dari Peraturan Daerah ini</p>
+            </div>
+
+            <!-- Paragraf 11 -->
+            <div data-section class="rounded-xl border border-stonewarm-200/80 bg-stonewarm-50/40 p-4 sm:p-5 space-y-2.5">
+              <div class="keep-together text-center">
+                <p class="font-bold text-navy-950">Paragraf 11 — Desa Labuan Lumbubaka</p>
+                <p class="font-semibold text-navy-800">Pasal 14</p>
+              </div>
+              <p class="legal-justify"><strong class="font-semibold">(1)</strong> Luas wilayah Desa Lumbubaka, Kecamatan Labuan adalah 2.109 Ha, dengan batas wilayah :</p>
+              <ol class="list-[lower-alpha] space-y-1 pl-8 legal-justify">
+                <li>Sebelah utara berbatasan dengan Desa Labuan Toposo;</li>
+                <li>Sebelah selatan berbatasan dengan Desa Induk Labuan Kungguma dan;</li>
+                <li>Sebelah timur berbatasan dengan Kabupaten Parigi Moutong; dan</li>
+                <li>Sebelah barat berbatasan dengan Desa Labuan Panimba.</li>
+              </ol>
+              <p class="legal-justify"><strong class="font-semibold">(2)</strong> Batas-batas wilayah sebagaimana dimaksud pada ayat (1) dituangkan dalam bentuk Peta Desa sebagaimana tercantum dalam lampiran XI, dan merupakan bagian tidak terpisahkan dari Peraturan Daerah ini</p>
+            </div>
+
+            <!-- Paragraf 12 -->
+            <div data-section class="rounded-xl border border-stonewarm-200/80 bg-stonewarm-50/40 p-4 sm:p-5 space-y-2.5">
+              <div class="keep-together text-center">
+                <p class="font-bold text-navy-950">Paragraf 12 — Desa Marana Kavaya</p>
+                <p class="font-semibold text-navy-800">Pasal 15</p>
+              </div>
+              <p class="legal-justify"><strong class="font-semibold">(1)</strong> Luas wilayah Desa Marana Kavaya, Kecamatan Sindue adalah 357 Ha, dengan batas wilayah :</p>
+              <ol class="list-[lower-alpha] space-y-1 pl-8 legal-justify">
+                <li>Sebelah utara berbatasan dengan Desa Enu dan Desa Saloya;</li>
+                <li>Sebelah selatan berbatasan dengan Desa Marana Induk;</li>
+                <li>Sebelah timur berbatasan dengan Desa Marana Induk; dan</li>
+                <li>Sebelah barat berbatasan dengan Selat Makassar.</li>
+              </ol>
+              <p class="legal-justify"><strong class="font-semibold">(2)</strong> Batas-batas wilayah sebagaimana dimaksud pada ayat (1) dituangkan dalam bentuk Peta Desa sebagaimana tercantum dalam lampiran XII, dan merupakan bagian tidak terpisahkan dari Peraturan Daerah ini</p>
+            </div>
+
+            <!-- Paragraf 13 -->
+            <div data-section class="rounded-xl border border-stonewarm-200/80 bg-stonewarm-50/40 p-4 sm:p-5 space-y-2.5">
+              <div class="keep-together text-center">
+                <p class="font-bold text-navy-950">Paragraf 13 — Desa Sipure</p>
+                <p class="font-semibold text-navy-800">Pasal 16</p>
+              </div>
+              <p class="legal-justify"><strong class="font-semibold">(1)</strong> Luas wilayah Desa Sipure, Kecamatan Balaesang adalah 844 Ha, dengan batas wilayah :</p>
+              <ol class="list-[lower-alpha] space-y-1 pl-8 legal-justify">
+                <li>Sebelah utara berbatasan dengan Desa Sibayu Induk;</li>
+                <li>Sebelah selatan berbatasan dengan Desa Simagaya;</li>
+                <li>Sebelah timur berbatasan dengan Kabupaten Parimo; dan</li>
+                <li>Sebelah barat berbatasan dengan Selat Makassar.</li>
+              </ol>
+              <p class="legal-justify"><strong class="font-semibold">(2)</strong> Batas-batas wilayah sebagaimana dimaksud pada ayat (1) dituangkan dalam bentuk Peta Desa sebagaimana tercantum dalam lampiran XIII, dan merupakan bagian tidak terpisahkan dari Peraturan Daerah ini</p>
+            </div>
+
+            <!-- Paragraf 14 -->
+            <div data-section class="rounded-xl border border-stonewarm-200/80 bg-stonewarm-50/40 p-4 sm:p-5 space-y-2.5">
+              <div class="keep-together text-center">
+                <p class="font-bold text-navy-950">Paragraf 14 — Desa Kampung Baru Sibayu</p>
+                <p class="font-semibold text-navy-800">Pasal 17</p>
+              </div>
+              <p class="legal-justify"><strong class="font-semibold">(1)</strong> Luas wilayah Desa Kampung Baru Sibayu, Kecamatan Balaesang adalah 695,3 Ha, dengan batas wilayah:</p>
+              <ol class="list-[lower-alpha] space-y-1 pl-8 legal-justify">
+                <li>Sebelah utara berbatasan dengan Desa Budi Mukti dan Parisan Agung;</li>
+                <li>Sebelah selatan berbatasan dengan Desa Sibayu Induk;</li>
+                <li>Sebelah timur berbatasan dengan Desa Sibayu Induk; dan</li>
+                <li>Sebelah barat berbatasan dengan Desa Malino.</li>
+              </ol>
+              <p class="legal-justify"><strong class="font-semibold">(2)</strong> Batas-batas wilayah sebagaimana dimaksud pada ayat (1) dituangkan dalam bentuk Peta Desa bagaimana tercantum dalam lampiran XIV, dan merupakan bagian tidak terpisahkan dari Peraturan Daerah ini</p>
+            </div>
+
+            <!-- Paragraf 15 -->
+            <div data-section class="rounded-xl border border-stonewarm-200/80 bg-stonewarm-50/40 p-4 sm:p-5 space-y-2.5">
+              <div class="keep-together text-center">
+                <p class="font-bold text-navy-950">Paragraf 15 — Desa Simagaya</p>
+                <p class="font-semibold text-navy-800">Pasal 18</p>
+              </div>
+              <p class="legal-justify"><strong class="font-semibold">(1)</strong> Luas wilayah Desa Simagaya, Kecamatan Balaesang adalah 3.112 Ha, dengan batas wilayah :</p>
+              <ol class="list-[lower-alpha] space-y-1 pl-8 legal-justify">
+                <li>Sebelah utara berbatasan dengan Desa Sibayu;</li>
+                <li>Sebelah selatan berbatasan dengan Desa Sibualong Induk;</li>
+                <li>Sebelah timur berbatasan dengan Desa Tada Kabupaten Parigi Moutong; dan</li>
+                <li>Sebelah barat berbatasan dengan Selat Makassar.</li>
+              </ol>
+              <p class="legal-justify"><strong class="font-semibold">(2)</strong> Batas-batas wilayah sebagaimana dimaksud pada ayat (1) dituangkan dalam bentuk Peta Desa sebagaimana tercantum dalam lampiran XV, dan merupakan bagian tidak terpisahkan dari Peraturan Daerah ini</p>
+            </div>
+
+            <!-- Paragraf 16 -->
+            <div data-section class="rounded-xl border border-stonewarm-200/80 bg-stonewarm-50/40 p-4 sm:p-5 space-y-2.5">
+              <div class="keep-together text-center">
+                <p class="font-bold text-navy-950">Paragraf 16 — Desa Bengkoli</p>
+                <p class="font-semibold text-navy-800">Pasal 19</p>
+              </div>
+              <p class="legal-justify"><strong class="font-semibold">(1)</strong> Luas wilayah Desa Bengkoli, Kecamatan Sojol Utara adalah 3.160,96 Ha, dengan batas wilayah:</p>
+              <ol class="list-[lower-alpha] space-y-1 pl-8 legal-justify">
+                <li>Sebelah utara berbatasan dengan Kabupaten Toli-toli;</li>
+                <li>Sebelah selatan berbatasan dengan Desa Induk Ogoamas I dan Kabupaten Toli-toli;</li>
+                <li>Sebelah timur berbatasan dengan Kabupaten Toli-toli; dan</li>
+                <li>Sebelah barat berbatasan dengan Desa Induk Ogoamas I.</li>
+              </ol>
+              <p class="legal-justify"><strong class="font-semibold">(2)</strong> Batas-batas wilayah sebagaimana dimaksud pada ayat (1) dituangkan dalam bentuk Peta Dsa sebagaimana tercantum dalam lampiran XVI, dan merupakan bagian tidak terpisahkan dari Peraturan Daerah ini</p>
+            </div>
+
+            <!-- Paragraf 17 -->
+            <div data-section class="rounded-xl border border-stonewarm-200/80 bg-stonewarm-50/40 p-4 sm:p-5 space-y-2.5">
+              <div class="keep-together text-center">
+                <p class="font-bold text-navy-950">Paragraf 17 — Desa Sindosa</p>
+                <p class="font-semibold text-navy-800">Pasal 20</p>
+              </div>
+              <p class="legal-justify"><strong class="font-semibold">(1)</strong> Luas wilayah Desa Sindosa, Kecamatan Sindue Tobata adalah 2.063 Ha, dengan batas wilayah:</p>
+              <ol class="list-[lower-alpha] space-y-1 pl-8 legal-justify">
+                <li>Sebelah utara berbatasan dengan Desa Oti;</li>
+                <li>Sebelah selatan berbatasan dengan Desa Induk Tamarenja;</li>
+                <li>Sebelah timur berbatasan dengan Oti; dan</li>
+                <li>Sebelah barat berbatasan dengan Desa Batusuya Goo.</li>
+              </ol>
+              <p class="legal-justify"><strong class="font-semibold">(2)</strong> Batas-batas wilayah sebagaimana dimaksud pada ayat (1) dituangkan dalam bentuk Peta Desa sebagaimana tercantum dalam lampiran XVII, dan merupakan bagian tidak terpisahkan dari Peraturan Daerah ini</p>
+            </div>
+
+            <!-- Paragraf 18 -->
+            <div data-section class="rounded-xl border border-stonewarm-200/80 bg-stonewarm-50/40 p-4 sm:p-5 space-y-2.5">
+              <div class="keep-together text-center">
+                <p class="font-bold text-navy-950">Paragraf 18 — Desa Tavanggeli</p>
+                <p class="font-semibold text-navy-800">Pasal 21</p>
+              </div>
+              <p class="legal-justify"><strong class="font-semibold">(3)</strong> Luas wilayah Desa Tavanggeli, Kecamatan Pinembani adalah 1.010,03 Ha, dengan batas administrasi sebagai berikut :</p>
+              <ol class="list-[lower-alpha] space-y-1 pl-8 legal-justify">
+                <li>Sebelah utara berbatasan dengan Desa Soi Kecamatan Marawola Barat Kabupaten Sigi (Dusun No’o);</li>
+                <li>Sebelah selatan berbatasan dengan Desa Induk Tamodo;</li>
+                <li>Sebelah timur berbatasan dengan Desa Panasibaja Kecamatan Marawola Barat Kabupaten Sigi; dan</li>
+                <li>Sebelah barat berbatasan dengan Desa So’i Kecamatan Marawola Barat Kabupaten Sigi.</li>
+              </ol>
+              <p class="legal-justify"><strong class="font-semibold">(4)</strong> Batas-batas wilayah sebagaimana dimaksud pada ayat (1) dituangkan dalam bentuk Peta Desa sebagaimana tercantum dalam lampiran XVIII, dan merupakan bagian tidak terpisahkan dari Peraturan Daerah ini.</p>
+            </div>
+
+            <!-- Paragraf 19 -->
+            <div data-section class="rounded-xl border border-stonewarm-200/80 bg-stonewarm-50/40 p-4 sm:p-5 space-y-2.5">
+              <div class="keep-together text-center">
+                <p class="font-bold text-navy-950">Paragraf 19 — Desa Tanampulu</p>
+                <p class="font-semibold text-navy-800">Pasal 22</p>
+              </div>
+              <p class="legal-justify"><strong class="font-semibold">(1)</strong> Luas wilayah Desa Tanampulu, Kecamatan Banawa Selatan adalah 1.530 Ha dengan batas wilayah :</p>
+              <ol class="list-[lower-alpha] space-y-1 pl-8 legal-justify">
+                <li>Sebelah utara berbatasan dengan Desa Watatu;</li>
+                <li>Sebelah selatan berbatasan dengan Desa Malino Induk;</li>
+                <li>Sebelah timur berbatasan dengan Desa Ongulara; dan</li>
+                <li>Sebelah barat berbatasan dengan Desa Sarjo Kabupaten Mamuju Utara Provinsi Sulawesi Barat.</li>
+              </ol>
+              <p class="legal-justify"><strong class="font-semibold">(2)</strong> Batas-batas wilayah sebagaimana dimaksud pada ayat (1) dituangkan dalam bentuk Peta Desa sebagaimana tercantum dalam lampiran XIX, dan merupakan bagian tidak terpisahkan dari Peraturan Daerah ini</p>
+            </div>
+          </div>
+
+          <!-- Bagian Ketiga: Jumlah Penduduk -->
+          <div id="sec-bab-3-bag-3" data-section class="scroll-mt-24 border-t border-slate-100 pt-6 space-y-4">
+            <div class="keep-together text-center space-y-1">
+              <h3 class="text-sm font-bold text-navy-900 uppercase">Bagian Ketiga Jumlah Penduduk</h3>
+            </div>
+
+            <div class="divide-y divide-stonewarm-200 rounded-xl border border-stonewarm-200 bg-stonewarm-50/40">
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Paragraf 1 — Desa Kanagalongga <span class="font-normal text-slate-600">(Pasal 23)</span></p>
+                <p class="legal-justify">Jumlah Penduduk Desa Kanagalongga, Kecamatan Pinembani sebanyak 1.500 (seribu lima ratus) jiwa atau 278 (dua ratus tujuh puluh delapan) Kepala Keluarga.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Paragraf 2 — Desa Karavia <span class="font-normal text-slate-600">(Pasal 24)</span></p>
+                <p class="legal-justify">Jumlah Penduduk Desa Karavia, Kecamatan Pinembani sebanyak 1.640 (seribu enam ratus empat puluh) jiwa atau 279 (dua ratus tujuh puluh sembilan) Kepala Keluarga.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Paragraf 3 — Desa Kaliburu Kata <span class="font-normal text-slate-600">(Pasal 25)</span></p>
+                <p class="legal-justify">Jumlah Penduduk Desa Kaliburu Kata, Kecamatan Sindue sebanyak 960 (sembilan ratus) jiwa atau 240 (dua ratus empat puluh) Kepala Keluarga.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Paragraf 4 — Desa Lampo <span class="font-normal text-slate-600">(Pasal 26)</span></p>
+                <p class="legal-justify">Jumlah Penduduk Desa Lampo, Kecamatan Banawa Tengah sebanyak 1.012 (seribu dua belas) jiwa atau 216 (dua ratus enam belas) Kepala Keluarga.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Paragraf 5 — Desa Wani Tiga <span class="font-normal text-slate-600">(Pasal 27)</span></p>
+                <p class="legal-justify">Jumlah Penduduk Desa Wani Tiga, Kecamatan Tanantovea sebanyak 3.778 (tiga ribu tujuh ratus tujuh puluh delapan) jiwa atau 900 (sembilan ratus) Kepala Keluarga.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Paragraf 6 — Desa Wani Lumbumpetigo <span class="font-normal text-slate-600">(Pasal 28)</span></p>
+                <p class="legal-justify">Jumlah Penduduk Desa Wani Lumbumpetigo, Kecamatan Tanantovea sebanyak 1.479 (seribu empat ratus tujuh puluh sembilan) jiwa atau 660 (enam ratus enam puluh) Kepala Keluarga.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Paragraf 7 — Desa Lembasada <span class="font-normal text-slate-600">(Pasal 29)</span></p>
+                <p class="legal-justify">Jumlah Penduduk Desa Lembasada, Kecamatan Banawa Selatan sebanyak 1.154 (seribu seratus lima puluh empat) jiwa atau 287 (dua ratus delapan puluh empat) Kepala Keluarga.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Paragraf 8 — Desa Sarombaya <span class="font-normal text-slate-600">(Pasal 30)</span></p>
+                <p class="legal-justify">Jumlah Penduduk Desa Sarombaya, Kecamatan Banawa Selatan sebanyak 1.002 (seribu dua) jiwa atau 256 (dua ratus lima puluh enam) Kepala Keluarga.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Paragraf 9 — Desa Salusumpu <span class="font-normal text-slate-600">(Pasal 31)</span></p>
+                <p class="legal-justify">Jumlah Penduduk Desa Salusumpu, Kecamatan Banawa Selatan sebanyak 1.075 (seribu tujuh puluh lima) jiwa atau 215 (dua ratus lima belas) Kepala Keluarga.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Paragraf 10 — Desa Long <span class="font-normal text-slate-600">(Pasal 32)</span></p>
+                <p class="legal-justify">Jumlah Penduduk Desa Long, Kecamatan Damsol sebanyak 1.478 (seribu empat ratus tujuh puluh delapan) jiwa atau 979 (sembilan ratus tujuh puluh sembilan) Kepala Keluarga.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Paragraf 11 — Desa Labuan Lumbubaka <span class="font-normal text-slate-600">(Pasal 33)</span></p>
+                <p class="legal-justify">Jumlah Penduduk Desa Labuan Lumbubaka, Kecamatan Labuan sebanyak 1.201 (seribu dua ratus satu) jiwa atau 303 (tiga ratus tiga) Kepala Keluarga.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Paragraf 12 — Desa Kavaya <span class="font-normal text-slate-600">(Pasal 34)</span></p>
+                <p class="legal-justify">Jumlah Penduduk Desa Marana Kavaya, Kecamatan Sindue sebanyak 1.003 (seribu tiga) jiwa atau 275 (dua ratus tujuh puluh lima) Kepala Keluarga.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Paragraf 13 — Desa Sipure <span class="font-normal text-slate-600">(Pasal 35)</span></p>
+                <p class="legal-justify">Jumlah Penduduk Desa Sipure, Kecamatan Balaesang sebanyak 1.525 (seribu lima ratus dua puluh lima) jiwa atau 304 (tiga ratus empat) Kepala Keluarga.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Paragraf 14 — Desa Kampung Baru Sibayu <span class="font-normal text-slate-600">(Pasal 36)</span></p>
+                <p class="legal-justify">Jumlah Penduduk Desa Kampung Baru Sibayu, Kecamatan Balaesang sebanyak 1.639 (seribu enam ratus tiga puluh sembilan) jiwa atau 347 (tiga ratus empat puluh tujuh) Kepala Keluarga.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Paragraf 15 — Desa Simagaya <span class="font-normal text-slate-600">(Pasal 37)</span></p>
+                <p class="legal-justify">Jumlah Penduduk Desa Simagaya, Kecamatan Balaesang sebanyak 1.340 (seribu tiga ratus empat puluh) jiwa atau 327 (tiga ratus dua puluh tujuh) Kepala Keluarga.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Paragraf 16 — Desa Bengkoli <span class="font-normal text-slate-600">(Pasal 38)</span></p>
+                <p class="legal-justify">Jumlah Penduduk Desa Bengkoli, Kecamatan Sojol Utara sebanyak 1.537(seribu lima ratus tiga puluh tujuh) Jiwa atau 269 (dua ratus enam puluh sembilan) Kepala Keluarga.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Paragraf 17 — Desa Sindosa <span class="font-normal text-slate-600">(Pasal 39)</span></p>
+                <p class="legal-justify">Jumlah Penduduk Desa Sindosa, Kecamatan Sindue Tobata sebanyak 1.042 (seribu empat puluh dua) Jiwa atau 242 (dua ratus empat puluh dua) Kepala Keluarga.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Paragraf 18 — Desa Tavanggeli <span class="font-normal text-slate-600">(Pasal 40)</span></p>
+                <p class="legal-justify">Jumlah Penduduk Desa Tavanggeli, Kecamatan Pinembani sebanyak 2.743 (dua ribu tujuh ratus empat puluh tiga) Jiwa atau 369 (tiga ratus enam puluh sembilan) Kepala Keluarga.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Paragraf 19 — Desa Tanampulu <span class="font-normal text-slate-600">(Pasal 41)</span></p>
+                <p class="legal-justify">Jumlah Penduduk Desa Tanampulu, Kecamatan Banawa Selatan sebanyak 1.005 (seribu lima) jiwa atau 219 (dua ratus sembilan belas) Kepala Keluarga.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BAB IV -->
+        <section id="sec-bab-4" data-section class="scroll-mt-24 border-t border-slate-200 pt-8 space-y-6">
+          <div class="keep-together text-center space-y-1">
+            <h2 class="text-base font-bold tracking-wider text-navy-950 uppercase">BAB IV</h2>
+            <p class="font-bold text-navy-900 uppercase">PEMERINTAHAN DESA</p>
+          </div>
+
+          <!-- Bagian Kesatu -->
+          <div id="sec-bab-4-bag-1" data-section class="scroll-mt-24 space-y-2">
+            <div class="keep-together text-center space-y-0.5">
+              <h3 class="text-sm font-bold text-navy-900">Bagian Kesatu Umum</h3>
+              <p class="font-bold text-navy-950">Pasal 42</p>
+            </div>
+            <p class="legal-justify">Penyelenggaraan Pemerintahan Desa di 19 (sembilan belas) desa terdiri dari Pemerintah Desa dan BPD.</p>
+          </div>
+
+          <!-- Bagian Kedua -->
+          <div id="sec-bab-4-bag-2" data-section class="scroll-mt-24 space-y-2.5">
+            <div class="keep-together text-center space-y-0.5">
+              <h3 class="text-sm font-bold text-navy-900">Bagian Kedua Pemerintah Desa</h3>
+              <p class="font-bold text-navy-950">Pasal 43</p>
+            </div>
+            <div class="space-y-2 legal-justify">
+              <p><strong class="font-semibold">(1)</strong> Pemerintahan Desa di 19 (sembilan belas) desa terdiri dari Kepala Desa dan Perangkat Desa.</p>
+              <p><strong class="font-semibold">(2)</strong> Perangkat Desa sebagaimana dimaksud pada ayat (1) terdiri dari Sekretaris Desa dan Perangkat Desa lainnya.</p>
+              <p><strong class="font-semibold">(3)</strong> Perangkat Desa lainnya sebagaimana dimaksud pada ayat (2) terdiri dari atas :</p>
+              <ol class="list-[lower-alpha] space-y-1 pl-8">
+                <li>Sekretariat;</li>
+                <li>Pelaksana Teknis Lapangan; dan</li>
+                <li>Unsur kewilayahan.</li>
+              </ol>
+              <p><strong class="font-semibold">(4)</strong> Susunan organisasi dan tata kerja Pemerintah Desa di 19 (sembilan belas) desa ditetapkan dengan Peraturan Desa yang berpedoman pada Peraturan Daerah yang mengatur organisasi dan Tatakerja Pemerintah Desa.</p>
+            </div>
+          </div>
+
+          <!-- Bagian Ketiga -->
+          <div id="sec-bab-4-bag-3" data-section class="scroll-mt-24 space-y-4">
+            <div class="keep-together text-center space-y-0.5">
+              <p class="font-bold text-navy-900">Bagian Ketiga</p>
+              <h3 class="text-sm font-bold text-navy-900">Badan Permusyawaratan Desa</h3>
+              <p class="font-bold text-navy-950">Pasal 44</p>
+            </div>
+            <div class="space-y-2 legal-justify">
+              <p><strong class="font-semibold">(1)</strong> Anggota BPD di 19 (sembilan belas) desa adalah wakil dari masing-masing Penduduk Desa berdasarkan keterwakilan wilayah yang ditetapkan dengan cara musyawarah dan mufakat.</p>
+              <p><strong class="font-semibold">(2)</strong> Anggota BPD di 19 (sembilan belas) desa defenitif sebagaimana dimaksud pada ayat (1) terdiri dari Pemangku Adat, golongan profesi, Pemuka Agama dan Tokoh atau Pemuka Masyarakat lainnya.</p>
+            </div>
+
+            <div class="space-y-1.5 pt-2">
+              <p class="text-center font-bold text-navy-950">Pasal 45</p>
+              <p class="legal-justify">Persyaratan dan tata cara penetapan anggota dan pimpinan BPD di 19 (sembilan belas) desa berpedoman pada Peraturan Daerah yang mengatur mengenai BPD.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- BAB V -->
+        <section id="sec-bab-5" data-section class="scroll-mt-24 border-t border-slate-200 pt-8 space-y-3">
+          <div class="keep-together text-center space-y-0.5">
+            <h2 class="text-base font-bold tracking-wider text-navy-950 uppercase">BAB V</h2>
+            <p class="font-bold text-navy-900 uppercase">LEMBAGA KEMASYARAKATAN</p>
+            <p class="pt-1 font-bold text-navy-950">Pasal 46</p>
+          </div>
+          <div class="space-y-2 legal-justify">
+            <p><strong class="font-semibold">(1)</strong> Di 19 (sembilan belas) desa dapat dibentuk Lembaga Kemasyarakatan Desa.</p>
+            <p><strong class="font-semibold">(2)</strong> Pembentukan Lembaga Kemasyarakatan Desa sebagaimana dimaksud pada ayat (1) ditetapkan dengan Peraturan Desa yang berpedoman pada Peraturan Daerah yang mengatur mengenai Lembaga Kemasyarakatan Desa.</p>
+          </div>
+        </section>
+
+        <!-- BAB VI -->
+        <section id="sec-bab-6" data-section class="scroll-mt-24 border-t border-slate-200 pt-8 space-y-6">
+          <div class="keep-together text-center space-y-0.5">
+            <h2 class="text-base font-bold tracking-wider text-navy-950 uppercase">BAB VI</h2>
+            <p class="font-bold text-navy-900 uppercase">POTENSI DESA, SARANA DAN PRASARANA DESA, DAN KEKAYAAN DESA</p>
+          </div>
+
+          <!-- Bagian Kesatu -->
+          <div id="sec-bab-6-bag-1" data-section class="scroll-mt-24 space-y-4">
+            <div class="keep-together text-center space-y-0.5">
+              <h3 class="text-sm font-bold text-navy-900">Bagian Kesatu Potensi Desa</h3>
+              <p class="font-bold text-navy-950">Pasal 47</p>
+            </div>
+            <p class="legal-justify">Potensi Desa di 19 (sembilan belas) desa terdiri dari potensi Sumber daya Alam dan Potensi Sumber Daya Manusia.</p>
+
+            <div class="space-y-2 pt-2">
+              <p class="text-center font-bold text-navy-950">Pasal 48</p>
+              <p class="legal-justify">Potensi Sumber Daya Alam di 19 (sembilan belas) desa sebagaimana dimaksud dalam Pasal 43, meliputi:</p>
+              <ol class="list-[lower-alpha] space-y-1.5 pl-8 legal-justify">
+                <li>Desa Kanagalongga meliputi : Bidang Pertanian;</li>
+                <li>Desa Karavia meliputi : Bidang Pertanian;</li>
+                <li>Desa Wani Lumbumpetigo meliputi : Bidang Pertanian, Peternakan dan Industri;</li>
+                <li>Desa Wani Tiga meliputi : Bidang Peternakan , Perkebunan dan Industri;</li>
+                <li>Desa Lampo meliputi : Bidang Pertanian dan Industri;</li>
+                <li>Desa Lembasada meliputi : Bidang Pertanian, Peternakan, Perikanan dan Kehutanan;</li>
+                <li>Desa Salusampu meliputi : Bidang Pertanian, Peternakan, Perikanan dan Perkebunan;</li>
+                <li>Desa Sarombaya meliputi : Bidang Pertanian dan Industri;</li>
+                <li>Desa Long meliputi : Bidang Peternakan, Perikanan, Industri dan Perdagangan;</li>
+                <li>Desa Labuan Lumbubaka meliputi : Bidang Peternakan dan Industri;</li>
+                <li>Desa Marana Kavaya meliputi : Bidang Peternakan dan Perikanan;</li>
+                <li>Desa Kampung Baru Sibayu meliputi : Bidang Pertanian, Peternakan, Pertambangan, Perdagangan dan Kehutanan;</li>
+                <li>Desa Simagaya meliputi : Bidang Pertanian, Peternakan dan Perekonomian;</li>
+                <li>Desa Sipure meliputi : Bidang Pertanian, Peternakan, Perikanan dan Kehutanan;</li>
+                <li>Desa Bengkoli meliputi : Bidang Pariwisata dan Perikanan;</li>
+                <li>Desa Kaliburu Kata meliputi : Bidang Perkebunan dan Peternakan;</li>
+                <li>Desa Sindosa meliputi : Bidang Pertambangan, Perkebunan dan Peternakan.</li>
+                <li>Desa Tavanggeli meliputi : Bidang Pertanian;</li>
+                <li>Desa Tanampulu meliputi : Bidang Pertanian dan Peternakan.</li>
+              </ol>
+            </div>
+
+            <div class="space-y-2 pt-2">
+              <p class="text-center font-bold text-navy-950">Pasal 49</p>
+              <p class="legal-justify"><strong class="font-semibold">(1)</strong> Potensi sumber daya manusia pada saat dibentuknya 19 (sembilan belas) desa dapat diklasifikasikan menutur tingkat pendidikan dan jenis mata pencaharian.</p>
+              <p class="legal-justify"><strong class="font-semibold">(2)</strong> Klasifikasi menurut tingkat pendidikan dan jenis mata pencaharian sebagaimana dimaksud pada ayat (1) tercantum dalam lampiran XX, dan merupakan bagian tidak terpisahkan dari Peraturan Daerah ini.</p>
+            </div>
+          </div>
+
+          <!-- Bagian Kedua -->
+          <div id="sec-bab-6-bag-2" data-section class="scroll-mt-24 border-t border-slate-100 pt-5 space-y-2.5">
+            <div class="keep-together text-center space-y-0.5">
+              <h3 class="text-sm font-bold text-navy-900">Bagian Kedua Sarana Dan Prasarana</h3>
+              <p class="font-bold text-navy-950">Pasal 50</p>
+            </div>
+            <p class="legal-justify"><strong class="font-semibold">(1)</strong> Sarana dan Prasarana pada saat dibentuknya 19 (sembilan belas) desa terdiri dari:</p>
+            <ol class="list-[lower-alpha] space-y-1 pl-8 legal-justify">
+              <li>Perkantoran Pemerintahan Desa;</li>
+              <li>Pendidikan;</li>
+              <li>Peribadatan; dan</li>
+              <li>Olahraga.</li>
+            </ol>
+            <p class="legal-justify"><strong class="font-semibold">(2)</strong> Jumlah Sarana dxan Prasarana sebagaimana dimaksud pada ayat (1) tercantum dalam lampiran XXI, dan merupakan bagian tidak terpisahkan dari Peraturan Derah ini.</p>
+          </div>
+
+          <!-- Bagian Ketiga -->
+          <div id="sec-bab-6-bag-3" data-section class="scroll-mt-24 border-t border-slate-100 pt-5 space-y-2.5">
+            <div class="keep-together text-center space-y-0.5">
+              <h3 class="text-sm font-bold text-navy-900">Bagian Ketiga Kekayaan Desa</h3>
+              <p class="font-bold text-navy-950">Pasal 51</p>
+            </div>
+            <p class="legal-justify"><strong class="font-semibold">(1)</strong> Pada saat dibentuknya 19 (sembilan belas) desa, kekayaan 19 (sembilan belas) desa terdiri dari tanah Desa yang akan dipergunakan untuk pembangunan Kantor Desa dan Tanah kas Desa.</p>
+            <p class="legal-justify"><strong class="font-semibold">(2)</strong> Kekayaan Desa yang diadakan atau diperoleh Pemerintah 19 (sembilan belas) desa setelah ditetapkannya Peraturan Daerah ini yang dapat berupa pasar desa, bangunan desa dan lain-lain kekayaab desa, wajib dimasukkan dalam Daftar Inventarisasi Kekayaan Desa.</p>
+          </div>
+        </section>
+
+        <!-- BAB VII -->
+        <section id="sec-bab-7" data-section class="scroll-mt-24 border-t border-slate-200 pt-8 space-y-4">
+          <div class="keep-together text-center space-y-0.5">
+            <h2 class="text-base font-bold tracking-wider text-navy-950 uppercase">BAB VII</h2>
+            <p class="font-bold text-navy-900 uppercase">PENJABAT KEPALA DESA</p>
+          </div>
+
+          <div class="space-y-2">
+            <p class="text-center font-bold text-navy-950">Pasal 52</p>
+            <p class="legal-justify"><strong class="font-semibold">(1)</strong> Untuk pertama kalinya urusan penyelenggaraan pemerintahan 19 (sembilan belas) desa dilaksanakan oleh Penjabat Kepala Desa.</p>
+            <p class="legal-justify"><strong class="font-semibold">(2)</strong> Penjabat Kepala Desa sebagaimana dimaksud pada ayat (1), diusulkan oleh Camat kepada Bupati sesuai ketentuan peraturan perundang-undangan.</p>
+            <p class="legal-justify"><strong class="font-semibold">(3)</strong> Pengangkatan Penjabat Kepala Desa di 19 (sembilan belas) desa ditetapkan dengan Keputusan Bupati.</p>
+            <p class="legal-justify"><strong class="font-semibold">(4)</strong> Keputusan Bupati sebagaimana dimaksud pada ayat (3) ditetapkan paling lama 30 (tiga puluh) hari sejak tanggal diterimanya usul pengangkatan Penjabat Kepala Desa dari Camat.</p>
+          </div>
+
+          <div class="space-y-1.5 pt-2">
+            <p class="text-center font-bold text-navy-950">Pasal 53</p>
+            <p class="legal-justify">Dalam menyelenggarakan urusan pemerintahan, Penjabat Kepala Desa di 19 (sembilan belas) desa mempunyai tugas pokok memfasilitasi pembentukan BPD.</p>
+          </div>
+
+          <div class="space-y-2 pt-2">
+            <p class="text-center font-bold text-navy-950">Pasal 54</p>
+            <p class="legal-justify"><strong class="font-semibold">(1)</strong> Masa jabatan Penjabat Kepala Desa di 19 (sembilan belas) desa ditetapkan paling lama 3 (tiga) bulan terhitung sejak tanggal pelantikan dan berakhir setelah pelantikan Kepala Desa di 19 (sembilan belas) desa yang defenitif.</p>
+            <p class="legal-justify"><strong class="font-semibold">(2)</strong> Dalam hal jangka waktu 3 (tiga) bulan sebagaimana dimaksud pada ayat (1) belum dilaksanakan pelantikan Kepala Desa di 19 (sembilan belas) desa, masa jabatan Penjabat Kepala Desa di 19 (sembilan belas) desa dapat diperpanjang paling lama 1 (satu) bulan.</p>
+          </div>
+        </section>
+
+        <!-- BAB VIII -->
+        <section id="sec-bab-8" data-section class="scroll-mt-24 border-t border-slate-200 pt-8 space-y-3">
+          <div class="keep-together text-center space-y-0.5">
+            <h2 class="text-base font-bold tracking-wider text-navy-950 uppercase">BAB VIII</h2>
+            <p class="font-bold text-navy-900 uppercase">PEMBIAYAAN PENYELENGGARAAN PEMERINTAHAN DESA</p>
+            <p class="pt-1 font-bold text-navy-950">Pasal 55</p>
+          </div>
+          <div class="space-y-2 legal-justify">
+            <p><strong class="font-semibold">(1)</strong> Untuk kelancaran penyelenggaraan Pemerintahan Desa di 19 (sembilan belas) desa Tahun 2012 disediakan biaya penyelenggaraan pemerintahan desa</p>
+            <p><strong class="font-semibold">(2)</strong> Biaya penyelenggaraan pemerintahan desa sebagaimana dimaksud pada ayat (1) dibebankan dalam Anggaran Pendapatan dan Belanja Pendapatan Desa Induk Tahun Anggaran 2012.</p>
+            <p><strong class="font-semibold">(3)</strong> Biaya penyelenggaraan pemerintahan Desa di 19 (sembilan belas) desa Tahun 2012 ditetapkan sebesar 10% (sepuluh persen) dari jumlah keseluruhan Anggaran Pendapatan dan Belanja Desa Induk Tahun Anggaran 2012.</p>
+          </div>
+        </section>
+
+        <!-- BAB IX -->
+        <section id="sec-bab-9" data-section class="scroll-mt-24 border-t border-slate-200 pt-8 space-y-3">
+          <div class="keep-together text-center space-y-0.5">
+            <h2 class="text-base font-bold tracking-wider text-navy-950 uppercase">BAB IX</h2>
+            <p class="font-bold text-navy-900 uppercase">KETENTUAN PENUTUP</p>
+            <p class="pt-1 font-bold text-navy-950">Pasal 56</p>
+          </div>
+          <p class="legal-justify">Ketentuan yang belum diatur dalam Peraturan Daerah ini, sepanjang mengenai teknis pelaksanaannya diatur lebih lanjut dengan Peraturan Bupati dan/atau Keputusan Bupati.</p>
+
+          <div class="space-y-2 pt-2">
+            <p class="text-center font-bold text-navy-950">Pasal 57</p>
+            <p class="legal-justify">Peraturan Daerah ini mulai berlaku pada tanggal diundangkan.</p>
+            <p class="legal-justify">Agar setiap orang mengetahuinya, memerintahkan pengundangan Peraturan Daerah ini dengan penempatannya dalam Lembaran Daerah Kabupaten Donggala.</p>
+          </div>
+        </section>
+
+        <!-- Penetapan, Pengundangan & Salinan -->
+        <section id="sec-pengesahan" data-section class="scroll-mt-24 border-t border-slate-200 pt-8 space-y-8">
+          <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+            <div class="space-y-1">
+              <p>Ditetapkan di Donggala</p>
+              <p>pada tanggal 30 Desember 2011</p>
+              <p class="pt-3 font-bold text-navy-950 uppercase">BUPATI DONGGALA</p>
+              <p class="py-5 font-bold italic text-slate-600">ttd,</p>
+              <h3 class="text-sm font-bold text-navy-950 uppercase">HABIR PONULELE</h3>
+            </div>
+
+            <div class="space-y-1">
+              <p>Diundangkan di Donggala,</p>
+              <p>pada tanggal, 30 Desember 2011</p>
+              <p class="pt-3 font-bold text-navy-950 uppercase">SEKRETARIS DAERAH KABUPATEN DONGGALA,</p>
+              <p class="py-5 font-bold italic text-slate-600">ttd,</p>
+              <p class="font-bold text-navy-950 underline">Drs. H. KASMUDDIN H, M.Si</p>
+              <p class="font-bold text-navy-900">PEMBINA UTAMA MADYA</p>
+              <p class="font-bold text-navy-900">NIP. 1953 0201 1982 03 1 007</p>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-stonewarm-200 bg-stonewarm-50 p-4 font-bold text-navy-950">
+            LEMBARAN DAERAH KABUPATEN DONGGALA TAHUN 2011 NOMOR 16
+          </div>
+
+          <div class="rounded-xl border border-slate-200 bg-white p-5 space-y-2">
+            <p class="text-slate-700">Salinan sesuai dengan aslinya :</p>
+            <p class="font-bold text-navy-950 uppercase">SEKRETARIAT DAERAH KABUPATEN DONGGALA KEPALA BAGIAN HUKUM DAN PERUNDANG-UNDANGAN,</p>
+            <p class="pt-4 font-bold text-navy-950 underline">MUZAKIR PANTAS, SH., MH</p>
+            <p class="text-slate-800">NIP. 1960 0305 1994 03 1 003.</p>
+          </div>
+        </section>
+
+        <!-- PENJELASAN -->
+        <section id="sec-penjelasan" data-section class="scroll-mt-24 border-t-4 border-double border-navy-900 pt-10 space-y-8">
+          <div class="keep-together text-center space-y-1">
+            <h2 class="text-lg font-bold tracking-wider text-navy-950 uppercase">PENJELASAN</h2>
+            <p class="font-bold text-navy-900 uppercase">ATAS</p>
+            <p class="font-bold text-navy-950 uppercase">PERATURAN DAERAH KABUPATEN DONGGALA NOMOR 16 TAHUN 2011</p>
+          </div>
+
+          <!-- I. UMUM -->
+          <div id="sec-penjelasan-umum" data-section class="scroll-mt-24 space-y-4">
+            <div class="keep-together text-center space-y-1">
+              <h3 class="text-base font-bold text-navy-950 uppercase">I. UMUM</h3>
+              <p class="font-bold text-navy-900 uppercase">TENTANG</p>
+              <p class="font-bold text-navy-950 uppercase">PEMBENTUKAN DI 19 (SEMBILAN BELAS) DESA DI KABUPATEN DONGGALA</p>
+            </div>
+
+            <div class="space-y-3 legal-justify">
+              <p class="indent-8">
+                Undang-Undang Nomor 32 Tahun 2004 tentang Pemerintahan Daerah sebagaimana telah diubah dengan Undang-Undang Nomor 12 Tahun 2008 telah memberikan paradigm baru dalam penyelenggaraan pemerintahan desa. Salah satu paradigma baru dalam penyelenggaraan pemerintahan desa sebagaimana yang diammanatkan dalam penjelasan umum Undang-Undang Nomor 32 Tahun 2004 tersebut adalah pengaturan pemerintahan desa yang dilandasi oleh pemikiran keanekaragaman, partisipasi, otonomi asli, demokratisasi, dan pemberdayaan masyarakat.
+              </p>
+              <p class="indent-8">
+                Sejalan dengan itu, untuk lebih mengimplementasikan pengaturan mengenai desa, maka Pemerintah Pusat telah menetapkan Peraturan Pemerintah Nomor 72 Tahun 2005 tentang Desa yang menjadi pedoman bagi Pemerintah Kabupaten/Kota untuk mengatur penyelenggaraan pemerintahan desa berdasarkan kewenangan otonomi daerah yang dimilikinya. Selain Peraturan Pemerintah Nomor 72 Tahun 2005 tersebut, Pemerintah Pusat melalui Menteri Dalam Negeri telah menetapkan pula beberapa Peraturan Menteri Dalam Negeri yang merupakan penjabaran lebih lanjut dari Peraturan Pemerintah Nomor 72 Tahun 2005. Salah satu Peraturan Menteri Dalam Negeri yang mengatur mengenai desa adalah Peraturan Menteri Dalam Negeri Nomor 28 Tahun 2006 tentang Pembentukan, Penghapusan, Penggabungan Desa, dan Perubahan Status Desa Menjadi Kelurahan.
+              </p>
+              <p class="indent-8">
+                Berdasarkan ketentuan Pasal 8 ayat (1) Peraturan Menteri Dalam Negeri Nomor 28 Tahun 2006 tersebut, Pemerintah Daerah berdasarkan kewenangan otonomi daerah yang dimiliknya berwenang melakukan pembentukan desa yang ditetapkan dengan Peraturan Daerah Kabupaten. Untuk melakukan pembentukan desa, Pemerintah Daerah harus memperhatikan persyaratan pembentukan desa sebagai berikut :
+              </p>
+              <ol class="list-[lower-alpha] space-y-1.5 pl-8">
+                <li>Jumlah penduduk untuk wilayah Sumatera dan Sulawesi paling sedikit 1.000 jiwa atau 200 Kepala Keluarga;</li>
+                <li>Luas wilayah dapat dijangkau dalam meningkatkan pelayanan dan pembinaan masyarakat;</li>
+                <li>Wilayah kerja memiliki jaringan perhubungan atau komunikasi antar dusun;</li>
+                <li>Sosial budaya yang dapat menciptakan kerukunan antar umat beragama dan kehidupan bermasyarakat sesuai dengan adat istiadat setempat;</li>
+                <li>Potensi desa yang meliputi sumber daya alam dan sumber daya manusia;</li>
+                <li>Batas desa yang dinyatakan dalam bentuk peta desa yang ditetapkan dengan Peraturan Daerah; dan</li>
+                <li>Sarana dan prasarana yaitu tersedianya potensi infrastruktur pemerintahan desa dan perhubungan.</li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- II. PASAL DEMI PASAL -->
+          <div id="sec-penjelasan-pasal" data-section class="scroll-mt-24 border-t border-slate-200 pt-8 space-y-4">
+            <h3 class="text-base font-bold text-navy-950 uppercase">II. PASAL DEMI PASAL</h3>
+
+            <div class="divide-y divide-stonewarm-200 rounded-xl border border-stonewarm-200 bg-stonewarm-50/40 text-sm sm:text-base">
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 1</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 2</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 3</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 4</p>
+                <p class="pl-4 text-slate-700">Ayat (1) cukup jelas</p>
+                <p class="pl-4 text-slate-700">Ayat (2) Peta desa yang akan dibentuk yang dikeluarkan oleh Kantor Badan Pertanahan Nasional Kabupaten Donggala dengan skala 1 : 50.000.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 5</p>
+                <p class="pl-4 text-slate-700">Ayat (1) cukup jelas</p>
+                <p class="pl-4 text-slate-700">Ayat (2) Peta desa yang akan dibentuk yang dikeluarkan oleh Kantor Badan Pertanahan Nasional Kabupaten Donggala dengan skala 1 : 50.000.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 6</p>
+                <p class="pl-4 text-slate-700">Ayat (1) cukup jelas</p>
+                <p class="pl-4 text-slate-700">Ayat (2) Peta desa yang akan dibentuk yang dikeluarkan oleh Kantor Badan Pertanahan Nasional Kabupaten Donggala dengan skala 1 : 50.000.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 7</p>
+                <p class="pl-4 text-slate-700">Ayat (1) cukup jelas</p>
+                <p class="pl-4 text-slate-700">Ayat (2) Peta desa yang akan dibentuk yang dikeluarkan oleh Kantor Badan Pertanahan Nasional Kabupaten Donggala dengan skala 1 : 50.000.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 8</p>
+                <p class="pl-4 text-slate-700">Ayat (1) cukup jelas</p>
+                <p class="pl-4 text-slate-700">Ayat (2) Peta desa yang akan dibentuk yang dikeluarkan oleh Kantor Badan Pertanahan Nasional Kabupaten Donggala dengan skala 1 : 50.000.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 9</p>
+                <p class="pl-4 text-slate-700">Ayat (1) cukup jelas</p>
+                <p class="pl-4 text-slate-700">Ayat (2) Peta desa yang akan dibentuk yang dikeluarkan oleh Kantor Badan Pertanahan Nasional Kabupaten Donggala dengan skala 1 : 50.000.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 10</p>
+                <p class="pl-4 text-slate-700">Ayat (1) cukup jelas</p>
+                <p class="pl-4 text-slate-700">Ayat (2) Peta desa yang akan dibentuk yang dikeluarkan oleh Kantor Badan Pertanahan Nasional Kabupaten Donggala dengan skala 1 : 50.000.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 11</p>
+                <p class="pl-4 text-slate-700">Ayat (1) cukup jelas</p>
+                <p class="pl-4 text-slate-700">Ayat (2) Peta desa yang akan dibentuk yang dikeluarkan oleh Kantor Badan Pertanahan Nasional Kabupaten Donggala dengan skala 1 : 50.000.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 12</p>
+                <p class="pl-4 text-slate-700">Ayat (1) cukup jelas</p>
+                <p class="pl-4 text-slate-700">Ayat (2) Peta desa yang akan dibentuk yang dikeluarkan oleh Kantor Badan Pertanahan Nasional Kabupaten Donggala dengan skala 1 : 50.000.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 13</p>
+                <p class="pl-4 text-slate-700">Ayat (1) cukup jelas</p>
+                <p class="pl-4 text-slate-700">Ayat (2) Peta desa yang akan dibentuk yang dikeluarkan oleh Kantor Badan Pertanahan Nasional Kabupaten Donggala dengan skala 1 : 50.000.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 14</p>
+                <p class="pl-4 text-slate-700">Ayat (1) cukup jelas</p>
+                <p class="pl-4 text-slate-700">Ayat (2) Peta desa yang akan dibentuk yang dikeluarkan oleh Kantor Badan Pertanahan Nasional Kabupaten Donggala dengan skala 1 : 50.000.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 15</p>
+                <p class="pl-4 text-slate-700">Ayat (1) cukup jelas</p>
+                <p class="pl-4 text-slate-700">Ayat (2) Peta desa yang akan dibentuk yang dikeluarkan oleh Kantor Badan Pertanahan Nasional Kabupaten Donggala dengan skala 1 : 50.000.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 16</p>
+                <p class="pl-4 text-slate-700">Ayat (1) cukup jelas</p>
+                <p class="pl-4 text-slate-700">Ayat (2) Peta desa yang akan dibentuk yang dikeluarkan oleh Kantor Badan Pertanahan Nasional Kabupaten Donggala dengan skala 1 : 50.000.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 17</p>
+                <p class="pl-4 text-slate-700">Ayat (1) cukup jelas</p>
+                <p class="pl-4 text-slate-700">Ayat (2) Peta desa yang akan dibentuk yang dikeluarkan oleh Kantor Badan Pertanahan Nasional Kabupaten Donggala dengan skala 1 : 50.000.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 18</p>
+                <p class="pl-4 text-slate-700">Ayat (1) cukup jelas</p>
+                <p class="pl-4 text-slate-700">Ayat (2) Peta desa yang akan dibentuk yang dikeluarkan oleh Kantor Badan Pertanahan Nasional Kabupaten Donggala dengan skala 1 : 50.000.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 19</p>
+                <p class="pl-4 text-slate-700">Ayat (1) cukup jelas</p>
+                <p class="pl-4 text-slate-700">Ayat (2) Peta desa yang akan dibentuk yang dikeluarkan oleh Kantor Badan Pertanahan Nasional Kabupaten Donggala dengan skala 1 : 50.000.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 20</p>
+                <p class="pl-4 text-slate-700">Ayat (1) cukup jelas</p>
+                <p class="pl-4 text-slate-700">Ayat (2) Peta desa yang akan dibentuk yang dikeluarkan oleh Kantor Badan Pertanahan Nasional Kabupaten Donggala dengan skala 1 : 50.000.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 21</p>
+                <p class="pl-4 text-slate-700">Ayat (1) cukup jelas</p>
+                <p class="pl-4 text-slate-700">Ayat (2) Peta desa yang akan dibentuk yang dikeluarkan oleh Kantor Badan Pertanahan Nasional Kabupaten Donggala dengan skala 1 : 50.000.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 22</p>
+                <p class="pl-4 text-slate-700">Ayat (1) cukup jelas</p>
+                <p class="pl-4 text-slate-700">Ayat (2) Peta desa yang akan dibentuk yang dikeluarkan oleh Kantor Badan Pertanahan Nasional Kabupaten Donggala dengan skala 1 : 50.000.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 23</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 24</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 25</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 26</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 27</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 28</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 29</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 30</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 31</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 32</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 33</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 34</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 35</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 36</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 37</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 38</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 39</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 40</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 41</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 42</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 43</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 44</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 45</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 46</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 47</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 48</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 49</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 50</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 51</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 52</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 53</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 54</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 55</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 56</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+              <div data-section class="p-4 space-y-1">
+                <p class="font-bold text-navy-950">Pasal 57</p>
+                <p class="pl-4 text-slate-700">Cukup Jelas.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2 font-bold tracking-wide text-navy-950 uppercase">
+            TAMBAHAN LEMBARAN DAERAH KABUPATEN DONGGALA NOMR 16
+          </div>
+        </section>
+      </article>
+    </main>
+  </div>
+
+  <!-- Tombol Kembali ke Atas -->
+  <button
+    id="scrollTopBtn"
+    type="button"
+    aria-label="Kembali ke bagian atas dokumen"
+    title="Kembali ke atas"
+    class="no-print fixed right-5 bottom-5 z-30 hidden h-11 w-11 items-center justify-center rounded-full bg-navy-900 text-white shadow-lg ring-1 ring-white/20 transition hover:-translate-y-0.5 hover:bg-navy-800"
+  >
+    <svg class="h-5 w-5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Referensi elemen antarmuka
+      const menuToggleBtn = document.getElementById('menuToggleBtn');
+      const closeSidebarBtn = document.getElementById('closeSidebarBtn');
+      const sidebarNav = document.getElementById('sidebarNav');
+      const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+      const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const searchStatusBar = document.getElementById('searchStatusBar');
+      const searchCountText = document.getElementById('searchCountText');
+      const searchFilterHint = document.getElementById('searchFilterHint');
+      const prevHitBtn = document.getElementById('prevHitBtn');
+      const nextHitBtn = document.getElementById('nextHitBtn');
+      const filterSectionsCheckbox = document.getElementById('filterSectionsCheckbox');
+
+      const printBtn = document.getElementById('printBtn');
+      const scrollTopBtn = document.getElementById('scrollTopBtn');
+      const legalDoc = document.querySelector('.legal-doc');
+
+      let marks = [];
+      let currentHitIndex = -1;
+
+      // Membuka & menutup sidebar pada layar kecil
+      function openSidebar() {
+        sidebarNav.classList.remove('-translate-x-full');
+        sidebarBackdrop.classList.remove('hidden');
+        menuToggleBtn.setAttribute('aria-expanded', 'true');
+        document.body.classList.add('overflow-hidden', 'lg:overflow-auto');
+      }
+
+      function closeSidebar() {
+        sidebarNav.classList.add('-translate-x-full');
+        sidebarBackdrop.classList.add('hidden');
+        menuToggleBtn.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('overflow-hidden', 'lg:overflow-auto');
+      }
+
+      menuToggleBtn.addEventListener('click', () => {
+        const isOpen = !sidebarNav.classList.contains('-translate-x-full');
+        if (isOpen) {
+          closeSidebar();
+        } else {
+          openSidebar();
+        }
+      });
+
+      closeSidebarBtn.addEventListener('click', closeSidebar);
+      sidebarBackdrop.addEventListener('click', closeSidebar);
+
+      navLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          if (window.innerWidth < 1024) {
+            closeSidebar();
+          }
+        });
+      });
+
+      // Cetak dokumen
+      printBtn.addEventListener('click', () => {
+        try {
+          window.print();
+        } catch (err) {
+          console.error('Gagal membuka dialog cetak:', err);
+        }
+      });
+
+      // Tombol kembali ke atas & penanda bagian aktif saat menggulir
+      const topSections = Array.from(document.querySelectorAll('section[data-section]'));
+
+      function handleScroll() {
+        if (window.scrollY > 360) {
+          scrollTopBtn.classList.remove('hidden');
+          scrollTopBtn.classList.add('flex');
+        } else {
+          scrollTopBtn.classList.add('hidden');
+          scrollTopBtn.classList.remove('flex');
+        }
+
+        // Sorot tautan navigasi yang sedang dibaca
+        const offset = window.scrollY + 150;
+        let activeId = '';
+        for (const sec of topSections) {
+          if (sec.offsetTop <= offset) {
+            activeId = sec.id;
+          }
+        }
+
+        navLinks.forEach((a) => {
+          const hrefId = a.getAttribute('href')?.slice(1);
+          if (hrefId && hrefId === activeId) {
+            a.classList.add('bg-navy-900', 'text-white', 'font-semibold');
+            a.classList.remove('text-slate-700', 'text-slate-600', 'hover:bg-stonewarm-100');
+          } else {
+            a.classList.remove('bg-navy-900', 'text-white', 'font-semibold');
+            if (!a.classList.contains('text-slate-700') && !a.classList.contains('text-slate-600')) {
+              a.classList.add('text-slate-700', 'hover:bg-stonewarm-100');
+            }
+          }
+        });
+      }
+
+      scrollTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+
+      // Menghapus seluruh sorotan pencarian sebelumnya secara aman
+      function clearHighlights() {
+        const existingMarks = legalDoc.querySelectorAll('mark.search-hit');
+        existingMarks.forEach((mark) => {
+          const parent = mark.parentNode;
+          if (!parent) return;
+          parent.replaceChild(document.createTextNode(mark.textContent), mark);
+          parent.normalize();
+        });
+        marks = [];
+        currentHitIndex = -1;
+      }
+
+      // Menyorot teks cocok pada simpul teks di dalam naskah hukum
+      function highlightInNode(node, queryLower) {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const text = node.nodeValue;
+          if (!text || !text.trim()) return;
+          const lowerText = text.toLowerCase();
+          let startIndex = lowerText.indexOf(queryLower);
+          if (startIndex === -1) return;
+
+          const frag = document.createDocumentFragment();
+          let lastIndex = 0;
+
+          while (startIndex !== -1) {
+            if (startIndex > lastIndex) {
+              frag.appendChild(document.createTextNode(text.slice(lastIndex, startIndex)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'search-hit';
+            mark.textContent = text.slice(startIndex, startIndex + queryLower.length);
+            frag.appendChild(mark);
+            marks.push(mark);
+
+            lastIndex = startIndex + queryLower.length;
+            startIndex = lowerText.indexOf(queryLower, lastIndex);
+          }
+
+          if (lastIndex < text.length) {
+            frag.appendChild(document.createTextNode(text.slice(lastIndex)));
+          }
+
+          node.parentNode.replaceChild(frag, node);
+        } else if (
+          node.nodeType === Node.ELEMENT_NODE &&
+          !['SCRIPT', 'STYLE', 'MARK'].includes(node.tagName)
+        ) {
+          const children = Array.from(node.childNodes);
+          for (const child of children) {
+            highlightInNode(child, queryLower);
+          }
+        }
+      }
+
+      // Mengatur ulang visibilitas blok/bagian saat mode filter aktif
+      function updateSectionFiltering(hasQuery) {
+        const filterEnabled = hasQuery && filterSectionsCheckbox.checked;
+        const leafBlocks = Array.from(legalDoc.querySelectorAll('[data-section]'));
+
+        // Reset semua blok terlebih dahulu
+        leafBlocks.forEach((el) => {
+          el.classList.remove('hidden');
+        });
+
+        if (!filterEnabled) return;
+
+        // Sembunyikan blok daun yang tidak memiliki kecocokan
+        const allDataEls = Array.from(legalDoc.querySelectorAll('[data-section]')).reverse();
+        allDataEls.forEach((el) => {
+          const hasMarkInside = el.querySelector('mark.search-hit') !== null;
+          const hasVisibleChildDataEl = Array.from(el.querySelectorAll('[data-section]')).some(
+            (child) => !child.classList.contains('hidden')
+          );
+          if (!hasMarkInside && !hasVisibleChildDataEl) {
+            el.classList.add('hidden');
+          }
+        });
+      }
+
+      // Mengarahkan fokus ke kecocokan ke-index
+      function focusHit(index) {
+        if (!marks.length) return;
+        marks.forEach((m) => m.classList.remove('active-hit'));
+        currentHitIndex = ((index % marks.length) + marks.length) % marks.length;
+        const target = marks[currentHitIndex];
+        target.classList.add('active-hit');
+
+        // Pastikan elemen induk tidak tersembunyi jika sebelumnya terfilter
+        let ancestor = target.parentElement;
+        while (ancestor && ancestor !== legalDoc) {
+          ancestor.classList.remove('hidden');
+          ancestor = ancestor.parentElement;
+        }
+
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        searchCountText.textContent = `${currentHitIndex + 1} dari ${marks.length} kecocokan`;
+      }
+
+      function performSearch() {
+        try {
+          const rawQuery = searchInput.value.trim();
+          clearHighlights();
+
+          if (!rawQuery) {
+            clearSearchBtn.classList.add('hidden');
+            clearSearchBtn.classList.remove('inline-flex');
+            searchStatusBar.classList.add('hidden');
+            updateSectionFiltering(false);
+            return;
+          }
+
+          clearSearchBtn.classList.remove('hidden');
+          clearSearchBtn.classList.add('inline-flex');
+          searchStatusBar.classList.remove('hidden');
+
+          highlightInNode(legalDoc, rawQuery.toLowerCase());
+          updateSectionFiltering(true);
+
+          if (marks.length > 0) {
+            prevHitBtn.disabled = false;
+            nextHitBtn.disabled = false;
+            searchFilterHint.textContent = `untuk "${rawQuery}"`;
+            focusHit(0);
+          } else {
+            prevHitBtn.disabled = true;
+            nextHitBtn.disabled = true;
+            searchCountText.textContent = '0 kecocokan';
+            searchFilterHint.textContent = `untuk "${rawQuery}"`;
+          }
+        } catch (err) {
+          console.error('Terjadi kesalahan saat mencari:', err);
+        }
+      }
+
+      let searchTimer = null;
+      searchInput.addEventListener('input', () => {
+        window.clearTimeout(searchTimer);
+        searchTimer = window.setTimeout(performSearch, 140);
+      });
+
+      searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && marks.length > 0) {
+          e.preventDefault();
+          if (e.shiftKey) {
+            focusHit(currentHitIndex - 1);
+          } else {
+            focusHit(currentHitIndex + 1);
+          }
+        }
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch();
+        searchInput.focus();
+      });
+
+      prevHitBtn.addEventListener('click', () => {
+        if (marks.length > 0) focusHit(currentHitIndex - 1);
+      });
+
+      nextHitBtn.addEventListener('click', () => {
+        if (marks.length > 0) focusHit(currentHitIndex + 1);
+      });
+
+      filterSectionsCheckbox.addEventListener('change', () => {
+        updateSectionFiltering(Boolean(searchInput.value.trim()));
+        if (marks.length > 0 && currentHitIndex >= 0) {
+          focusHit(currentHitIndex);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
