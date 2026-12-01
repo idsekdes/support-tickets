@@ -3,8 +3,12 @@
   <div class="rounded-2xl overflow-hidden shadow-sm border border-slate-300/70 bg-gradient-to-r from-slate-800 via-teal-900 to-emerald-900 text-stone-100 p-5 sm:p-7 mb-5">
     <div class="flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3.5">
-        <div class="w-12 h-12 rounded-2xl bg-stone-100/10 border border-stone-200/20 flex items-center justify-center font-extrabold text-lg tracking-tight shrink-0 text-stone-100">
-          WL
+        <div class="w-12 h-12 rounded-2xl bg-stone-100/95 border border-stone-200/40 flex items-center justify-center p-1.5 shrink-0 shadow-sm">
+          <img
+            src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEggGbqNiUbZmqKIaxT_qPDDMbBes9Hsy-XX88Cr7Ql-DBbrxNMX5RDrLlK2J8gk7_4KybGYVYiK09F7eo2MTHGszfppclIU_ZvW8iaQKhwq2sM_s61fSM2l0SD03me9okqbnUaZikaPXw4LnOUsXZBNHmoCv-FKjSiTMDWPP3nHhTmeOp_6WyQQZqKUMMlO/s120/logo%20donggala-fix-2025.png"
+            alt="Logo Kabupaten Donggala"
+            class="w-full h-full object-contain"
+          />
         </div>
         <div>
           <div class="text-[11px] font-bold uppercase tracking-widest text-teal-200/90">
@@ -188,7 +192,24 @@
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
 <script>
 (function() {
+  const ICON_ICO_URL = "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEggGbqNiUbZmqKIaxT_qPDDMbBes9Hsy-XX88Cr7Ql-DBbrxNMX5RDrLlK2J8gk7_4KybGYVYiK09F7eo2MTHGszfppclIU_ZvW8iaQKhwq2sM_s61fSM2l0SD03me9okqbnUaZikaPXw4LnOUsXZBNHmoCv-FKjSiTMDWPP3nHhTmeOp_6WyQQZqKUMMlO/s120/logo%20donggala-fix-2025.png";
   const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRCLgEmP1cxf20T89VWD1QzAgtXP3XiLCzLzbEn9foUIEqwfV_2LCyJb_VYQ4P6Sxv2pLIm7jfANpRl/pub?gid=0&single=true&output=csv";
+
+  // Pasang icon/favicon pada <head> dokumen
+  function setPageIcon(url) {
+    if (!url) return;
+    ["icon", "shortcut icon"].forEach((rel) => {
+      let link = document.querySelector(`link[rel="${rel}"]`);
+      if (!link) {
+        link = document.createElement("link");
+        link.rel = rel;
+        document.head.appendChild(link);
+      }
+      link.type = "image/x-icon";
+      link.href = url;
+    });
+  }
+  setPageIcon(ICON_ICO_URL);
 
   const NOMINAL_PER_KPM = 3600000;
 
