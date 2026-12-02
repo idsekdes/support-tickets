@@ -3,8 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- FAVICON -->
-  <link rel="icon" type="image/png" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEggGbqNiUbZmqKIaxT_qPDDMbBes9Hsy-XX88Cr7Ql-DBbrxNMX5RDrLlK2J8gk7_4KybGYVYiK09F7eo2MTHGszfppclIU_ZvW8iaQKhwq2sM_s61fSM2l0SD03me9okqbnUaZikaPXw4LnOUsXZBNHmoCv-FKjSiTMDWPP3nHhTmeOp_6WyQQZqKUMMlO/s120/logo%20donggala-fix-2025.png">
   <title>SIPBB Desa Wani Lumbumpetigo - Sistem Informasi PBB</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
@@ -136,9 +134,109 @@
 </head>
 <body class="min-h-screen bg-gray-100 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-blue-600 selection:text-white">
   <!-- Toast Container -->
-  <div id="toast-container" class="fixed top-4 right-4 z-[80] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-3 sm:px-0"></div>
+  <div id="toast-container" class="fixed top-4 right-4 z-[90] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-3 sm:px-0"></div>
 
-  <div class="min-h-screen flex flex-col md:flex-row">
+  <!-- ==================== LOGIN SCREEN OVERLAY ==================== -->
+  <div
+    id="login-screen"
+    class="fixed inset-0 z-[75] flex items-center justify-center bg-gradient-to-br from-blue-950 via-blue-900 to-emerald-950 p-4 overflow-y-auto"
+  >
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-white/15 dark:border-slate-800 overflow-hidden my-auto">
+      <div class="p-6 sm:p-7 bg-gradient-to-r from-blue-900 to-emerald-800 text-white">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-xl bg-white/95 flex items-center justify-center shadow-md flex-shrink-0">
+            <i data-lucide="landmark" class="w-7 h-7 text-blue-900"></i>
+          </div>
+          <div>
+            <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-400/20 text-emerald-200 border border-emerald-300/30 mb-1">
+              Akses Terbatas • Pemerintah Desa
+            </span>
+            <h1 class="text-lg font-bold leading-tight">SIPBB Desa Wani Lumbumpetigo</h1>
+            <p class="text-xs text-blue-100/90 mt-0.5">Sistem Informasi Pajak Bumi &amp; Bangunan</p>
+          </div>
+        </div>
+      </div>
+
+      <form id="login-form" onsubmit="handleLoginSubmit(event)" class="p-6 sm:p-7 space-y-4">
+        <div>
+          <label for="login-username" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300 mb-1.5">
+            Username Admin / Petugas
+          </label>
+          <div class="relative">
+            <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input
+              id="login-username"
+              type="text"
+              required
+              autocomplete="username"
+              placeholder="Masukkan username (contoh: admin)"
+              class="w-full pl-10 pr-4 py-2.5 bg-gray-50 dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded-xl text-sm text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="login-password" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300 mb-1.5">
+            Kata Sandi (Password)
+          </label>
+          <div class="relative">
+            <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input
+              id="login-password"
+              type="password"
+              required
+              autocomplete="current-password"
+              placeholder="Masukkan kata sandi"
+              class="w-full pl-10 pr-10 py-2.5 bg-gray-50 dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded-xl text-sm text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+            />
+            <button
+              type="button"
+              onclick="toggleLoginPasswordVisibility()"
+              aria-label="Tampilkan atau sembunyikan kata sandi"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+            >
+              <i id="login-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="login-error-box" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-xs text-rose-700 dark:text-rose-300 flex items-center gap-2">
+          <i data-lucide="alert-circle" class="w-4 h-4 flex-shrink-0"></i>
+          <span id="login-error-text">Username atau kata sandi salah.</span>
+        </div>
+
+        <div class="flex items-center justify-between text-xs">
+          <label class="inline-flex items-center gap-2 text-slate-600 dark:text-slate-300 cursor-pointer">
+            <input id="login-remember" type="checkbox" checked class="rounded border-gray-300 text-blue-600 focus:ring-blue-500" />
+            <span>Ingat sesi masuk di perangkat ini</span>
+          </label>
+          <button
+            type="button"
+            onclick="fillDemoAdminCredentials()"
+            class="text-blue-700 dark:text-emerald-400 font-semibold hover:underline"
+          >
+            Isi Akun Admin
+          </button>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-2.5 px-4 bg-gradient-to-r from-blue-800 to-emerald-700 hover:from-blue-900 hover:to-emerald-800 text-white font-semibold rounded-xl text-sm shadow-md inline-flex items-center justify-center gap-2 transition-all"
+        >
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+          Masuk ke Sistem SIPBB
+        </button>
+
+        <div class="pt-3 border-t border-gray-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 space-y-1">
+          <p class="font-semibold text-slate-600 dark:text-slate-300">Akun Bawaan Sistem:</p>
+          <p>• <strong>Administrator:</strong> <code class="font-mono text-blue-700 dark:text-emerald-400">admin</code> / <code class="font-mono text-blue-700 dark:text-emerald-400">admin123</code></p>
+          <p>• <strong>Operator:</strong> <code class="font-mono">operator1</code> / <code class="font-mono">operator123</code></p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="app-shell" class="min-h-screen flex flex-col md:flex-row hidden">
     <!-- Mobile Sidebar Overlay -->
     <div
       id="sidebar-overlay"
@@ -215,6 +313,7 @@
         <button
           onclick="showPage('users')"
           data-page="users"
+          id="nav-btn-users"
           class="sidebar-item w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm text-blue-50 hover:bg-white/10 transition-colors text-left"
         >
           <i data-lucide="shield" class="w-4 h-4 text-emerald-300 flex-shrink-0"></i>
@@ -223,10 +322,18 @@
         <button
           onclick="showPage('settings')"
           data-page="settings"
+          id="nav-btn-settings"
           class="sidebar-item w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm text-blue-50 hover:bg-white/10 transition-colors text-left"
         >
           <i data-lucide="settings" class="w-4 h-4 text-emerald-300 flex-shrink-0"></i>
           <span>Pengaturan</span>
+        </button>
+        <button
+          onclick="logoutUser()"
+          class="w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm text-rose-200 hover:bg-rose-500/20 hover:text-white transition-colors text-left mt-2"
+        >
+          <i data-lucide="log-out" class="w-4 h-4 text-rose-300 flex-shrink-0"></i>
+          <span>Keluar (Logout)</span>
         </button>
       </nav>
 
@@ -304,31 +411,31 @@
             >
               <div class="px-4 py-3 border-b border-gray-100 dark:border-slate-800 flex items-center justify-between bg-gray-50/70 dark:bg-slate-800/60">
                 <div class="flex items-center gap-2">
-                  <span class="font-semibold text-sm text-slate-800 dark:text-white">Notifikasi Sistem</span>
-                  <span id="notif-count-badge" class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300">0</span>
-                </div>
-                <button
-                  onclick="clearNotifications()"
-                  class="text-xs text-blue-600 dark:text-emerald-400 hover:underline font-medium"
-                >
-                  Bersihkan semua
-                </button>
+          <!-- Active User Badge & Logout -->
+          <div class="flex items-center gap-1.5">
+            <button
+              onclick="showPage('users')"
+              class="flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full bg-blue-50 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-slate-700/80 border border-blue-200/70 dark:border-slate-700 transition-colors"
+              title="Profil Pengguna Aktif"
+            >
+              <div id="header-user-initials" class="w-7 h-7 bg-gradient-to-br from-blue-600 to-emerald-600 rounded-full flex items-center justify-center text-white text-xs font-bold shadow-sm">
+                AD
               </div>
-              <div id="notif-list" class="max-h-72 overflow-y-auto divide-y divide-gray-100 dark:divide-slate-800 text-sm"></div>
-            </div>
+              <div class="hidden sm:flex flex-col text-left leading-tight">
+                <span id="header-user-name" class="text-xs font-semibold text-slate-700 dark:text-slate-200">Admin Desa</span>
+                <span id="header-user-role" class="text-[10px] text-emerald-700 dark:text-emerald-400 font-medium">Administrator</span>
+              </div>
+            </button>
+            <button
+              type="button"
+              onclick="logoutUser()"
+              title="Keluar dari akun"
+              aria-label="Keluar dari akun"
+              class="p-2 rounded-lg text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60 transition-colors"
+            >
+              <i data-lucide="log-out" class="w-4 h-4"></i>
+            </button>
           </div>
-
-          <!-- Active User Badge -->
-          <button
-            onclick="showPage('users')"
-            class="flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full bg-blue-50 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-slate-700/80 border border-blue-200/70 dark:border-slate-700 transition-colors"
-            title="Manajemen Pengguna"
-          >
-            <div class="w-7 h-7 bg-gradient-to-br from-blue-600 to-emerald-600 rounded-full flex items-center justify-center text-white text-xs font-bold shadow-sm">
-              AD
-            </div>
-            <span class="hidden sm:inline text-xs font-semibold text-slate-700 dark:text-slate-200">Admin Desa</span>
-          </button>
         </div>
       </header>
 
@@ -1484,6 +1591,18 @@
             class="w-full px-3.5 py-2 bg-gray-50 dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded-lg text-sm font-mono text-slate-800 dark:text-white"
           />
         </div>
+        <div>
+          <label for="usr-password" class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300 mb-1">
+            Kata Sandi (Password) *
+          </label>
+          <input
+            id="usr-password"
+            type="text"
+            required
+            placeholder="Minimal 4 karakter (contoh: admin123)"
+            class="w-full px-3.5 py-2 bg-gray-50 dark:bg-slate-800 border border-gray-300 dark:border-slate-700 rounded-lg text-sm font-mono text-slate-800 dark:text-white"
+          />
+        </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
             <label for="usr-role" class="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300 mb-1">
@@ -1641,7 +1760,7 @@ function doPost(e) {
     }
 
     if (action === 'saveUser' && body.user) {
-      upsertRowById(SHEET_TABS.users, ['id','name','username','role','status'], body.user);
+      upsertRowById(SHEET_TABS.users, ['id','name','username','password','role','status'], body.user);
       return jsonResponse({ ok: true, message: 'Pengguna tersimpan' });
     }
 
@@ -1801,7 +1920,7 @@ function writeAllSheetsData(data) {
   if (Array.isArray(data.users)) {
     replaceSheetRows(
       SHEET_TABS.users,
-      ['id','name','username','role','status'],
+      ['id','name','username','password','role','status'],
       data.users
     );
   }
@@ -1852,7 +1971,7 @@ function readAllSheetsData() {
 
   const users = readSheetObjects(
     SHEET_TABS.users,
-    ['id','name','username','role','status']
+    ['id','name','username','password','role','status']
   );
 
   const settings = readSettingsTab();
@@ -1882,6 +2001,7 @@ function jsonResponse(obj) {
     const DEFAULT_STATE = {
       darkMode: false,
       activePage: 'dashboard',
+      currentUser: null,
       sheetsConfig: {
         webAppUrl: '',
         autoSync: true,
@@ -1899,9 +2019,9 @@ function jsonResponse(obj) {
       taxpayers: [],
       payments: [],
       users: [
-        { id: 'usr-1', name: 'Admin Desa', username: 'admin', role: 'Administrator', status: 'Aktif' },
-        { id: 'usr-2', name: 'Operator Pelayanan 1', username: 'operator1', role: 'Operator', status: 'Aktif' },
-        { id: 'usr-3', name: 'Kepala Desa Wani Lumbumpetigo', username: 'kades', role: 'Kepala Desa', status: 'Aktif' },
+        { id: 'usr-1', name: 'Admin Desa', username: 'admin', password: 'admin123', role: 'Administrator', status: 'Aktif' },
+        { id: 'usr-2', name: 'Operator Pelayanan 1', username: 'operator1', password: 'operator123', role: 'Operator', status: 'Aktif' },
+        { id: 'usr-3', name: 'Kepala Desa Wani Lumbumpetigo', username: 'kades', password: 'kades123', role: 'Kepala Desa', status: 'Aktif' },
       ],
       notifications: [
         {
@@ -1914,6 +2034,8 @@ function jsonResponse(obj) {
       ],
     };
 
+    let reportFilterApplied = false;
+
     function cloneDefaultState() {
       return JSON.parse(JSON.stringify(DEFAULT_STATE));
     }
@@ -1923,34 +2045,41 @@ function jsonResponse(obj) {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return cloneDefaultState();
         const parsed = JSON.parse(raw);
-        const rawPagu = (parsed.settings && parsed.settings.paguDusun) || {};
         const mergedSettings = {
           ...DEFAULT_STATE.settings,
           ...(parsed.settings || {}),
           paguDusun: {
-            'Dusun 1 (Petigo)': rawPagu['Dusun 1 (Petigo)'] !== undefined ? Number(rawPagu['Dusun 1 (Petigo)']) : DEFAULT_PAGU_DUSUN['Dusun 1 (Petigo)'],
-            'Dusun 2 (Lumbum)': rawPagu['Dusun 2 (Lumbum)'] !== undefined ? Number(rawPagu['Dusun 2 (Lumbum)']) : DEFAULT_PAGU_DUSUN['Dusun 2 (Lumbum)'],
-            'Dusun 3 (Kavatua)': rawPagu['Dusun 3 (Kavatua)'] !== undefined ? Number(rawPagu['Dusun 3 (Kavatua)']) : DEFAULT_PAGU_DUSUN['Dusun 3 (Kavatua)'],
+            ...DEFAULT_PAGU_DUSUN,
+            ...((parsed.settings && parsed.settings.paguDusun) || {}),
           },
         };
-        if (parsed.settings?.autoTargetPBB === undefined) {
-          mergedSettings.autoTargetPBB = true;
-        }
-        // Ganti nilai legacy 89450000 atau 7276036 (yang masih menyertakan Dusun 4)
+        delete mergedSettings.paguDusun['Dusun 4 (Wani Barat)'];
         if (Number(mergedSettings.targetPBB) === 89450000 || Number(mergedSettings.targetPBB) === 7276036) {
           mergedSettings.targetPBB = 7036736;
         }
-        const sampleIds = new Set(['tp-1', 'tp-2', 'tp-3', 'tp-4', 'tp-5', 'tp-6', 'tp-7', 'tp-8']);
-        const samplePaymentIds = new Set(['TRX-20260214-01', 'TRX-20260309-02', 'TRX-20260418-03', 'TRX-20260511-04']);
+        const sampleTaxpayerIds = new Set(['tp-1', 'tp-2', 'tp-3', 'tp-4', 'tp-5', 'tp-6', 'tp-7', 'tp-8']);
+        const samplePaymentIds = new Set(['TRX-2026-001', 'TRX-2026-002', 'TRX-2026-003', 'TRX-2026-004']);
         const cleanedTaxpayers = Array.isArray(parsed.taxpayers)
-          ? parsed.taxpayers.filter((t) => !sampleIds.has(t.id))
+          ? parsed.taxpayers
+              .filter((t) => !sampleTaxpayerIds.has(t.id))
+              .map((t) => ({
+                ...t,
+                dusun: DUSUN_LIST.includes(t.dusun) ? t.dusun : DUSUN_LIST[0],
+              }))
           : [];
         const cleanedPayments = Array.isArray(parsed.payments)
           ? parsed.payments.filter((p) => !samplePaymentIds.has(p.id))
           : [];
+        const loadedUsers = Array.isArray(parsed.users) && parsed.users.length > 0
+          ? parsed.users.map((u) => ({
+              ...u,
+              password: u.password || (u.username === 'admin' ? 'admin123' : u.username === 'kades' ? 'kades123' : 'operator123'),
+            }))
+          : cloneDefaultState().users;
         return {
           ...cloneDefaultState(),
           ...parsed,
+          currentUser: parsed.currentUser || null,
           sheetsConfig: {
             ...DEFAULT_STATE.sheetsConfig,
             ...(parsed.sheetsConfig || {}),
@@ -1958,67 +2087,40 @@ function jsonResponse(obj) {
           settings: mergedSettings,
           taxpayers: cleanedTaxpayers,
           payments: cleanedPayments,
-          users: Array.isArray(parsed.users) ? parsed.users : cloneDefaultState().users,
+          users: loadedUsers,
           notifications: Array.isArray(parsed.notifications) ? parsed.notifications : [],
         };
       } catch (err) {
-        console.error('Gagal memuat state lokal:', err);
+        console.error('Gagal memuat state dari localStorage:', err);
         return cloneDefaultState();
       }
     }
 
     let appState = loadState();
-    let reportFilterApplied = false;
 
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (err) {
-        console.error('Gagal menyimpan ke localStorage:', err);
+        console.error('Gagal menyimpan state:', err);
       }
     }
 
+    // ==================== UTILITIES ====================
     function formatRupiah(num) {
-      const val = Math.round(Number(num) || 0);
-      return 'Rp ' + val.toLocaleString('id-ID');
+      const n = Number(num) || 0;
+      return 'Rp ' + Math.round(n).toLocaleString('id-ID');
     }
 
     function formatShortRupiah(num) {
-      const val = Number(num) || 0;
-      if (val >= 1000000) {
-        return 'Rp ' + (val / 1000000).toFixed(2).replace('.', ',') + ' jt';
+      const n = Number(num) || 0;
+      if (n >= 1_000_000) {
+        return 'Rp ' + (n / 1_000_000).toFixed(2).replace('.', ',') + ' jt';
       }
-      if (val >= 1000) {
-        return 'Rp ' + Math.round(val / 1000) + ' rb';
+      if (n >= 1_000) {
+        return 'Rp ' + Math.round(n / 1_000) + ' rb';
       }
-      return formatRupiah(val);
-    }
-
-    function showToast(message, type = 'success') {
-      const container = document.getElementById('toast-container');
-      if (!container) return;
-      const colors = {
-        success: 'bg-emerald-600 text-white border-emerald-500',
-        error: 'bg-rose-600 text-white border-rose-500',
-        info: 'bg-blue-700 text-white border-blue-600',
-        warning: 'bg-amber-600 text-white border-amber-500',
-      };
-      const icons = {
-        success: 'check-circle-2',
-        error: 'alert-circle',
-        info: 'info',
-        warning: 'alert-triangle',
-      };
-      const el = document.createElement('div');
-      el.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium transition-all duration-300 ${colors[type] || colors.info}`;
-      el.innerHTML = `<i data-lucide="${icons[type] || 'info'}" class="w-4 h-4 flex-shrink-0"></i><span class="flex-1">${escapeHtml(message)}</span>`;
-      container.appendChild(el);
-      if (window.lucide) lucide.createIcons();
-      setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateX(12px)';
-        setTimeout(() => el.remove(), 260);
-      }, 3400);
+      return formatRupiah(n);
     }
 
     function escapeHtml(str) {
@@ -2030,6 +2132,77 @@ function jsonResponse(obj) {
         .replace(/'/g, '&#39;');
     }
 
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const styles = {
+        success: 'bg-emerald-600 text-white border-emerald-500',
+        info: 'bg-blue-700 text-white border-blue-600',
+        warning: 'bg-amber-600 text-white border-amber-500',
+        error: 'bg-rose-600 text-white border-rose-500',
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium flex items-center justify-between gap-3 transition-all duration-200 ${styles[type] || styles.info}`;
+      toast.innerHTML = `
+        <span>${escapeHtml(message)}</span>
+        <button type="button" class="opacity-80 hover:opacity-100 font-bold text-base leading-none">&times;</button>
+      `;
+      toast.querySelector('button').onclick = () => toast.remove();
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-6px)';
+        setTimeout(() => toast.remove(), 220);
+      }, 3400);
+    }
+
+    // ==================== NOTIFICATIONS ====================
+    function renderNotifications() {
+      const list = document.getElementById('notif-list');
+      const dot = document.getElementById('notif-dot');
+      if (!list) return;
+
+      if (dot) {
+        dot.classList.toggle('hidden', appState.notifications.length === 0);
+      }
+
+      if (appState.notifications.length === 0) {
+        list.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">Tidak ada notifikasi baru</div>`;
+        return;
+      }
+
+      list.innerHTML = appState.notifications
+        .map(
+          (n) => `
+          <div class="px-4 py-3 hover:bg-gray-50 dark:hover:bg-slate-800/60 transition-colors">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-xs font-bold text-slate-800 dark:text-slate-100">${escapeHtml(n.title)}</p>
+              <span class="text-[10px] text-slate-400">${escapeHtml(n.time)}</span>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5 leading-relaxed">${escapeHtml(n.message)}</p>
+          </div>`
+        )
+        .join('');
+    }
+
+    function toggleNotifications(event) {
+      if (event) event.stopPropagation();
+      const pop = document.getElementById('notif-popover');
+      if (!pop) return;
+      pop.classList.toggle('hidden');
+      renderNotifications();
+    }
+
+    function clearNotifications() {
+      appState.notifications = [];
+      saveState();
+      renderNotifications();
+      showToast('Semua notifikasi telah ditandai dibaca.', 'info');
+    }
+
     function pushNotification(title, message, type = 'info') {
       appState.notifications.unshift({
         id: 'ntf-' + Date.now(),
@@ -2038,62 +2211,142 @@ function jsonResponse(obj) {
         time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
         type,
       });
-      if (appState.notifications.length > 20) {
-        appState.notifications = appState.notifications.slice(0, 20);
-      }
+      if (appState.notifications.length > 20) appState.notifications.length = 20;
       saveState();
       renderNotifications();
-    }
-
-    function renderNotifications() {
-      const list = document.getElementById('notif-list');
-      const badge = document.getElementById('notif-count-badge');
-      const dot = document.getElementById('notif-dot');
-      if (!list || !badge || !dot) return;
-
-      const count = appState.notifications.length;
-      badge.textContent = count;
-      dot.classList.toggle('hidden', count === 0);
-
-      if (count === 0) {
-        list.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">Tidak ada notifikasi baru</div>`;
-        return;
-      }
-
-      list.innerHTML = appState.notifications
-        .map(
-          (n) => `
-          <div class="p-3.5 hover:bg-gray-50 dark:hover:bg-slate-800/60 transition-colors">
-            <div class="flex items-center justify-between gap-2">
-              <p class="font-semibold text-xs text-slate-800 dark:text-slate-100">${escapeHtml(n.title)}</p>
-              <span class="text-[10px] text-slate-400">${escapeHtml(n.time)}</span>
-            </div>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(n.message)}</p>
-          </div>`
-        )
-        .join('');
-    }
-
-    function toggleNotifications(e) {
-      if (e) e.stopPropagation();
-      const pop = document.getElementById('notif-popover');
-      if (pop) pop.classList.toggle('hidden');
-    }
-
-    function clearNotifications() {
-      appState.notifications = [];
-      saveState();
-      renderNotifications();
-      showToast('Semua notifikasi dibersihkan', 'info');
     }
 
     document.addEventListener('click', (e) => {
       const pop = document.getElementById('notif-popover');
       const btn = document.getElementById('notif-btn');
-      if (pop && !pop.classList.contains('hidden') && !pop.contains(e.target) && (!btn || !btn.contains(e.target))) {
+      if (pop && !pop.classList.contains('hidden') && !pop.contains(e.target) && !btn.contains(e.target)) {
         pop.classList.add('hidden');
       }
     });
+
+    // ==================== AUTHENTICATION / LOGIN ADMIN ====================
+    function getActiveUser() {
+      if (appState.currentUser) return appState.currentUser;
+      try {
+        const sess = sessionStorage.getItem(STORAGE_KEY + '_session');
+        return sess ? JSON.parse(sess) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function applyAuthUI() {
+      const user = getActiveUser();
+      const loginScreen = document.getElementById('login-screen');
+      const appShell = document.getElementById('app-shell');
+      if (!loginScreen || !appShell) return;
+
+      if (!user) {
+        loginScreen.classList.remove('hidden');
+        appShell.classList.add('hidden');
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      loginScreen.classList.add('hidden');
+      appShell.classList.remove('hidden');
+
+      const initials = String(user.name || 'AD')
+        .split(/\s+/)
+        .slice(0, 2)
+        .map((w) => w[0]?.toUpperCase() || '')
+        .join('') || 'AD';
+
+      const initEl = document.getElementById('header-user-initials');
+      const nameEl = document.getElementById('header-user-name');
+      const roleEl = document.getElementById('header-user-role');
+      if (initEl) initEl.textContent = initials;
+      if (nameEl) nameEl.textContent = user.name;
+      if (roleEl) roleEl.textContent = user.role;
+
+      const isAdmin = user.role === 'Administrator';
+      const navUsers = document.getElementById('nav-btn-users');
+      const navSettings = document.getElementById('nav-btn-settings');
+      if (navUsers) navUsers.classList.toggle('hidden', !isAdmin);
+      if (navSettings) navSettings.classList.toggle('hidden', !isAdmin);
+    }
+
+    function toggleLoginPasswordVisibility() {
+      const input = document.getElementById('login-password');
+      const icon = document.getElementById('login-eye-icon');
+      if (!input) return;
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      if (icon) {
+        icon.setAttribute('data-lucide', isHidden ? 'eye-off' : 'eye');
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    function fillDemoAdminCredentials() {
+      const uEl = document.getElementById('login-username');
+      const pEl = document.getElementById('login-password');
+      if (uEl) uEl.value = 'admin';
+      if (pEl) pEl.value = 'admin123';
+      document.getElementById('login-error-box')?.classList.add('hidden');
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const username = (document.getElementById('login-username')?.value || '').trim().toLowerCase();
+      const password = document.getElementById('login-password')?.value || '';
+      const remember = Boolean(document.getElementById('login-remember')?.checked);
+      const errBox = document.getElementById('login-error-box');
+      const errText = document.getElementById('login-error-text');
+
+      const matched = appState.users.find(
+        (u) => String(u.username || '').trim().toLowerCase() === username && String(u.password || '') === password
+      );
+
+      if (!matched) {
+        if (errText) errText.textContent = 'Username atau kata sandi tidak cocok. Silakan coba lagi.';
+        errBox?.classList.remove('hidden');
+        return;
+      }
+
+      if (matched.status !== 'Aktif') {
+        if (errText) errText.textContent = 'Akun ini sedang berstatus Non-Aktif. Hubungi Administrator Desa.';
+        errBox?.classList.remove('hidden');
+        return;
+      }
+
+      errBox?.classList.add('hidden');
+      const sessionUser = {
+        id: matched.id,
+        name: matched.name,
+        username: matched.username,
+        role: matched.role,
+      };
+
+      if (remember) {
+        appState.currentUser = sessionUser;
+        sessionStorage.removeItem(STORAGE_KEY + '_session');
+      } else {
+        appState.currentUser = null;
+        sessionStorage.setItem(STORAGE_KEY + '_session', JSON.stringify(sessionUser));
+      }
+      saveState();
+
+      applyAuthUI();
+      refreshAllViews();
+      showPage(appState.activePage || 'dashboard');
+      showToast(`Selamat datang, ${matched.name} (${matched.role})!`, 'success');
+    }
+
+    function logoutUser() {
+      appState.currentUser = null;
+      sessionStorage.removeItem(STORAGE_KEY + '_session');
+      saveState();
+      const form = document.getElementById('login-form');
+      if (form) form.reset();
+      applyAuthUI();
+      showToast('Anda telah keluar dari sesi SIPBB.', 'info');
+    }
 
     // ==================== NAVIGATION & THEME ====================
     const PAGE_TITLES = {
@@ -2107,6 +2360,11 @@ function jsonResponse(obj) {
     };
 
     function showPage(page) {
+      const user = getActiveUser();
+      if (user && user.role !== 'Administrator' && (page === 'users' || page === 'settings')) {
+        showToast('Akses menu ini khusus untuk level Administrator.', 'warning');
+        page = 'dashboard';
+      }
       const target = document.getElementById('page-' + page);
       if (!target) return;
 
@@ -2306,6 +2564,42 @@ function jsonResponse(obj) {
       }
     }
 
+    async function testGoogleSheetsConnection() {
+      const url = (appState.sheetsConfig.webAppUrl || '').trim();
+      const feedback = document.getElementById('sheets-url-feedback');
+      if (!url) {
+        showToast('Masukkan URL Google Apps Script Web App terlebih dahulu.', 'warning');
+        return;
+      }
+
+      updateSyncStatusUI('Menguji...', 'syncing');
+      try {
+        const sep = url.includes('?') ? '&' : '?';
+        const res = await fetch(`${url}${sep}action=ping`, { method: 'GET' });
+        const json = await res.json();
+        if (json && json.ok) {
+          appState.sheetsConfig.connected = true;
+          appState.sheetsConfig.lastSyncAt = new Date().toISOString();
+          saveState();
+          updateSyncStatusUI('Google Sheets', 'connected');
+          if (feedback) {
+            feedback.textContent = 'Terhubung! Koneksi ke Google Apps Script Web App berhasil.';
+          }
+          showToast('Koneksi ke Google Sheets berhasil!', 'success');
+        } else {
+          throw new Error(json?.error || 'Respons Web App tidak valid');
+        }
+      } catch (err) {
+        appState.sheetsConfig.connected = false;
+        saveState();
+        updateSyncStatusUI('Gagal Koneksi', 'error');
+        if (feedback) {
+          feedback.textContent = 'Gagal terhubung: pastikan deployment diset "Who has access: Anyone".';
+        }
+        showToast('Gagal terhubung ke Google Sheets: ' + err.message, 'error');
+      }
+    }
+
     async function syncFromGoogleSheets(notifyUser = false) {
       const url = (appState.sheetsConfig.webAppUrl || '').trim();
       if (!url) {
@@ -2347,7 +2641,10 @@ function jsonResponse(obj) {
           appState.payments = remote.payments;
         }
         if (Array.isArray(remote.users) && remote.users.length > 0) {
-          appState.users = remote.users;
+          appState.users = remote.users.map((u) => ({
+            ...u,
+            password: u.password || (u.username === 'admin' ? 'admin123' : u.username === 'kades' ? 'kades123' : 'operator123'),
+          }));
         }
         if (remote.settings) {
           const remotePagu = remote.settings.paguDusun || {};
@@ -3418,12 +3715,14 @@ function jsonResponse(obj) {
         title.textContent = 'Edit Pengguna';
         document.getElementById('usr-name').value = u.name;
         document.getElementById('usr-username').value = u.username;
+        document.getElementById('usr-password').value = u.password || 'admin123';
         document.getElementById('usr-role').value = u.role;
         document.getElementById('usr-status').value = u.status;
       } else {
         title.textContent = 'Tambah Pengguna';
         document.getElementById('usr-name').value = '';
         document.getElementById('usr-username').value = '';
+        document.getElementById('usr-password').value = '';
         document.getElementById('usr-role').value = 'Operator';
         document.getElementById('usr-status').value = 'Aktif';
       }
@@ -3445,14 +3744,20 @@ function jsonResponse(obj) {
       const editId = document.getElementById('usr-edit-id').value;
       const name = document.getElementById('usr-name').value.trim();
       const username = document.getElementById('usr-username').value.trim();
+      const password = document.getElementById('usr-password').value.trim();
       const role = document.getElementById('usr-role').value;
       const status = document.getElementById('usr-status').value;
+
+      if (password.length < 4) {
+        showToast('Kata sandi minimal 4 karakter.', 'warning');
+        return;
+      }
 
       let savedUser = null;
       if (editId) {
         const idx = appState.users.findIndex((x) => x.id === editId);
         if (idx !== -1) {
-          savedUser = { ...appState.users[idx], name, username, role, status };
+          savedUser = { ...appState.users[idx], name, username, password, role, status };
           appState.users[idx] = savedUser;
         }
         showToast(`Akun pengguna "${name}" diperbarui.`, 'success');
@@ -3461,6 +3766,7 @@ function jsonResponse(obj) {
           id: 'usr-' + Date.now(),
           name,
           username,
+          password,
           role,
           status,
         };
@@ -3704,11 +4010,14 @@ function jsonResponse(obj) {
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      applyAuthUI();
       refreshAllViews();
       updateScrollPercent();
 
-      if (appState.activePage && document.getElementById('page-' + appState.activePage)) {
-        showPage(appState.activePage);
+      if (getActiveUser()) {
+        if (appState.activePage && document.getElementById('page-' + appState.activePage)) {
+          showPage(appState.activePage);
+        }
       }
 
       if (appState.sheetsConfig.webAppUrl && appState.sheetsConfig.autoSync) {
