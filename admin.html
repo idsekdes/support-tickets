@@ -46,7 +46,6 @@
         padding-bottom: env(safe-area-inset-bottom);
     }
 
-    /* Kanvas Utama Ala Scalev (Centered Single-Column Funnel) */
     .scalev-canvas {
         width: 100%;
         max-width: 640px;
@@ -90,9 +89,10 @@
         font-size: 0.7rem;
         font-weight: 700;
         letter-spacing: 0.02em;
+        white-space: nowrap;
     }
 
-    /* 2. Banner Identitas Resmi Desa (HTML + CSS Ringan) */
+    /* 2. Banner Identitas Resmi Desa */
     .desa-banner {
         position: relative;
         background: linear-gradient(135deg, #0b192c 0%, #102a43 55%, #005c4b 100%);
@@ -168,7 +168,7 @@
         font-size: 0.72rem;
     }
 
-    /* 3. Hero Section Ala Scalev */
+    /* 3. Hero Section */
     .hero {
         padding: 22px 20px;
         text-align: center;
@@ -198,7 +198,7 @@
 
     /* 4. Section Container */
     .section {
-        padding: 20px 16px 26px;
+        padding: 20px 16px 20px;
     }
     .section-title {
         text-align: center;
@@ -443,7 +443,7 @@
     .out .sp { width: 60px; }
     .meta i { color: var(--biru); }
 
-    /* Pill Pertanyaan Cepat di Dalam Area Chat (Ala WhatsApp) */
+    /* Pill Pertanyaan Cepat */
     .saran {
         display: flex;
         flex-wrap: wrap;
@@ -501,7 +501,18 @@
         border-color: var(--hijau2);
         box-shadow: 0 0 0 2px rgba(0, 168, 132, 0.14);
     }
-    .kotak i { color: #94a3b8; font-size: 1.15rem; padding: 8px 9px 8px 0; }
+    .emoji-btn {
+        background: none;
+        border: 0;
+        color: #94a3b8;
+        font-size: 1.15rem;
+        padding: 8px 9px 8px 0;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        transition: color 0.15s;
+    }
+    .emoji-btn:hover { color: var(--hijau); }
     textarea {
         flex: 1;
         border: 0;
@@ -535,6 +546,44 @@
     .kirim:hover:not(:disabled) { background: var(--hijau); }
     .kirim:disabled { background: #8696a0; box-shadow: none; cursor: not-allowed; }
 
+    /* Tautan Tambahan (CSS Murni, Pengganti Class Tailwind) */
+    .tautan-section {
+        padding: 8px 16px 18px;
+    }
+    .tautan-label {
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--mut);
+        padding: 0 6px 6px;
+    }
+    .tautan-link {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #334155;
+        text-decoration: none;
+        background: #f8fafc;
+        border: 1px solid var(--garis);
+        transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .tautan-link:hover {
+        background: #ecfdf5;
+        border-color: #a7f3d0;
+        color: var(--hijau-gelap);
+    }
+    .tautan-link svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+        color: var(--hijau);
+    }
+
     /* 6. Footer Info Desa */
     .footer-desa {
         background: #f8fafc;
@@ -565,11 +614,11 @@
 <main class="scalev-canvas">
     <!-- Top Navigation Bar -->
     <div class="top-bar">
-        <a href="https://wanilumbumpetigo.desa.id/" id="btnKembali"><i class="fa-solid fa-arrow-left"></i> Beranda Desa</a>
-        <span class="badge-gratis"><i class="fa-solid fa-check-circle"></i> 100% LAYANAN GRATIS</span>
+        <a href="https://wanilumbumpetigo.desa.id/" id="btnKembali"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Beranda Desa</a>
+        <span class="badge-gratis"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> 100% LAYANAN GRATIS</span>
     </div>
 
-    <!-- Banner Identitas Resmi Desa (HTML + CSS Ringan) -->
+    <!-- Banner Identitas Resmi Desa -->
     <div class="desa-banner">
         <div class="desa-banner-inner">
             <div class="desa-emblem">
@@ -579,7 +628,7 @@
                 <div class="desa-kab">Pemerintah Kabupaten Donggala</div>
                 <p class="desa-nama">DESA WANI LUMBUMPETIGO</p>
                 <div class="desa-sub">
-                    <span><i class="fa-solid fa-location-dot"></i> Kec. Tanantovea &bull; Sulawesi Tengah</span>
+                    <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Kec. Tanantovea &bull; Sulawesi Tengah</span>
                 </div>
             </div>
         </div>
@@ -587,7 +636,7 @@
 
     <!-- Hero Section -->
     <header class="hero">
-        <div class="hero-eyebrow"><i class="fa-solid fa-bolt"></i> Cek Syarat Surat Tanpa Antre</div>
+        <div class="hero-eyebrow"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Cek Syarat Surat Tanpa Antre</div>
         <h1>Pusat Informasi &amp; Persyaratan Surat Desa Wani Lumbumpetigo</h1>
     </header>
 
@@ -605,43 +654,46 @@
                     <b>Admin Desa Wani Lumbumpetigo</b>
                     <small id="status">online &middot; Respon Otomatis 24 Jam</small>
                 </div>
-                <button type="button" class="btn-hapus-top" id="btnHapusTop" title="Reset Chat"><i class="fa-solid fa-rotate-right"></i><span>Reset</span></button>
-                <button type="button" class="icon-btn" id="btnMenu" aria-label="Menu" aria-haspopup="true"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                <button type="button" class="btn-hapus-top" id="btnHapusTop" title="Reset Chat"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i><span>Reset</span></button>
+                <button type="button" class="icon-btn" id="btnMenu" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="menu"><i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i></button>
                 <div class="menu" id="menu" role="menu">
-                    <button type="button" id="btnHapus" role="menuitem"><i class="fa-solid fa-trash-can"></i>Hapus percakapan</button>
-                    <a id="linkWaMenu" href="https://wa.me/6281343302563?text=Halo%20Admin%20Desa%20Wani%20Lumbumpetigo%2C%20saya%20ingin%20bertanya%20mengenai%20layanan%20dan%20persyaratan%20surat." target="_blank" rel="noopener" role="menuitem"><i class="fa-brands fa-whatsapp"></i>Chat WhatsApp</a>
-                    <a href="https://wanilumbumpetigo.desa.id/" role="menuitem"><i class="fa-solid fa-house"></i>Beranda website</a>
+                    <button type="button" id="btnHapus" role="menuitem"><i class="fa-solid fa-trash-can" aria-hidden="true"></i>Hapus percakapan</button>
+                    <a id="linkWaMenu" href="https://wa.me/6281343302563?text=Halo%20Admin%20Desa%20Wani%20Lumbumpetigo%2C%20saya%20ingin%20bertanya%20mengenai%20layanan%20dan%20persyaratan%20surat." target="_blank" rel="noopener noreferrer" role="menuitem"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Chat WhatsApp</a>
+                    <a href="https://wanilumbumpetigo.desa.id/" role="menuitem"><i class="fa-solid fa-house" aria-hidden="true"></i>Beranda website</a>
                 </div>
             </div>
 
             <div class="chat" id="chat" aria-live="polite">
                 <div class="tgl"><span>Hari ini</span></div>
-                <div class="info"><i class="fa-solid fa-circle-info"></i>Klik pilihan surat di dalam chat atau ketik nama surat (contoh: <b>SKTM</b>, <b>SKU</b>, <b>Domisili</b>).</div>
+                <div class="info"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>Klik pilihan surat di dalam chat atau ketik nama surat (contoh: <b>SKTM</b>, <b>SKU</b>, <b>Domisili</b>).</div>
                 <div id="pesan"></div>
-                <!-- Pilihan Pertanyaan Cepat di Dalam Area Chat -->
                 <div class="saran" id="saran"></div>
             </div>
 
             <form class="kaki" id="form" autocomplete="off">
                 <div class="kotak">
-                    <i class="fa-regular fa-face-smile" aria-hidden="true"></i>
+                    <button type="button" class="emoji-btn" id="btnEmoji" aria-label="Sisipkan salam" title="Sisipkan salam">
+                        <i class="fa-regular fa-face-smile" aria-hidden="true"></i>
+                    </button>
                     <textarea id="masukan" rows="1" maxlength="1000" placeholder="Ketik nama surat atau kata kunci..." aria-label="Ketik pertanyaan" enterkeyhint="send"></textarea>
                 </div>
-                <button type="submit" class="kirim" id="kirim" aria-label="Kirim" disabled><i class="fa-solid fa-paper-plane"></i></button>
+                <button type="submit" class="kirim" id="kirim" aria-label="Kirim" disabled><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
             </form>
         </div>
     </section>
-    <div class="pt-4 px-3 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">Tautan</div>
-<a href="https://wanilumbumpetigo.desa.id" target="_blank" rel="noopener noreferrer"
-   class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/60">
-  <span class="text-slate-400">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true">
-      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
-      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
-    </svg>
-  </span>
-  <span>KEMBALI KE WEBSITE DESA</span>
-</a>
+
+    <!-- Tautan Tambahan -->
+    <div class="tautan-section">
+        <div class="tautan-label">Tautan</div>
+        <a href="https://wanilumbumpetigo.desa.id/" target="_blank" rel="noopener noreferrer" class="tautan-link">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+            </svg>
+            <span>KEMBALI KE WEBSITE DESA</span>
+        </a>
+    </div>
+
     <!-- Footer -->
     <footer class="footer-desa">
         <strong>Pemerintah Desa Wani Lumbumpetigo</strong>
@@ -683,7 +735,7 @@
         },
         {
             q: "Syarat SKU (Keterangan Usaha)",
-            kataKunci: ["sku", "usaha", "dagang", "toko", "warung", "keterangan usaha"],
+            kataKunci: ["sku", "usaha", "dagang", "toko", "warung", "keterangan usaha", "umkm"],
             a: "**Persyaratan Surat Keterangan Usaha (SKU):**\n- Fotokopi / foto **KTP** pemohon\n- Fotokopi / foto **Kartu Keluarga (KK)**\n- Keterangan jenis usaha & lokasi usaha (Dusun/RT)\n- Foto kegiatan atau tempat usaha *(jika diperlukan petugas)*"
         },
         {
@@ -694,7 +746,7 @@
         {
             q: "Syarat Surat Kelahiran / Kematian",
             kataKunci: ["kelahiran", "lahir", "bayi", "akta lahir", "kematian", "meninggal", "akta kematian"],
-            a: "**Persyaratan Surat Kelahiran / Kematian:**\n- Fotokopi **KTP** dan **KK** terkait\n- Surat keterangan lahir dari bidan/RS atau data waktu & tempat meninggal\n- Data saksi / pelapor sesuai ketentuan pencatatan"
+            a: "**Persyaratan Surat Keterangan Kelahiran / Kematian:**\n- Fotokopi **KTP** dan **KK** terkait\n- Surat keterangan lahir dari bidan/RS atau data waktu & tempat meninggal\n- Data saksi / pelapor sesuai ketentuan pencatatan"
         },
         {
             q: "Syarat Surat Pindah Penduduk",
@@ -723,12 +775,12 @@
         },
         {
             q: "Bagaimana cara mengajukan surat?",
-            kataKunci: ["bagaimana cara mengajukan surat", "cara mengajukan surat", "cara mengajukan", "ajukan surat", "buat surat", "prosedur", "alur"],
+            kataKunci: ["bagaimana cara mengajukan surat", "cara mengajukan surat", "cara mengajukan", "ajukan surat", "buat surat", "prosedur", "alur", "syarat mengajukan"],
             a: "**Cara Mengajukan Surat:**\n1. Siapkan data diri (**KTP/KK**) serta dokumen pendukung sesuai jenis surat.\n2. Datang langsung ke **Kantor Desa Wani Lumbumpetigo** pada jam kerja atau hubungi petugas desa melalui WhatsApp.\n3. Sampaikan jenis surat dan keperluannya agar diperiksa dan diproses oleh petugas desa.\n4. Setelah selesai diproses/disahkan, ambil berkas atau ikuti informasi status dari petugas."
         },
         {
             q: "Jam berapa kantor desa buka?",
-            kataKunci: ["jam", "buka", "tutup", "pelayanan", "hari kerja", "kantor"],
+            kataKunci: ["jam", "buka", "tutup", "pelayanan", "hari kerja", "kantor", "jadwal"],
             a: "**Jam Pelayanan Kantor Desa Wani Lumbumpetigo:**\n- **Senin - Jumat:** 08.00 - 15.00 WITA\n- **Sabtu, Minggu & Hari Libur Nasional:** Tutup\n\n*Catatan: Jam pelayanan dapat menyesuaikan apabila ada kegiatan/musyawarah desa.*"
         },
         {
@@ -757,18 +809,24 @@
             .replace(/'/g, '&#39;');
     }
 
+    function isSafeUrl(u) {
+        return /^https?:\/\//i.test(u) || /^[a-z0-9_\-]+\.php(?:\?[^\s)]*)?$/i.test(u);
+    }
+
     function inline(s) {
         s = esc(s);
-        s = s.replace(/\[([^\]]{1,120})\]\(((?:https?:\/\/|[a-z0-9_\-]+\.php)[^\s)]*)\)/gi, function (m, t, u) {
+        s = s.replace(/\[([^\]]{1,120})\]\(([^\s)]+)\)/g, function (m, t, u) {
             var amanUrl = u.replace(/&amp;/g, '&');
-            if (/wa\.me|whatsapp\.com/i.test(amanUrl)) {
-                return '<a href="' + amanUrl + '" class="wa-chip" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>' + t + '</span></a>';
+            if (!isSafeUrl(amanUrl)) return m;
+            if (/^https?:\/\/(?:wa\.me|whatsapp\.com)/i.test(amanUrl)) {
+                return '<a href="' + amanUrl + '" class="wa-chip" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>' + t + '</span></a>';
             }
-            return '<a href="' + amanUrl + '" target="_blank" rel="noopener">' + t + '</a>';
+            return '<a href="' + amanUrl + '" target="_blank" rel="noopener noreferrer">' + t + '</a>';
         });
         s = s.replace(/(^|[\s(])((?:https?:\/\/)[^\s<)]+)/g, function (m, a, u) {
             var amanUrl = u.replace(/&amp;/g, '&');
-            return a + '<a href="' + amanUrl + '" target="_blank" rel="noopener">' + u + '</a>';
+            if (!isSafeUrl(amanUrl)) return m;
+            return a + '<a href="' + amanUrl + '" target="_blank" rel="noopener noreferrer">' + u + '</a>';
         });
         s = s.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
              .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<i>$2</i>')
@@ -841,7 +899,7 @@
                 btnWa.href = buatUrlWa(topikWa);
                 btnWa.className = 'wa-chip';
                 btnWa.target = '_blank';
-                btnWa.rel = 'noopener';
+                btnWa.rel = 'noopener noreferrer';
                 btnWa.innerHTML = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Chat WhatsApp</span>';
                 t.appendChild(btnWa);
             }
@@ -849,7 +907,7 @@
 
         var meta = document.createElement('span');
         meta.className = 'meta';
-        meta.innerHTML = jam() + (peran === 'user' ? ' <i class="fa-solid fa-check-double"></i>' : '');
+        meta.innerHTML = jam() + (peran === 'user' ? ' <i class="fa-solid fa-check-double" aria-hidden="true"></i>' : '');
 
         var ujung = t.lastElementChild && /^(P|UL|OL|A)$/.test(t.lastElementChild.tagName)
             ? (t.lastElementChild.tagName === 'P' ? t.lastElementChild : (t.lastElementChild.lastElementChild || t))
@@ -867,19 +925,32 @@
     }
 
     function cariJawaban(teks) {
-        var rendah = teks.toLowerCase().trim();
+        var rendah = teks.toLowerCase().replace(/\s+/g, ' ').trim();
+        if (!rendah) return JAWABAN_DEFAULT;
+
         for (var i = 0; i < FAQ.length; i++) {
             if (FAQ[i].q.toLowerCase() === rendah) return FAQ[i].a;
         }
+
+        var terbaik = null;
+        var skorTertinggi = 0;
+
         for (var j = 0; j < FAQ.length; j++) {
             var keys = FAQ[j].kataKunci || [];
+            var skor = 0;
             for (var k = 0; k < keys.length; k++) {
-                if (rendah.indexOf(keys[k].toLowerCase()) !== -1) {
-                    return FAQ[j].a;
+                var key = keys[k].toLowerCase();
+                if (rendah.indexOf(key) !== -1) {
+                    skor += key.length + 5;
                 }
             }
+            if (skor > skorTertinggi) {
+                skorTertinggi = skor;
+                terbaik = FAQ[j].a;
+            }
         }
-        return JAWABAN_DEFAULT;
+
+        return terbaik || JAWABAN_DEFAULT;
     }
 
     function jawabLangsung(pertanyaan) {
@@ -906,6 +977,14 @@
     function aturTombol() { kirim.disabled = !masukan.value.trim(); }
     function tinggi() { masukan.style.height = 'auto'; masukan.style.height = Math.min(masukan.scrollHeight, 100) + 'px'; }
 
+    document.getElementById('btnEmoji').addEventListener('click', function () {
+        var prefix = masukan.value && !/\s$/.test(masukan.value) ? ' ' : '';
+        masukan.value += prefix + 'Assalamualaikum ';
+        tinggi();
+        aturTombol();
+        masukan.focus();
+    });
+
     form.addEventListener('submit', function (e) {
         e.preventDefault();
         var t = masukan.value;
@@ -930,16 +1009,37 @@
         gelembung('model', SAPAAN);
     }
 
+    var btnMenu = document.getElementById('btnMenu');
     var menu = document.getElementById('menu');
-    document.getElementById('btnMenu').addEventListener('click', function (e) { e.stopPropagation(); menu.classList.toggle('on'); });
-    document.addEventListener('click', function (e) { if (!menu.contains(e.target)) menu.classList.remove('on'); });
+
+    function tutupMenu() {
+        menu.classList.remove('on');
+        btnMenu.setAttribute('aria-expanded', 'false');
+    }
+
+    btnMenu.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var terbuka = menu.classList.toggle('on');
+        btnMenu.setAttribute('aria-expanded', terbuka ? 'true' : 'false');
+    });
+
+    document.addEventListener('click', function (e) {
+        if (!menu.contains(e.target) && !btnMenu.contains(e.target)) {
+            tutupMenu();
+        }
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') tutupMenu();
+    });
+
     document.getElementById('btnHapusTop').addEventListener('click', function () {
         resetPercakapan();
-        menu.classList.remove('on');
+        tutupMenu();
     });
     document.getElementById('btnHapus').addEventListener('click', function () {
         resetPercakapan();
-        menu.classList.remove('on');
+        tutupMenu();
     });
     document.getElementById('btnKembali').addEventListener('click', function (e) {
         if (document.referrer && document.referrer.indexOf(location.host) !== -1 && history.length > 1) {
