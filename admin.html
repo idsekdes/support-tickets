@@ -414,12 +414,12 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        margin-top: 6px;
-        padding: 7px 14px;
+        margin-top: 8px;
+        padding: 6px 13px;
         border-radius: 999px;
         background: var(--wa);
         color: #fff;
-        font-size: 0.8rem;
+        font-size: 0.78rem;
         font-weight: 700;
         text-decoration: none;
         box-shadow: 0 2px 6px rgba(37, 211, 102, 0.32);
@@ -609,7 +609,7 @@
                 <button type="button" class="icon-btn" id="btnMenu" aria-label="Menu" aria-haspopup="true"><i class="fa-solid fa-ellipsis-vertical"></i></button>
                 <div class="menu" id="menu" role="menu">
                     <button type="button" id="btnHapus" role="menuitem"><i class="fa-solid fa-trash-can"></i>Hapus percakapan</button>
-                    <a id="linkWaMenu" href="https://wa.me/6285150531572?text=Halo%20Admin%20Desa%20Wani%20Lumbumpetigo%2C%20saya%20ingin%20bertanya%20mengenai%20layanan%20dan%20persyaratan%20surat." target="_blank" rel="noopener" role="menuitem"><i class="fa-brands fa-whatsapp"></i>Chat petugas desa (WhatsApp)</a>
+                    <a id="linkWaMenu" href="https://wa.me/6281343302563?text=Halo%20Admin%20Desa%20Wani%20Lumbumpetigo%2C%20saya%20ingin%20bertanya%20mengenai%20layanan%20dan%20persyaratan%20surat." target="_blank" rel="noopener" role="menuitem"><i class="fa-brands fa-whatsapp"></i>Chat petugas desa (WhatsApp)</a>
                     <a href="https://wanilumbumpetigo.desa.id/" role="menuitem"><i class="fa-solid fa-house"></i>Beranda website</a>
                 </div>
             </div>
@@ -642,9 +642,17 @@
 
 <script>
 (function () {
-    var NO_WA = "6285150531572";
-    var PESAN_WA = "Halo Admin Desa Wani Lumbumpetigo, saya ingin bertanya mengenai layanan dan persyaratan surat.";
-    var URL_WA = "https://wa.me/" + NO_WA + "?text=" + encodeURIComponent(PESAN_WA);
+    var NO_WA = "6281343302563";
+    var PESAN_WA_DEFAULT = "Halo Admin Desa Wani Lumbumpetigo, saya ingin bertanya mengenai layanan dan persyaratan surat.";
+
+    function buatUrlWa(topik) {
+        var pesan = topik
+            ? "Halo Admin Desa Wani Lumbumpetigo, saya ingin bertanya lebih lanjut mengenai: " + topik + "."
+            : PESAN_WA_DEFAULT;
+        return "https://wa.me/" + NO_WA + "?text=" + encodeURIComponent(pesan);
+    }
+
+    var URL_WA = buatUrlWa();
 
     var linkWaMenu = document.getElementById('linkWaMenu');
     if (linkWaMenu) linkWaMenu.href = URL_WA;
@@ -791,7 +799,7 @@
     }
 
     var terakhir = null;
-    function gelembung(peran, teks) {
+    function gelembung(peran, teks, topikWa) {
         var gantiPeran = terakhir !== peran;
         var b = document.createElement('div');
         b.className = 'b ' + (peran === 'user' ? 'out' : 'in') + (gantiPeran ? ' ganti' : '');
@@ -814,14 +822,26 @@
         bub.className = 'bub';
         var t = document.createElement('div');
         t.className = 't';
-        if (peran === 'user') t.textContent = teks;
-        else t.innerHTML = format(teks);
+        if (peran === 'user') {
+            t.textContent = teks;
+        } else {
+            t.innerHTML = format(teks);
+            if (!t.querySelector('a.wa-chip')) {
+                var btnWa = document.createElement('a');
+                btnWa.href = buatUrlWa(topikWa);
+                btnWa.className = 'wa-chip';
+                btnWa.target = '_blank';
+                btnWa.rel = 'noopener';
+                btnWa.innerHTML = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Chat WhatsApp (' + NO_WA + ')</span>';
+                t.appendChild(btnWa);
+            }
+        }
 
         var meta = document.createElement('span');
         meta.className = 'meta';
         meta.innerHTML = jam() + (peran === 'user' ? ' <i class="fa-solid fa-check-double"></i>' : '');
 
-        var ujung = t.lastElementChild && /^(P|UL|OL)$/.test(t.lastElementChild.tagName)
+        var ujung = t.lastElementChild && /^(P|UL|OL|A)$/.test(t.lastElementChild.tagName)
             ? (t.lastElementChild.tagName === 'P' ? t.lastElementChild : (t.lastElementChild.lastElementChild || t))
             : t;
         var sp = document.createElement('span');
@@ -856,7 +876,7 @@
         var bersih = String(pertanyaan || '').trim();
         if (!bersih) return;
         gelembung('user', bersih);
-        gelembung('model', cariJawaban(bersih));
+        gelembung('model', cariJawaban(bersih), bersih);
     }
 
     // Render tombol pertanyaan di dalam area chat
