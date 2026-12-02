@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Daftar Kelayakan Warga (BNBA) — WANI LUMBUMPETIGO</title>
-
+  <!-- FAVICON -->
+  <link rel="icon" type="image/png" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEggGbqNiUbZmqKIaxT_qPDDMbBes9Hsy-XX88Cr7Ql-DBbrxNMX5RDrLlK2J8gk7_4KybGYVYiK09F7eo2MTHGszfppclIU_ZvW8iaQKhwq2sM_s61fSM2l0SD03me9okqbnUaZikaPXw4LnOUsXZBNHmoCv-FKjSiTMDWPP3nHhTmeOp_6WyQQZqKUMMlO/s120/logo%20donggala-fix-2025.png">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -12,8 +13,9 @@
   <script>
     if (localStorage.getItem('perlinsos_theme') === 'dark') document.documentElement.classList.add('dark');
     if (localStorage.getItem('perlinsos_desa_sb_collapsed') === '1') document.documentElement.classList.add('sb-collapsed');
-    // Sumber Data Google Sheets PUBHTML
-    window.PUBHTML_SOURCE_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRkqanH0ueEKe5uV945L4CoU-7JQge3XnzmIwjuSC1xLqzCC3TBrJJMI8cydG0BfnUF1cyFR8ABmvQ-/pubhtml";
+    // ID Publikasi Google Sheets Anda
+    window.PUB_ID = "2PACX-1vRkqanH0ueEKe5uV945L4CoU-7JQge3XnzmIwjuSC1xLqzCC3TBrJJMI8cydG0BfnUF1cyFR8ABmvQ-";
+    window.SHEET_GID = "0";
   </script>
 
   <script src="https://cdn.tailwindcss.com"></script>
@@ -26,6 +28,7 @@
     }
   </script>
 
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
   <style>
@@ -283,7 +286,7 @@
             <div>
               <div id="wWilayah" class="text-[11px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">MEMUAT WILAYAH...</div>
               <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-0.5">Daftar Hasil Kelayakan Warga (BNBA)</h2>
-              <p id="wSummary" class="text-xs text-slate-500 mt-0.5">Mengambil data dari Google Sheets...</p>
+              <p id="wSummary" class="text-xs text-slate-500 mt-0.5">Menghubungkan ke Google Sheets...</p>
             </div>
             <div class="no-print flex flex-wrap items-center gap-2">
               <button type="button" onclick="switchTab('ringkasan')" class="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 text-xs font-semibold text-slate-700 dark:text-slate-200">
@@ -303,7 +306,7 @@
             <button type="button" data-change="" class="chgBtn h-7 px-3 rounded-lg text-xs font-semibold transition-colors">Semua Warga (<span id="cntChgAll" class="num">0</span>)</button>
             <button type="button" data-change="layak_any" class="chgBtn h-7 px-3 rounded-lg text-xs font-semibold transition-colors">Layak BPNT / PKH (<span id="cntChgNew" class="num">0</span>)</button>
             <button type="button" data-change="tidak_layak_all" class="chgBtn h-7 px-3 rounded-lg text-xs font-semibold transition-colors">Tidak Layak (<span id="cntChgStat" class="num">0</span>)</button>
-            <span id="wDiffComparedInfo" class="ml-auto text-[11px] text-slate-400 font-mono hidden sm:inline">Sumber: Google Sheets PUBHTML</span>
+            <span id="wDiffComparedInfo" class="ml-auto text-[11px] text-slate-400 font-mono hidden sm:inline">Sumber: Google Sheets Live</span>
           </div>
 
           <!-- Filter Bar Utama -->
@@ -358,15 +361,23 @@
           </div>
         </div>
 
-        <!-- Empty / Error State -->
-        <div id="wEmptyBox" class="hidden p-10 text-center space-y-3">
+        <!-- Empty / Error State + Opsi Import Manual jika Offline -->
+        <div id="wEmptyBox" class="hidden p-8 sm:p-10 text-center space-y-4">
           <div id="wErrorMsg" class="text-xs font-semibold text-rose-600 dark:text-rose-400">
-            Gagal memuat data dari Google Sheets atau data masih kosong.
+            Gagal memuat data otomatis dari Google Sheets.
           </div>
-          <div id="wDebugHeader" class="text-[11px] font-mono text-slate-400 max-w-xl mx-auto break-all"></div>
-          <button type="button" onclick="loadPubhtmlData()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">
-            Coba Muat Ulang
-          </button>
+          <p class="text-xs text-slate-500 max-w-lg mx-auto leading-relaxed">
+            Pastikan spreadsheet sudah dipublikasikan ke web (<strong>File → Bagikan → Publikasikan ke web</strong>). Jika dibuka dari file lokal komputer, Anda juga bisa mengunggah file <code>.xlsx</code> / <code>.csv</code> langsung di bawah ini:
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <button type="button" onclick="loadSheetData()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">
+              Coba Muat Ulang
+            </button>
+            <label class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 cursor-pointer">
+              <span>Pilih File Excel / CSV Lokal</span>
+              <input id="inputLocalFile" type="file" accept=".csv,.xlsx,.xls" class="hidden" />
+            </label>
+          </div>
         </div>
 
         <!-- Tabel Warga -->
@@ -388,7 +399,7 @@
                 <td colspan="7" class="py-12 text-center text-slate-500">
                   <div class="inline-flex items-center gap-2">
                     <span class="w-4 h-4 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin"></span>
-                    <span>Memuat data warga dari Google Sheets (pubhtml)...</span>
+                    <span>Memuat data warga dari Google Sheets...</span>
                   </div>
                 </td>
               </tr>
@@ -515,34 +526,14 @@ function normalizeInd(val) {
   return s;
 }
 
-// Parsing tabel HTML dari endpoint /pubhtml menggunakan DOMParser
-function parsePubhtmlToWarga(htmlText) {
-  const parser = new DOMParser();
-  const doc = parser.parseFromString(htmlText, 'text/html');
+// Konversi matriks 2D (array of arrays) menjadi daftar objek warga
+function mapMatrixToWarga(rows) {
+  if (!Array.isArray(rows) || !rows.length) return [];
 
-  // Google Sheets pubhtml merender tabel di dalam table.waffle atau table biasa
-  const tables = Array.from(doc.querySelectorAll('table.waffle, table'));
-  let rows = [];
-
-  for (const tbl of tables) {
-    const trs = Array.from(tbl.querySelectorAll('tbody tr, tr'));
-    const extracted = trs.map(tr => {
-      // Ambil sel td (lewati th row-header bernomor baris 1,2,3 milik Google Sheets)
-      const cells = Array.from(tr.querySelectorAll('td'));
-      return cells.map(td => (td.textContent || '').replace(/\u00a0/g, ' ').trim());
-    }).filter(r => r.some(c => c !== ''));
-
-    if (extracted.length > rows.length) {
-      rows = extracted;
-    }
-  }
-
-  if (!rows.length) return { list: [], headersFound: [] };
-
-  // Deteksi baris header kolom secara otomatis
+  // Cari baris header kolom
   let headerRowIdx = 0;
   for (let i = 0; i < Math.min(rows.length, 15); i++) {
-    const joined = rows[i].map(c => c.toLowerCase()).join('|');
+    const joined = rows[i].map(c => String(c || '').trim().toLowerCase()).join('|');
     if (
       (joined.includes('nama') || joined.includes('name')) &&
       (joined.includes('nik') || joined.includes('kk') || joined.includes('bpnt') || joined.includes('pkh'))
@@ -552,7 +543,7 @@ function parsePubhtmlToWarga(htmlText) {
     }
   }
 
-  const rawHeaders = rows[headerRowIdx];
+  const rawHeaders = rows[headerRowIdx].map(h => String(h || '').trim());
   const normHeaders = rawHeaders.map(h => h.toLowerCase().replace(/[^a-z0-9]/g, '_'));
 
   const findIdx = (patterns) => {
@@ -588,11 +579,11 @@ function parsePubhtmlToWarga(htmlText) {
   const idxDis   = findIdx(['is_disability_rtlh', 'disabilitas_rtlh', 'disabilitas', 'rtlh']);
   const idxEld   = findIdx(['is_single_elderly', 'lansia_tunggal', 'lansia']);
 
-  const getCell = (r, idx, def = '') => (idx >= 0 && r[idx] !== undefined && r[idx] !== '') ? r[idx] : def;
+  const getCell = (r, idx, def = '') => (idx >= 0 && r[idx] !== undefined && String(r[idx]).trim() !== '') ? String(r[idx]).trim() : def;
 
   // Cek apakah kolom pertama adalah nomor urut (1, 2, 3...)
   const firstDataRow = rows[headerRowIdx + 1] || [];
-  const hasRowNumCol = /^\d+$/.test(firstDataRow[0] || '') && (firstDataRow[0] || '').length <= 5;
+  const hasRowNumCol = /^\d+$/.test(String(firstDataRow[0] || '').trim()) && String(firstDataRow[0] || '').trim().length <= 5;
   const offset = hasRowNumCol ? 1 : 0;
 
   const list = [];
@@ -628,8 +619,175 @@ function parsePubhtmlToWarga(htmlText) {
     });
   }
 
-  return { list, headersFound: rawHeaders };
+  return list;
 }
+
+// Jalur 1: JSONP melalui endpoint Google Visualization (/gviz/tq) — Bebas CORS 100%
+function loadViaGvizJsonp(pubId, gid) {
+  return new Promise((resolve, reject) => {
+    const cbName = 'gvizCb_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+    const script = document.createElement('script');
+    const timer = setTimeout(() => {
+      cleanup();
+      reject(new Error('Timeout JSONP gviz'));
+    }, 8000);
+
+    function cleanup() {
+      clearTimeout(timer);
+      delete window[cbName];
+      if (script.parentNode) script.parentNode.removeChild(script);
+    }
+
+    window[cbName] = function(res) {
+      cleanup();
+      try {
+        if (!res || !res.table || !res.table.rows) {
+          return reject(new Error('Struktur JSONP gviz tidak valid'));
+        }
+        const headers = (res.table.cols || []).map(c => c.label || c.id || '');
+        const matrix = [headers];
+        for (const row of res.table.rows) {
+          const cells = (row.c || []).map(cell => (cell && cell.v !== null && cell.v !== undefined) ? String(cell.f || cell.v) : '');
+          matrix.push(cells);
+        }
+        resolve(matrix);
+      } catch (e) {
+        reject(e);
+      }
+    };
+
+    script.onerror = () => {
+      cleanup();
+      reject(new Error('Gagal memuat script JSONP gviz'));
+    };
+
+    script.src = `https://docs.google.com/spreadsheets/d/e/${pubId}/gviz/tq?gid=${gid}&tqx=responseHandler:${cbName}`;
+    document.head.appendChild(script);
+  });
+}
+
+// Jalur 2: Fetch langsung ke /pubhtml/sheet?headers=false&gid=0 (URL asli di dalam iframe pubhtml)
+async function loadViaPubhtmlSheet(pubId, gid) {
+  const sheetUrl = `https://docs.google.com/spreadsheets/d/e/${pubId}/pubhtml/sheet?headers=false&gid=${gid}`;
+  const urls = [
+    sheetUrl,
+    `https://docs.google.com/spreadsheets/d/e/${pubId}/pub?gid=${gid}&single=true&output=csv`,
+    `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(sheetUrl)}`
+  ];
+
+  for (const u of urls) {
+    try {
+      const resp = await fetch(u, { cache: 'no-store' });
+      if (!resp.ok) continue;
+      const text = await resp.text();
+      if (text.includes('<table')) {
+        const doc = new DOMParser().parseFromString(text, 'text/html');
+        const trs = Array.from(doc.querySelectorAll('table tr'));
+        const matrix = trs.map(tr => Array.from(tr.querySelectorAll('td')).map(td => td.textContent.replace(/\u00a0/g, ' ').trim()))
+                          .filter(r => r.some(c => c !== ''));
+        if (matrix.length > 1) return matrix;
+      } else if (text.includes(',')) {
+        const parsed = Papa.parse(text, { header: false, skipEmptyLines: true });
+        if (parsed.data && parsed.data.length > 1) return parsed.data;
+      }
+    } catch (_) {}
+  }
+  throw new Error('Semua jalur publikasi gagal diakses.');
+}
+
+async function loadSheetData() {
+  document.getElementById('wSummary').textContent = 'Mengambil data dari Google Sheets...';
+  document.getElementById('wEmptyBox').classList.add('hidden');
+  document.getElementById('wTableWrap').classList.remove('hidden');
+
+  try {
+    let matrix = null;
+    try {
+      matrix = await loadViaGvizJsonp(window.PUB_ID, window.SHEET_GID);
+    } catch (e1) {
+      console.warn('Jalur JSONP gagal, mencoba jalur pubhtml/sheet:', e1.message);
+      matrix = await loadViaPubhtmlSheet(window.PUB_ID, window.SHEET_GID);
+    }
+
+    allWarga = mapMatrixToWarga(matrix);
+    if (!allWarga.length) throw new Error('Data pada sheet kosong atau kolom belum terdeteksi.');
+
+    renderAllLoadedData('Google Sheets Live');
+  } catch (err) {
+    console.error('Load Error:', err);
+    document.getElementById('wWilayah').textContent = 'GAGAL MEMUAT DATA';
+    document.getElementById('wSummary').textContent = 'Tidak dapat terhubung ke Google Sheets.';
+    document.getElementById('wErrorMsg').textContent = `Gagal memuat data otomatis: ${err.message}`;
+    document.getElementById('wEmptyBox').classList.remove('hidden');
+    document.getElementById('wTableWrap').classList.add('hidden');
+    document.getElementById('wPagination').classList.add('hidden');
+  }
+}
+
+function renderAllLoadedData(sourceLabel) {
+  document.getElementById('wEmptyBox').classList.add('hidden');
+  document.getElementById('wTableWrap').classList.remove('hidden');
+  document.getElementById('wPagination').classList.remove('hidden');
+
+  const desaSet = [...new Set(allWarga.map(w => w.desa_kelurahan).filter(Boolean))];
+  const selDesa = document.getElementById('selectDesaTop');
+  if (desaSet.length > 1) {
+    selDesa.innerHTML = `<option value="">Semua Desa (${desaSet.length})</option>` +
+      desaSet.map(d => `<option value="${esc(d)}" ${d.toUpperCase().includes('WANI LUMBUMPETIGO') ? 'selected' : ''}>${esc(d)}</option>`).join('');
+  } else if (desaSet.length === 1) {
+    selDesa.innerHTML = `<option value="${esc(desaSet[0])}" selected>${esc(desaSet[0])}</option>`;
+  }
+
+  const nowStr = new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+  wargaMeta.synced_at = nowStr;
+  wargaMeta.desa_kelurahan = selDesa.value || desaSet[0] || 'WANI LUMBUMPETIGO';
+  wargaMeta.kecamatan = allWarga[0]?.kecamatan || 'TANANTOVEA';
+
+  document.getElementById('wWilayah').textContent = `DONGGALA / KECAMATAN ${wargaMeta.kecamatan} / ${wargaMeta.desa_kelurahan}`;
+  document.getElementById('sbDesaName').textContent = wargaMeta.desa_kelurahan;
+  document.getElementById('sumDesaTitle').textContent = wargaMeta.desa_kelurahan;
+  document.getElementById('topSubInfo').textContent = `${wargaMeta.desa_kelurahan} — ${sourceLabel}: ${nowStr}`;
+  document.getElementById('wDiffComparedInfo').textContent = `Sumber: ${sourceLabel}`;
+
+  const layakCnt = allWarga.filter(w => w.bpnt_status === 'Berpotensi Layak' || w.pkh_status === 'Berpotensi Layak').length;
+  const tidakCnt = allWarga.filter(w => w.bpnt_status === 'Tidak Layak' && w.pkh_status === 'Tidak Layak').length;
+  document.getElementById('cntChgAll').textContent  = fmt(allWarga.length);
+  document.getElementById('cntChgNew').textContent  = fmt(layakCnt);
+  document.getElementById('cntChgStat').textContent = fmt(tidakCnt);
+
+  const uniqueKk = new Set(allWarga.map(w => w.kk_hashed).filter(k => k && k !== '-')).size || allWarga.length;
+  const basisKk = 373;
+  const pct = Math.min(100, ((uniqueKk / basisKk) * 100)).toFixed(2);
+  document.getElementById('sumPct').textContent = `${pct}%`;
+  document.getElementById('sumKkRatio').textContent = `(${fmt(uniqueKk)} KK unik dari ${basisKk} basis KK • ${fmt(allWarga.length)} arsip warga)`;
+  document.getElementById('sumProgressBar').style.width = `${pct}%`;
+
+  updateChangeButtonsUi();
+  applyFilter();
+}
+
+// Fitur unggah file Excel/CSV lokal langsung jika tanpa internet
+document.getElementById('inputLocalFile')?.addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(evt) {
+    try {
+      const wb = XLSX.read(evt.target.result, { type: 'array' });
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      const matrix = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+      allWarga = mapMatrixToWarga(matrix);
+      if (allWarga.length) {
+        renderAllLoadedData(`File Lokal (${file.name})`);
+      } else {
+        alert('File berhasil dibaca namun tidak ditemukan baris data warga.');
+      }
+    } catch (err) {
+      alert('Gagal membaca file: ' + err.message);
+    }
+  };
+  reader.readAsArrayBuffer(file);
+});
 
 function badgeStatus(val) {
   if (val === 'Berpotensi Layak') return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/20 dark:bg-emerald-500/15 dark:text-emerald-300">${IC_CHECK}<span>Berpotensi Layak</span></span>`;
@@ -641,47 +799,29 @@ function updateChangeButtonsUi() {
   document.querySelectorAll('.chgBtn').forEach(btn => {
     const val = btn.dataset.change || '';
     const isAct = val === activeChangeFilter;
-    if (isAct) {
-      btn.className = 'chgBtn h-7 px-3 rounded-lg text-xs font-semibold transition-colors bg-emerald-600 text-white shadow-xs';
-    } else {
-      btn.className = 'chgBtn h-7 px-3 rounded-lg text-xs font-semibold transition-colors bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700';
-    }
+    btn.className = isAct
+      ? 'chgBtn h-7 px-3 rounded-lg text-xs font-semibold transition-colors bg-emerald-600 text-white shadow-xs'
+      : 'chgBtn h-7 px-3 rounded-lg text-xs font-semibold transition-colors bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700';
   });
 }
 
 function renderGroupedIndicatorsHtml(w) {
   const groups = [
     {
-      title: '1. Indikator Eksklusi / Penggugur',
-      dot: 'bg-rose-500',
-      type: 'eksklusi',
+      title: '1. Indikator Eksklusi / Penggugur', dot: 'bg-rose-500', type: 'eksklusi',
       items: [
-        ['Status Non-ASN', w.is_non_asn],
-        ['Kepemilikan Mobil', w.has_car],
-        ['Sertifikat Tanah', w.has_land_certificate],
-        ['Tingkat Konsumsi', w.consumption_level],
-        ['Pendapatan BPNT', w.bpnt_per_capita_income],
-        ['Pendapatan PKH', w.pkh_per_capita_income],
+        ['Status Non-ASN', w.is_non_asn], ['Kepemilikan Mobil', w.has_car],
+        ['Sertifikat Tanah', w.has_land_certificate], ['Tingkat Konsumsi', w.consumption_level],
+        ['Pendapatan BPNT', w.bpnt_per_capita_income], ['Pendapatan PKH', w.pkh_per_capita_income],
       ]
     },
     {
-      title: '2. Kriteria Program (Desil & Komponen)',
-      dot: 'bg-amber-500',
-      type: 'program',
-      items: [
-        ['Desil BPNT', w.bpnt_decile],
-        ['Desil PKH', w.pkh_decile],
-        ['Komponen PKH', w.pkh_component],
-      ]
+      title: '2. Kriteria Program (Desil & Komponen)', dot: 'bg-amber-500', type: 'program',
+      items: [['Desil BPNT', w.bpnt_decile], ['Desil PKH', w.pkh_decile], ['Komponen PKH', w.pkh_component]]
     },
     {
-      title: '3. Kondisi Khusus / Afirmatif (Bukan Penggugur)',
-      dot: 'bg-sky-500',
-      type: 'khusus',
-      items: [
-        ['Disabilitas / RTLH', w.is_disability_rtlh],
-        ['Lansia Tunggal', w.is_single_elderly],
-      ]
+      title: '3. Kondisi Khusus / Afirmatif (Bukan Penggugur)', dot: 'bg-sky-500', type: 'khusus',
+      items: [['Disabilitas / RTLH', w.is_disability_rtlh], ['Lansia Tunggal', w.is_single_elderly]]
     }
   ];
 
@@ -693,143 +833,19 @@ function renderGroupedIndicatorsHtml(w) {
       let badge  = esc(val || '-');
 
       if (g.type === 'khusus') {
-        if (val === 'Sesuai') {
-          boxCls = 'border-sky-200/90 dark:border-sky-800/80 bg-sky-50/60 dark:bg-sky-950/30';
-          txtCls = 'text-sky-700 dark:text-sky-300';
-          badge  = `${IC_CHECK}<span>Tercatat (Prioritas)</span>`;
-        } else if (val === 'Tidak Sesuai') {
-          badge = '<span>Bukan / Tidak Tercatat</span>';
-        }
+        if (val === 'Sesuai') { boxCls = 'border-sky-200/90 dark:border-sky-800/80 bg-sky-50/60 dark:bg-sky-950/30'; txtCls = 'text-sky-700 dark:text-sky-300'; badge = `${IC_CHECK}<span>Tercatat (Prioritas)</span>`; }
+        else if (val === 'Tidak Sesuai') badge = '<span>Bukan / Tidak Tercatat</span>';
       } else if (g.type === 'program') {
-        if (val === 'Sesuai') {
-          boxCls = 'border-emerald-200/80 dark:border-emerald-800/70 bg-emerald-50/40 dark:bg-emerald-950/20';
-          txtCls = 'text-emerald-700 dark:text-emerald-400';
-          badge  = `${IC_CHECK}<span>Sesuai</span>`;
-        } else if (val === 'Tidak Sesuai') {
-          boxCls = 'border-amber-200/90 dark:border-amber-800/70 bg-amber-50/50 dark:bg-amber-950/25';
-          txtCls = 'text-amber-700 dark:text-amber-400';
-          badge  = '<span>Di Luar Kriteria</span>';
-        }
+        if (val === 'Sesuai') { boxCls = 'border-emerald-200/80 dark:border-emerald-800/70 bg-emerald-50/40 dark:bg-emerald-950/20'; txtCls = 'text-emerald-700 dark:text-emerald-400'; badge = `${IC_CHECK}<span>Sesuai</span>`; }
+        else if (val === 'Tidak Sesuai') { boxCls = 'border-amber-200/90 dark:border-amber-800/70 bg-amber-50/50 dark:bg-amber-950/25'; txtCls = 'text-amber-700 dark:text-amber-400'; badge = '<span>Di Luar Kriteria</span>'; }
       } else {
-        if (val === 'Sesuai') {
-          boxCls = 'border-emerald-200/80 dark:border-emerald-800/70 bg-emerald-50/40 dark:bg-emerald-950/20';
-          txtCls = 'text-emerald-700 dark:text-emerald-400';
-          badge  = `${IC_CHECK}<span>Sesuai</span>`;
-        } else if (val === 'Tidak Sesuai') {
-          boxCls = 'border-rose-200/80 dark:border-rose-900/70 bg-rose-50/40 dark:bg-rose-950/20';
-          txtCls = 'text-rose-600 dark:text-rose-400';
-          badge  = `${IC_X}<span>Tidak Sesuai</span>`;
-        }
+        if (val === 'Sesuai') { boxCls = 'border-emerald-200/80 dark:border-emerald-800/70 bg-emerald-50/40 dark:bg-emerald-950/20'; txtCls = 'text-emerald-700 dark:text-emerald-400'; badge = `${IC_CHECK}<span>Sesuai</span>`; }
+        else if (val === 'Tidak Sesuai') { boxCls = 'border-rose-200/80 dark:border-rose-900/70 bg-rose-50/40 dark:bg-rose-950/20'; txtCls = 'text-rose-600 dark:text-rose-400'; badge = `${IC_X}<span>Tidak Sesuai</span>`; }
       }
-
       return `<div class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border ${boxCls}"><span class="font-medium text-slate-700 dark:text-slate-300">${esc(label)}</span><span class="inline-flex items-center gap-1 font-semibold shrink-0 ${txtCls}">${badge}</span></div>`;
     }).join('');
-
-    return `
-      <div>
-        <div class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
-          <span class="w-2 h-2 rounded-full ${g.dot}"></span>
-          <span>${esc(g.title)}</span>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${cards}</div>
-      </div>`;
+    return `<div><div class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2"><span class="w-2 h-2 rounded-full ${g.dot}"></span><span>${esc(g.title)}</span></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${cards}</div></div>`;
   }).join('');
-}
-
-async function fetchPubhtmlWithFallback(url) {
-  const targetUrl = url + (url.includes('?') ? '&' : '?') + '_cb=' + Date.now();
-  const candidates = [
-    targetUrl,
-    'https://api.allorigins.win/raw?url=' + encodeURIComponent(targetUrl),
-    'https://corsproxy.io/?' + encodeURIComponent(targetUrl),
-    'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(targetUrl)
-  ];
-
-  let lastErr = null;
-  for (const u of candidates) {
-    try {
-      const resp = await fetch(u, { cache: 'no-store' });
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      const html = await resp.text();
-      if (html && html.includes('<table')) {
-        return html;
-      }
-      throw new Error('Tabel HTML tidak ditemukan pada respons.');
-    } catch (e) {
-      lastErr = e;
-    }
-  }
-  throw lastErr || new Error('Gagal terhubung ke Google Sheets pubhtml.');
-}
-
-async function loadPubhtmlData() {
-  document.getElementById('wSummary').textContent = 'Mengambil data terbaru dari Google Sheets (pubhtml)...';
-  document.getElementById('wEmptyBox').classList.add('hidden');
-  document.getElementById('wTableWrap').classList.remove('hidden');
-
-  try {
-    const htmlText = await fetchPubhtmlWithFallback(window.PUBHTML_SOURCE_URL);
-    const { list, headersFound } = parsePubhtmlToWarga(htmlText);
-    allWarga = list;
-
-    if (!allWarga.length) {
-      document.getElementById('wWilayah').textContent = 'DATA MASIH KOSONG';
-      document.getElementById('wSummary').textContent = 'Halaman pubhtml berhasil dibuka namun tidak ada baris data warga.';
-      document.getElementById('wErrorMsg').textContent = 'Data warga pada Google Sheets masih kosong atau struktur tabel belum terbaca.';
-      document.getElementById('wDebugHeader').textContent = headersFound.length ? `Header terdeteksi: ${headersFound.join(' | ')}` : 'Tidak ada baris header tabel ditemukan.';
-      document.getElementById('wEmptyBox').classList.remove('hidden');
-      document.getElementById('wTableWrap').classList.add('hidden');
-      document.getElementById('wPagination').classList.add('hidden');
-      return;
-    }
-
-    document.getElementById('wEmptyBox').classList.add('hidden');
-    document.getElementById('wTableWrap').classList.remove('hidden');
-    document.getElementById('wPagination').classList.remove('hidden');
-
-    const desaSet = [...new Set(allWarga.map(w => w.desa_kelurahan).filter(Boolean))];
-    const selDesa = document.getElementById('selectDesaTop');
-    if (desaSet.length > 1) {
-      selDesa.innerHTML = `<option value="">Semua Desa (${desaSet.length})</option>` +
-        desaSet.map(d => `<option value="${esc(d)}" ${d.toUpperCase().includes('WANI LUMBUMPETIGO') ? 'selected' : ''}>${esc(d)}</option>`).join('');
-    } else if (desaSet.length === 1) {
-      selDesa.innerHTML = `<option value="${esc(desaSet[0])}" selected>${esc(desaSet[0])}</option>`;
-    }
-
-    const nowStr = new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
-    wargaMeta.synced_at = nowStr;
-    wargaMeta.desa_kelurahan = selDesa.value || desaSet[0] || 'WANI LUMBUMPETIGO';
-    wargaMeta.kecamatan = allWarga[0]?.kecamatan || 'TANANTOVEA';
-
-    document.getElementById('wWilayah').textContent = `DONGGALA / KECAMATAN ${wargaMeta.kecamatan} / ${wargaMeta.desa_kelurahan}`;
-    document.getElementById('sbDesaName').textContent = wargaMeta.desa_kelurahan;
-    document.getElementById('sumDesaTitle').textContent = wargaMeta.desa_kelurahan;
-    document.getElementById('topSubInfo').textContent = `${wargaMeta.desa_kelurahan} — Sync Google Sheets: ${nowStr}`;
-
-    const layakCnt = allWarga.filter(w => w.bpnt_status === 'Berpotensi Layak' || w.pkh_status === 'Berpotensi Layak').length;
-    const tidakCnt = allWarga.filter(w => w.bpnt_status === 'Tidak Layak' && w.pkh_status === 'Tidak Layak').length;
-    document.getElementById('cntChgAll').textContent  = fmt(allWarga.length);
-    document.getElementById('cntChgNew').textContent  = fmt(layakCnt);
-    document.getElementById('cntChgStat').textContent = fmt(tidakCnt);
-
-    const uniqueKk = new Set(allWarga.map(w => w.kk_hashed).filter(k => k && k !== '-')).size || allWarga.length;
-    const basisKk = 373;
-    const pct = Math.min(100, ((uniqueKk / basisKk) * 100)).toFixed(2);
-    document.getElementById('sumPct').textContent = `${pct}%`;
-    document.getElementById('sumKkRatio').textContent = `(${fmt(uniqueKk)} KK unik dari ${basisKk} basis KK • ${fmt(allWarga.length)} arsip warga)`;
-    document.getElementById('sumProgressBar').style.width = `${pct}%`;
-
-    updateChangeButtonsUi();
-    applyFilter();
-  } catch (err) {
-    console.error('PUBHTML Load Error:', err);
-    document.getElementById('wWilayah').textContent = 'GAGAL MEMUAT DATA';
-    document.getElementById('wSummary').textContent = 'Koneksi ke Google Sheets pubhtml gagal.';
-    document.getElementById('wErrorMsg').textContent = `Gagal memuat data dari Google Sheets (${err.message || 'Network/CORS Error'}).`;
-    document.getElementById('wEmptyBox').classList.remove('hidden');
-    document.getElementById('wTableWrap').classList.add('hidden');
-    document.getElementById('wPagination').classList.add('hidden');
-  }
 }
 
 function applyFilter() {
@@ -935,7 +951,7 @@ document.getElementById('wSearch').oninput        = applyFilter;
 document.getElementById('wFilterBpnt').onchange   = applyFilter;
 document.getElementById('wFilterPkh').onchange    = applyFilter;
 document.getElementById('wFilterInd').onchange    = applyFilter;
-document.getElementById('btnReloadData').onclick  = loadPubhtmlData;
+document.getElementById('btnReloadData').onclick  = loadSheetData;
 
 document.getElementById('btnResetFilter').onclick = () => {
   activeChangeFilter = '';
@@ -968,7 +984,7 @@ document.getElementById('btnExportXlsx').onclick = () => {
   }
 };
 
-loadPubhtmlData();
+loadSheetData();
 </script>
 
 <script>
