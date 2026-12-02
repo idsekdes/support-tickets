@@ -12,8 +12,8 @@
   <script>
     if (localStorage.getItem('perlinsos_theme') === 'dark') document.documentElement.classList.add('dark');
     if (localStorage.getItem('perlinsos_desa_sb_collapsed') === '1') document.documentElement.classList.add('sb-collapsed');
-    // Sumber Data Google Sheets CSV
-    window.CSV_SOURCE_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRkqanH0ueEKe5uV945L4CoU-7JQge3XnzmIwjuSC1xLqzCC3TBrJJMI8cydG0BfnUF1cyFR8ABmvQ-/pub?gid=0&single=true&output=csv";
+    // Sumber Data Google Sheets PUBHTML
+    window.PUBHTML_SOURCE_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRkqanH0ueEKe5uV945L4CoU-7JQge3XnzmIwjuSC1xLqzCC3TBrJJMI8cydG0BfnUF1cyFR8ABmvQ-/pubhtml";
   </script>
 
   <script src="https://cdn.tailwindcss.com"></script>
@@ -26,7 +26,6 @@
     }
   </script>
 
-  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
   <style>
@@ -165,9 +164,9 @@
           <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Sekretaris Desa • @desa_wanilumbumpetigo</div>
         </div>
       </div>
-      <button id="btnReloadCsv" type="button" class="flex items-center justify-center gap-2 w-full py-2 rounded-xl text-xs font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 border border-slate-200 dark:border-slate-800 hover:border-emerald-200 transition-colors">
+      <button id="btnReloadData" type="button" class="flex items-center justify-center gap-2 w-full py-2 rounded-xl text-xs font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 border border-slate-200 dark:border-slate-800 hover:border-emerald-200 transition-colors">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
-        <span>Sinkron Ulang CSV</span>
+        <span>Sinkron Ulang Data</span>
       </button>
     </div>
   </aside>
@@ -218,7 +217,7 @@
                 <h2 id="sumDesaTitle" class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">WANI LUMBUMPETIGO</h2>
                 <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-800">+4 KK</span>
               </div>
-              <p id="sumMetaText" class="text-xs text-slate-500 mt-1">Kode Wilayah 7203192010 • Sumber: Google Sheets Live CSV</p>
+              <p id="sumMetaText" class="text-xs text-slate-500 mt-1">Kode Wilayah 7203192010 • Sumber: Google Sheets Live</p>
             </div>
             <div class="flex flex-col sm:items-end gap-2">
               <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">Peringkat #9 dari 10 desa di Kec. TANANTOVEA</span>
@@ -284,7 +283,7 @@
             <div>
               <div id="wWilayah" class="text-[11px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">MEMUAT WILAYAH...</div>
               <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-0.5">Daftar Hasil Kelayakan Warga (BNBA)</h2>
-              <p id="wSummary" class="text-xs text-slate-500 mt-0.5">Mengambil data dari Google Sheets CSV...</p>
+              <p id="wSummary" class="text-xs text-slate-500 mt-0.5">Mengambil data dari Google Sheets...</p>
             </div>
             <div class="no-print flex flex-wrap items-center gap-2">
               <button type="button" onclick="switchTab('ringkasan')" class="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 text-xs font-semibold text-slate-700 dark:text-slate-200">
@@ -304,7 +303,7 @@
             <button type="button" data-change="" class="chgBtn h-7 px-3 rounded-lg text-xs font-semibold transition-colors">Semua Warga (<span id="cntChgAll" class="num">0</span>)</button>
             <button type="button" data-change="layak_any" class="chgBtn h-7 px-3 rounded-lg text-xs font-semibold transition-colors">Layak BPNT / PKH (<span id="cntChgNew" class="num">0</span>)</button>
             <button type="button" data-change="tidak_layak_all" class="chgBtn h-7 px-3 rounded-lg text-xs font-semibold transition-colors">Tidak Layak (<span id="cntChgStat" class="num">0</span>)</button>
-            <span id="wDiffComparedInfo" class="ml-auto text-[11px] text-slate-400 font-mono hidden sm:inline">Sumber: Google Sheets CSV</span>
+            <span id="wDiffComparedInfo" class="ml-auto text-[11px] text-slate-400 font-mono hidden sm:inline">Sumber: Google Sheets PUBHTML</span>
           </div>
 
           <!-- Filter Bar Utama -->
@@ -362,10 +361,10 @@
         <!-- Empty / Error State -->
         <div id="wEmptyBox" class="hidden p-10 text-center space-y-3">
           <div id="wErrorMsg" class="text-xs font-semibold text-rose-600 dark:text-rose-400">
-            Gagal memuat data dari Google Sheets CSV atau data masih kosong.
+            Gagal memuat data dari Google Sheets atau data masih kosong.
           </div>
           <div id="wDebugHeader" class="text-[11px] font-mono text-slate-400 max-w-xl mx-auto break-all"></div>
-          <button type="button" onclick="loadCsvData()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">
+          <button type="button" onclick="loadPubhtmlData()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">
             Coba Muat Ulang
           </button>
         </div>
@@ -389,7 +388,7 @@
                 <td colspan="7" class="py-12 text-center text-slate-500">
                   <div class="inline-flex items-center gap-2">
                     <span class="w-4 h-4 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin"></span>
-                    <span>Memuat data warga dari Google Sheets...</span>
+                    <span>Memuat data warga dari Google Sheets (pubhtml)...</span>
                   </div>
                 </td>
               </tr>
@@ -516,20 +515,34 @@ function normalizeInd(val) {
   return s;
 }
 
-// Parsing CSV berbasis baris array (2D) agar otomatis melewati baris kop/judul di atas header tabel
-function parseRawCsvToWarga(csvText) {
-  const parsed = Papa.parse(csvText, {
-    header: false,
-    skipEmptyLines: true
-  });
+// Parsing tabel HTML dari endpoint /pubhtml menggunakan DOMParser
+function parsePubhtmlToWarga(htmlText) {
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(htmlText, 'text/html');
 
-  const rows = parsed.data || [];
+  // Google Sheets pubhtml merender tabel di dalam table.waffle atau table biasa
+  const tables = Array.from(doc.querySelectorAll('table.waffle, table'));
+  let rows = [];
+
+  for (const tbl of tables) {
+    const trs = Array.from(tbl.querySelectorAll('tbody tr, tr'));
+    const extracted = trs.map(tr => {
+      // Ambil sel td (lewati th row-header bernomor baris 1,2,3 milik Google Sheets)
+      const cells = Array.from(tr.querySelectorAll('td'));
+      return cells.map(td => (td.textContent || '').replace(/\u00a0/g, ' ').trim());
+    }).filter(r => r.some(c => c !== ''));
+
+    if (extracted.length > rows.length) {
+      rows = extracted;
+    }
+  }
+
   if (!rows.length) return { list: [], headersFound: [] };
 
-  // Cari baris mana yang merupakan header kolom (mengandung kata nama / nik / bpnt / pkh / kk)
+  // Deteksi baris header kolom secara otomatis
   let headerRowIdx = 0;
   for (let i = 0; i < Math.min(rows.length, 15); i++) {
-    const joined = rows[i].map(c => String(c || '').trim().toLowerCase()).join('|');
+    const joined = rows[i].map(c => c.toLowerCase()).join('|');
     if (
       (joined.includes('nama') || joined.includes('name')) &&
       (joined.includes('nik') || joined.includes('kk') || joined.includes('bpnt') || joined.includes('pkh'))
@@ -539,16 +552,14 @@ function parseRawCsvToWarga(csvText) {
     }
   }
 
-  const rawHeaders = rows[headerRowIdx].map(h => String(h || '').trim());
+  const rawHeaders = rows[headerRowIdx];
   const normHeaders = rawHeaders.map(h => h.toLowerCase().replace(/[^a-z0-9]/g, '_'));
 
   const findIdx = (patterns) => {
-    // 1. Exact match
     for (const p of patterns) {
       const idx = normHeaders.findIndex(h => h === p);
       if (idx !== -1) return idx;
     }
-    // 2. Partial match
     for (const p of patterns) {
       const idx = normHeaders.findIndex(h => h.includes(p));
       if (idx !== -1) return idx;
@@ -577,17 +588,20 @@ function parseRawCsvToWarga(csvText) {
   const idxDis   = findIdx(['is_disability_rtlh', 'disabilitas_rtlh', 'disabilitas', 'rtlh']);
   const idxEld   = findIdx(['is_single_elderly', 'lansia_tunggal', 'lansia']);
 
-  const getCell = (r, idx, def = '') => (idx >= 0 && r[idx] !== undefined && String(r[idx]).trim() !== '') ? String(r[idx]).trim() : def;
+  const getCell = (r, idx, def = '') => (idx >= 0 && r[idx] !== undefined && r[idx] !== '') ? r[idx] : def;
+
+  // Cek apakah kolom pertama adalah nomor urut (1, 2, 3...)
+  const firstDataRow = rows[headerRowIdx + 1] || [];
+  const hasRowNumCol = /^\d+$/.test(firstDataRow[0] || '') && (firstDataRow[0] || '').length <= 5;
+  const offset = hasRowNumCol ? 1 : 0;
 
   const list = [];
   for (let rIdx = headerRowIdx + 1; rIdx < rows.length; rIdx++) {
     const r = rows[rIdx];
-    // Fallback posisi kolom standar jika header tidak terdeteksi
-    const nameVal = getCell(r, idxNama >= 0 ? idxNama : 1);
-    const nikVal  = getCell(r, idxNik >= 0 ? idxNik : 2);
-    const kkVal   = getCell(r, idxKk >= 0 ? idxKk : 3);
+    const nameVal = getCell(r, idxNama >= 0 ? idxNama : offset);
+    const nikVal  = getCell(r, idxNik >= 0 ? idxNik : offset + 1);
+    const kkVal   = getCell(r, idxKk >= 0 ? idxKk : offset + 2);
 
-    // Lewati baris kosong atau baris total/nomor urut saja
     if (!nameVal && !nikVal) continue;
     if (/^(total|jumlah|no|nama)$/i.test(nameVal)) continue;
 
@@ -598,19 +612,19 @@ function parseRawCsvToWarga(csvText) {
       name: nameVal || '-',
       nik_hashed: nikVal || '-',
       kk_hashed: kkVal || '-',
-      bpnt_status: normalizeStatus(getCell(r, idxBpnt >= 0 ? idxBpnt : 4)),
-      pkh_status: normalizeStatus(getCell(r, idxPkh >= 0 ? idxPkh : 5)),
-      is_non_asn: normalizeInd(getCell(r, idxAsn >= 0 ? idxAsn : 6)),
-      has_car: normalizeInd(getCell(r, idxCar >= 0 ? idxCar : 7)),
-      has_land_certificate: normalizeInd(getCell(r, idxLand >= 0 ? idxLand : 8)),
-      consumption_level: normalizeInd(getCell(r, idxCons >= 0 ? idxCons : 9)),
-      bpnt_per_capita_income: normalizeInd(getCell(r, idxIncB >= 0 ? idxIncB : 10)),
-      pkh_per_capita_income: normalizeInd(getCell(r, idxIncP >= 0 ? idxIncP : 11)),
-      bpnt_decile: normalizeInd(getCell(r, idxDecB >= 0 ? idxDecB : 12)),
-      pkh_decile: normalizeInd(getCell(r, idxDecP >= 0 ? idxDecP : 13)),
-      pkh_component: normalizeInd(getCell(r, idxCompP >= 0 ? idxCompP : 14)),
-      is_disability_rtlh: normalizeInd(getCell(r, idxDis >= 0 ? idxDis : 15)),
-      is_single_elderly: normalizeInd(getCell(r, idxEld >= 0 ? idxEld : 16)),
+      bpnt_status: normalizeStatus(getCell(r, idxBpnt >= 0 ? idxBpnt : offset + 3)),
+      pkh_status: normalizeStatus(getCell(r, idxPkh >= 0 ? idxPkh : offset + 4)),
+      is_non_asn: normalizeInd(getCell(r, idxAsn >= 0 ? idxAsn : offset + 5)),
+      has_car: normalizeInd(getCell(r, idxCar >= 0 ? idxCar : offset + 6)),
+      has_land_certificate: normalizeInd(getCell(r, idxLand >= 0 ? idxLand : offset + 7)),
+      consumption_level: normalizeInd(getCell(r, idxCons >= 0 ? idxCons : offset + 8)),
+      bpnt_per_capita_income: normalizeInd(getCell(r, idxIncB >= 0 ? idxIncB : offset + 9)),
+      pkh_per_capita_income: normalizeInd(getCell(r, idxIncP >= 0 ? idxIncP : offset + 10)),
+      bpnt_decile: normalizeInd(getCell(r, idxDecB >= 0 ? idxDecB : offset + 11)),
+      pkh_decile: normalizeInd(getCell(r, idxDecP >= 0 ? idxDecP : offset + 12)),
+      pkh_component: normalizeInd(getCell(r, idxCompP >= 0 ? idxCompP : offset + 13)),
+      is_disability_rtlh: normalizeInd(getCell(r, idxDis >= 0 ? idxDis : offset + 14)),
+      is_single_elderly: normalizeInd(getCell(r, idxEld >= 0 ? idxEld : offset + 15)),
     });
   }
 
@@ -722,46 +736,47 @@ function renderGroupedIndicatorsHtml(w) {
   }).join('');
 }
 
-async function fetchCsvWithFallback(url) {
+async function fetchPubhtmlWithFallback(url) {
   const targetUrl = url + (url.includes('?') ? '&' : '?') + '_cb=' + Date.now();
-  const proxies = [
+  const candidates = [
     targetUrl,
     'https://api.allorigins.win/raw?url=' + encodeURIComponent(targetUrl),
-    'https://corsproxy.io/?' + encodeURIComponent(targetUrl)
+    'https://corsproxy.io/?' + encodeURIComponent(targetUrl),
+    'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(targetUrl)
   ];
 
   let lastErr = null;
-  for (const u of proxies) {
+  for (const u of candidates) {
     try {
       const resp = await fetch(u, { cache: 'no-store' });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      const text = await resp.text();
-      if (text && !text.trim().startsWith('<!DOCTYPE') && !text.trim().startsWith('<html')) {
-        return text;
+      const html = await resp.text();
+      if (html && html.includes('<table')) {
+        return html;
       }
-      throw new Error('Respons berupa halaman HTML (periksa izin publikasi Google Sheets).');
+      throw new Error('Tabel HTML tidak ditemukan pada respons.');
     } catch (e) {
       lastErr = e;
     }
   }
-  throw lastErr || new Error('Gagal mengunduh CSV.');
+  throw lastErr || new Error('Gagal terhubung ke Google Sheets pubhtml.');
 }
 
-async function loadCsvData() {
-  document.getElementById('wSummary').textContent = 'Mengambil data terbaru dari Google Sheets CSV...';
+async function loadPubhtmlData() {
+  document.getElementById('wSummary').textContent = 'Mengambil data terbaru dari Google Sheets (pubhtml)...';
   document.getElementById('wEmptyBox').classList.add('hidden');
   document.getElementById('wTableWrap').classList.remove('hidden');
 
   try {
-    const csvText = await fetchCsvWithFallback(window.CSV_SOURCE_URL);
-    const { list, headersFound } = parseRawCsvToWarga(csvText);
+    const htmlText = await fetchPubhtmlWithFallback(window.PUBHTML_SOURCE_URL);
+    const { list, headersFound } = parsePubhtmlToWarga(htmlText);
     allWarga = list;
 
     if (!allWarga.length) {
       document.getElementById('wWilayah').textContent = 'DATA MASIH KOSONG';
-      document.getElementById('wSummary').textContent = 'Spreadsheet berhasil dihubungi namun belum ada baris data warga.';
-      document.getElementById('wErrorMsg').textContent = 'Data warga pada sheet masih kosong atau format kolom belum sesuai.';
-      document.getElementById('wDebugHeader').textContent = headersFound.length ? `Kolom terdeteksi: ${headersFound.join(', ')}` : '';
+      document.getElementById('wSummary').textContent = 'Halaman pubhtml berhasil dibuka namun tidak ada baris data warga.';
+      document.getElementById('wErrorMsg').textContent = 'Data warga pada Google Sheets masih kosong atau struktur tabel belum terbaca.';
+      document.getElementById('wDebugHeader').textContent = headersFound.length ? `Header terdeteksi: ${headersFound.join(' | ')}` : 'Tidak ada baris header tabel ditemukan.';
       document.getElementById('wEmptyBox').classList.remove('hidden');
       document.getElementById('wTableWrap').classList.add('hidden');
       document.getElementById('wPagination').classList.add('hidden');
@@ -789,7 +804,7 @@ async function loadCsvData() {
     document.getElementById('wWilayah').textContent = `DONGGALA / KECAMATAN ${wargaMeta.kecamatan} / ${wargaMeta.desa_kelurahan}`;
     document.getElementById('sbDesaName').textContent = wargaMeta.desa_kelurahan;
     document.getElementById('sumDesaTitle').textContent = wargaMeta.desa_kelurahan;
-    document.getElementById('topSubInfo').textContent = `${wargaMeta.desa_kelurahan} — Sync CSV: ${nowStr}`;
+    document.getElementById('topSubInfo').textContent = `${wargaMeta.desa_kelurahan} — Sync Google Sheets: ${nowStr}`;
 
     const layakCnt = allWarga.filter(w => w.bpnt_status === 'Berpotensi Layak' || w.pkh_status === 'Berpotensi Layak').length;
     const tidakCnt = allWarga.filter(w => w.bpnt_status === 'Tidak Layak' && w.pkh_status === 'Tidak Layak').length;
@@ -807,10 +822,10 @@ async function loadCsvData() {
     updateChangeButtonsUi();
     applyFilter();
   } catch (err) {
-    console.error('CSV Load Error:', err);
+    console.error('PUBHTML Load Error:', err);
     document.getElementById('wWilayah').textContent = 'GAGAL MEMUAT DATA';
-    document.getElementById('wSummary').textContent = 'Koneksi ke Google Sheets CSV gagal.';
-    document.getElementById('wErrorMsg').textContent = `Gagal memuat data dari Google Sheets CSV (${err.message || 'Network/CORS Error'}).`;
+    document.getElementById('wSummary').textContent = 'Koneksi ke Google Sheets pubhtml gagal.';
+    document.getElementById('wErrorMsg').textContent = `Gagal memuat data dari Google Sheets (${err.message || 'Network/CORS Error'}).`;
     document.getElementById('wEmptyBox').classList.remove('hidden');
     document.getElementById('wTableWrap').classList.add('hidden');
     document.getElementById('wPagination').classList.add('hidden');
@@ -868,7 +883,7 @@ function renderTable() {
   const start = (wPage - 1) * size;
   const slice = filteredWarga.slice(start, start + size);
 
-  document.getElementById('wSummary').textContent = `Menampilkan ${fmt(total)} dari ${fmt(allWarga.length)} warga • Terakhir sinkron CSV: ${wargaMeta?.synced_at || '-'}`;
+  document.getElementById('wSummary').textContent = `Menampilkan ${fmt(total)} dari ${fmt(allWarga.length)} warga • Terakhir sinkron: ${wargaMeta?.synced_at || '-'}`;
   document.getElementById('wPageInfo').textContent = `Halaman ${wPage} dari ${pages} (${fmt(total)} data)`;
   document.getElementById('btnWPrev').disabled = wPage <= 1;
   document.getElementById('btnWNext').disabled = wPage >= pages;
@@ -920,7 +935,7 @@ document.getElementById('wSearch').oninput        = applyFilter;
 document.getElementById('wFilterBpnt').onchange   = applyFilter;
 document.getElementById('wFilterPkh').onchange    = applyFilter;
 document.getElementById('wFilterInd').onchange    = applyFilter;
-document.getElementById('btnReloadCsv').onclick   = loadCsvData;
+document.getElementById('btnReloadData').onclick  = loadPubhtmlData;
 
 document.getElementById('btnResetFilter').onclick = () => {
   activeChangeFilter = '';
@@ -953,7 +968,7 @@ document.getElementById('btnExportXlsx').onclick = () => {
   }
 };
 
-loadCsvData();
+loadPubhtmlData();
 </script>
 
 <script>
