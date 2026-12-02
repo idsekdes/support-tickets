@@ -1,1408 +1,992 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="light antialiased">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Daftar Kelayakan Warga (BNBA) — WANI LUMBUMPETIGO</title>
   <!-- FAVICON -->
   <link rel="icon" type="image/png" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEggGbqNiUbZmqKIaxT_qPDDMbBes9Hsy-XX88Cr7Ql-DBbrxNMX5RDrLlK2J8gk7_4KybGYVYiK09F7eo2MTHGszfppclIU_ZvW8iaQKhwq2sM_s61fSM2l0SD03me9okqbnUaZikaPXw4LnOUsXZBNHmoCv-FKjSiTMDWPP3nHhTmeOp_6WyQQZqKUMMlO/s120/logo%20donggala-fix-2025.png">
-  <title>Hasil Kelayakan Warga Desa — Wani Lumbumpetigo | Portal Perlinsos</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    if (localStorage.getItem('perlinsos_theme') === 'dark') document.documentElement.classList.add('dark');
+    if (localStorage.getItem('perlinsos_desa_sb_collapsed') === '1') document.documentElement.classList.add('sb-collapsed');
+    window.APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyGXbVVgJRZmeoKoMSunZn2hjPO2-A6MzZvS2h-TrYaJA9k6nW_7uU3e_OVFWfn-p77bQ/exec";
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        darkMode: 'class',
+        theme: { extend: { fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] } } }
+      };
+    }
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
   <style>
-    :root {
-      --primary-900: #0c2d6b;
-      --primary-800: #133f8f;
-      --primary-700: #1b52b8;
-      --primary-600: #2563eb;
-      --primary-100: #dbeafe;
-      --primary-50: #eff6ff;
-      --accent-gold: #f59e0b;
-      --accent-amber-bg: #fef3c7;
-      --success-600: #059669;
-      --success-700: #047857;
-      --success-bg: #d1fae5;
-      --danger-600: #dc2626;
-      --danger-700: #b91c1c;
-      --danger-bg: #fee2e2;
-      --slate-900: #0f172a;
-      --slate-800: #1e293b;
-      --slate-700: #334155;
-      --slate-600: #475569;
-      --slate-500: #64748b;
-      --slate-200: #e2e8f0;
-      --slate-100: #f1f5f9;
-      --slate-50: #f8fafc;
-      --white: #ffffff;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 4px 12px rgba(12, 45, 107, 0.08);
-      --shadow-lg: 0 12px 28px rgba(12, 45, 107, 0.12);
-      --shadow-modal: 0 24px 60px rgba(12, 45, 107, 0.24);
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 18px;
-      --radius-xl: 22px;
-      --radius-full: 9999px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--slate-50);
-      color: var(--slate-800);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    body.modal-open {
-      overflow: hidden;
-    }
-
-    /* Top Bar */
-    .topbar {
-      background: linear-gradient(90deg, var(--primary-900) 0%, var(--primary-700) 100%);
-      color: var(--white);
-      padding: 12px 0;
-      border-bottom: 3px solid var(--accent-gold);
-    }
-
-    .container {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    .topbar-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .btn-kembali {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--white);
-      color: var(--primary-900);
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      padding: 6px 13px;
-      border-radius: var(--radius-sm);
-      box-shadow: var(--shadow-sm);
-      transition: background-color 0.15s ease, transform 0.15s ease;
-    }
-
-    .btn-kembali:hover {
-      background: #fef3c7;
-      transform: translateX(-2px);
-    }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .badge-dtsen {
-      background: var(--white);
-      color: var(--primary-900);
-      font-weight: 800;
-      font-size: 13px;
-      letter-spacing: 0.6px;
-      padding: 5px 11px;
-      border-radius: var(--radius-sm);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .topbar-subtitle {
-      font-size: 13px;
-      color: var(--primary-100);
-      font-weight: 500;
-    }
-
-    .meta-pill {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      padding: 5px 12px;
-      border-radius: var(--radius-full);
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--white);
-    }
-
-    /* Hero Banner */
-    .hero-section {
-      background: linear-gradient(135deg, var(--primary-900) 0%, var(--primary-800) 55%, #1e5fd6 100%);
-      color: var(--white);
-      padding: 36px 0 64px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-section::after {
-      content: "";
-      position: absolute;
-      right: -80px;
-      top: -80px;
-      width: 320px;
-      height: 320px;
-      background: radial-gradient(circle, rgba(245, 158, 11, 0.22) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 0.9fr;
-      gap: 28px;
-      align-items: center;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 6px 14px;
-      border-radius: var(--radius-full);
-      font-size: 12.5px;
-      font-weight: 600;
-      margin-bottom: 14px;
-    }
-
-    .hero-title {
-      font-size: clamp(24px, 3.4vw, 36px);
-      font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 10px;
-      letter-spacing: -0.02em;
-    }
-
-    .hero-title span {
-      color: #fde68a;
-    }
-
-    .hero-desc {
-      font-size: 14.5px;
-      color: var(--primary-100);
-      max-width: 580px;
-      margin-bottom: 18px;
-    }
-
-    .hero-meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 12.5px;
-      color: #e0e7ff;
-    }
-
-    .hero-meta-item {
-      background: rgba(12, 45, 107, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 6px 12px;
-      border-radius: var(--radius-sm);
-    }
-
-    /* Portal Preview Card in Hero */
-    .portal-card {
-      background: var(--white);
-      color: var(--slate-900);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      box-shadow: var(--shadow-lg);
-      border: 1px solid rgba(255, 255, 255, 0.6);
-    }
-
-    .portal-card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 12px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--slate-100);
-    }
-
-    .portal-badge {
-      background: var(--accent-amber-bg);
-      color: #92400e;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: var(--radius-full);
-    }
-
-    .portal-highlight {
-      background: linear-gradient(120deg, var(--primary-50) 0%, #f0f9ff 100%);
-      border: 1px solid var(--primary-100);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .portal-highlight h4 {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--primary-900);
-      margin-bottom: 4px;
-    }
-
-    .portal-highlight p {
-      font-size: 12.5px;
-      color: var(--slate-600);
-    }
-
-    .portal-footer-note {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--slate-500);
-    }
-
-    .lapor-pill {
-      background: var(--danger-600);
-      color: var(--white);
-      font-weight: 700;
-      font-size: 11px;
-      padding: 4px 10px;
-      border-radius: var(--radius-full);
-    }
-
-    /* Summary KPI Cards */
-    .kpi-wrapper {
-      margin-top: -36px;
-      position: relative;
-      z-index: 2;
-      margin-bottom: 28px;
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .kpi-card {
-      background: var(--white);
-      border-radius: var(--radius-md);
-      padding: 20px 22px;
-      box-shadow: var(--shadow-md);
-      border: 1px solid var(--slate-200);
-      border-top: 4px solid var(--primary-600);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .kpi-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-lg);
-    }
-
-    .kpi-card.bpnt {
-      border-top-color: var(--success-600);
-    }
-
-    .kpi-card.pkh {
-      border-top-color: var(--accent-gold);
-    }
-
-    .kpi-label {
-      font-size: 12.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--slate-500);
-      margin-bottom: 8px;
-    }
-
-    .kpi-value-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
-    .kpi-number {
-      font-size: 32px;
-      font-weight: 800;
-      color: var(--slate-900);
-      line-height: 1;
-    }
-
-    .kpi-sub {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--slate-600);
-    }
-
-    .kpi-breakdown {
-      font-size: 12.5px;
-      color: var(--slate-600);
-      padding-top: 8px;
-      border-top: 1px dashed var(--slate-200);
-    }
-
-    .kpi-breakdown strong {
-      color: var(--slate-800);
-    }
-
-    /* Main Table Section */
-    .data-panel {
-      background: var(--white);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-md);
-      border: 1px solid var(--slate-200);
-      overflow: hidden;
-      margin-bottom: 40px;
-    }
-
-    .panel-header {
-      padding: 22px 24px;
-      border-bottom: 1px solid var(--slate-200);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      background: var(--white);
-    }
-
-    .panel-title {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--slate-900);
-    }
-
-    .panel-subtitle {
-      font-size: 13px;
-      color: var(--slate-500);
-      margin-top: 2px;
-    }
-
-    .hint-badge {
-      background: var(--primary-50);
-      color: var(--primary-800);
-      border: 1px solid var(--primary-100);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: var(--radius-full);
-    }
-
-    .controls-bar {
-      padding: 16px 24px;
-      background: var(--slate-50);
-      border-bottom: 1px solid var(--slate-200);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .search-box {
-      position: relative;
-      flex: 1;
-      min-width: 250px;
-      max-width: 420px;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 10px 14px 10px 38px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--slate-200);
-      background: var(--white);
-      font-family: inherit;
-      font-size: 13.5px;
-      color: var(--slate-800);
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .search-input:focus {
-      outline: none;
-      border-color: var(--primary-600);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--slate-500);
-      font-size: 14px;
-      pointer-events: none;
-    }
-
-    .filter-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .filter-btn {
-      padding: 8px 14px;
-      border-radius: var(--radius-full);
-      border: 1px solid var(--slate-200);
-      background: var(--white);
-      color: var(--slate-700);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .filter-btn:hover {
-      border-color: var(--primary-600);
-      color: var(--primary-700);
-    }
-
-    .filter-btn.active {
-      background: var(--primary-700);
-      border-color: var(--primary-700);
-      color: var(--white);
-    }
-
-    /* Table */
-    .table-responsive {
-      width: 100%;
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-    }
-
-    thead th {
-      background: var(--primary-900);
-      color: var(--white);
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 14px 16px;
-      white-space: nowrap;
-    }
-
-    tbody tr.warga-row {
-      border-bottom: 1px solid var(--slate-100);
-      cursor: pointer;
-      transition: background-color 0.15s ease, transform 0.12s ease;
-    }
-
-    tbody tr.warga-row:nth-child(even) {
-      background-color: #fafcff;
-    }
-
-    tbody tr.warga-row:hover {
-      background-color: var(--primary-50);
-    }
-
-    tbody tr.warga-row:focus-visible {
-      outline: 2px solid var(--primary-600);
-      outline-offset: -2px;
-      background-color: var(--primary-50);
-    }
-
-    tbody td {
-      padding: 13px 16px;
-      font-size: 13.5px;
-      color: var(--slate-700);
-      white-space: nowrap;
-    }
-
-    .col-num {
-      font-weight: 700;
-      color: var(--slate-500);
-      width: 64px;
-    }
-
-    .col-name {
-      font-weight: 700;
-      color: var(--slate-900);
-    }
-
-    .col-code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12.5px;
-      color: var(--slate-600);
-      background: var(--slate-100);
-      padding: 3px 8px;
-      border-radius: 6px;
-    }
-
-    .detail-trigger-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: var(--radius-full);
-      background: var(--primary-50);
-      color: var(--primary-800);
-      border: 1px solid var(--primary-100);
-      font-size: 12px;
-      font-weight: 700;
-      transition: all 0.15s ease;
-    }
-
-    tbody tr.warga-row:hover .detail-trigger-pill {
-      background: var(--primary-700);
-      color: var(--white);
-      border-color: var(--primary-700);
-    }
-
-    /* Status Badges */
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
-      border-radius: var(--radius-full);
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .status-layak {
-      background: var(--success-bg);
-      color: var(--success-700);
-    }
-
-    .status-tidak {
-      background: var(--danger-bg);
-      color: var(--danger-700);
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 40px 20px;
-      color: var(--slate-500);
-      font-size: 14px;
-    }
-
-    /* Modal Backdrop & Dialog */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.58);
-      backdrop-filter: blur(5px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 1000;
-      opacity: 0;
-      transition: opacity 0.22s ease;
-    }
-
-    .modal-backdrop.is-open {
-      display: flex;
-      opacity: 1;
-    }
-
-    .modal-dialog {
-      width: 100%;
-      max-width: 640px;
-      background: var(--white);
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow-modal);
-      border: 1px solid var(--slate-200);
-      overflow: hidden;
-      transform: translateY(16px) scale(0.98);
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .modal-backdrop.is-open .modal-dialog {
-      transform: translateY(0) scale(1);
-    }
-
-    .modal-header {
-      background: linear-gradient(135deg, var(--primary-900) 0%, var(--primary-700) 100%);
-      color: var(--white);
-      padding: 20px 24px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      border-bottom: 3px solid var(--accent-gold);
-    }
-
-    .modal-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      background: rgba(255, 255, 255, 0.16);
-      padding: 4px 10px;
-      border-radius: var(--radius-full);
-      margin-bottom: 8px;
-      color: #fde68a;
-    }
-
-    .modal-title {
-      font-size: 21px;
-      font-weight: 800;
-      line-height: 1.25;
-      letter-spacing: -0.01em;
-    }
-
-    .modal-subtitle {
-      font-size: 12.5px;
-      color: var(--primary-100);
-      margin-top: 3px;
-    }
-
-    .modal-close-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: var(--radius-full);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(255, 255, 255, 0.12);
-      color: var(--white);
-      font-size: 18px;
-      line-height: 1;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      transition: background-color 0.15s ease, transform 0.15s ease;
-    }
-
-    .modal-close-btn:hover {
-      background: rgba(255, 255, 255, 0.24);
-      transform: rotate(90deg);
-    }
-
-    .modal-body {
-      padding: 22px 24px;
-      max-height: 75vh;
-      overflow-y: auto;
-    }
-
-    .detail-summary-banner {
-      background: linear-gradient(120deg, var(--primary-50) 0%, #f8fafc 100%);
-      border: 1px solid var(--primary-100);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-      margin-bottom: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .detail-summary-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--slate-500);
-    }
-
-    .detail-summary-value {
-      font-size: 14.5px;
-      font-weight: 800;
-      color: var(--primary-900);
-      margin-top: 2px;
-    }
-
-    .detail-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .detail-box {
-      background: var(--slate-50);
-      border: 1px solid var(--slate-200);
-      border-radius: var(--radius-md);
-      padding: 13px 15px;
-    }
-
-    .detail-box-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--slate-500);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 5px;
-    }
-
-    .detail-box-value {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--slate-900);
-    }
-
-    .detail-box-value.mono {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 13.5px;
-    }
-
-    .program-cards {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .program-card {
-      border: 1px solid var(--slate-200);
-      border-radius: var(--radius-md);
-      padding: 15px;
-      background: var(--white);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .program-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .program-name {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--slate-900);
-    }
-
-    .program-desc {
-      font-size: 12.5px;
-      color: var(--slate-600);
-      line-height: 1.45;
-    }
-
-    .archive-note {
-      background: var(--slate-50);
-      border-left: 4px solid var(--primary-600);
-      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-      padding: 12px 14px;
-      font-size: 12px;
-      color: var(--slate-600);
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .archive-note strong {
-      color: var(--slate-800);
-    }
-
-    .modal-footer {
-      padding: 15px 24px;
-      background: var(--slate-50);
-      border-top: 1px solid var(--slate-200);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn-secondary {
-      padding: 9px 16px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--slate-200);
-      background: var(--white);
-      color: var(--slate-700);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .btn-secondary:hover {
-      background: var(--slate-100);
-      color: var(--slate-900);
-    }
-
-    .btn-primary {
-      padding: 9px 18px;
-      border-radius: var(--radius-md);
-      border: none;
-      background: var(--primary-700);
-      color: var(--white);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.15s ease;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-900);
-    }
-
-    /* Footer */
-    .site-footer {
-      background: var(--primary-900);
-      color: var(--primary-100);
-      padding: 22px 0;
-      font-size: 12.5px;
-    }
-
-    .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    @media (max-width: 900px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .kpi-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .detail-grid,
-      .program-cards {
-        grid-template-columns: 1fr;
-      }
-
-      .modal-header {
-        padding: 16px 18px;
-      }
-
-      .modal-body {
-        padding: 18px;
-      }
+    :root { color-scheme: light; }
+    .dark { color-scheme: dark; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    .surface { background: #ffffff; border: 1px solid rgba(226, 232, 240, 0.9); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); }
+    .dark .surface { background: #111827; border-color: rgba(30, 41, 59, 0.95); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); }
+    .glass-bar { background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+    .dark .glass-bar { background: rgba(15, 23, 42, 0.86); }
+
+    #desaSidebar { transform: translateX(-100%); }
+    #desaContentWrap { padding-left: 0; }
+    html.sb-ready #desaSidebar { transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms ease; }
+    html.sb-ready #desaContentWrap { transition: padding-left 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+    html.sb-mobile-open #desaSidebar { transform: translateX(0); box-shadow: 0 20px 50px rgba(2, 6, 23, 0.28); }
+    #sidebarBackdrop { opacity: 0; pointer-events: none; transition: opacity 280ms ease; }
+    html.sb-mobile-open #sidebarBackdrop { opacity: 1; pointer-events: auto; }
+
+    @media (min-width: 1024px) {
+      #sidebarBackdrop { display: none !important; }
+      html:not(.sb-collapsed) #desaSidebar { transform: translateX(0); }
+      html:not(.sb-collapsed) #desaContentWrap { padding-left: 16rem; }
+      html.sb-collapsed #desaSidebar { transform: translateX(-100%); }
+      html.sb-collapsed #desaContentWrap { padding-left: 0; }
+    }
+
+    .hb-box { position: relative; width: 20px; height: 14px; display: block; }
+    .hb-line {
+      position: absolute; left: 0; height: 2px; border-radius: 999px; background-color: currentColor;
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), width 240ms cubic-bezier(0.22, 1, 0.36, 1), top 240ms cubic-bezier(0.22, 1, 0.36, 1), left 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+    }
+    .hb-line-1 { top: 0; width: 20px; transform-origin: center; }
+    .hb-line-2 { top: 6px; width: 14px; transform-origin: center; }
+    .hb-line-3 { top: 12px; width: 18px; transform-origin: center; }
+    #btnSidebarToggle:hover .hb-line-2, #btnSidebarToggle:hover .hb-line-3 { width: 20px; }
+
+    @media (min-width: 1024px) {
+      html:not(.sb-collapsed) #btnSidebarToggle .hb-line-1 { top: 6px; left: 0; width: 9px; transform-origin: left center; transform: rotate(-42deg); }
+      html:not(.sb-collapsed) #btnSidebarToggle .hb-line-2 { top: 6px; left: 2px; width: 17px; }
+      html:not(.sb-collapsed) #btnSidebarToggle .hb-line-3 { top: 6px; left: 0; width: 9px; transform-origin: left center; transform: rotate(42deg); }
+      html:not(.sb-collapsed) #btnSidebarToggle:hover .hb-line-1 { transform: translateX(-1.5px) rotate(-42deg); }
+      html:not(.sb-collapsed) #btnSidebarToggle:hover .hb-line-2 { transform: translateX(-1.5px); width: 18px; }
+      html:not(.sb-collapsed) #btnSidebarToggle:hover .hb-line-3 { transform: translateX(-1.5px) rotate(42deg); }
+    }
+    @media (max-width: 1023.98px) {
+      html.sb-mobile-open #btnSidebarToggle .hb-line-1 { top: 6px; width: 20px; transform: rotate(45deg); }
+      html.sb-mobile-open #btnSidebarToggle .hb-line-2 { opacity: 0; transform: scaleX(0); }
+      html.sb-mobile-open #btnSidebarToggle .hb-line-3 { top: 6px; width: 20px; transform: rotate(-45deg); }
+    }
+
+    .nav-pill { transform: scaleY(0); opacity: 0; transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease; }
+    .nav-item.is-active .nav-pill { transform: scaleY(1); opacity: 1; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 999px; }
+
+    @page { size: 210mm 330mm; margin: 10mm; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .surface { background: #fff !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
+      #desaContentWrap { padding-left: 0 !important; }
+      main { padding: 0 !important; }
+      table { font-size: 10px !important; }
     }
   </style>
 </head>
-<body>
+<body class="min-h-screen bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-slate-100 transition-colors">
 
-  <!-- Top Utility Bar -->
-  <div class="topbar">
-    <div class="container topbar-inner">
-      <div class="topbar-left">
-        <a href="https://wanilumbumpetigo.desa.id/" class="btn-kembali" aria-label="Kembali ke website Desa Wani Lumbumpetigo">
-          &lsaquo; KEMBALI
-        </a>
-        <div class="brand-group">
-          <span class="badge-dtsen">DTSEN</span>
-          <span class="topbar-subtitle">Pencarian Data Penerima Manfaat Bansos &bull; Portal Perlinsos</span>
+  <div id="sidebarBackdrop" class="no-print fixed inset-0 z-40 bg-slate-950/55 backdrop-blur-[2px] lg:hidden"></div>
+
+  <aside id="desaSidebar" class="no-print fixed top-0 left-0 z-50 h-screen w-64 bg-white dark:bg-[#0e1525] border-r border-slate-200/90 dark:border-slate-800/90 flex flex-col">
+    <div class="h-16 px-4 border-b border-slate-100 dark:border-slate-800/80 flex items-center justify-between shrink-0">
+      <a href="#ringkasan" onclick="switchTab('ringkasan'); return false;" class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm shadow-emerald-600/20 shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="min-w-0">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 leading-none truncate">Portal Desa</div>
+          <div id="sbDesaName" class="font-bold text-sm tracking-tight mt-0.5 text-slate-900 dark:text-white truncate">WANI LUMBUMPETIGO</div>
+        </div>
+      </a>
+      <button id="btnCloseSidebar" type="button" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Tutup Menu">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+
+    <nav class="flex-1 px-3 py-3.5 space-y-1 overflow-y-auto">
+      <div class="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">Menu Desa</div>
+      <a href="#ringkasan" id="navRingkasan" onclick="switchTab('ringkasan'); return false;"
+         class="nav-item group relative flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] transition-colors text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-slate-100 font-medium">
+        <span class="nav-pill absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-emerald-600 dark:bg-emerald-400"></span>
+        <span class="nav-icon transition-colors text-slate-400 dark:text-slate-500"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-[18px] h-[18px]" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg></span>
+        <span class="truncate">Ringkasan Desa</span>
+      </a>
+      <a href="#warga" id="navWarga" onclick="switchTab('warga'); return false;"
+         class="nav-item group relative flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] transition-colors is-active bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-semibold">
+        <span class="nav-pill absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-emerald-600 dark:bg-emerald-400"></span>
+        <span class="nav-icon transition-colors text-emerald-600 dark:text-emerald-400"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-[18px] h-[18px]" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <span class="truncate">Kelayakan Warga</span>
+      </a>
+
+      <div class="pt-4 px-3 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">Tautan</div>
+      <a href="https://wanilumbumpetigo.desa.id" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/60">
+        <span class="text-slate-400"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+        <span>Website Resmi Desa</span>
+      </a>
+
+      <div class="pt-4 px-1">
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800 space-y-2">
+          <div class="text-[11px] font-bold text-slate-700 dark:text-slate-200">Bantuan Admin Desa</div>
+          <p class="text-[11px] text-slate-500 leading-relaxed">Kendala data atau akun desa? Hubungi PIC Perlinsos.</p>
+          <a href="https://wa.me/6285150531572?text=Halo%20Admin%20Syam%2C%20saya%20Operator%20%28Agen%20Perlinsos%20Desa%20Ingin%2C%20Koordinasi%20Terkait%29%20Data%20Data%20Terimput di%20Portal%20Perlinsos%20Desa." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 w-full h-8 rounded-lg bg-emerald-600/10 dark:bg-emerald-500/15 hover:bg-emerald-600 hover:text-white text-emerald-700 dark:text-emerald-300 text-[11px] font-semibold transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+            <span>WA Fauzan (082292205683)</span>
+          </a>
         </div>
       </div>
-      <div class="topbar-right">
-        <div class="meta-pill">Pembaruan Arsip: 2026-11-27 18:44:57</div>
+    </nav>
+
+    <div class="p-3 border-t border-slate-100 dark:border-slate-800/80 space-y-2 shrink-0">
+      <div class="flex items-center gap-2.5 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/60 dark:border-slate-800">
+        <div class="w-8 h-8 rounded-lg bg-emerald-600/10 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-bold text-xs flex items-center justify-center shrink-0">SY</div>
+        <div class="min-w-0 flex-1">
+          <div class="text-xs font-semibold truncate text-slate-800 dark:text-slate-100">SYAMSUDDIN</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Sekretaris Desa • @desa_wanilumbumpetigo</div>
+        </div>
       </div>
+      <button id="btnReloadData" type="button" class="flex items-center justify-center gap-2 w-full py-2 rounded-xl text-xs font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 border border-slate-200 dark:border-slate-800 hover:border-emerald-200 transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+        <span>Sinkron Ulang Apps Script</span>
+      </button>
+    </div>
+  </aside>
+
+  <div id="desaContentWrap" class="min-h-screen flex flex-col">
+    <header class="no-print sticky top-0 z-30 h-16 glass-bar border-b border-slate-200/80 dark:border-slate-800/90 px-4 sm:px-6 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="btnSidebarToggle" type="button"
+          class="w-10 h-10 -ml-1 rounded-xl flex items-center justify-center text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700/80 hover:border-emerald-300 hover:text-emerald-600 transition-colors shrink-0"
+          aria-label="Buka atau Tutup Sidebar" title="Buka / Tutup Sidebar">
+          <span class="hb-box">
+            <span class="hb-line hb-line-1"></span>
+            <span class="hb-line hb-line-2"></span>
+            <span class="hb-line hb-line-3"></span>
+          </span>
+        </button>
+
+        <div class="min-w-0">
+          <h1 id="topPageTitle" class="font-bold text-sm sm:text-base tracking-tight truncate text-slate-900 dark:text-white">Daftar Kelayakan Warga (BNBA)</h1>
+          <p id="topSubInfo" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Menghubungkan ke Apps Script...</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <select id="selectDesaTop" class="hidden sm:block h-9 px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 outline-none focus:border-emerald-500">
+          <option value="">Semua Desa</option>
+        </select>
+        <button onclick="window.print()" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-slate-500" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+          <span class="hidden sm:inline">Cetak</span>
+        </button>
+        <button id="btnTheme" type="button" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 transition-colors" aria-label="Ganti Tema">
+          <span class="block dark:hidden"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+          <span class="hidden dark:block"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 w-full max-w-[1360px] mx-auto px-4 sm:px-6 py-5 pb-24 lg:pb-8 space-y-5">
+
+      <!-- SECTION RINGKASAN DESA -->
+      <section id="secRingkasan" class="hidden space-y-5">
+        <div class="surface rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">KABUPATEN DONGGALA / KECAMATAN TANANTOVEA</div>
+              <div class="flex items-center gap-2.5 mt-1">
+                <h2 id="sumDesaTitle" class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">WANI LUMBUMPETIGO</h2>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-800">+4 KK</span>
+              </div>
+              <p id="sumMetaText" class="text-xs text-slate-500 mt-1">Kode Wilayah 7203192010 • Sumber: Google Apps Script Web App</p>
+            </div>
+            <div class="flex flex-col sm:items-end gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">Peringkat #9 dari 10 desa di Kec. TANANTOVEA</span>
+              <button type="button" onclick="switchTab('warga')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm shadow-emerald-600/20 transition-colors">
+                <span>Buka Daftar Warga (BNBA)</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-2">
+              <div>
+                <span class="font-bold text-slate-700 dark:text-slate-200">Estimasi Cakupan Pendaftaran Desa: </span>
+                <span id="sumPct" class="font-extrabold text-emerald-600 dark:text-emerald-400">53.08%</span>
+                <span id="sumKkRatio" class="text-slate-500">(198 dari 373 basis KK)</span>
+              </div>
+              <span class="font-semibold text-emerald-600 dark:text-emerald-400">Mencapai Target Proyeksi 50% (187 KK)</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden relative">
+              <div id="sumProgressBar" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 53.08%"></div>
+            </div>
+          </div>
+
+          <div class="mt-6 rounded-2xl border border-amber-200/80 dark:border-amber-800/60 bg-amber-50/40 dark:bg-amber-950/20 p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 text-xs font-bold text-amber-800 dark:text-amber-300">
+                <span>⚠️ Keterangan Sumber & Akurasi Basis KK Desa</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800">Inputan Aparat Desa</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900/80 border border-amber-100 dark:border-slate-800 text-xs space-y-1.5">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">SUMBER INPUTAN BASIS KK DESA</div>
+              <p class="text-slate-700 dark:text-slate-300">Diinput oleh <strong>SYAMSUDDIN (SEKRETARIS DESA)</strong> untuk wilayah <strong>WANI LUMBUMPETIGO</strong>, Kecamatan <strong>TANANTOVEA</strong>, Kabupaten Donggala pada <strong>26 Agu 2026, 18.20 WITA</strong>.</p>
+              <p class="text-slate-600 dark:text-slate-400">Jumlah KK yang diinput aparat: <strong class="font-mono text-slate-900 dark:text-white">373 KK</strong>.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900/80 border border-amber-100 dark:border-slate-800 text-xs space-y-3">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">PERBANDINGAN & SELISIH TINGKAT KECAMATAN TANANTOVEA</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
+                  <div class="text-[10px] font-bold text-slate-400">KK TERCATAT DI KECAMATAN (DUKCAPIL)</div>
+                  <div class="text-base font-extrabold font-mono text-slate-900 dark:text-white mt-0.5">5.980 KK</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
+                  <div class="text-[10px] font-bold text-slate-400">TOTAL INPUT (10 DARI 10 DESA)</div>
+                  <div class="text-base font-extrabold font-mono text-sky-600 dark:text-sky-400 mt-0.5">4.614 KK</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
+                  <div class="text-[10px] font-bold text-slate-400">SELISIH INPUTAN VS KECAMATAN</div>
+                  <div class="text-base font-extrabold font-mono text-rose-600 dark:text-rose-400 mt-0.5">-1.366 KK</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION TABEL WARGA BNBA -->
+      <section id="secWarga" class="surface rounded-2xl overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800 space-y-3.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div id="wWilayah" class="text-[11px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">MEMUAT WILAYAH...</div>
+              <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-0.5">Daftar Hasil Kelayakan Warga (BNBA)</h2>
+              <p id="wSummary" class="text-xs text-slate-500 mt-0.5">Mengambil data dari Apps Script...</p>
+            </div>
+            <div class="no-print flex flex-wrap items-center gap-2">
+              <button type="button" onclick="switchTab('ringkasan')" class="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                <span>Ringkasan</span>
+              </button>
+              <button id="btnExportXlsx" type="button" class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm shadow-emerald-600/20">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                <span>Unduh Excel (.xlsx)</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="wChangeBar" class="no-print flex flex-wrap items-center gap-2 p-2.5 rounded-xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 px-1">Status Kelayakan:</span>
+            <button type="button" data-change="" class="chgBtn h-7 px-3 rounded-lg text-xs font-semibold transition-colors">Semua Warga (<span id="cntChgAll" class="num">0</span>)</button>
+            <button type="button" data-change="layak_any" class="chgBtn h-7 px-3 rounded-lg text-xs font-semibold transition-colors">Layak BPNT / PKH (<span id="cntChgNew" class="num">0</span>)</button>
+            <button type="button" data-change="tidak_layak_all" class="chgBtn h-7 px-3 rounded-lg text-xs font-semibold transition-colors">Tidak Layak (<span id="cntChgStat" class="num">0</span>)</button>
+            <span id="wDiffComparedInfo" class="ml-auto text-[11px] text-slate-400 font-mono hidden sm:inline">Sumber: Google Apps Script</span>
+          </div>
+
+          <div class="no-print grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5">
+            <div class="lg:col-span-4 relative">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+              <input id="wSearch" type="text" placeholder="Cari nama warga, NIK, atau No. KK..." class="w-full h-9 pl-8 pr-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs outline-none focus:border-emerald-500" />
+            </div>
+            <div class="lg:col-span-2">
+              <select id="wFilterBpnt" class="w-full h-9 px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs font-medium outline-none">
+                <option value="">BPNT: Semua</option>
+                <option value="Berpotensi Layak">BPNT: Berpotensi Layak</option>
+                <option value="Tidak Layak">BPNT: Tidak Layak</option>
+                <option value="Tidak Mendaftar">BPNT: Tidak Mendaftar</option>
+              </select>
+            </div>
+            <div class="lg:col-span-2">
+              <select id="wFilterPkh" class="w-full h-9 px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs font-medium outline-none">
+                <option value="">PKH: Semua</option>
+                <option value="Berpotensi Layak">PKH: Berpotensi Layak</option>
+                <option value="Tidak Layak">PKH: Tidak Layak</option>
+                <option value="Tidak Mendaftar">PKH: Tidak Mendaftar</option>
+              </select>
+            </div>
+            <div class="lg:col-span-4">
+              <select id="wFilterInd" class="w-full h-9 px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs font-medium outline-none">
+                <option value="">Saring Indikator: Semua Warga</option>
+                <optgroup label="1. Indikator Eksklusi / Penggugur (Tidak Sesuai)">
+                  <option value="is_non_asn|Tidak Sesuai">Terkendala: Status Non-ASN</option>
+                  <option value="has_car|Tidak Sesuai">Terkendala: Kepemilikan Mobil</option>
+                  <option value="has_land_certificate|Tidak Sesuai">Terkendala: Sertifikat Tanah</option>
+                  <option value="consumption_level|Tidak Sesuai">Terkendala: Tingkat Konsumsi</option>
+                  <option value="bpnt_per_capita_income|Tidak Sesuai">Terkendala: Pendapatan BPNT</option>
+                  <option value="pkh_per_capita_income|Tidak Sesuai">Terkendala: Pendapatan PKH</option>
+                </optgroup>
+                <optgroup label="2. Indikator Kriteria Program (Tidak Sesuai)">
+                  <option value="bpnt_decile|Tidak Sesuai">Di Luar Kriteria: Desil BPNT</option>
+                  <option value="pkh_decile|Tidak Sesuai">Di Luar Kriteria: Desil PKH</option>
+                  <option value="pkh_component|Tidak Sesuai">Di Luar Kriteria: Komponen PKH</option>
+                </optgroup>
+                <optgroup label="3. Kondisi Khusus / Afirmatif (Tercatat)">
+                  <option value="is_disability_rtlh|Sesuai">Tercatat: Disabilitas / RTLH</option>
+                  <option value="is_single_elderly|Sesuai">Tercatat: Lansia Tunggal</option>
+                </optgroup>
+              </select>
+            </div>
+          </div>
+
+          <div id="wActiveFilterPill" class="hidden flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-xs">
+            <span id="wActiveFilterText" class="font-semibold text-emerald-800 dark:text-emerald-300"></span>
+            <button id="btnResetFilter" type="button" class="text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline">Reset Filter</button>
+          </div>
+        </div>
+
+        <div id="wEmptyBox" class="hidden p-8 sm:p-10 text-center space-y-4">
+          <div id="wErrorMsg" class="text-xs font-semibold text-rose-600 dark:text-rose-400">
+            Gagal memuat data dari Google Apps Script.
+          </div>
+          <p class="text-xs text-slate-500 max-w-lg mx-auto leading-relaxed">
+            Pastikan web app di Apps Script sudah di-deploy dengan akses <strong>Anyone</strong> dan kode <code>doGet</code> sudah disimpan. Anda juga dapat mengunggah file <code>.xlsx</code> / <code>.csv</code> lokal sebagai cadangan:
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <button type="button" onclick="loadFromAppsScript()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">
+              Coba Muat Ulang
+            </button>
+            <label class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 cursor-pointer">
+              <span>Pilih File Excel / CSV Lokal</span>
+              <input id="inputLocalFile" type="file" accept=".csv,.xlsx,.xls" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div id="wTableWrap" class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-[13px] border-collapse">
+            <thead>
+              <tr class="bg-slate-50/80 dark:bg-slate-900/50 border-b border-slate-200/80 dark:border-slate-800 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                <th class="py-3 pl-4 pr-2 w-10">#</th>
+                <th class="py-3 px-3">Nama Lengkap</th>
+                <th class="py-3 px-3">NIK</th>
+                <th class="py-3 px-3">No. KK</th>
+                <th class="py-3 px-3">BPNT</th>
+                <th class="py-3 px-3">PKH</th>
+                <th class="no-print py-3 pl-3 pr-4 text-right">11 Indikator</th>
+              </tr>
+            </thead>
+            <tbody id="tblWargaBody" class="divide-y divide-slate-100 dark:divide-slate-800/80">
+              <tr>
+                <td colspan="7" class="py-12 text-center text-slate-500">
+                  <div class="inline-flex items-center gap-2">
+                    <span class="w-4 h-4 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin"></span>
+                    <span>Memuat data warga dari Apps Script...</span>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="wPagination" class="no-print px-4 sm:px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div id="wPageInfo" class="text-slate-500 num"></div>
+          <div class="flex items-center gap-2">
+            <select id="wPageSize" class="h-8 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs">
+              <option value="25">25 baris</option>
+              <option value="50">50 baris</option>
+              <option value="100">100 baris</option>
+              <option value="999999" selected>Semua baris</option>
+            </select>
+            <button id="btnWPrev" type="button" class="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 disabled:opacity-40">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Prev</span>
+            </button>
+            <button id="btnWNext" type="button" class="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 disabled:opacity-40">
+              <span>Next</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Modal Rincian 11 Indikator Warga -->
+  <div id="modalWarga" class="no-print fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-xs p-0 sm:p-4">
+    <div class="surface w-full sm:max-w-2xl rounded-t-3xl sm:rounded-2xl max-h-[88vh] overflow-y-auto p-5 sm:p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800 mb-4">
+        <div>
+          <div id="mRegion" class="text-[11px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400"></div>
+          <h3 id="mName" class="text-lg font-bold tracking-tight text-slate-900 dark:text-white mt-0.5"></h3>
+          <div id="mIds" class="text-xs font-mono text-slate-500 mt-1"></div>
+        </div>
+        <button id="btnCloseModal" type="button" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div id="mBadges" class="flex flex-wrap gap-3 mb-5"></div>
+      <div id="mIndicators" class="space-y-4 text-xs"></div>
     </div>
   </div>
 
-  <!-- Hero Section -->
-  <header class="hero-section">
-    <div class="container hero-grid">
-      <div>
-        <div class="hero-tag">Website Perlindungan Sosial (Perlinsos)</div>
-        <h1 class="hero-title">Hasil Kelayakan Warga Desa — <span>Wani Lumbumpetigo</span></h1>
-        <p class="hero-desc">
-          Rekapitulasi data kelayakan bantuan sosial <strong>BPNT</strong> dan <strong>PKH</strong> warga Desa Wani Lumbumpetigo berdasarkan arsip Portal Perlinsos. Klik baris warga untuk melihat rincian lengkap.
-        </p>
-        <div class="hero-meta-row">
-          <div class="hero-meta-item">Sumber: Portal Perlinsos</div>
-          <div class="hero-meta-item">Arsip: kabdonggala.id/perlinsos/desa/warga.php</div>
-          <div class="hero-meta-item">Cetak: 28/11/26, 06.23</div>
-        </div>
-      </div>
-
-      <div class="portal-card">
-        <div class="portal-card-header">
-          <span style="font-weight: 800; font-size: 13px; color: var(--primary-900);">Kementerian Sosial RI</span>
-          <span class="portal-badge">Portal Agen Perlinsos</span>
-        </div>
-        <div class="portal-highlight">
-          <h4>Saatnya Jadi Pahlawan untuk Tetangga!</h4>
-          <p>Dampingi tetanggamu yang butuh bantuan. Jangan ada yang terlewat dalam verifikasi kelayakan bansos.</p>
-        </div>
-        <div class="portal-footer-note">
-          <span>Pencarian Data Penerima Manfaat</span>
-          <span class="lapor-pill">Lapor Minsos</span>
-        </div>
-      </div>
+  <!-- Bottom Navigation Bar Mobile -->
+  <nav class="no-print lg:hidden fixed bottom-0 inset-x-0 z-30 glass-bar border-t border-slate-200/90 dark:border-slate-800 px-2 py-1.5" style="padding-bottom: max(0.375rem, env(safe-area-inset-bottom));">
+    <div class="grid grid-cols-3 gap-1 max-w-md mx-auto">
+      <button type="button" id="mobNavRingkasan" onclick="switchTab('ringkasan')"
+         class="flex flex-col items-center justify-center py-1.5 rounded-xl transition-colors text-slate-500 dark:text-slate-400">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+        <span class="text-[10px] font-semibold mt-1">Ringkasan</span>
+      </button>
+      <button type="button" id="mobNavWarga" onclick="switchTab('warga')"
+         class="flex flex-col items-center justify-center py-1.5 rounded-xl transition-colors text-emerald-600 dark:text-emerald-400">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span class="text-[10px] font-semibold mt-1">Warga</span>
+      </button>
+      <a href="https://wanilumbumpetigo.desa.id" target="_blank" rel="noopener noreferrer"
+         class="flex flex-col items-center justify-center py-1.5 rounded-xl transition-colors text-slate-500 dark:text-slate-400">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <span class="text-[10px] font-semibold mt-1">Web Desa</span>
+      </a>
     </div>
-  </header>
+  </nav>
 
-  <!-- Summary KPI Cards -->
-  <section class="container kpi-wrapper">
-    <div class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-label">Total Warga</div>
-        <div class="kpi-value-row">
-          <span class="kpi-number">188</span>
-          <span class="kpi-sub">Tampil: 188 warga</span>
-        </div>
-        <div class="kpi-breakdown">Seluruh warga terdaftar dalam arsip desa.</div>
-      </div>
+<script>
+let wargaMeta = { kecamatan: 'TANANTOVEA', desa_kelurahan: 'WANI LUMBUMPETIGO', synced_at: '' };
+let allWarga = [], filteredWarga = [], wPage = 1, activeChangeFilter = '';
+const CACHE_KEY = 'perlinsos_bnba_appscript_cache_v1';
 
-      <div class="kpi-card bpnt">
-        <div class="kpi-label">BPNT Berpotensi Layak</div>
-        <div class="kpi-value-row">
-          <span class="kpi-number" style="color: var(--success-700);">76</span>
-          <span class="kpi-sub">Warga Berpotensi</span>
-        </div>
-        <div class="kpi-breakdown"><strong>Tidak Layak:</strong> 112 warga</div>
-      </div>
+const fmt = n => Number(n || 0).toLocaleString('id-ID');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+const IC_ARROW_R = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+const IC_CHECK   = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-3 h-3"><path d="M20 6 9 17l-5-5"/></svg>';
+const IC_X       = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-3 h-3"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
 
-      <div class="kpi-card pkh">
-        <div class="kpi-label">PKH Berpotensi Layak</div>
-        <div class="kpi-value-row">
-          <span class="kpi-number" style="color: #b45309;">29</span>
-          <span class="kpi-sub">Warga Berpotensi</span>
-        </div>
-        <div class="kpi-breakdown"><strong>Tidak Layak:</strong> 157 warga</div>
-      </div>
-    </div>
-  </section>
+function switchTab(tab) {
+  const secRingkasan = document.getElementById('secRingkasan');
+  const secWarga = document.getElementById('secWarga');
+  const navRingkasan = document.getElementById('navRingkasan');
+  const navWarga = document.getElementById('navWarga');
+  const mobRing = document.getElementById('mobNavRingkasan');
+  const mobWarga = document.getElementById('mobNavWarga');
 
-  <!-- Data Table Section -->
-  <main class="container">
-    <div class="data-panel">
-      <div class="panel-header">
-        <div>
-          <h2 class="panel-title">Daftar Kelayakan Warga — Wani Lumbumpetigo</h2>
-          <p class="panel-subtitle" id="resultCountText">Menampilkan data warga terdaftar (No. 151–188 dari dokumen arsip)</p>
-        </div>
-        <span class="hint-badge">&#128070; Klik baris warga untuk membuka Modal Rincian</span>
-      </div>
+  const activeCls = 'nav-item group relative flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] transition-colors is-active bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-semibold';
+  const inactiveCls = 'nav-item group relative flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] transition-colors text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-slate-100 font-medium';
 
-      <div class="controls-bar">
-        <div class="search-box">
-          <span class="search-icon">&#128269;</span>
-          <input
-            type="text"
-            id="searchInput"
-            class="search-input"
-            placeholder="Cari nama lengkap, NIK, atau No. KK..."
-            aria-label="Cari nama lengkap, NIK, atau No. KK"
-          />
-        </div>
+  if (tab === 'ringkasan') {
+    secRingkasan.classList.remove('hidden');
+    secWarga.classList.add('hidden');
+    navRingkasan.className = activeCls;
+    navWarga.className = inactiveCls;
+    mobRing.className = 'flex flex-col items-center justify-center py-1.5 rounded-xl transition-colors text-emerald-600 dark:text-emerald-400';
+    mobWarga.className = 'flex flex-col items-center justify-center py-1.5 rounded-xl transition-colors text-slate-500 dark:text-slate-400';
+    document.getElementById('topPageTitle').textContent = 'Ringkasan Perlinsos Desa';
+  } else {
+    secRingkasan.classList.add('hidden');
+    secWarga.classList.remove('hidden');
+    navWarga.className = activeCls;
+    navRingkasan.className = inactiveCls;
+    mobWarga.className = 'flex flex-col items-center justify-center py-1.5 rounded-xl transition-colors text-emerald-600 dark:text-emerald-400';
+    mobRing.className = 'flex flex-col items-center justify-center py-1.5 rounded-xl transition-colors text-slate-500 dark:text-slate-400';
+    document.getElementById('topPageTitle').textContent = 'Daftar Kelayakan Warga (BNBA)';
+  }
+  document.documentElement.classList.remove('sb-mobile-open');
+}
 
-        <div class="filter-group" role="group" aria-label="Filter status kelayakan">
-          <button type="button" class="filter-btn active" data-filter="all">Semua</button>
-          <button type="button" class="filter-btn" data-filter="bpnt-layak">BPNT Berpotensi Layak</button>
-          <button type="button" class="filter-btn" data-filter="pkh-layak">PKH Berpotensi Layak</button>
-          <button type="button" class="filter-btn" data-filter="keduanya-tidak">Keduanya Tidak Layak</button>
-        </div>
-      </div>
+function normalizeStatus(val) {
+  const s = String(val || '').trim();
+  if (!s) return 'Tidak Mendaftar';
+  if (/berpotensi layak|^layak$/i.test(s)) return 'Berpotensi Layak';
+  if (/tidak layak/i.test(s)) return 'Tidak Layak';
+  if (/tidak mendaftar/i.test(s)) return 'Tidak Mendaftar';
+  return s;
+}
 
-      <div class="table-responsive">
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Nama Lengkap</th>
-              <th>NIK</th>
-              <th>No. KK</th>
-              <th>Status BPNT</th>
-              <th>Status PKH</th>
-              <th>Aksi</th>
-            </tr>
-          </thead>
-          <tbody id="wargaTableBody"></tbody>
-        </table>
-        <div id="emptyState" class="empty-state" style="display: none;">
-          Tidak ada data warga yang cocok dengan pencarian atau filter yang dipilih.
-        </div>
-      </div>
-    </div>
-  </main>
+function normalizeInd(val) {
+  const s = String(val || '').trim();
+  if (!s) return '-';
+  if (/^sesuai$|^ya$|^true$|^1$|^memenuhi$/i.test(s)) return 'Sesuai';
+  if (/^tidak sesuai$|^tidak$|^false$|^0$|^gugur$/i.test(s)) return 'Tidak Sesuai';
+  return s;
+}
 
-  <!-- Modal Rincian Warga -->
-  <div
-    id="detailModal"
-    class="modal-backdrop"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modalWargaName"
-    aria-hidden="true"
-  >
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <div>
-          <div class="modal-eyebrow">Modal Rincian &bull; Desa Wani Lumbumpetigo</div>
-          <h3 id="modalWargaName" class="modal-title">-</h3>
-          <p id="modalWargaSub" class="modal-subtitle">Nomor Urut Arsip #-</p>
-        </div>
-        <button
-          type="button"
-          id="closeModalBtn"
-          class="modal-close-btn"
-          aria-label="Tutup modal rincian"
-        >&times;</button>
-      </div>
+function mapMatrixToWarga(rows) {
+  if (!Array.isArray(rows) || !rows.length) return [];
 
-      <div class="modal-body">
-        <div class="detail-summary-banner">
-          <div>
-            <div class="detail-summary-label">Ringkasan Kelayakan Bansos</div>
-            <div id="modalSummaryText" class="detail-summary-value">-</div>
-          </div>
-          <span id="modalSummaryBadge" class="status-badge">-</span>
-        </div>
+  let headerRowIdx = 0;
+  for (let i = 0; i < Math.min(rows.length, 15); i++) {
+    const joined = rows[i].map(c => String(c || '').trim().toLowerCase()).join('|');
+    if (
+      (joined.includes('nama') || joined.includes('name')) &&
+      (joined.includes('nik') || joined.includes('kk') || joined.includes('bpnt') || joined.includes('pkh'))
+    ) {
+      headerRowIdx = i;
+      break;
+    }
+  }
 
-        <div class="detail-grid">
-          <div class="detail-box">
-            <div class="detail-box-label">Nomor Induk Kependudukan (NIK)</div>
-            <div id="modalNik" class="detail-box-value mono">-</div>
-          </div>
-          <div class="detail-box">
-            <div class="detail-box-label">Nomor Kartu Keluarga (No. KK)</div>
-            <div id="modalKk" class="detail-box-value mono">-</div>
-          </div>
-          <div class="detail-box">
-            <div class="detail-box-label">Wilayah Desa</div>
-            <div class="detail-box-value">Wani Lumbumpetigo</div>
-          </div>
-          <div class="detail-box">
-            <div class="detail-box-label">Nomor Urut Data</div>
-            <div id="modalNoUrut" class="detail-box-value">-</div>
-          </div>
-        </div>
+  const rawHeaders = rows[headerRowIdx].map(h => String(h || '').trim());
+  const normHeaders = rawHeaders.map(h => h.toLowerCase().replace(/[^a-z0-9]/g, '_'));
 
-        <div class="program-cards">
-          <div class="program-card">
-            <div class="program-card-top">
-              <span class="program-name">Bantuan Pangan (BPNT)</span>
-              <span id="modalBpntBadge" class="status-badge">-</span>
-            </div>
-            <p id="modalBpntDesc" class="program-desc">-</p>
-          </div>
+  const findIdx = (patterns) => {
+    for (const p of patterns) {
+      const idx = normHeaders.findIndex(h => h === p);
+      if (idx !== -1) return idx;
+    }
+    for (const p of patterns) {
+      const idx = normHeaders.findIndex(h => h.includes(p));
+      if (idx !== -1) return idx;
+    }
+    return -1;
+  };
 
-          <div class="program-card">
-            <div class="program-card-top">
-              <span class="program-name">Program Keluarga Harapan (PKH)</span>
-              <span id="modalPkhBadge" class="status-badge">-</span>
-            </div>
-            <p id="modalPkhDesc" class="program-desc">-</p>
-          </div>
-        </div>
+  const idxKab   = findIdx(['kota_kab', 'kabupaten', 'kab']);
+  const idxKec   = findIdx(['kecamatan', 'kec']);
+  const idxDesa  = findIdx(['desa_kelurahan', 'desa', 'kelurahan', 'nama_desa']);
+  const idxNama  = findIdx(['name', 'nama_lengkap', 'nama_warga', 'nama']);
+  const idxNik   = findIdx(['nik_hashed', 'no_nik', 'nomor_nik', 'nik']);
+  const idxKk    = findIdx(['kk_hashed', 'no_kk', 'nomor_kk', 'nkk', 'kk']);
+  const idxBpnt  = findIdx(['bpnt_status', 'status_bpnt', 'kelayakan_bpnt', 'bpnt']);
+  const idxPkh   = findIdx(['pkh_status', 'status_pkh', 'kelayakan_pkh', 'pkh']);
 
-        <div class="archive-note">
-          <div><strong>Sumber Data:</strong> Portal Perlinsos (kabdonggala.id/perlinsos/desa/warga.php)</div>
-          <div><strong>Pembaruan Arsip:</strong> 2026-11-27 18:44:57 &bull; <strong>Waktu Cetak:</strong> 28/11/26, 06.23</div>
-        </div>
-      </div>
+  const idxAsn   = findIdx(['is_non_asn', 'non_asn', 'status_non_asn', 'asn']);
+  const idxCar   = findIdx(['has_car', 'kepemilikan_mobil', 'mobil']);
+  const idxLand  = findIdx(['has_land_certificate', 'sertifikat_tanah', 'tanah']);
+  const idxCons  = findIdx(['consumption_level', 'tingkat_konsumsi', 'konsumsi']);
+  const idxIncB  = findIdx(['bpnt_per_capita_income', 'pendapatan_bpnt']);
+  const idxIncP  = findIdx(['pkh_per_capita_income', 'pendapatan_pkh']);
+  const idxDecB  = findIdx(['bpnt_decile', 'desil_bpnt']);
+  const idxDecP  = findIdx(['pkh_decile', 'desil_pkh']);
+  const idxCompP = findIdx(['pkh_component', 'komponen_pkh', 'komponen']);
+  const idxDis   = findIdx(['is_disability_rtlh', 'disabilitas_rtlh', 'disabilitas', 'rtlh']);
+  const idxEld   = findIdx(['is_single_elderly', 'lansia_tunggal', 'lansia']);
 
-      <div class="modal-footer">
-        <button type="button" id="copyDetailBtn" class="btn-secondary">Salin Ringkasan</button>
-        <button type="button" id="doneModalBtn" class="btn-primary">Tutup Rincian</button>
-      </div>
-    </div>
-  </div>
+  const getCell = (r, idx, def = '') => (idx >= 0 && r[idx] !== undefined && String(r[idx]).trim() !== '') ? String(r[idx]).trim() : def;
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>Hasil Kelayakan Warga Desa — Wani Lumbumpetigo &bull; Sumber: Portal Perlinsos</span>
-      <span>Pembaruan Arsip: 2026-11-27 18:44:57</span>
-    </div>
-  </footer>
+  const firstDataRow = rows[headerRowIdx + 1] || [];
+  const hasRowNumCol = /^\d+$/.test(String(firstDataRow[0] || '').trim()) && String(firstDataRow[0] || '').trim().length <= 5;
+  const offset = hasRowNumCol ? 1 : 0;
 
-  <script>
-    const wargaData = [
-      { no: 151, nama: "SARIMA", nik: "7203****0003", kk: "7203****0013", bpnt: true, pkh: false },
-      { no: 152, nama: "SARTIKA PANIGORO", nik: "7203****0001", kk: "7203****0001", bpnt: false, pkh: false },
-      { no: 153, nama: "SERLIYANTI", nik: "7203****0001", kk: "7203****0001", bpnt: true, pkh: false },
-      { no: 154, nama: "SIDARIA", nik: "7203****0001", kk: "7203****0001", bpnt: true, pkh: true },
-      { no: 155, nama: "SILVAYANTI", nik: "7203****0002", kk: "7204****0001", bpnt: true, pkh: true },
-      { no: 156, nama: "SIMAENI", nik: "7203****0001", kk: "7203****0001", bpnt: false, pkh: false },
-      { no: 157, nama: "SITI AMINA", nik: "7203****0002", kk: "7203****1699", bpnt: false, pkh: false },
-      { no: 158, nama: "SITIANI", nik: "7203****0012", kk: "7203****0026", bpnt: true, pkh: false },
-      { no: 159, nama: "SITIASIA", nik: "7203****0003", kk: "7203****0016", bpnt: false, pkh: false },
-      { no: 160, nama: "SITIRUPIA", nik: "7203****0001", kk: "7203****0017", bpnt: true, pkh: true },
-      { no: 161, nama: "SUHARNI", nik: "7203****0001", kk: "7203****0002", bpnt: false, pkh: false },
-      { no: 162, nama: "SUKMA", nik: "7203****0001", kk: "7203****0001", bpnt: false, pkh: false },
-      { no: 163, nama: "SUKUR", nik: "7203****0001", kk: "7203****0001", bpnt: false, pkh: false },
-      { no: 164, nama: "SUNARTIN", nik: "7203****0002", kk: "7203****0012", bpnt: false, pkh: false },
-      { no: 165, nama: "SURIATI", nik: "7203****0001", kk: "7203****1476", bpnt: false, pkh: false },
-      { no: 166, nama: "SURIYANI", nik: "7203****0004", kk: "7203****0001", bpnt: false, pkh: false },
-      { no: 167, nama: "SYAFIRA", nik: "7203****0001", kk: "7271****0017", bpnt: false, pkh: false },
-      { no: 168, nama: "SYAFRUDIN DAHLAN", nik: "7203****0004", kk: "7203****1924", bpnt: false, pkh: false },
-      { no: 169, nama: "ULFIAN", nik: "7203****0002", kk: "9271****0000", bpnt: false, pkh: false },
-      { no: 170, nama: "ULFIANI", nik: "7203****0002", kk: "7203****0005", bpnt: false, pkh: false },
-      { no: 171, nama: "UMAR CACO", nik: "7203****0001", kk: "7203****0015", bpnt: false, pkh: false },
-      { no: 172, nama: "VUNGARIA", nik: "7203****0006", kk: "7203****0028", bpnt: true, pkh: false },
-      { no: 173, nama: "WAHDA", nik: "7203****0002", kk: "7203****0016", bpnt: false, pkh: false },
-      { no: 174, nama: "WAHIDA", nik: "7203****0001", kk: "7203****0002", bpnt: true, pkh: false },
-      { no: 175, nama: "WAMI", nik: "7203****0001", kk: "7203****0001", bpnt: true, pkh: false },
-      { no: 176, nama: "WARTIN", nik: "7203****0001", kk: "7203****0006", bpnt: true, pkh: true },
-      { no: 177, nama: "WASNI", nik: "7203****0217", kk: "7203****0002", bpnt: false, pkh: false },
-      { no: 178, nama: "WATI", nik: "7203****0001", kk: "7203****0005", bpnt: true, pkh: false },
-      { no: 179, nama: "WIDADIA", nik: "7203****0002", kk: "7203****0004", bpnt: false, pkh: false },
-      { no: 180, nama: "WIN", nik: "7203****0002", kk: "7203****0002", bpnt: false, pkh: false },
-      { no: 181, nama: "WIRDAN", nik: "7203****0001", kk: "7203****0006", bpnt: false, pkh: false },
-      { no: 182, nama: "WIRNA", nik: "7203****0115", kk: "7203****0001", bpnt: true, pkh: true },
-      { no: 183, nama: "WISYANTI", nik: "7203****0001", kk: "7203****0001", bpnt: true, pkh: false },
-      { no: 184, nama: "YELIMINA", nik: "7203****0162", kk: "7203****1934", bpnt: true, pkh: false },
-      { no: 185, nama: "YULI AMELIA", nik: "7203****0001", kk: "7203****0008", bpnt: false, pkh: false },
-      { no: 186, nama: "YULIANA", nik: "7203****0002", kk: "7203****1520", bpnt: false, pkh: false },
-      { no: 187, nama: "YULIANA AGIS", nik: "7203****0001", kk: "7203****0002", bpnt: true, pkh: false },
-      { no: 188, nama: "YUSNIDAR", nik: "7203****0004", kk: "7203****0016", bpnt: true, pkh: false }
-    ];
+  const list = [];
+  for (let rIdx = headerRowIdx + 1; rIdx < rows.length; rIdx++) {
+    const r = rows[rIdx];
+    const nameVal = getCell(r, idxNama >= 0 ? idxNama : offset);
+    const nikVal  = getCell(r, idxNik >= 0 ? idxNik : offset + 1);
+    const kkVal   = getCell(r, idxKk >= 0 ? idxKk : offset + 2);
 
-    const tbody = document.getElementById("wargaTableBody");
-    const searchInput = document.getElementById("searchInput");
-    const filterButtons = document.querySelectorAll(".filter-btn");
-    const emptyState = document.getElementById("emptyState");
-    const resultCountText = document.getElementById("resultCountText");
+    if (!nameVal && !nikVal) continue;
+    if (/^(total|jumlah|no|nama)$/i.test(nameVal)) continue;
 
-    // Modal elements
-    const detailModal = document.getElementById("detailModal");
-    const closeModalBtn = document.getElementById("closeModalBtn");
-    const doneModalBtn = document.getElementById("doneModalBtn");
-    const copyDetailBtn = document.getElementById("copyDetailBtn");
+    list.push({
+      kota_kab: getCell(r, idxKab, 'DONGGALA'),
+      kecamatan: getCell(r, idxKec, 'TANANTOVEA'),
+      desa_kelurahan: getCell(r, idxDesa, 'WANI LUMBUMPETIGO'),
+      name: nameVal || '-',
+      nik_hashed: nikVal || '-',
+      kk_hashed: kkVal || '-',
+      bpnt_status: normalizeStatus(getCell(r, idxBpnt >= 0 ? idxBpnt : offset + 3)),
+      pkh_status: normalizeStatus(getCell(r, idxPkh >= 0 ? idxPkh : offset + 4)),
+      is_non_asn: normalizeInd(getCell(r, idxAsn >= 0 ? idxAsn : offset + 5)),
+      has_car: normalizeInd(getCell(r, idxCar >= 0 ? idxCar : offset + 6)),
+      has_land_certificate: normalizeInd(getCell(r, idxLand >= 0 ? idxLand : offset + 7)),
+      consumption_level: normalizeInd(getCell(r, idxCons >= 0 ? idxCons : offset + 8)),
+      bpnt_per_capita_income: normalizeInd(getCell(r, idxIncB >= 0 ? idxIncB : offset + 9)),
+      pkh_per_capita_income: normalizeInd(getCell(r, idxIncP >= 0 ? idxIncP : offset + 10)),
+      bpnt_decile: normalizeInd(getCell(r, idxDecB >= 0 ? idxDecB : offset + 11)),
+      pkh_decile: normalizeInd(getCell(r, idxDecP >= 0 ? idxDecP : offset + 12)),
+      pkh_component: normalizeInd(getCell(r, idxCompP >= 0 ? idxCompP : offset + 13)),
+      is_disability_rtlh: normalizeInd(getCell(r, idxDis >= 0 ? idxDis : offset + 14)),
+      is_single_elderly: normalizeInd(getCell(r, idxEld >= 0 ? idxEld : offset + 15)),
+    });
+  }
+  return list;
+}
 
-    const modalWargaName = document.getElementById("modalWargaName");
-    const modalWargaSub = document.getElementById("modalWargaSub");
-    const modalSummaryText = document.getElementById("modalSummaryText");
-    const modalSummaryBadge = document.getElementById("modalSummaryBadge");
-    const modalNik = document.getElementById("modalNik");
-    const modalKk = document.getElementById("modalKk");
-    const modalNoUrut = document.getElementById("modalNoUrut");
-    const modalBpntBadge = document.getElementById("modalBpntBadge");
-    const modalPkhBadge = document.getElementById("modalPkhBadge");
-    const modalBpntDesc = document.getElementById("modalBpntDesc");
-    const modalPkhDesc = document.getElementById("modalPkhDesc");
+// Panggil Apps Script via JSONP agar aman dari CORS di semua browser & domain
+function fetchAppsScriptJsonp(baseUrl) {
+  return new Promise((resolve, reject) => {
+    const cbName = 'perlinsosGasCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+    const script = document.createElement('script');
+    const timer = setTimeout(() => {
+      cleanup();
+      reject(new Error('Waktu habis saat menghubungi Apps Script.'));
+    }, 10000);
 
-    let activeFilter = "all";
-    let selectedWarga = null;
-    let lastFocusedElement = null;
-
-    function renderStatusBadge(isLayak) {
-      if (isLayak) {
-        return `<span class="status-badge status-layak">&#10003; Berpotensi Layak</span>`;
-      }
-      return `<span class="status-badge status-tidak">&#10005; Tidak Layak</span>`;
+    function cleanup() {
+      clearTimeout(timer);
+      delete window[cbName];
+      if (script.parentNode) script.parentNode.removeChild(script);
     }
 
-    function openDetailModal(item, triggerEl = null) {
-      selectedWarga = item;
-      lastFocusedElement = triggerEl || document.activeElement;
+    window[cbName] = function(data) {
+      cleanup();
+      resolve(data);
+    };
 
-      modalWargaName.textContent = item.nama;
-      modalWargaSub.textContent = `Data Arsip #${item.no} • Desa Wani Lumbumpetigo`;
-      modalNik.textContent = item.nik;
-      modalKk.textContent = item.kk;
-      modalNoUrut.textContent = `#${item.no}`;
+    script.onerror = () => {
+      cleanup();
+      reject(new Error('Gagal memuat respons dari URL /exec. Periksa deployment Apps Script.'));
+    };
 
-      // Ringkasan kelayakan
-      if (item.bpnt && item.pkh) {
-        modalSummaryText.textContent = "Berpotensi Layak pada Program BPNT & PKH";
-        modalSummaryBadge.className = "status-badge status-layak";
-        modalSummaryBadge.innerHTML = "&#10003; 2 Program Potensial";
-      } else if (item.bpnt) {
-        modalSummaryText.textContent = "Berpotensi Layak pada Program BPNT";
-        modalSummaryBadge.className = "status-badge status-layak";
-        modalSummaryBadge.innerHTML = "&#10003; Potensial BPNT";
-      } else if (item.pkh) {
-        modalSummaryText.textContent = "Berpotensi Layak pada Program PKH";
-        modalSummaryBadge.className = "status-badge status-layak";
-        modalSummaryBadge.innerHTML = "&#10003; Potensial PKH";
+    const sep = baseUrl.includes('?') ? '&' : '?';
+    script.src = `${baseUrl}${sep}callback=${cbName}&_t=${Date.now()}`;
+    document.head.appendChild(script);
+  });
+}
+
+function saveCache(list, label) {
+  try {
+    localStorage.setItem(CACHE_KEY, JSON.stringify({
+      savedAt: new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }),
+      label,
+      data: list
+    }));
+  } catch (_) {}
+}
+
+function getCache() {
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+    if (!raw) return null;
+    const p = JSON.parse(raw);
+    return Array.isArray(p?.data) && p.data.length ? p : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+async function loadFromAppsScript() {
+  document.getElementById('wSummary').textContent = 'Menghubungkan ke Google Apps Script...';
+
+  try {
+    const payload = await fetchAppsScriptJsonp(window.APPS_SCRIPT_URL);
+    if (!payload || payload.ok === false) {
+      throw new Error(payload?.error || 'Respons Apps Script menyatakan gagal.');
+    }
+
+    const mapped = mapMatrixToWarga(payload.rows || []);
+    if (!mapped.length) {
+      throw new Error('Sheet kosong atau baris header belum ditemukan.');
+    }
+
+    allWarga = mapped;
+    saveCache(allWarga, 'Apps Script Live');
+    renderAllLoadedData('Apps Script Live');
+  } catch (err) {
+    console.error('Apps Script Load Error:', err);
+    if (allWarga.length > 0) {
+      renderAllLoadedData('Data Aktif');
+      return;
+    }
+    const cached = getCache();
+    if (cached) {
+      allWarga = cached.data;
+      renderAllLoadedData(`Cache (${cached.savedAt})`);
+      return;
+    }
+    document.getElementById('wWilayah').textContent = 'BELUM TERHUBUNG KE APPS SCRIPT';
+    document.getElementById('wSummary').textContent = 'Periksa kode doGet dan pengaturan akses Anyone pada Apps Script.';
+    document.getElementById('wErrorMsg').textContent = `Gagal memuat data: ${err.message}`;
+    document.getElementById('wEmptyBox').classList.remove('hidden');
+    document.getElementById('wTableWrap').classList.add('hidden');
+    document.getElementById('wPagination').classList.add('hidden');
+  }
+}
+
+function renderAllLoadedData(sourceLabel) {
+  document.getElementById('wEmptyBox').classList.add('hidden');
+  document.getElementById('wTableWrap').classList.remove('hidden');
+  document.getElementById('wPagination').classList.remove('hidden');
+
+  const desaSet = [...new Set(allWarga.map(w => w.desa_kelurahan).filter(Boolean))];
+  const selDesa = document.getElementById('selectDesaTop');
+  if (desaSet.length > 1) {
+    selDesa.innerHTML = `<option value="">Semua Desa (${desaSet.length})</option>` +
+      desaSet.map(d => `<option value="${esc(d)}" ${d.toUpperCase().includes('WANI LUMBUMPETIGO') ? 'selected' : ''}>${esc(d)}</option>`).join('');
+  } else if (desaSet.length === 1) {
+    selDesa.innerHTML = `<option value="${esc(desaSet[0])}" selected>${esc(desaSet[0])}</option>`;
+  }
+
+  const nowStr = new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+  wargaMeta.synced_at = nowStr;
+  wargaMeta.desa_kelurahan = selDesa.value || desaSet[0] || 'WANI LUMBUMPETIGO';
+  wargaMeta.kecamatan = allWarga[0]?.kecamatan || 'TANANTOVEA';
+
+  document.getElementById('wWilayah').textContent = `DONGGALA / KECAMATAN ${wargaMeta.kecamatan} / ${wargaMeta.desa_kelurahan}`;
+  document.getElementById('sbDesaName').textContent = wargaMeta.desa_kelurahan;
+  document.getElementById('sumDesaTitle').textContent = wargaMeta.desa_kelurahan;
+  document.getElementById('topSubInfo').textContent = `${wargaMeta.desa_kelurahan} — ${sourceLabel}: ${nowStr}`;
+  document.getElementById('wDiffComparedInfo').textContent = `Sumber: ${sourceLabel}`;
+
+  const layakCnt = allWarga.filter(w => w.bpnt_status === 'Berpotensi Layak' || w.pkh_status === 'Berpotensi Layak').length;
+  const tidakCnt = allWarga.filter(w => w.bpnt_status === 'Tidak Layak' && w.pkh_status === 'Tidak Layak').length;
+  document.getElementById('cntChgAll').textContent  = fmt(allWarga.length);
+  document.getElementById('cntChgNew').textContent  = fmt(layakCnt);
+  document.getElementById('cntChgStat').textContent = fmt(tidakCnt);
+
+  const uniqueKk = new Set(allWarga.map(w => w.kk_hashed).filter(k => k && k !== '-')).size || allWarga.length;
+  const basisKk = 373;
+  const pct = Math.min(100, ((uniqueKk / basisKk) * 100)).toFixed(2);
+  document.getElementById('sumPct').textContent = `${pct}%`;
+  document.getElementById('sumKkRatio').textContent = `(${fmt(uniqueKk)} KK unik dari ${basisKk} basis KK • ${fmt(allWarga.length)} arsip warga)`;
+  document.getElementById('sumProgressBar').style.width = `${pct}%`;
+
+  updateChangeButtonsUi();
+  applyFilter();
+}
+
+document.getElementById('inputLocalFile')?.addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(evt) {
+    try {
+      const wb = XLSX.read(evt.target.result, { type: 'array' });
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      const matrix = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+      allWarga = mapMatrixToWarga(matrix);
+      if (allWarga.length) {
+        saveCache(allWarga, `File Lokal (${file.name})`);
+        renderAllLoadedData(`File Lokal (${file.name})`);
       } else {
-        modalSummaryText.textContent = "Belum Berpotensi Layak pada BPNT maupun PKH";
-        modalSummaryBadge.className = "status-badge status-tidak";
-        modalSummaryBadge.innerHTML = "&#10005; Tidak Layak";
+        alert('File berhasil dibaca namun tidak ditemukan baris data warga.');
       }
+    } catch (err) {
+      alert('Gagal membaca file: ' + err.message);
+    }
+  };
+  reader.readAsArrayBuffer(file);
+});
 
-      // Status BPNT
-      if (item.bpnt) {
-        modalBpntBadge.className = "status-badge status-layak";
-        modalBpntBadge.innerHTML = "&#10003; Berpotensi Layak";
-        modalBpntDesc.textContent = "Tercatat berpotensi layak menerima BPNT berdasarkan arsip Portal Perlinsos.";
+function badgeStatus(val) {
+  if (val === 'Berpotensi Layak') return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/20 dark:bg-emerald-500/15 dark:text-emerald-300">${IC_CHECK}<span>Berpotensi Layak</span></span>`;
+  if (val === 'Tidak Layak') return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-rose-50 text-rose-700 ring-1 ring-rose-600/20 dark:bg-rose-500/15 dark:text-rose-300">${IC_X}<span>Tidak Layak</span></span>`;
+  return `<span class="inline-flex px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">${esc(val || '-')}</span>`;
+}
+
+function updateChangeButtonsUi() {
+  document.querySelectorAll('.chgBtn').forEach(btn => {
+    const val = btn.dataset.change || '';
+    const isAct = val === activeChangeFilter;
+    btn.className = isAct
+      ? 'chgBtn h-7 px-3 rounded-lg text-xs font-semibold transition-colors bg-emerald-600 text-white shadow-xs'
+      : 'chgBtn h-7 px-3 rounded-lg text-xs font-semibold transition-colors bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700';
+  });
+}
+
+function renderGroupedIndicatorsHtml(w) {
+  const groups = [
+    {
+      title: '1. Indikator Eksklusi / Penggugur', dot: 'bg-rose-500', type: 'eksklusi',
+      items: [
+        ['Status Non-ASN', w.is_non_asn], ['Kepemilikan Mobil', w.has_car],
+        ['Sertifikat Tanah', w.has_land_certificate], ['Tingkat Konsumsi', w.consumption_level],
+        ['Pendapatan BPNT', w.bpnt_per_capita_income], ['Pendapatan PKH', w.pkh_per_capita_income],
+      ]
+    },
+    {
+      title: '2. Kriteria Program (Desil & Komponen)', dot: 'bg-amber-500', type: 'program',
+      items: [['Desil BPNT', w.bpnt_decile], ['Desil PKH', w.pkh_decile], ['Komponen PKH', w.pkh_component]]
+    },
+    {
+      title: '3. Kondisi Khusus / Afirmatif (Bukan Penggugur)', dot: 'bg-sky-500', type: 'khusus',
+      items: [['Disabilitas / RTLH', w.is_disability_rtlh], ['Lansia Tunggal', w.is_single_elderly]]
+    }
+  ];
+
+  return groups.map(g => {
+    const cards = g.items.map(([label, rawVal]) => {
+      const val = String(rawVal || '').trim();
+      let boxCls = 'border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50';
+      let txtCls = 'text-slate-500 dark:text-slate-400';
+      let badge  = esc(val || '-');
+
+      if (g.type === 'khusus') {
+        if (val === 'Sesuai') { boxCls = 'border-sky-200/90 dark:border-sky-800/80 bg-sky-50/60 dark:bg-sky-950/30'; txtCls = 'text-sky-700 dark:text-sky-300'; badge = `${IC_CHECK}<span>Tercatat (Prioritas)</span>`; }
+        else if (val === 'Tidak Sesuai') badge = '<span>Bukan / Tidak Tercatat</span>';
+      } else if (g.type === 'program') {
+        if (val === 'Sesuai') { boxCls = 'border-emerald-200/80 dark:border-emerald-800/70 bg-emerald-50/40 dark:bg-emerald-950/20'; txtCls = 'text-emerald-700 dark:text-emerald-400'; badge = `${IC_CHECK}<span>Sesuai</span>`; }
+        else if (val === 'Tidak Sesuai') { boxCls = 'border-amber-200/90 dark:border-amber-800/70 bg-amber-50/50 dark:bg-amber-950/25'; txtCls = 'text-amber-700 dark:text-amber-400'; badge = '<span>Di Luar Kriteria</span>'; }
       } else {
-        modalBpntBadge.className = "status-badge status-tidak";
-        modalBpntBadge.innerHTML = "&#10005; Tidak Layak";
-        modalBpntDesc.textContent = "Tidak tercatat berpotensi layak BPNT pada pembaruan arsip saat ini.";
+        if (val === 'Sesuai') { boxCls = 'border-emerald-200/80 dark:border-emerald-800/70 bg-emerald-50/40 dark:bg-emerald-950/20'; txtCls = 'text-emerald-700 dark:text-emerald-400'; badge = `${IC_CHECK}<span>Sesuai</span>`; }
+        else if (val === 'Tidak Sesuai') { boxCls = 'border-rose-200/80 dark:border-rose-900/70 bg-rose-50/40 dark:bg-rose-950/20'; txtCls = 'text-rose-600 dark:text-rose-400'; badge = `${IC_X}<span>Tidak Sesuai</span>`; }
       }
+      return `<div class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border ${boxCls}"><span class="font-medium text-slate-700 dark:text-slate-300">${esc(label)}</span><span class="inline-flex items-center gap-1 font-semibold shrink-0 ${txtCls}">${badge}</span></div>`;
+    }).join('');
+    return `<div><div class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2"><span class="w-2 h-2 rounded-full ${g.dot}"></span><span>${esc(g.title)}</span></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${cards}</div></div>`;
+  }).join('');
+}
 
-      // Status PKH
-      if (item.pkh) {
-        modalPkhBadge.className = "status-badge status-layak";
-        modalPkhBadge.innerHTML = "&#10003; Berpotensi Layak";
-        modalPkhDesc.textContent = "Tercatat berpotensi layak menerima PKH berdasarkan arsip Portal Perlinsos.";
-      } else {
-        modalPkhBadge.className = "status-badge status-tidak";
-        modalPkhBadge.innerHTML = "&#10005; Tidak Layak";
-        modalPkhDesc.textContent = "Tidak tercatat berpotensi layak PKH pada pembaruan arsip saat ini.";
-      }
+function applyFilter() {
+  const kw      = document.getElementById('wSearch').value.trim().toLowerCase();
+  const bpnt    = document.getElementById('wFilterBpnt').value;
+  const pkh     = document.getElementById('wFilterPkh').value;
+  const indV    = document.getElementById('wFilterInd').value;
+  const selDesa = document.getElementById('selectDesaTop').value;
 
-      copyDetailBtn.textContent = "Salin Ringkasan";
-      detailModal.setAttribute("aria-hidden", "false");
-      detailModal.classList.add("is-open");
-      document.body.classList.add("modal-open");
-      closeModalBtn.focus();
+  let indKey = '', indExpect = '';
+  if (indV.includes('|')) [indKey, indExpect] = indV.split('|');
+
+  filteredWarga = allWarga.filter(w => {
+    if (selDesa && w.desa_kelurahan !== selDesa) return false;
+    if (activeChangeFilter === 'layak_any' && w.bpnt_status !== 'Berpotensi Layak' && w.pkh_status !== 'Berpotensi Layak') return false;
+    if (activeChangeFilter === 'tidak_layak_all' && !(w.bpnt_status === 'Tidak Layak' && w.pkh_status === 'Tidak Layak')) return false;
+    if (bpnt && w.bpnt_status !== bpnt) return false;
+    if (pkh && w.pkh_status !== pkh) return false;
+    if (indKey && String(w[indKey] || '').trim() !== indExpect) return false;
+    if (kw && !`${w.name || ''} ${w.nik_hashed || ''} ${w.kk_hashed || ''}`.toLowerCase().includes(kw)) return false;
+    return true;
+  });
+
+  const activeTags = [];
+  if (selDesa) activeTags.push(`Desa: ${selDesa}`);
+  if (activeChangeFilter === 'layak_any') activeTags.push('Berpotensi Layak BPNT/PKH');
+  if (activeChangeFilter === 'tidak_layak_all') activeTags.push('Tidak Layak BPNT & PKH');
+  if (indV) {
+    const sel = document.getElementById('wFilterInd');
+    activeTags.push(sel.options[sel.selectedIndex]?.text || indV);
+  }
+
+  const pill = document.getElementById('wActiveFilterPill');
+  if (activeTags.length) {
+    document.getElementById('wActiveFilterText').textContent = `Filter aktif: ${activeTags.join(' • ')} (${fmt(filteredWarga.length)} warga)`;
+    pill.classList.remove('hidden');
+  } else {
+    pill.classList.add('hidden');
+  }
+
+  wPage = 1;
+  renderTable();
+}
+
+function renderTable() {
+  const size  = parseInt(document.getElementById('wPageSize').value, 10) || 999999;
+  const total = filteredWarga.length;
+  const pages = Math.max(1, Math.ceil(total / size));
+  if (wPage > pages) wPage = pages;
+
+  const start = (wPage - 1) * size;
+  const slice = filteredWarga.slice(start, start + size);
+
+  document.getElementById('wSummary').textContent = `Menampilkan ${fmt(total)} dari ${fmt(allWarga.length)} warga • Terakhir sinkron: ${wargaMeta?.synced_at || '-'}`;
+  document.getElementById('wPageInfo').textContent = `Halaman ${wPage} dari ${pages} (${fmt(total)} data)`;
+  document.getElementById('btnWPrev').disabled = wPage <= 1;
+  document.getElementById('btnWNext').disabled = wPage >= pages;
+
+  document.getElementById('tblWargaBody').innerHTML = slice.length ? slice.map((w, idx) => `
+    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+      <td class="py-3 pl-4 pr-2 text-slate-400 num">${start + idx + 1}</td>
+      <td class="py-3 px-3 font-semibold text-slate-900 dark:text-white">
+        <div>${esc(w.name)}</div>
+        <div class="text-[10px] font-normal text-slate-400 sm:hidden">${esc(w.desa_kelurahan)}</div>
+      </td>
+      <td class="py-3 px-3 font-mono text-xs text-slate-600 dark:text-slate-300">${esc(w.nik_hashed)}</td>
+      <td class="py-3 px-3 font-mono text-xs text-slate-600 dark:text-slate-300">${esc(w.kk_hashed)}</td>
+      <td class="py-3 px-3 whitespace-nowrap">${badgeStatus(w.bpnt_status)}</td>
+      <td class="py-3 px-3 whitespace-nowrap">${badgeStatus(w.pkh_status)}</td>
+      <td class="no-print py-3 pl-3 pr-4 text-right">
+        <button onclick="openWargaModal(${start + idx})" type="button" class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+          <span>Lihat</span>${IC_ARROW_R}
+        </button>
+      </td>
+    </tr>`).join('') : `<tr><td colspan="7" class="py-10 text-center text-slate-500">Tidak ada data warga yang cocok dengan filter.</td></tr>`;
+}
+
+function openWargaModal(index) {
+  const w = filteredWarga[index]; if (!w) return;
+  document.getElementById('mRegion').textContent = `${w.kota_kab || 'DONGGALA'} / ${w.kecamatan || ''} / ${w.desa_kelurahan || ''}`;
+  document.getElementById('mName').textContent   = w.name || '-';
+  document.getElementById('mIds').textContent    = `NIK ${w.nik_hashed || '-'}   |   KK ${w.kk_hashed || '-'}`;
+  document.getElementById('mBadges').innerHTML   = `<div class="flex items-center gap-1.5 text-xs"><span class="text-slate-500 font-medium">BPNT:</span>${badgeStatus(w.bpnt_status)}</div><div class="flex items-center gap-1.5 text-xs"><span class="text-slate-500 font-medium">PKH:</span>${badgeStatus(w.pkh_status)}</div>`;
+  document.getElementById('mIndicators').innerHTML = renderGroupedIndicatorsHtml(w);
+  const m = document.getElementById('modalWarga'); m.classList.remove('hidden'); m.classList.add('flex');
+}
+
+const closeModal = () => { const m = document.getElementById('modalWarga'); m.classList.add('hidden'); m.classList.remove('flex'); };
+document.getElementById('btnCloseModal').onclick = closeModal;
+document.getElementById('modalWarga').onclick = e => { if (e.target.id === 'modalWarga') closeModal(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+document.querySelectorAll('.chgBtn').forEach(btn => {
+  btn.onclick = () => {
+    activeChangeFilter = btn.dataset.change || '';
+    updateChangeButtonsUi();
+    applyFilter();
+  };
+});
+
+document.getElementById('selectDesaTop').onchange = applyFilter;
+document.getElementById('wSearch').oninput        = applyFilter;
+document.getElementById('wFilterBpnt').onchange   = applyFilter;
+document.getElementById('wFilterPkh').onchange    = applyFilter;
+document.getElementById('wFilterInd').onchange    = applyFilter;
+document.getElementById('btnReloadData').onclick  = loadFromAppsScript;
+
+document.getElementById('btnResetFilter').onclick = () => {
+  activeChangeFilter = '';
+  updateChangeButtonsUi();
+  document.getElementById('wSearch').value = '';
+  document.getElementById('wFilterBpnt').value = '';
+  document.getElementById('wFilterPkh').value = '';
+  document.getElementById('wFilterInd').value = '';
+  applyFilter();
+};
+
+document.getElementById('wPageSize').onchange = () => { wPage = 1; renderTable(); };
+document.getElementById('btnWPrev').onclick   = () => { if (wPage > 1) { wPage--; renderTable(); } };
+document.getElementById('btnWNext').onclick   = () => { wPage++; renderTable(); };
+
+document.getElementById('btnExportXlsx').onclick = () => {
+  if (!filteredWarga.length) return alert('Tidak ada data warga untuk diunduh.');
+  const safe = (wargaMeta?.desa_kelurahan || 'desa').replace(/\W+/g, '_').toLowerCase();
+  const headers = ['No', 'Nama', 'NIK', 'No KK', 'Kecamatan', 'Desa/Kelurahan', 'Status BPNT', 'Status PKH', 'Non-ASN', 'Mobil', 'Sertifikat Tanah', 'Konsumsi', 'Pendapatan BPNT', 'Pendapatan PKH', 'Desil BPNT', 'Desil PKH', 'Komponen PKH', 'Disabilitas/RTLH', 'Lansia Tunggal'];
+  const rows = filteredWarga.map((w, i) => [i + 1, w.name || '', String(w.nik_hashed || ''), String(w.kk_hashed || ''), w.kecamatan || '', w.desa_kelurahan || '', w.bpnt_status || '', w.pkh_status || '', w.is_non_asn || '', w.has_car || '', w.has_land_certificate || '', w.consumption_level || '', w.bpnt_per_capita_income || '', w.pkh_per_capita_income || '', w.bpnt_decile || '', w.pkh_decile || '', w.pkh_component || '', w.is_disability_rtlh || '', w.is_single_elderly || '']);
+  if (typeof XLSX !== 'undefined') {
+    const aoa = [headers, ...rows], ws = XLSX.utils.aoa_to_sheet(aoa);
+    for (const c of [2, 3]) for (let r = 1; r < aoa.length; r++) {
+      const ref = XLSX.utils.encode_cell({ r, c });
+      if (ws[ref] && ws[ref].v !== '') { ws[ref].v = String(ws[ref].v); ws[ref].t = 's'; ws[ref].z = '@'; }
     }
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, (wargaMeta?.desa_kelurahan || 'Warga').slice(0, 31).replace(/[:\\/?*\[\]]/g, ''));
+    XLSX.writeFile(wb, `kelayakan_warga_${safe}.xlsx`);
+  }
+};
 
-    function closeDetailModal() {
-      detailModal.classList.remove("is-open");
-      detailModal.setAttribute("aria-hidden", "true");
-      document.body.classList.remove("modal-open");
-      selectedWarga = null;
-      if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
-        lastFocusedElement.focus();
-      }
+loadFromAppsScript();
+</script>
+
+<script>
+(function(){
+  const htmlEl = document.documentElement;
+  const isDesktop = () => window.matchMedia('(min-width: 1024px)').matches;
+  requestAnimationFrame(() => requestAnimationFrame(() => htmlEl.classList.add('sb-ready')));
+
+  const closeMobile = () => htmlEl.classList.remove('sb-mobile-open');
+  document.getElementById('btnSidebarToggle')?.addEventListener('click', () => {
+    if (isDesktop()) {
+      const collapsed = htmlEl.classList.toggle('sb-collapsed');
+      localStorage.setItem('perlinsos_desa_sb_collapsed', collapsed ? '1' : '0');
+      setTimeout(() => window.dispatchEvent(new Event('resize')), 340);
+    } else {
+      htmlEl.classList.toggle('sb-mobile-open');
     }
+  });
+  document.getElementById('btnCloseSidebar')?.addEventListener('click', closeMobile);
+  document.getElementById('sidebarBackdrop')?.addEventListener('click', closeMobile);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMobile(); });
 
-    function renderTable() {
-      const query = searchInput.value.trim().toLowerCase();
-
-      const filtered = wargaData.filter((item) => {
-        const matchesQuery =
-          !query ||
-          item.nama.toLowerCase().includes(query) ||
-          item.nik.toLowerCase().includes(query) ||
-          item.kk.toLowerCase().includes(query) ||
-          String(item.no).includes(query);
-
-        let matchesFilter = true;
-        if (activeFilter === "bpnt-layak") {
-          matchesFilter = item.bpnt === true;
-        } else if (activeFilter === "pkh-layak") {
-          matchesFilter = item.pkh === true;
-        } else if (activeFilter === "keduanya-tidak") {
-          matchesFilter = item.bpnt === false && item.pkh === false;
-        }
-
-        return matchesQuery && matchesFilter;
-      });
-
-      tbody.innerHTML = filtered
-        .map(
-          (item) => `
-          <tr class="warga-row" data-no="${item.no}" tabindex="0" role="button" aria-label="Lihat rincian ${item.nama}">
-            <td class="col-num">${item.no}</td>
-            <td class="col-name">${item.nama}</td>
-            <td><span class="col-code">${item.nik}</span></td>
-            <td><span class="col-code">${item.kk}</span></td>
-            <td>${renderStatusBadge(item.bpnt)}</td>
-            <td>${renderStatusBadge(item.pkh)}</td>
-            <td><span class="detail-trigger-pill">Rincian &rsaquo;</span></td>
-          </tr>
-        `
-        )
-        .join("");
-
-      emptyState.style.display = filtered.length === 0 ? "block" : "none";
-      resultCountText.textContent = `Menampilkan ${filtered.length} dari ${wargaData.length} baris data yang dimuat (Total arsip desa: 188 warga)`;
-    }
-
-    // Event klik & keyboard pada baris tabel
-    tbody.addEventListener("click", (e) => {
-      const row = e.target.closest("tr.warga-row");
-      if (!row) return;
-      const no = Number(row.dataset.no);
-      const item = wargaData.find((w) => w.no === no);
-      if (item) openDetailModal(item, row);
-    });
-
-    tbody.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        const row = e.target.closest("tr.warga-row");
-        if (!row) return;
-        e.preventDefault();
-        const no = Number(row.dataset.no);
-        const item = wargaData.find((w) => w.no === no);
-        if (item) openDetailModal(item, row);
-      }
-    });
-
-    // Tutup modal
-    closeModalBtn.addEventListener("click", closeDetailModal);
-    doneModalBtn.addEventListener("click", closeDetailModal);
-
-    detailModal.addEventListener("click", (e) => {
-      if (e.target === detailModal) {
-        closeDetailModal();
-      }
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && detailModal.classList.contains("is-open")) {
-        closeDetailModal();
-      }
-    });
-
-    // Salin ringkasan warga dari dalam modal
-    copyDetailBtn.addEventListener("click", async () => {
-      if (!selectedWarga) return;
-      const summary = [
-        `Rincian Kelayakan Warga — Desa Wani Lumbumpetigo`,
-        `No. Urut: #${selectedWarga.no}`,
-        `Nama Lengkap: ${selectedWarga.nama}`,
-        `NIK: ${selectedWarga.nik}`,
-        `No. KK: ${selectedWarga.kk}`,
-        `Status BPNT: ${selectedWarga.bpnt ? "Berpotensi Layak" : "Tidak Layak"}`,
-        `Status PKH: ${selectedWarga.pkh ? "Berpotensi Layak" : "Tidak Layak"}`,
-        `Sumber: Portal Perlinsos (2026-11-27 18:44:57)`
-      ].join("\n");
-
-      try {
-        await navigator.clipboard.writeText(summary);
-        copyDetailBtn.textContent = "Tersalin!";
-        setTimeout(() => {
-          copyDetailBtn.textContent = "Salin Ringkasan";
-        }, 1800);
-      } catch {
-        copyDetailBtn.textContent = "Gagal Menyalin";
-      }
-    });
-
-    // Pencarian & Filter
-    searchInput.addEventListener("input", renderTable);
-
-    filterButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        filterButtons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeFilter = btn.dataset.filter;
-        renderTable();
-      });
-    });
-
-    renderTable();
-  </script>
+  document.getElementById('btnTheme')?.addEventListener('click', () => {
+    htmlEl.classList.toggle('dark');
+    localStorage.setItem('perlinsos_theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    window.dispatchEvent(new Event('perlinsos-theme-changed'));
+  });
+})();
+</script>
 </body>
 </html>
