@@ -4,8 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Daftar Kelayakan Warga (BNBA) — WANI LUMBUMPETIGO</title>
-  <!-- FAVICON -->
-  <link rel="icon" type="image/png" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEggGbqNiUbZmqKIaxT_qPDDMbBes9Hsy-XX88Cr7Ql-DBbrxNMX5RDrLlK2J8gk7_4KybGYVYiK09F7eo2MTHGszfppclIU_ZvW8iaQKhwq2sM_s61fSM2l0SD03me9okqbnUaZikaPXw4LnOUsXZBNHmoCv-FKjSiTMDWPP3nHhTmeOp_6WyQQZqKUMMlO/s120/logo%20donggala-fix-2025.png">
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -13,9 +12,7 @@
   <script>
     if (localStorage.getItem('perlinsos_theme') === 'dark') document.documentElement.classList.add('dark');
     if (localStorage.getItem('perlinsos_desa_sb_collapsed') === '1') document.documentElement.classList.add('sb-collapsed');
-    // ID Publikasi Google Sheets Anda
-    window.PUB_ID = "2PACX-1vRkqanH0ueEKe5uV945L4CoU-7JQge3XnzmIwjuSC1xLqzCC3TBrJJMI8cydG0BfnUF1cyFR8ABmvQ-";
-    window.SHEET_GID = "0";
+    window.APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw2V_9qhqL1es4_-5-H2g9Xnlp3Bth1RyDDT_paFP_vfO9b9sq4XWVFqjfm2dMwlZAQSw/exec";
   </script>
 
   <script src="https://cdn.tailwindcss.com"></script>
@@ -28,7 +25,6 @@
     }
   </script>
 
-  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
   <style>
@@ -107,7 +103,6 @@
   <div id="sidebarBackdrop" class="no-print fixed inset-0 z-40 bg-slate-950/55 backdrop-blur-[2px] lg:hidden"></div>
 
   <aside id="desaSidebar" class="no-print fixed top-0 left-0 z-50 h-screen w-64 bg-white dark:bg-[#0e1525] border-r border-slate-200/90 dark:border-slate-800/90 flex flex-col">
-    <!-- Brand Desa -->
     <div class="h-16 px-4 border-b border-slate-100 dark:border-slate-800/80 flex items-center justify-between shrink-0">
       <a href="#ringkasan" onclick="switchTab('ringkasan'); return false;" class="flex items-center gap-2.5 min-w-0">
         <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm shadow-emerald-600/20 shrink-0">
@@ -123,7 +118,6 @@
       </button>
     </div>
 
-    <!-- Navigation -->
     <nav class="flex-1 px-3 py-3.5 space-y-1 overflow-y-auto">
       <div class="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">Menu Desa</div>
       <a href="#ringkasan" id="navRingkasan" onclick="switchTab('ringkasan'); return false;"
@@ -145,7 +139,6 @@
         <span>Website Resmi Desa</span>
       </a>
 
-      <!-- Bantuan Admin Kabupaten -->
       <div class="pt-4 px-1">
         <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800 space-y-2">
           <div class="text-[11px] font-bold text-slate-700 dark:text-slate-200">Bantuan Admin Kabupaten</div>
@@ -158,7 +151,6 @@
       </div>
     </nav>
 
-    <!-- User Footer -->
     <div class="p-3 border-t border-slate-100 dark:border-slate-800/80 space-y-2 shrink-0">
       <div class="flex items-center gap-2.5 px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/60 dark:border-slate-800">
         <div class="w-8 h-8 rounded-lg bg-emerald-600/10 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-bold text-xs flex items-center justify-center shrink-0">SY</div>
@@ -169,7 +161,7 @@
       </div>
       <button id="btnReloadData" type="button" class="flex items-center justify-center gap-2 w-full py-2 rounded-xl text-xs font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 border border-slate-200 dark:border-slate-800 hover:border-emerald-200 transition-colors">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
-        <span>Sinkron Ulang Data</span>
+        <span>Sinkron Ulang Apps Script</span>
       </button>
     </div>
   </aside>
@@ -189,7 +181,7 @@
 
         <div class="min-w-0">
           <h1 id="topPageTitle" class="font-bold text-sm sm:text-base tracking-tight truncate text-slate-900 dark:text-white">Daftar Kelayakan Warga (BNBA)</h1>
-          <p id="topSubInfo" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Memuat data Google Sheets...</p>
+          <p id="topSubInfo" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Menghubungkan ke Apps Script...</p>
         </div>
       </div>
 
@@ -220,7 +212,7 @@
                 <h2 id="sumDesaTitle" class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">WANI LUMBUMPETIGO</h2>
                 <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-800">+4 KK</span>
               </div>
-              <p id="sumMetaText" class="text-xs text-slate-500 mt-1">Kode Wilayah 7203192010 • Sumber: Google Sheets Live</p>
+              <p id="sumMetaText" class="text-xs text-slate-500 mt-1">Kode Wilayah 7203192010 • Sumber: Google Apps Script Web App</p>
             </div>
             <div class="flex flex-col sm:items-end gap-2">
               <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">Peringkat #9 dari 10 desa di Kec. TANANTOVEA</span>
@@ -280,13 +272,12 @@
 
       <!-- SECTION TABEL WARGA BNBA -->
       <section id="secWarga" class="surface rounded-2xl overflow-hidden">
-        <!-- Header & Filter -->
         <div class="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800 space-y-3.5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div id="wWilayah" class="text-[11px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">MEMUAT WILAYAH...</div>
               <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-0.5">Daftar Hasil Kelayakan Warga (BNBA)</h2>
-              <p id="wSummary" class="text-xs text-slate-500 mt-0.5">Menghubungkan ke Google Sheets...</p>
+              <p id="wSummary" class="text-xs text-slate-500 mt-0.5">Mengambil data dari Apps Script...</p>
             </div>
             <div class="no-print flex flex-wrap items-center gap-2">
               <button type="button" onclick="switchTab('ringkasan')" class="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 text-xs font-semibold text-slate-700 dark:text-slate-200">
@@ -300,16 +291,14 @@
             </div>
           </div>
 
-          <!-- Bilah Filter Cepat -->
           <div id="wChangeBar" class="no-print flex flex-wrap items-center gap-2 p-2.5 rounded-xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800">
             <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 px-1">Status Kelayakan:</span>
             <button type="button" data-change="" class="chgBtn h-7 px-3 rounded-lg text-xs font-semibold transition-colors">Semua Warga (<span id="cntChgAll" class="num">0</span>)</button>
             <button type="button" data-change="layak_any" class="chgBtn h-7 px-3 rounded-lg text-xs font-semibold transition-colors">Layak BPNT / PKH (<span id="cntChgNew" class="num">0</span>)</button>
             <button type="button" data-change="tidak_layak_all" class="chgBtn h-7 px-3 rounded-lg text-xs font-semibold transition-colors">Tidak Layak (<span id="cntChgStat" class="num">0</span>)</button>
-            <span id="wDiffComparedInfo" class="ml-auto text-[11px] text-slate-400 font-mono hidden sm:inline">Sumber: Google Sheets Live</span>
+            <span id="wDiffComparedInfo" class="ml-auto text-[11px] text-slate-400 font-mono hidden sm:inline">Sumber: Google Apps Script</span>
           </div>
 
-          <!-- Filter Bar Utama -->
           <div class="no-print grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5">
             <div class="lg:col-span-4 relative">
               <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
@@ -361,16 +350,15 @@
           </div>
         </div>
 
-        <!-- Empty / Error State + Opsi Import Manual jika Offline -->
         <div id="wEmptyBox" class="hidden p-8 sm:p-10 text-center space-y-4">
           <div id="wErrorMsg" class="text-xs font-semibold text-rose-600 dark:text-rose-400">
-            Gagal memuat data otomatis dari Google Sheets.
+            Gagal memuat data dari Google Apps Script.
           </div>
           <p class="text-xs text-slate-500 max-w-lg mx-auto leading-relaxed">
-            Pastikan spreadsheet sudah dipublikasikan ke web (<strong>File → Bagikan → Publikasikan ke web</strong>). Jika dibuka dari file lokal komputer, Anda juga bisa mengunggah file <code>.xlsx</code> / <code>.csv</code> langsung di bawah ini:
+            Pastikan web app di Apps Script sudah di-deploy dengan akses <strong>Anyone</strong> dan kode <code>doGet</code> sudah disimpan. Anda juga dapat mengunggah file <code>.xlsx</code> / <code>.csv</code> lokal sebagai cadangan:
           </p>
           <div class="flex flex-wrap items-center justify-center gap-2.5">
-            <button type="button" onclick="loadSheetData()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">
+            <button type="button" onclick="loadFromAppsScript()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">
               Coba Muat Ulang
             </button>
             <label class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 cursor-pointer">
@@ -380,7 +368,6 @@
           </div>
         </div>
 
-        <!-- Tabel Warga -->
         <div id="wTableWrap" class="overflow-x-auto">
           <table class="w-full text-left text-xs sm:text-[13px] border-collapse">
             <thead>
@@ -399,7 +386,7 @@
                 <td colspan="7" class="py-12 text-center text-slate-500">
                   <div class="inline-flex items-center gap-2">
                     <span class="w-4 h-4 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin"></span>
-                    <span>Memuat data warga dari Google Sheets...</span>
+                    <span>Memuat data warga dari Apps Script...</span>
                   </div>
                 </td>
               </tr>
@@ -407,14 +394,14 @@
           </table>
         </div>
 
-        <!-- Pagination -->
         <div id="wPagination" class="no-print px-4 sm:px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
           <div id="wPageInfo" class="text-slate-500 num"></div>
           <div class="flex items-center gap-2">
             <select id="wPageSize" class="h-8 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs">
               <option value="25">25 baris</option>
-              <option value="50" selected>50 baris</option>
+              <option value="50">50 baris</option>
               <option value="100">100 baris</option>
+              <option value="999999" selected>Semua baris</option>
             </select>
             <button id="btnWPrev" type="button" class="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 disabled:opacity-40">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Prev</span>
@@ -471,6 +458,7 @@
 <script>
 let wargaMeta = { kecamatan: 'TANANTOVEA', desa_kelurahan: 'WANI LUMBUMPETIGO', synced_at: '' };
 let allWarga = [], filteredWarga = [], wPage = 1, activeChangeFilter = '';
+const CACHE_KEY = 'perlinsos_bnba_appscript_cache_v1';
 
 const fmt = n => Number(n || 0).toLocaleString('id-ID');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
@@ -526,11 +514,9 @@ function normalizeInd(val) {
   return s;
 }
 
-// Konversi matriks 2D (array of arrays) menjadi daftar objek warga
 function mapMatrixToWarga(rows) {
   if (!Array.isArray(rows) || !rows.length) return [];
 
-  // Cari baris header kolom
   let headerRowIdx = 0;
   for (let i = 0; i < Math.min(rows.length, 15); i++) {
     const joined = rows[i].map(c => String(c || '').trim().toLowerCase()).join('|');
@@ -581,7 +567,6 @@ function mapMatrixToWarga(rows) {
 
   const getCell = (r, idx, def = '') => (idx >= 0 && r[idx] !== undefined && String(r[idx]).trim() !== '') ? String(r[idx]).trim() : def;
 
-  // Cek apakah kolom pertama adalah nomor urut (1, 2, 3...)
   const firstDataRow = rows[headerRowIdx + 1] || [];
   const hasRowNumCol = /^\d+$/.test(String(firstDataRow[0] || '').trim()) && String(firstDataRow[0] || '').trim().length <= 5;
   const offset = hasRowNumCol ? 1 : 0;
@@ -618,19 +603,18 @@ function mapMatrixToWarga(rows) {
       is_single_elderly: normalizeInd(getCell(r, idxEld >= 0 ? idxEld : offset + 15)),
     });
   }
-
   return list;
 }
 
-// Jalur 1: JSONP melalui endpoint Google Visualization (/gviz/tq) — Bebas CORS 100%
-function loadViaGvizJsonp(pubId, gid) {
+// Panggil Apps Script via JSONP agar aman dari CORS di semua browser & domain
+function fetchAppsScriptJsonp(baseUrl) {
   return new Promise((resolve, reject) => {
-    const cbName = 'gvizCb_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+    const cbName = 'perlinsosGasCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
     const script = document.createElement('script');
     const timer = setTimeout(() => {
       cleanup();
-      reject(new Error('Timeout JSONP gviz'));
-    }, 8000);
+      reject(new Error('Waktu habis saat menghubungi Apps Script.'));
+    }, 10000);
 
     function cleanup() {
       clearTimeout(timer);
@@ -638,86 +622,75 @@ function loadViaGvizJsonp(pubId, gid) {
       if (script.parentNode) script.parentNode.removeChild(script);
     }
 
-    window[cbName] = function(res) {
+    window[cbName] = function(data) {
       cleanup();
-      try {
-        if (!res || !res.table || !res.table.rows) {
-          return reject(new Error('Struktur JSONP gviz tidak valid'));
-        }
-        const headers = (res.table.cols || []).map(c => c.label || c.id || '');
-        const matrix = [headers];
-        for (const row of res.table.rows) {
-          const cells = (row.c || []).map(cell => (cell && cell.v !== null && cell.v !== undefined) ? String(cell.f || cell.v) : '');
-          matrix.push(cells);
-        }
-        resolve(matrix);
-      } catch (e) {
-        reject(e);
-      }
+      resolve(data);
     };
 
     script.onerror = () => {
       cleanup();
-      reject(new Error('Gagal memuat script JSONP gviz'));
+      reject(new Error('Gagal memuat respons dari URL /exec. Periksa deployment Apps Script.'));
     };
 
-    script.src = `https://docs.google.com/spreadsheets/d/e/${pubId}/gviz/tq?gid=${gid}&tqx=responseHandler:${cbName}`;
+    const sep = baseUrl.includes('?') ? '&' : '?';
+    script.src = `${baseUrl}${sep}callback=${cbName}&_t=${Date.now()}`;
     document.head.appendChild(script);
   });
 }
 
-// Jalur 2: Fetch langsung ke /pubhtml/sheet?headers=false&gid=0 (URL asli di dalam iframe pubhtml)
-async function loadViaPubhtmlSheet(pubId, gid) {
-  const sheetUrl = `https://docs.google.com/spreadsheets/d/e/${pubId}/pubhtml/sheet?headers=false&gid=${gid}`;
-  const urls = [
-    sheetUrl,
-    `https://docs.google.com/spreadsheets/d/e/${pubId}/pub?gid=${gid}&single=true&output=csv`,
-    `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(sheetUrl)}`
-  ];
-
-  for (const u of urls) {
-    try {
-      const resp = await fetch(u, { cache: 'no-store' });
-      if (!resp.ok) continue;
-      const text = await resp.text();
-      if (text.includes('<table')) {
-        const doc = new DOMParser().parseFromString(text, 'text/html');
-        const trs = Array.from(doc.querySelectorAll('table tr'));
-        const matrix = trs.map(tr => Array.from(tr.querySelectorAll('td')).map(td => td.textContent.replace(/\u00a0/g, ' ').trim()))
-                          .filter(r => r.some(c => c !== ''));
-        if (matrix.length > 1) return matrix;
-      } else if (text.includes(',')) {
-        const parsed = Papa.parse(text, { header: false, skipEmptyLines: true });
-        if (parsed.data && parsed.data.length > 1) return parsed.data;
-      }
-    } catch (_) {}
-  }
-  throw new Error('Semua jalur publikasi gagal diakses.');
+function saveCache(list, label) {
+  try {
+    localStorage.setItem(CACHE_KEY, JSON.stringify({
+      savedAt: new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }),
+      label,
+      data: list
+    }));
+  } catch (_) {}
 }
 
-async function loadSheetData() {
-  document.getElementById('wSummary').textContent = 'Mengambil data dari Google Sheets...';
-  document.getElementById('wEmptyBox').classList.add('hidden');
-  document.getElementById('wTableWrap').classList.remove('hidden');
+function getCache() {
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+    if (!raw) return null;
+    const p = JSON.parse(raw);
+    return Array.isArray(p?.data) && p.data.length ? p : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+async function loadFromAppsScript() {
+  document.getElementById('wSummary').textContent = 'Menghubungkan ke Google Apps Script...';
 
   try {
-    let matrix = null;
-    try {
-      matrix = await loadViaGvizJsonp(window.PUB_ID, window.SHEET_GID);
-    } catch (e1) {
-      console.warn('Jalur JSONP gagal, mencoba jalur pubhtml/sheet:', e1.message);
-      matrix = await loadViaPubhtmlSheet(window.PUB_ID, window.SHEET_GID);
+    const payload = await fetchAppsScriptJsonp(window.APPS_SCRIPT_URL);
+    if (!payload || payload.ok === false) {
+      throw new Error(payload?.error || 'Respons Apps Script menyatakan gagal.');
     }
 
-    allWarga = mapMatrixToWarga(matrix);
-    if (!allWarga.length) throw new Error('Data pada sheet kosong atau kolom belum terdeteksi.');
+    const mapped = mapMatrixToWarga(payload.rows || []);
+    if (!mapped.length) {
+      throw new Error('Sheet kosong atau baris header belum ditemukan.');
+    }
 
-    renderAllLoadedData('Google Sheets Live');
+    allWarga = mapped;
+    saveCache(allWarga, 'Apps Script Live');
+    renderAllLoadedData('Apps Script Live');
   } catch (err) {
-    console.error('Load Error:', err);
-    document.getElementById('wWilayah').textContent = 'GAGAL MEMUAT DATA';
-    document.getElementById('wSummary').textContent = 'Tidak dapat terhubung ke Google Sheets.';
-    document.getElementById('wErrorMsg').textContent = `Gagal memuat data otomatis: ${err.message}`;
+    console.error('Apps Script Load Error:', err);
+    if (allWarga.length > 0) {
+      renderAllLoadedData('Data Aktif');
+      return;
+    }
+    const cached = getCache();
+    if (cached) {
+      allWarga = cached.data;
+      renderAllLoadedData(`Cache (${cached.savedAt})`);
+      return;
+    }
+    document.getElementById('wWilayah').textContent = 'BELUM TERHUBUNG KE APPS SCRIPT';
+    document.getElementById('wSummary').textContent = 'Periksa kode doGet dan pengaturan akses Anyone pada Apps Script.';
+    document.getElementById('wErrorMsg').textContent = `Gagal memuat data: ${err.message}`;
     document.getElementById('wEmptyBox').classList.remove('hidden');
     document.getElementById('wTableWrap').classList.add('hidden');
     document.getElementById('wPagination').classList.add('hidden');
@@ -766,7 +739,6 @@ function renderAllLoadedData(sourceLabel) {
   applyFilter();
 }
 
-// Fitur unggah file Excel/CSV lokal langsung jika tanpa internet
 document.getElementById('inputLocalFile')?.addEventListener('change', function(e) {
   const file = e.target.files[0];
   if (!file) return;
@@ -778,6 +750,7 @@ document.getElementById('inputLocalFile')?.addEventListener('change', function(e
       const matrix = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
       allWarga = mapMatrixToWarga(matrix);
       if (allWarga.length) {
+        saveCache(allWarga, `File Lokal (${file.name})`);
         renderAllLoadedData(`File Lokal (${file.name})`);
       } else {
         alert('File berhasil dibaca namun tidak ditemukan baris data warga.');
@@ -891,7 +864,7 @@ function applyFilter() {
 }
 
 function renderTable() {
-  const size  = parseInt(document.getElementById('wPageSize').value, 10) || 50;
+  const size  = parseInt(document.getElementById('wPageSize').value, 10) || 999999;
   const total = filteredWarga.length;
   const pages = Math.max(1, Math.ceil(total / size));
   if (wPage > pages) wPage = pages;
@@ -951,7 +924,7 @@ document.getElementById('wSearch').oninput        = applyFilter;
 document.getElementById('wFilterBpnt').onchange   = applyFilter;
 document.getElementById('wFilterPkh').onchange    = applyFilter;
 document.getElementById('wFilterInd').onchange    = applyFilter;
-document.getElementById('btnReloadData').onclick  = loadSheetData;
+document.getElementById('btnReloadData').onclick  = loadFromAppsScript;
 
 document.getElementById('btnResetFilter').onclick = () => {
   activeChangeFilter = '';
@@ -984,7 +957,7 @@ document.getElementById('btnExportXlsx').onclick = () => {
   }
 };
 
-loadSheetData();
+loadFromAppsScript();
 </script>
 
 <script>
