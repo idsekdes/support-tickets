@@ -1,0 +1,357 @@
+<div id="desa-chat-app" class="desa-chat-wrapper">
+  <div class="desa-chat-header">
+    <div class="desa-chat-title-group">
+      <span class="desa-chat-dot"></span>
+      <div>
+        <div class="desa-chat-title">Asisten Desa Wani Lumbumpetigo</div>
+        <div class="desa-chat-subtitle">Info Profil &amp; Layanan Surat</div>
+      </div>
+    </div>
+    <button type="button" id="desa-sound-toggle" class="desa-sound-btn" title="Aktifkan/Matikan Suara">
+      🔔 Suara ON
+    </button>
+  </div>
+
+  <div id="desa-chat-messages" class="desa-chat-messages">
+    <div class="desa-msg desa-msg-bot">
+      <div class="desa-bubble">
+        Halo! Ada yang bisa saya bantu terkait profil Pemerintah Desa Wani Lumbumpetigo, data penduduk, atau layanan surat menyurat?
+      </div>
+    </div>
+  </div>
+
+  <form id="desa-chat-form" class="desa-chat-form">
+    <input
+      type="text"
+      id="desa-chat-input"
+      class="desa-chat-input"
+      placeholder="Tulis pertanyaan Anda, misal: jumlah penduduk..."
+      autocomplete="off"
+      required
+    />
+    <button type="submit" id="desa-chat-send" class="desa-chat-send">Kirim</button>
+  </form>
+</div>
+
+<style>
+  .desa-chat-wrapper {
+    max-width: 460px;
+    width: 100%;
+    margin: 16px auto;
+    border: 1px solid #d8e2dc;
+    border-radius: 14px;
+    background: #f8faf9;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+  }
+
+  .desa-chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 14px;
+    background: #1b4332;
+    color: #ffffff;
+  }
+
+  .desa-chat-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .desa-chat-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #74c69d;
+    flex-shrink: 0;
+  }
+
+  .desa-chat-title {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .desa-chat-subtitle {
+    font-size: 11px;
+    color: #d8f3dc;
+    margin-top: 2px;
+  }
+
+  .desa-sound-btn {
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .desa-sound-btn:hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  .desa-sound-btn.is-muted {
+    background: rgba(0, 0, 0, 0.22);
+    color: #e2e8f0;
+  }
+
+  .desa-chat-messages {
+    height: 360px;
+    overflow-y: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .desa-msg {
+    display: flex;
+    flex-direction: column;
+    max-width: 86%;
+  }
+
+  .desa-msg-user {
+    align-self: flex-end;
+  }
+
+  .desa-msg-bot {
+    align-self: flex-start;
+  }
+
+  .desa-bubble {
+    padding: 10px 13px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    word-wrap: break-word;
+  }
+
+  .desa-msg-user .desa-bubble {
+    background: #2d6a4f;
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+  }
+
+  .desa-msg-bot .desa-bubble {
+    background: #ffffff;
+    color: #1e293b;
+    border: 1px solid #e2e8f0;
+    border-bottom-left-radius: 4px;
+  }
+
+  .desa-chat-img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-top: 8px;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+  }
+
+  .desa-chat-form {
+    display: flex;
+    gap: 8px;
+    padding: 10px 12px;
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .desa-chat-input {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 13.5px;
+    outline: none;
+  }
+
+  .desa-chat-input:focus {
+    border-color: #2d6a4f;
+  }
+
+  .desa-chat-send {
+    padding: 9px 15px;
+    border: none;
+    border-radius: 8px;
+    background: #2d6a4f;
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .desa-chat-send:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+</style>
+
+<script>
+(function () {
+  // GANTI DENGAN URL WEB APP GOOGLE APPS SCRIPT ANDA
+  const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbw2iEq8nQs6Q0Qyw6FjGaXgIN0KwUiBR0bloP77nMoChSULs9uaQ1SgQrqzSapk4-Yt/exec";
+
+  const formEl = document.getElementById("desa-chat-form");
+  const inputEl = document.getElementById("desa-chat-input");
+  const sendBtn = document.getElementById("desa-chat-send");
+  const messagesEl = document.getElementById("desa-chat-messages");
+  const soundToggleBtn = document.getElementById("desa-sound-toggle");
+
+  let soundEnabled = localStorage.getItem("desa_chat_sound") !== "off";
+  updateSoundButton();
+
+  soundToggleBtn.addEventListener("click", function () {
+    soundEnabled = !soundEnabled;
+    localStorage.setItem("desa_chat_sound", soundEnabled ? "on" : "off");
+    updateSoundButton();
+    if (soundEnabled) {
+      mainkanSuaraNotifikasi();
+    }
+  });
+
+  function updateSoundButton() {
+    if (soundEnabled) {
+      soundToggleBtn.textContent = "🔔 Suara ON";
+      soundToggleBtn.classList.remove("is-muted");
+    } else {
+      soundToggleBtn.textContent = "🔕 Mute";
+      soundToggleBtn.classList.add("is-muted");
+    }
+  }
+
+  // Efek suara "tiing" menggunakan Web Audio API
+  function mainkanSuaraNotifikasi() {
+    if (!soundEnabled) return;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+
+      const ctx = new AudioCtx();
+      const now = ctx.currentTime;
+
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(1046.5, now); // C6
+      osc.frequency.exponentialRampToValueAtTime(1318.5, now + 0.08); // E6
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.18, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(now);
+      osc.stop(now + 0.46);
+
+      osc.onended = function () {
+        ctx.close();
+      };
+    } catch (err) {
+      // Abaikan jika browser membatasi audio
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // Format teks balasan AI + ubah ![alt](url) menjadi elemen <img>
+  function formatBotReply(rawText) {
+    let html = escapeHtml(rawText || "");
+
+    // Ubah format Markdown gambar ![alt](https://...) menjadi tag <img>
+    html = html.replace(
+      /!\[([^\]]*)\]\((https?:\/\/[^\s)]+)\)/g,
+      function (_, altText, imgUrl) {
+        return (
+          '<img src="' +
+          imgUrl +
+          '" alt="' +
+          altText +
+          '" class="desa-chat-img" onclick="window.open(this.src, \'_blank\')" />'
+        );
+      }
+    );
+
+    // Ubah baris baru menjadi <br>
+    html = html.replace(/\r?\n/g, "<br>");
+    return html;
+  }
+
+  function appendMessage(text, sender, isHtml) {
+    const row = document.createElement("div");
+    row.className = "desa-msg " + (sender === "user" ? "desa-msg-user" : "desa-msg-bot");
+
+    const bubble = document.createElement("div");
+    bubble.className = "desa-bubble";
+
+    if (isHtml) {
+      bubble.innerHTML = text;
+    } else {
+      bubble.textContent = text;
+    }
+
+    row.appendChild(bubble);
+    messagesEl.appendChild(row);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+    return row;
+  }
+
+  formEl.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    const prompt = inputEl.value.trim();
+    if (!prompt) return;
+
+    appendMessage(prompt, "user", false);
+    inputEl.value = "";
+    inputEl.disabled = true;
+    sendBtn.disabled = true;
+
+    const loadingRow = appendMessage("Sedang memeriksa informasi...", "bot", false);
+
+    try {
+      const response = await fetch(WEB_APP_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ prompt: prompt })
+      });
+
+      const data = await response.json();
+      loadingRow.remove();
+
+      if (data && data.ok && data.reply) {
+        appendMessage(formatBotReply(data.reply), "bot", true);
+        mainkanSuaraNotifikasi();
+      } else {
+        const errMsg = (data && data.error) ? data.error : "Gagal memuat balasan dari server.";
+        appendMessage("Maaf, terjadi kendala: " + errMsg, "bot", false);
+        mainkanSuaraNotifikasi();
+      }
+    } catch (err) {
+      loadingRow.remove();
+      appendMessage("Maaf, koneksi ke layanan asisten sedang terganggu. Silakan coba lagi.", "bot", false);
+    } finally {
+      inputEl.disabled = false;
+      sendBtn.disabled = false;
+      inputEl.focus();
+    }
+  });
+})();
+</script>
