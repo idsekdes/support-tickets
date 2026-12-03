@@ -1006,16 +1006,12 @@
             }
             gelembung('model', balasanAi, bersih);
         } catch (err) {
-            if (bubMengetik && bubMengetik.parentNode) {
-                bubMengetik.parentNode.removeChild(bubMengetik);
-                terakhir = null;
-            }
-            gelembung('model', JAWABAN_DEFAULT, bersih);
-        } finally {
-            if (statusEl) statusEl.textContent = "online · Respon Otomatis 24 Jam";
-            sedangMemproses = false;
-            aturTombol();
-        }
+    if (bubMengetik && bubMengetik.parentNode) {
+        bubMengetik.parentNode.removeChild(bubMengetik);
+        terakhir = null;
+    }
+    gelembung('model', "**Kendala sistem:** " + (err && err.message ? err.message : JAWABAN_DEFAULT), bersih);
+
     }
 
     // Render tombol pertanyaan di dalam area chat
