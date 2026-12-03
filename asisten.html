@@ -9,127 +9,155 @@
   href="https://wanilumbumpetigo.desa.id/desa/upload/media/Logo-donggala-2026-by-dwebsite_desa-wani-lumbumpetigo.png"
 />
 
-<div id="desa-chat-app" class="desa-chat-wrapper">
-  <div class="desa-chat-header">
-    <div class="desa-chat-title-group">
+<div id="desa-chat-app" class="desa-wa-wrapper">
+  <!-- Top Gradient Header ala WhatsApp & Scalev -->
+  <div class="desa-wa-header">
+    <div class="desa-wa-brand">
       <img
         src="https://wanilumbumpetigo.desa.id/desa/upload/media/Logo-donggala-2026-by-dwebsite_desa-wani-lumbumpetigo.png"
         alt="Logo Kabupaten Donggala"
-        class="desa-chat-logo"
+        class="desa-wa-logo"
       />
-      <div class="desa-chat-title-wrap">
-        <div class="desa-chat-title-row">
-          <span class="desa-chat-dot"></span>
-          <span class="desa-chat-title">Asisten Desa Wani Lumbumpetigo</span>
+      <div class="desa-wa-identity">
+        <div class="desa-wa-title-row">
+          <span class="desa-wa-status-dot"></span>
+          <span class="desa-wa-title">Asisten Desa Wani Lumbumpetigo</span>
         </div>
-        <div class="desa-chat-subtitle">Info Profil &amp; Layanan Surat</div>
+        <div class="desa-wa-subtitle">Kec. Tanantovea • Kab. Donggala</div>
       </div>
     </div>
-    <button type="button" id="desa-sound-toggle" class="desa-sound-btn" title="Aktifkan/Matikan Suara">
+    <button type="button" id="desa-sound-toggle" class="desa-wa-sound-btn" title="Aktifkan/Matikan Suara">
       🔔 Suara ON
     </button>
   </div>
 
-  <div id="desa-chat-messages" class="desa-chat-messages">
+  <!-- Highlight Strip ala Landing Page -->
+  <div class="desa-wa-hero-strip">
+    <span class="desa-wa-badge">RESMI • GRATIS</span>
+    <span class="desa-wa-hero-text">Layanan Info Profil, Data Penduduk &amp; Surat (Senin–Jumat, 08.00–15.00 WITA)</span>
+  </div>
+
+  <!-- Quick Action Chips -->
+  <div class="desa-wa-chips" aria-label="Pertanyaan cepat">
+    <button type="button" class="desa-wa-chip" data-prompt="Berapa jumlah penduduk Desa Wani Lumbumpetigo dan tampilkan tabel populasinya?">
+      📊 Jumlah Penduduk
+    </button>
+    <button type="button" class="desa-wa-chip" data-prompt="Siapa nama Kepala Desa dan perangkat Desa Wani Lumbumpetigo saat ini?">
+      👤 Perangkat Desa
+    </button>
+    <button type="button" class="desa-wa-chip" data-prompt="Bagaimana sejarah singkat Desa Wani Lumbumpetigo?">
+      📖 Sejarah Desa
+    </button>
+    <button type="button" class="desa-wa-chip" data-prompt="Info daftar hasil kelayakan warga BNBA Perlinsos">
+      📋 BNBA Perlinsos
+    </button>
+  </div>
+
+  <!-- Area Pesan Chat -->
+  <div id="desa-chat-messages" class="desa-wa-messages">
     <div class="desa-msg desa-msg-bot">
       <div class="desa-bubble">
-        Halo! Ada yang bisa saya bantu terkait profil Pemerintah Desa Wani Lumbumpetigo, data penduduk, atau layanan surat menyurat?
+        Halo! Selamat datang di layanan informasi digital <strong>Pemerintah Desa Wani Lumbumpetigo</strong>. Silakan ketuk topik di atas atau tulis pertanyaan Anda mengenai profil desa, jumlah penduduk, maupun layanan surat menyurat.
       </div>
     </div>
   </div>
 
-  <form id="desa-chat-form" class="desa-chat-form">
+  <!-- Input Bar -->
+  <form id="desa-chat-form" class="desa-wa-form">
     <input
       type="text"
       id="desa-chat-input"
-      class="desa-chat-input"
-      placeholder="Tulis pertanyaan Anda..."
+      class="desa-wa-input"
+      placeholder="Ketik pesan Anda..."
       autocomplete="off"
       required
     />
-    <button type="submit" id="desa-chat-send" class="desa-chat-send">Kirim</button>
+    <button type="submit" id="desa-chat-send" class="desa-wa-send">Kirim</button>
   </form>
 </div>
 
 <style>
-  .desa-chat-wrapper,
-  .desa-chat-wrapper * {
+  .desa-wa-wrapper,
+  .desa-wa-wrapper * {
     box-sizing: border-box;
   }
 
-  .desa-chat-wrapper {
+  .desa-wa-wrapper {
     width: 100%;
-    max-width: 480px;
+    max-width: 500px;
     margin: 12px auto;
-    border: 1px solid #d8e2dc;
-    border-radius: 14px;
-    background: #f8faf9;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #eefaf3 0%, #f7fbf9 45%, #ffffff 100%);
+    border: 1px solid #cce7d8;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     overflow: hidden;
-    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    box-shadow: 0 10px 28px rgba(7, 94, 84, 0.14);
   }
 
-  .desa-chat-header {
+  /* Header Gradien Hijau WhatsApp */
+  .desa-wa-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    padding: 12px 14px;
-    background: #1b4332;
+    gap: 10px;
+    padding: 13px 15px;
+    background: linear-gradient(135deg, #075e54 0%, #128c7e 58%, #25d366 145%);
     color: #ffffff;
   }
 
-  .desa-chat-title-group {
+  .desa-wa-brand {
     display: flex;
     align-items: center;
     gap: 10px;
     min-width: 0;
   }
 
-  .desa-chat-logo {
-    width: 34px;
-    height: 34px;
+  .desa-wa-logo {
+    width: 38px;
+    height: 38px;
     object-fit: contain;
     background: #ffffff;
-    border-radius: 8px;
+    border-radius: 10px;
     padding: 3px;
     flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
   }
 
-  .desa-chat-title-wrap {
+  .desa-wa-identity {
     min-width: 0;
   }
 
-  .desa-chat-title-row {
+  .desa-wa-title-row {
     display: flex;
     align-items: center;
     gap: 6px;
   }
 
-  .desa-chat-dot {
+  .desa-wa-status-dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #74c69d;
+    background: #4fce5d;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
     flex-shrink: 0;
   }
 
-  .desa-chat-title {
+  .desa-wa-title {
     font-size: 14px;
     font-weight: 700;
     line-height: 1.25;
   }
 
-  .desa-chat-subtitle {
+  .desa-wa-subtitle {
     font-size: 11.5px;
-    color: #d8f3dc;
+    color: #e6fff0;
     margin-top: 2px;
   }
 
-  .desa-sound-btn {
+  .desa-wa-sound-btn {
     min-height: 36px;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(7, 94, 84, 0.42);
     color: #ffffff;
     border-radius: 999px;
     padding: 6px 11px;
@@ -139,25 +167,96 @@
     white-space: nowrap;
     flex-shrink: 0;
     touch-action: manipulation;
+    transition: background 0.2s ease;
   }
 
-  .desa-sound-btn:hover {
-    background: rgba(255, 255, 255, 0.24);
+  .desa-wa-sound-btn:hover {
+    background: rgba(7, 94, 84, 0.65);
   }
 
-  .desa-sound-btn.is-muted {
-    background: rgba(0, 0, 0, 0.24);
+  .desa-wa-sound-btn.is-muted {
+    background: rgba(15, 23, 42, 0.35);
     color: #e2e8f0;
   }
 
-  .desa-chat-messages {
-    height: clamp(250px, 50vh, 380px);
+  /* Strip Informasi ala Landing Page Scalev */
+  .desa-wa-hero-strip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: linear-gradient(90deg, rgba(18, 140, 126, 0.12) 0%, rgba(37, 211, 102, 0.14) 100%);
+    border-bottom: 1px solid #d5eee0;
+    font-size: 11.5px;
+    color: #075e54;
+    line-height: 1.35;
+  }
+
+  .desa-wa-badge {
+    background: linear-gradient(135deg, #128c7e 0%, #25d366 100%);
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    padding: 3px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .desa-wa-hero-text {
+    font-weight: 500;
+  }
+
+  /* Tombol Pertanyaan Cepat */
+  .desa-wa-chips {
+    display: flex;
+    gap: 7px;
+    padding: 9px 12px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    background: #f2fbf6;
+    border-bottom: 1px solid #dcf0e5;
+    scrollbar-width: none;
+  }
+
+  .desa-wa-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .desa-wa-chip {
+    min-height: 34px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid #9adcb8;
+    background: #ffffff;
+    color: #075e54;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+    touch-action: manipulation;
+    transition: all 0.18s ease;
+  }
+
+  .desa-wa-chip:hover {
+    background: linear-gradient(135deg, #128c7e 0%, #25d366 140%);
+    color: #ffffff;
+    border-color: #128c7e;
+  }
+
+  /* Area Pesan */
+  .desa-wa-messages {
+    height: clamp(240px, 46vh, 370px);
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     padding: 12px;
     display: flex;
     flex-direction: column;
     gap: 10px;
+    background-image: radial-gradient(rgba(18, 140, 126, 0.06) 1px, transparent 0);
+    background-size: 18px 18px;
   }
 
   .desa-msg {
@@ -176,7 +275,7 @@
 
   .desa-bubble {
     padding: 10px 13px;
-    border-radius: 12px;
+    border-radius: 14px;
     font-size: 14px;
     line-height: 1.5;
     overflow-wrap: anywhere;
@@ -184,28 +283,30 @@
   }
 
   .desa-msg-user .desa-bubble {
-    background: #2d6a4f;
+    background: linear-gradient(135deg, #128c7e 0%, #075e54 100%);
     color: #ffffff;
     border-bottom-right-radius: 4px;
+    box-shadow: 0 3px 10px rgba(7, 94, 84, 0.18);
   }
 
   .desa-msg-bot .desa-bubble {
     background: #ffffff;
     color: #1e293b;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #d9ece2;
     border-bottom-left-radius: 4px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
   }
 
   .desa-chat-link {
-    color: #1b4332;
-    font-weight: 600;
+    color: #075e54;
+    font-weight: 700;
     text-decoration: underline;
     overflow-wrap: anywhere;
     word-break: break-word;
   }
 
   .desa-chat-link:hover {
-    color: #081c15;
+    color: #128c7e;
   }
 
   .desa-chat-img {
@@ -213,89 +314,91 @@
     width: 100%;
     max-width: 100%;
     height: auto;
-    border-radius: 8px;
+    border-radius: 10px;
     margin-top: 8px;
-    border: 1px solid #cbd5e1;
+    border: 1px solid #cce7d8;
     cursor: pointer;
   }
 
-  .desa-chat-form {
+  /* Form Input */
+  .desa-wa-form {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 10px;
+    padding: 10px 12px;
     background: #ffffff;
-    border-top: 1px solid #e2e8f0;
+    border-top: 1px solid #d9ece2;
   }
 
-  /* 15px mencegah auto-zoom di banyak browser HP Android */
-  .desa-chat-input {
+  .desa-wa-input {
     flex: 1;
     min-width: 0;
     min-height: 42px;
-    padding: 9px 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
+    padding: 9px 13px;
+    border: 1px solid #b8dec9;
+    border-radius: 999px;
     font-size: 15px;
     line-height: 1.3;
     outline: none;
-    background: #ffffff;
+    background: #f9fdfb;
     color: #0f172a;
   }
 
-  .desa-chat-input:focus {
-    border-color: #2d6a4f;
+  .desa-wa-input:focus {
+    border-color: #128c7e;
+    background: #ffffff;
   }
 
-  .desa-chat-send {
+  .desa-wa-send {
     min-height: 42px;
-    padding: 9px 16px;
+    padding: 9px 17px;
     border: none;
-    border-radius: 10px;
-    background: #2d6a4f;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #128c7e 0%, #25d366 135%);
     color: #ffffff;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
     flex-shrink: 0;
     touch-action: manipulation;
+    box-shadow: 0 3px 10px rgba(18, 140, 126, 0.25);
   }
 
-  .desa-chat-send:disabled {
+  .desa-wa-send:disabled {
     opacity: 0.6;
     cursor: not-allowed;
   }
 
   @media (max-width: 420px) {
-    .desa-chat-wrapper {
+    .desa-wa-wrapper {
       margin: 8px auto;
-      border-radius: 12px;
+      border-radius: 14px;
     }
 
-    .desa-chat-header {
-      padding: 10px 12px;
+    .desa-wa-header {
+      padding: 11px 12px;
     }
 
-    .desa-chat-logo {
-      width: 30px;
-      height: 30px;
+    .desa-wa-logo {
+      width: 32px;
+      height: 32px;
     }
 
-    .desa-chat-title {
+    .desa-wa-title {
       font-size: 13.5px;
     }
 
-    .desa-chat-messages {
+    .desa-wa-messages {
       padding: 10px;
-      height: clamp(230px, 46vh, 340px);
+      height: clamp(220px, 44vh, 330px);
     }
 
     .desa-msg {
       max-width: 92%;
     }
 
-    .desa-chat-send {
-      padding: 9px 12px;
+    .desa-wa-send {
+      padding: 9px 14px;
     }
   }
 </style>
@@ -309,6 +412,7 @@
   const sendBtn = document.getElementById("desa-chat-send");
   const messagesEl = document.getElementById("desa-chat-messages");
   const soundToggleBtn = document.getElementById("desa-sound-toggle");
+  const chipBtns = document.querySelectorAll(".desa-wa-chip");
 
   let soundEnabled = localStorage.getItem("desa_chat_sound") !== "off";
   updateSoundButton();
@@ -379,7 +483,6 @@
   function formatBotReply(rawText) {
     let html = escapeHtml(rawText || "");
 
-    // 1. Ubah format Markdown gambar ![alt](https://...) menjadi tag <img>
     html = html.replace(
       /!\[([^\]]*)\]\((https?:\/\/[\s\S]*?)\)/g,
       function (_, altText, rawImgUrl) {
@@ -394,7 +497,6 @@
       }
     );
 
-    // 2. Ubah format Markdown link [teks](https://...) menjadi tag <a href="...">
     html = html.replace(
       /\[([^\]]+)\]\((https?:\/\/[\s\S]*?)\)/g,
       function (_, labelText, rawUrl) {
@@ -409,7 +511,6 @@
       }
     );
 
-    // 3. Ubah URL https://... polos yang belum berada di dalam atribut href/src menjadi link klik-able
     html = html.replace(
       /(?<!href="|src=")(https?:\/\/[^\s<]+)/g,
       function (matchedUrl) {
@@ -424,7 +525,6 @@
       }
     );
 
-    // 4. Ubah baris baru menjadi <br>
     html = html.replace(/\r?\n/g, "<br>");
     return html;
   }
@@ -448,15 +548,17 @@
     return row;
   }
 
-  formEl.addEventListener("submit", async function (e) {
-    e.preventDefault();
-    const prompt = inputEl.value.trim();
-    if (!prompt) return;
+  async function kirimPertanyaan(prompt) {
+    const cleanPrompt = String(prompt || "").trim();
+    if (!cleanPrompt) return;
 
-    appendMessage(prompt, "user", false);
+    appendMessage(cleanPrompt, "user", false);
     inputEl.value = "";
     inputEl.disabled = true;
     sendBtn.disabled = true;
+    chipBtns.forEach(function (btn) {
+      btn.disabled = true;
+    });
 
     const loadingRow = appendMessage("Sedang memeriksa informasi...", "bot", false);
 
@@ -464,7 +566,7 @@
       const response = await fetch(WEB_APP_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ prompt: prompt })
+        body: JSON.stringify({ prompt: cleanPrompt })
       });
 
       const data = await response.json();
@@ -484,8 +586,23 @@
     } finally {
       inputEl.disabled = false;
       sendBtn.disabled = false;
+      chipBtns.forEach(function (btn) {
+        btn.disabled = false;
+      });
       inputEl.focus();
     }
+  }
+
+  chipBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const promptText = btn.getAttribute("data-prompt") || "";
+      kirimPertanyaan(promptText);
+    });
+  });
+
+  formEl.addEventListener("submit", function (e) {
+    e.preventDefault();
+    kirimPertanyaan(inputEl.value);
   });
 })();
 </script>
