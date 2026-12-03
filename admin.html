@@ -367,6 +367,7 @@
       <i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i>
     </button>
     <div class="menu" id="menu" role="menu">
+      <button type="button" id="btnSuara" role="menuitem"><i id="ikonSuara" class="fa-solid fa-volume-high" aria-hidden="true"></i><span id="labelSuara">Suara notifikasi: Aktif</span></button>
       <button type="button" id="btnHapus" role="menuitem"><i class="fa-solid fa-trash-can" aria-hidden="true"></i>Hapus percakapan</button>
       <a id="linkWaMenu" href="https://wa.me/6281343302563" target="_blank" rel="noopener noreferrer" role="menuitem"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Chat WhatsApp</a>
       <a href="https://wanilumbumpetigo.desa.id/" role="menuitem"><i class="fa-solid fa-house" aria-hidden="true"></i>Beranda website</a>
@@ -400,6 +401,75 @@
   var NO_WA = "6281343302563";
   var PESAN_WA_DEFAULT = "Halo Admin Desa Wani Lumbumpetigo, saya ingin bertanya mengenai layanan dan persyaratan surat.";
 
+  var suaraAktif = localStorage.getItem("notif_ting_aktif") !== "0";
+  var btnSuara = document.getElementById("btnSuara");
+  var ikonSuara = document.getElementById("ikonSuara");
+  var labelSuara = document.getElementById("labelSuara");
+
+  function perbaruiLabelSuara() {
+    if (!btnSuara || !ikonSuara || !labelSuara) return;
+    if (suaraAktif) {
+      ikonSuara.className = "fa-solid fa-volume-high";
+      labelSuara.textContent = "Suara notifikasi: Aktif";
+    } else {
+      ikonSuara.className = "fa-solid fa-volume-xmark";
+      labelSuara.textContent = "Suara notifikasi: Senyap";
+    }
+  }
+
+  function bunyiTing() {
+    if (!suaraAktif) return;
+    try {
+      var AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+
+      var ctx = new AudioCtx();
+      if (ctx.state === "suspended") {
+        ctx.resume();
+      }
+
+      var now = ctx.currentTime;
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+
+      // Nada "Ting" jernih & pendek
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(1174.66, now); // D6
+      osc.frequency.exponentialRampToValueAtTime(1567.98, now + 0.045); // G6
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.2, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.34);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(now);
+      osc.stop(now + 0.35);
+
+      osc.onended = function () {
+        if (ctx && typeof ctx.close === "function") {
+          ctx.close();
+        }
+      };
+    } catch (e) {
+      // Abaikan jika browser membatasi audio
+    }
+  }
+
+  perbaruiLabelSuara();
+  if (btnSuara) {
+    btnSuara.addEventListener("click", function () {
+      suaraAktif = !suaraAktif;
+      localStorage.setItem("notif_ting_aktif", suaraAktif ? "1" : "0");
+      perbaruiLabelSuara();
+      if (suaraAktif) {
+        bunyiTing();
+      }
+      tutupMenu();
+    });
+  }
+
   function buatUrlWa(topik) {
     var pesan = topik
       ? "Halo Admin Desa Wani Lumbumpetigo, saya ingin bertanya lebih lanjut mengenai: " + topik + "."
@@ -422,7 +492,7 @@
       kataKunci: ["Website", "website Resmi Desa", "Desa", "Info desa", "Info"],
       a: "**Website Desa Wani Lumbumpetigo:**\n**wanilumbumpetigo.desa.id**\n\nLihat informasi atau Berita Desa selengkapnya di:\n[Halaman Website Kami](https://wanilumbumpetigo.desa.id)"
     },
-      {
+    {
       q: "Nama Sekretaris Desa",
       kataKunci: ["Sekretaris desa", "Sekdes", "nama Sekdes", "siapa Sekretaris desa", "Sekretaris desa"],
       a: "**Sekretaris Desa Wani Lumbumpetigo:**\n**SYAMSUDDIN**\n\nLihat informasi Sekretaris Desa selengkapnya di:\n[Data Sekretaris Desa](https://appdesa.my.id/perangkat-desa2)"
@@ -588,7 +658,7 @@
     chat.scrollTop = chat.scrollHeight;
   }
 
-  function gelembung(peran, teks, topikWa) {
+  function gelembung(peran, teks, topikWa, mainkanSuara) {
     var gantiPeran = terakhir !== peran;
     var b = document.createElement("div");
     b.className = "b " + (peran === "user" ? "out" : "in") + (gantiPeran ? " ganti" : "");
@@ -644,6 +714,11 @@
     wadah.appendChild(b);
     terakhir = peran;
     bawah();
+
+    if (peran !== "user" && mainkanSuara) {
+      bunyiTing();
+    }
+
     return b;
   }
 
@@ -701,17 +776,17 @@
 
     sedangMemproses = true;
     aturTombol();
-    gelembung("user", bersih);
+    gelembung("user", bersih, null, false);
 
     var jawabanLokal = cariJawabanFaq(bersih);
     if (jawabanLokal) {
-      gelembung("model", jawabanLokal, bersih);
+      gelembung("model", jawabanLokal, bersih, true);
       sedangMemproses = false;
       aturTombol();
       return;
     }
 
-    var bubMengetik = gelembung("model", "_Sedang memeriksa informasi..._", bersih);
+    var bubMengetik = gelembung("model", "_Sedang memeriksa informasi..._", bersih, false);
     if (statusEl) statusEl.textContent = "sedang mengetik...";
 
     try {
@@ -720,16 +795,16 @@
         bubMengetik.parentNode.removeChild(bubMengetik);
         terakhir = null;
       }
-      gelembung("model", balasanAi, bersih);
+      gelembung("model", balasanAi, bersih, true);
     } catch (err) {
       if (bubMengetik && bubMengetik.parentNode) {
         bubMengetik.parentNode.removeChild(bubMengetik);
         terakhir = null;
       }
       if (TAMPILKAN_ERROR_TEKNIS && err && err.message) {
-        gelembung("model", "**Kendala sistem:** " + err.message, bersih);
+        gelembung("model", "**Kendala sistem:** " + err.message, bersih, true);
       } else {
-        gelembung("model", JAWABAN_DEFAULT, bersih);
+        gelembung("model", JAWABAN_DEFAULT, bersih, true);
       }
     } finally {
       if (statusEl) statusEl.textContent = "online · Respon Otomatis 24 Jam";
@@ -748,7 +823,7 @@
     saran.appendChild(btn);
   });
 
-  gelembung("model", SAPAAN);
+  gelembung("model", SAPAAN, null, false);
 
   function aturTombol() { kirim.disabled = sedangMemproses || !masukan.value.trim(); }
   function tinggi() { masukan.style.height = "auto"; masukan.style.height = Math.min(masukan.scrollHeight, 100) + "px"; }
@@ -783,7 +858,7 @@
   function resetPercakapan() {
     wadah.innerHTML = "";
     terakhir = null;
-    gelembung("model", SAPAAN);
+    gelembung("model", SAPAAN, null, false);
   }
 
   var btnMenu = document.getElementById("btnMenu");
