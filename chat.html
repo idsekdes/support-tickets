@@ -705,7 +705,10 @@
 <script>
 (function () {
     // URL Web App Google Apps Script yang membaca GEMINI_API_KEY dari Properti Skrip
-    var GAS_WEB_APP_URL = "MASUKKAN_URL_WEB_APP_APPS_SCRIPT_ANDA";
+    var GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxofJyWMVPsrrzRZWu9avzV9WWVfWTIUH1ntsBqOqRJ81dlht47CksaSpSEfhSiNaik/exec";
+
+    // Ubah ke true hanya saat ingin menampilkan pesan error teknis di chat saat debugging
+    var TAMPILKAN_ERROR_TEKNIS = false;
 
     var NO_WA = "6281343302563";
     var PESAN_WA_DEFAULT = "Halo Admin Desa Wani Lumbumpetigo, saya ingin bertanya mengenai layanan dan persyaratan surat.";
@@ -961,11 +964,12 @@
     }
 
     async function tanyaKeAppsScript(pertanyaan) {
-        if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.indexOf("https://script.google.com/macros/s/AKfycbxofJyWMVPsrrzRZWu9avzV9WWVfWTIUH1ntsBqOqRJ81dlht47CksaSpSEfhSiNaik/exec") === 0) {
+        var url = String(GAS_WEB_APP_URL || '').trim();
+        if (!url || url.indexOf("https://script.google.com/macros/s/") !== 0) {
             return JAWABAN_DEFAULT;
         }
 
-        var res = await fetch(GAS_WEB_APP_URL, {
+        var res = await fetch(url, {
             method: "POST",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify({ prompt: pertanyaan })
@@ -1006,12 +1010,20 @@
             }
             gelembung('model', balasanAi, bersih);
         } catch (err) {
-    if (bubMengetik && bubMengetik.parentNode) {
-        bubMengetik.parentNode.removeChild(bubMengetik);
-        terakhir = null;
-    }
-    gelembung('model', "**Kendala sistem:** " + (err && err.message ? err.message : JAWABAN_DEFAULT), bersih);
-
+            if (bubMengetik && bubMengetik.parentNode) {
+                bubMengetik.parentNode.removeChild(bubMengetik);
+                terakhir = null;
+            }
+            if (TAMPILKAN_ERROR_TEKNIS && err && err.message) {
+                gelembung('model', "**Kendala sistem:** " + err.message, bersih);
+            } else {
+                gelembung('model', JAWABAN_DEFAULT, bersih);
+            }
+        } finally {
+            if (statusEl) statusEl.textContent = "online · Respon Otomatis 24 Jam";
+            sedangMemproses = false;
+            aturTombol();
+        }
     }
 
     // Render tombol pertanyaan di dalam area chat
