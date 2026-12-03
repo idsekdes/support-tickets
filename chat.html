@@ -375,7 +375,7 @@
 
   <div class="chat" id="chat" aria-live="polite">
     <div class="tgl"><span>Hari ini</span></div>
-    <div class="info"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>Klik pilihan surat di dalam chat atau ketik nama surat (contoh: <b>SKTM</b>, <b>SKU</b>, <b>Domisili</b>).</div>
+    <div class="info"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>Klik pilihan surat atau info desa di dalam chat, atau ketik pertanyaan Anda.</div>
     <div id="pesan"></div>
     <div class="saran" id="saran"></div>
   </div>
@@ -413,6 +413,26 @@
 
   var FAQ = [
     {
+      q: "Nama Kepala Desa",
+      kataKunci: ["kepala desa", "kades", "nama kades", "siapa kepala desa", "pemimpin desa"],
+      a: "**Kepala Desa Wani Lumbumpetigo:**\n**AMIR RAMANG**\n\nLihat informasi Kepala Desa selengkapnya di:\n[Data Kepala Desa](https://appdesa.my.id/kades)"
+    },
+    {
+      q: "Perangkat Desa",
+      kataKunci: ["perangkat desa", "staf desa", "sekdes", "sekretaris desa", "kaur", "kasi", "aparat desa"],
+      a: "**Informasi Perangkat Desa Wani Lumbumpetigo:**\nDaftar lengkap Perangkat Desa dapat dilihat melalui halaman resmi berikut:\n[Data Perangkat Desa](https://appdesa.my.id/perangkat-desa)"
+    },
+    {
+      q: "Anggota BPD",
+      kataKunci: ["bpd", "anggota bpd", "badan permusyawaratan desa"],
+      a: "**Informasi Anggota BPD (Badan Permusyawaratan Desa):**\nDaftar lengkap Anggota BPD Desa Wani Lumbumpetigo tersedia di:\n[Data Anggota BPD](https://appdesa.my.id/bpd)"
+    },
+    {
+      q: "Profil Desa",
+      kataKunci: ["profil desa", "tentang desa", "wilayah desa", "dusun", "tanantovea", "donggala"],
+      a: "**Profil Desa Wani Lumbumpetigo**\nKecamatan Tanantovea, Kabupaten Donggala, Sulawesi Tengah.\n\nBaca profil lengkap desa pada tautan berikut:\n[Profil Desa Wani Lumbumpetigo](https://wanilumbumpetigo.desa.id/artikel/2026/11/06/profil-desa-wani-lumbumpetigo-1)"
+    },
+    {
       q: "Daftar Jenis Surat",
       kataKunci: ["daftar surat", "jenis surat", "macam surat", "surat apa saja", "layanan surat", "persyaratan surat"],
       a: "**Daftar Jenis Surat yang Umum Dilayani Desa:**\n- **SKTM** (Surat Keterangan Tidak Mampu)\n- **SKU** (Surat Keterangan Usaha)\n- **Surat Keterangan Domisili**\n- **Surat Keterangan Kelahiran & Kematian**\n- **Surat Keterangan Pindah Penduduk**\n- **Surat Keterangan Belum Menikah**\n- **Surat Keterangan Penghasilan**\n- **Surat Keterangan Ahli Waris**\n- **Surat Keterangan Tanah**\n\nLayanan ini Gratis (tidak dipungut biaya). Senin - Jumat, pukul 08.00 - 15.00 WITA."
@@ -435,7 +455,7 @@
     {
       q: "Syarat Surat Kelahiran / Kematian",
       kataKunci: ["kelahiran", "lahir", "bayi", "akta lahir", "kematian", "meninggal", "akta kematian"],
-      a: "**Persyaratan Surat Kelahiran / Kematian:**\n- Fotokopi **KTP** dan **KK** terkait\n- Surat keterangan lahir dari bidan/RS atau data waktu & tempat meninggal\n- Data saksi / pelapor"
+      a: "**Persyaratan Surat Keterangan Kelahiran / Kematian:**\n- Fotokopi **KTP** dan **KK** terkait\n- Surat keterangan lahir dari bidan/RS atau data waktu & tempat meninggal\n- Data saksi / pelapor"
     },
     {
       q: "Syarat Surat Pindah Penduduk",
@@ -479,7 +499,7 @@
     }
   ];
 
-  var SAPAAN = "Halo! Asisten Info Desa Wani Lumbumpetigo siap membantu. Klik salah satu daftar surat atau pertanyaan di bawah ini:";
+  var SAPAAN = "Halo! Asisten Info Desa Wani Lumbumpetigo siap membantu. Klik salah satu pilihan di bawah ini:";
   var JAWABAN_DEFAULT = "Maaf, saya belum menemukan jawaban otomatis untuk kata kunci tersebut. Silakan hubungi **Petugas Desa**:\n[Chat WhatsApp](" + URL_WA + ")";
 
   var chat = document.getElementById("chat");
