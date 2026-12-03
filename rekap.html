@@ -34,7 +34,7 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-primary);
-      padding: 2rem 1rem;
+      padding: 2rem 1rem 5.5rem;
       line-height: 1.5;
     }
 
@@ -301,6 +301,132 @@
       border-radius: 8px;
     }
 
+    /* =========================================
+       TOMBOL KEMBALI MELAYANG + ANIMASI MENARIK
+       ========================================= */
+    .floating-back-btn {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 9999;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 22px;
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 50%, #115e59 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 10px 25px -4px rgba(15, 118, 110, 0.45),
+                  0 4px 10px -2px rgba(15, 23, 42, 0.15);
+      overflow: hidden;
+      cursor: pointer;
+      animation: floatBob 3s ease-in-out infinite, pulseRing 2.5s infinite;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.3s ease,
+                  background 0.3s ease;
+    }
+
+    /* Efek kilau cahaya berjalan */
+    .floating-back-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.38),
+        transparent
+      );
+      transform: skewX(-25deg);
+      animation: shimmerSweep 4s infinite;
+    }
+
+    .floating-back-btn .icon-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease;
+    }
+
+    .floating-back-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: #ffffff;
+      stroke-width: 2.6;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.3s ease;
+    }
+
+    /* Hover & Active Interactions */
+    .floating-back-btn:hover {
+      animation-play-state: paused;
+      transform: translateY(-4px) scale(1.04);
+      background: linear-gradient(135deg, #115e59 0%, #0f766e 100%);
+      box-shadow: 0 16px 32px -4px rgba(15, 118, 110, 0.55),
+                  0 0 0 4px rgba(20, 184, 166, 0.25);
+    }
+
+    .floating-back-btn:hover .icon-wrap {
+      background: rgba(255, 255, 255, 0.32);
+      transform: translateX(-3px);
+    }
+
+    .floating-back-btn:hover svg {
+      transform: translateX(-2px);
+    }
+
+    .floating-back-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Keyframes Animasi */
+    @keyframes floatBob {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    @keyframes pulseRing {
+      0% {
+        box-shadow: 0 10px 25px -4px rgba(15, 118, 110, 0.45),
+                    0 0 0 0 rgba(13, 148, 136, 0.5);
+      }
+      70% {
+        box-shadow: 0 10px 25px -4px rgba(15, 118, 110, 0.45),
+                    0 0 0 12px rgba(13, 148, 136, 0);
+      }
+      100% {
+        box-shadow: 0 10px 25px -4px rgba(15, 118, 110, 0.45),
+                    0 0 0 0 rgba(13, 148, 136, 0);
+      }
+    }
+
+    @keyframes shimmerSweep {
+      0%, 65% {
+        left: -100%;
+      }
+      100% {
+        left: 160%;
+      }
+    }
+
     @media (max-width: 600px) {
       .card-header {
         padding: 1.35rem 1.25rem;
@@ -316,10 +442,27 @@
         flex: 1;
         text-align: left;
       }
+      .floating-back-btn {
+        bottom: 16px;
+        left: 16px;
+        padding: 10px 18px;
+        font-size: 0.8rem;
+      }
     }
   </style>
 </head>
 <body>
+
+  <!-- Tombol Kembali Melayang -->
+  <a href="https://wanilumbumpetigo.desa.id/" class="floating-back-btn" aria-label="Kembali ke Beranda Desa Wani Lumbumpetigo">
+    <span class="icon-wrap">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M19 12H5"></path>
+        <path d="M12 19l-7-7 7-7"></path>
+      </svg>
+    </span>
+    <span>KEMBALI</span>
+  </a>
 
   <div class="demografi-container">
     <!-- Header -->
