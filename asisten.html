@@ -1,10 +1,16 @@
 <div id="desa-chat-app" class="desa-chat-wrapper">
   <div class="desa-chat-header">
     <div class="desa-chat-title-group">
-     <link rel="icon" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEggGbqNiUbZmqKIaxT_qPDDMbBes9Hsy-XX88Cr7Ql-DBbrxNMX5RDrLlK2J8gk7_4KybGYVYiK09F7eo2MTHGszfppclIU_ZvW8iaQKhwq2sM_s61fSM2l0SD03me9okqbnUaZikaPXw4LnOUsXZBNHmoCv-FKjSiTMDWPP3nHhTmeOp_6WyQQZqKUMMlO/s120/logo%20donggala-fix-2025.png">
-      <span class="desa-chat-dot"></span>
-      <div>
-        <div class="desa-chat-title">Asisten Desa Wani Lumbumpetigo</div>
+      <img
+        src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEggGbqNiUbZmqKIaxT_qPDDMbBes9Hsy-XX88Cr7Ql-DBbrxNMX5RDrLlK2J8gk7_4KybGYVYiK09F7eo2MTHGszfppclIU_ZvW8iaQKhwq2sM_s61fSM2l0SD03me9okqbnUaZikaPXw4LnOUsXZBNHmoCv-FKjSiTMDWPP3nHhTmeOp_6WyQQZqKUMMlO/s120/logo%20donggala-fix-2025.png"
+        alt="Logo Kabupaten Donggala"
+        class="desa-chat-logo"
+      />
+      <div class="desa-chat-title-wrap">
+        <div class="desa-chat-title-row">
+          <span class="desa-chat-dot"></span>
+          <span class="desa-chat-title">Asisten Desa Wani Lumbumpetigo</span>
+        </div>
         <div class="desa-chat-subtitle">Info Profil &amp; Layanan Surat</div>
       </div>
     </div>
@@ -69,9 +75,29 @@
     min-width: 0;
   }
 
+  .desa-chat-logo {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 3px;
+    flex-shrink: 0;
+  }
+
+  .desa-chat-title-wrap {
+    min-width: 0;
+  }
+
+  .desa-chat-title-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
   .desa-chat-dot {
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background: #74c69d;
     flex-shrink: 0;
@@ -237,6 +263,11 @@
 
     .desa-chat-header {
       padding: 10px 12px;
+    }
+
+    .desa-chat-logo {
+      width: 30px;
+      height: 30px;
     }
 
     .desa-chat-title {
