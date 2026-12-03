@@ -1,7 +1,7 @@
-<!-- MULAI HALAMAN CHATBOT ALA LANDING PAGE SCALEV (VERSI EMBED) -->
-<link rel="preconnect" href="https://googleapis.com" />
-<link rel="preconnect" href="https://gstatic.com" crossorigin />
-<link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<!-- MULAI HALAMAN CHATBOT DESA WANI LUMBUMPETIGO (VERSI BERSIH) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
 <style>
   .sc-landing-wrapper {
@@ -9,7 +9,7 @@
     background-color: #f1f5f9;
     color: #0f172a;
     line-height: 1.6;
-    padding: 24px 16px 36px;
+    padding: 20px 14px 28px;
     border-radius: 16px;
     width: 100%;
     box-sizing: border-box;
@@ -26,55 +26,6 @@
     margin: 0 auto;
   }
 
-  /* Hero Header */
-  .sc-hero {
-    text-align: center;
-    margin-bottom: 20px;
-    padding: 4px;
-  }
-
-  .sc-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background-color: #dcfce7;
-    color: #15803d;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 6px 14px;
-    border-radius: 999px;
-    margin-bottom: 12px;
-    letter-spacing: 0.3px;
-  }
-
-  .sc-dot {
-    width: 8px;
-    height: 8px;
-    background-color: #16a34a;
-    border-radius: 50%;
-    animation: scPulse 1.8s infinite;
-  }
-
-  @keyframes scPulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.4; transform: scale(1.25); }
-  }
-
-  .sc-hero h2 {
-    font-size: 23px;
-    font-weight: 800;
-    color: #0f172a;
-    margin: 0 0 8px;
-    line-height: 1.3;
-  }
-
-  .sc-hero p {
-    font-size: 14px;
-    color: #64748b;
-    max-width: 520px;
-    margin: 0 auto;
-  }
-
   /* Kartu Utama Chatbot */
   .sc-chat-card {
     background-color: #ffffff;
@@ -87,7 +38,7 @@
     width: 100%;
   }
 
-    /* Header Modern & Elegan ala WhatsApp Business */
+  /* Header Modern & Elegan ala WhatsApp Business */
   .sc-card-topbar {
     background: linear-gradient(135deg, #075e54 0%, #128c7e 100%);
     color: #ffffff;
@@ -223,30 +174,9 @@
     transform: scale(0.97);
   }
 
-  @media (max-width: 480px) {
-    .sc-card-topbar {
-      padding: 12px 14px;
-    }
-    .sc-avatar-wrap {
-      width: 40px;
-      height: 40px;
-      min-width: 40px;
-    }
-    .sc-bot-info h3 {
-      font-size: 14.5px;
-    }
-    .sc-clear-btn span.sc-btn-text {
-      display: none; /* Di layar HP kecil hanya tampil ikon refresh agar nama desa tetap lega */
-    }
-    .sc-clear-btn {
-      padding: 8px;
-    }
-  }
-
-
   /* Area Percakapan */
   .sc-messages {
-    height: 400px;
+    height: 410px;
     overflow-y: auto;
     padding: 18px;
     background-color: #f8fafc;
@@ -392,14 +322,18 @@
 
   .sc-footer {
     text-align: center;
-    margin-top: 16px;
+    margin-top: 14px;
     font-size: 12px;
     color: #64748b;
   }
 
   @media (max-width: 480px) {
-    .sc-landing-wrapper { padding: 16px 10px 24px; }
-    .sc-hero h2 { font-size: 19px; }
+    .sc-landing-wrapper { padding: 12px 8px 20px; }
+    .sc-card-topbar { padding: 12px 14px; }
+    .sc-avatar-wrap { width: 40px; height: 40px; min-width: 40px; }
+    .sc-bot-info h3 { font-size: 14.5px; }
+    .sc-clear-btn span.sc-btn-text { display: none; }
+    .sc-clear-btn { padding: 8px; }
     .sc-messages { height: 350px; padding: 14px; }
     .sc-input-form { padding: 10px 12px 14px; }
     .sc-send-btn { padding: 0 15px; }
@@ -408,15 +342,7 @@
 
 <div class="sc-landing-wrapper">
   <div class="sc-container">
-    <div class="sc-hero">
-      <div class="sc-badge">
-        <span class="sc-dot"></span>
-        LAYANAN INFORMASI DIGITAL 24 JAM
-      </div>
-      <h2>Pusat Tanya Jawab Desa Wani Lumbumpetigo</h2>
-      <p>Tanyakan informasi seputar profil desa, sejarah, program kerja, APBDes, hingga berita terbaru langsung dari arsip resmi website desa.</p>
-    </div>
-
+    <div class="sc-chat-card">
       <div class="sc-card-topbar">
         <div class="sc-bot-profile">
           <div class="sc-avatar-wrap">
@@ -442,7 +368,6 @@
           </button>
         </div>
       </div>
-
 
       <div class="sc-messages" id="sc-messages">
         <div class="sc-msg sc-msg-bot">
@@ -484,43 +409,38 @@
     const API_URL = ["https", "://chatbot-desa", ".wani-lumbumpetigo10", ".workers", ".dev"].join("");
 
     const form = document.getElementById("sc-form");
-    const input = document.getElementById("sc-input");
-    const sendBtn = document.getElementById("sc-send");
-    const messagesBox = document.getElementById("sc-messages");
-    const resetBtn = document.getElementById("sc-reset");
-    const chips = document.querySelectorAll(".sc-chip");
-
-    function formatBotText(text) {
-      let safe = text
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
-
-      safe = safe.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-      safe = safe.replace(/\*([^*]+)\*/g, "<strong>$1</strong>");
-
-      safe = safe.replace(
-        /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
-        '<a href="$2" target="_blank" rel="noopener noreferrer">🔗 $1</a>'
-      );
-
-      safe = safe.replace(
-        /(^|[^"'>])(https?:\/\/[^\s<)]+)/g,
-        '$1<a href="$2" target="_blank" rel="noopener noreferrer">🔗 Baca Artikel Sumber</a>'
-      );
-
-      return safe.replace(/\n/g, "<br>");
-    }
-
-    function appendMessage(text, sender) {
-      const div = document.createElement("div");
-      div.className = "sc-msg " + (sender === "user" ? "sc-msg-user" : "sc-msg-bot");
-      if (sender === "bot") {
-        div.innerHTML = formatBotText(text);
-      } else {
-        div.textContent = text;
-      }
-      messagesBox.appendChild(div);
+const input = document.getElementById("sc-input");
+const sendBtn = document.getElementById("sc-send");
+const messagesBox = document.getElementById("sc-messages");
+const resetBtn = document.getElementById("sc-reset");
+const chips = document.querySelectorAll(".sc-chip");
+function formatBotText(text) {
+let safe = text
+.replace(/&/g, "&")
+.replace(/</g, "<")
+.replace(/>/g, ">");
+safe = safe.replace(/**([^]+)**/g, "$1");
+safe = safe.replace(/*([^]+)*/g, "$1");
+safe = safe.replace(
+/([^]+)](https?:\/\/[^\s)]+)/g,
+'🔗 $1'
+);
+safe = safe.replace(
+/(^|[^"'>])(https?://[^\s<)]+)/g,
+'$1🔗 Baca Artikel Sumber'
+);
+return safe.replace(/\n/g, "
+");
+}
+function appendMessage(text, sender) {
+const div = document.createElement("div");
+div.className = "sc-msg " + (sender === "user" ? "sc-msg-user" : "sc-msg-bot");
+if (sender === "bot") {
+div.innerHTML = formatBotText(text);
+} else {
+div.textContent = text;
+}
+messagesBox.appendChild(div);
 messagesBox.scrollTop = messagesBox.scrollHeight;
 return div;
 }
