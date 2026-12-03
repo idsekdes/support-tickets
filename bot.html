@@ -1,343 +1,461 @@
-<!-- MULAI WIDGET CHATBOT DESA WANI LUMBUMPETIGO -->
+<!-- MULAI HALAMAN CHATBOT ALA LANDING PAGE SCALEV (VERSI EMBED) -->
+<link rel="preconnect" href="https://googleapis.com" />
+<link rel="preconnect" href="https://gstatic.com" crossorigin />
+<link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
 <style>
-  #ai-chat-toggle {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
+  .sc-landing-wrapper {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #f1f5f9;
+    color: #0f172a;
+    line-height: 1.6;
+    padding: 24px 16px 36px;
+    border-radius: 16px;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 auto;
+  }
+
+  .sc-landing-wrapper * {
+    box-sizing: border-box;
+  }
+
+  .sc-container {
+    max-width: 680px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  /* Hero Header */
+  .sc-hero {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 4px;
+  }
+
+  .sc-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #dcfce7;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+    letter-spacing: 0.3px;
+  }
+
+  .sc-dot {
+    width: 8px;
+    height: 8px;
     background-color: #16a34a;
+    border-radius: 50%;
+    animation: scPulse 1.8s infinite;
+  }
+
+  @keyframes scPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(1.25); }
+  }
+
+  .sc-hero h2 {
+    font-size: 23px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 8px;
+    line-height: 1.3;
+  }
+
+  .sc-hero p {
+    font-size: 14px;
+    color: #64748b;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  /* Kartu Utama Chatbot */
+  .sc-chat-card {
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .sc-card-topbar {
+    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
     color: #ffffff;
-    border: none;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-    cursor: pointer;
-    font-size: 24px;
-    z-index: 99999;
+    padding: 15px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .sc-bot-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .sc-avatar {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: transform 0.2s;
-  }
-  #ai-chat-toggle:hover {
-    transform: scale(1.06);
+    font-size: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
   }
 
-  #ai-chat-window {
-    position: fixed;
-    bottom: 88px;
-    right: 20px;
-    width: 350px;
-    max-width: calc(100vw - 40px);
-    height: 460px;
-    max-height: calc(100vh - 110px);
-    background-color: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-    display: none;
-    flex-direction: column;
-    overflow: hidden;
-    z-index: 99999;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    border: 1px solid #e5e7eb;
-  }
-
-  #ai-chat-header {
-    background-color: #16a34a;
+  .sc-bot-info h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0;
     color: #ffffff;
-    padding: 14px 16px;
+  }
+
+  .sc-bot-info span {
+    font-size: 12px;
+    opacity: 0.92;
+    display: block;
+  }
+
+  .sc-clear-btn {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
     font-weight: 600;
-    font-size: 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  #ai-chat-close {
-    background: none;
-    border: none;
-    color: #ffffff;
-    font-size: 22px;
     cursor: pointer;
-    line-height: 1;
+    white-space: nowrap;
   }
 
-  #ai-chat-messages {
-    flex: 1;
-    padding: 14px;
+  .sc-clear-btn:hover {
+    background: rgba(255, 255, 255, 0.28);
+  }
+
+  /* Area Percakapan */
+  .sc-messages {
+    height: 400px;
     overflow-y: auto;
+    padding: 18px;
+    background-color: #f8fafc;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    background-color: #f9fafb;
+    gap: 14px;
   }
-  .ai-msg {
-    max-width: 84%;
-    padding: 10px 13px;
-    border-radius: 12px;
-    font-size: 13.5px;
-    line-height: 1.45;
+
+  .sc-msg {
+    max-width: 86%;
+    padding: 12px 15px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.55;
     word-wrap: break-word;
+    overflow-wrap: break-word;
   }
-  .ai-msg-bot {
+
+  .sc-msg-bot {
     background-color: #ffffff;
-    color: #1f2937;
+    color: #0f172a;
     align-self: flex-start;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #e2e8f0;
     border-bottom-left-radius: 4px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
   }
-  .ai-msg-bot a {
-    color: #16a34a;
-    font-weight: 500;
-    text-decoration: underline;
+
+  .sc-msg-bot strong {
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .sc-msg-bot a {
+    display: inline-block;
+    margin-top: 6px;
+    color: #15803d;
+    background-color: #dcfce7;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
     word-break: break-all;
   }
-  .ai-msg-user {
+
+  .sc-msg-bot a:hover {
+    background-color: #bbf7d0;
+  }
+
+  .sc-msg-user {
     background-color: #16a34a;
     color: #ffffff;
     align-self: flex-end;
     border-bottom-right-radius: 4px;
+    font-weight: 500;
   }
 
-  #ai-chat-form {
-    display: flex;
-    padding: 10px;
+  /* Tombol Pertanyaan Cepat */
+  .sc-quick-area {
+    padding: 12px 16px 8px;
     background-color: #ffffff;
-    border-top: 1px solid #e5e7eb;
-    gap: 8px;
+    border-top: 1px solid #e2e8f0;
   }
-  #ai-chat-input {
+
+  .sc-quick-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+
+  .sc-quick-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .sc-chip {
+    background-color: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .sc-chip:hover {
+    background-color: #dcfce7;
+    border-color: #16a34a;
+    color: #15803d;
+  }
+
+  /* Form Input Bawah */
+  .sc-input-form {
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px 16px;
+    background-color: #ffffff;
+    width: 100%;
+  }
+
+  .sc-input {
     flex: 1;
-    padding: 9px 12px;
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
-    font-size: 13.5px;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    font-size: 14px;
+    font-family: inherit;
     outline: none;
   }
-  #ai-chat-input:focus {
+
+  .sc-input:focus {
     border-color: #16a34a;
   }
-  #ai-chat-send {
+
+  .sc-send-btn {
     background-color: #16a34a;
     color: #ffffff;
     border: none;
-    border-radius: 8px;
-    padding: 0 14px;
-    font-size: 13.5px;
-    font-weight: 500;
+    border-radius: 12px;
+    padding: 0 20px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
     cursor: pointer;
+    white-space: nowrap;
   }
-  #ai-chat-send:disabled {
+
+  .sc-send-btn:hover {
+    background-color: #15803d;
+  }
+
+  .sc-send-btn:disabled {
     background-color: #86efac;
     cursor: not-allowed;
   }
+
+  .sc-footer {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 12px;
+    color: #64748b;
+  }
+
+  @media (max-width: 480px) {
+    .sc-landing-wrapper { padding: 16px 10px 24px; }
+    .sc-hero h2 { font-size: 19px; }
+    .sc-messages { height: 350px; padding: 14px; }
+    .sc-input-form { padding: 10px 12px 14px; }
+    .sc-send-btn { padding: 0 15px; }
+  }
 </style>
 
-<button id="ai-chat-toggle" aria-label="Tanya Asisten Desa">💬</button>
+<div class="sc-landing-wrapper">
+  <div class="sc-container">
+    <div class="sc-hero">
+      <div class="sc-badge">
+        <span class="sc-dot"></span>
+        LAYANAN INFORMASI DIGITAL 24 JAM
+      </div>
+      <h2>Pusat Tanya Jawab Desa Wani Lumbumpetigo</h2>
+      <p>Tanyakan informasi seputar profil desa, sejarah, program kerja, APBDes, hingga berita terbaru langsung dari arsip resmi website desa.</p>
+    </div>
 
-<div id="ai-chat-window">
-  <div id="ai-chat-header">
-    <span>Asisten Desa Wani Lumbumpetigo</span>
-    <button id="ai-chat-close" aria-label="Tutup Chat">&times;</button>
-  </div>
-  <div id="ai-chat-messages">
-    <div class="ai-msg ai-msg-bot">
-      Halo! Ada informasi, profil, atau berita Desa Wani Lumbumpetigo yang ingin Anda cari?
+    <div class="sc-chat-card">
+      <div class="sc-card-topbar">
+        <div class="sc-bot-profile">
+          <div class="sc-avatar">🏛️</div>
+          <div class="sc-bot-info">
+            <h3>Asisten Virtual Desa</h3>
+            <span>Terhubung dengan Database Artikel Resmi</span>
+          </div>
+        </div>
+        <button type="button" class="sc-clear-btn" id="sc-reset">Reset Chat</button>
+      </div>
+
+      <div class="sc-messages" id="sc-messages">
+        <div class="sc-msg sc-msg-bot">
+          Halo! Selamat datang di layanan tanya jawab <strong>Desa Wani Lumbumpetigo</strong>. Silakan ketik pertanyaan Anda atau pilih salah satu topik populer di bawah ini.
+        </div>
+      </div>
+
+      <div class="sc-quick-area">
+        <div class="sc-quick-label">Pertanyaan Populer:</div>
+        <div class="sc-quick-list">
+          <button type="button" class="sc-chip" data-q="Bagaimana sejarah singkat Desa Wani Lumbumpetigo?">📜 Sejarah Desa</button>
+          <button type="button" class="sc-chip" data-q="Siapa saja profil perangkat Desa Wani Lumbumpetigo?">👥 Perangkat Desa</button>
+          <button type="button" class="sc-chip" data-q="Bagaimana laporan APBDes tahun 2025?">📊 Laporan APBDes</button>
+          <button type="button" class="sc-chip" data-q="Apa saja 10 program pokok PKK?">🌺 Program PKK</button>
+        </div>
+      </div>
+
+      <form class="sc-input-form" id="sc-form">
+        <input
+          type="text"
+          class="sc-input"
+          id="sc-input"
+          placeholder="Ketik pertanyaan Anda di sini..."
+          required
+          autocomplete="off"
+        />
+        <button type="submit" class="sc-send-btn" id="sc-send">Kirim</button>
+      </form>
+    </div>
+
+    <div class="sc-footer">
+      Sumber data resmi: <strong>wanilumbumpetigo.desa.id</strong> &bull; Didukung oleh AI
     </div>
   </div>
-  <form id="ai-chat-form">
-    <input type="text" id="ai-chat-input" placeholder="Tulis pertanyaan Anda..." required autocomplete="off" />
-    <button type="submit" id="ai-chat-send">Kirim</button>
-  </form>
 </div>
 
 <script>
   (function () {
-    // GANTI DENGAN URL WEB APP GOOGLE APPS SCRIPT ANDA (/exec)
-    const API_URL = "https://chatbot-desa.wani-lumbumpetigo10.workers.dev/";
+    const API_URL = ["https", "://chatbot-desa", ".wani-lumbumpetigo10", ".workers", ".dev"].join("");
 
-    const toggleBtn = document.getElementById("ai-chat-toggle");
-    const closeBtn = document.getElementById("ai-chat-close");
-    const chatWindow = document.getElementById("ai-chat-window");
-    const chatForm = document.getElementById("ai-chat-form");
-    const chatInput = document.getElementById("ai-chat-input");
-    const sendBtn = document.getElementById("ai-chat-send");
-    const messagesBox = document.getElementById("ai-chat-messages");
+    const form = document.getElementById("sc-form");
+    const input = document.getElementById("sc-input");
+    const sendBtn = document.getElementById("sc-send");
+    const messagesBox = document.getElementById("sc-messages");
+    const resetBtn = document.getElementById("sc-reset");
+    const chips = document.querySelectorAll(".sc-chip");
 
-    toggleBtn.addEventListener("click", () => {
-      const isHidden = chatWindow.style.display === "none" || chatWindow.style.display === "";
-      chatWindow.style.display = isHidden ? "flex" : "none";
-      if (isHidden) chatInput.focus();
-    });
-
-    closeBtn.addEventListener("click", () => {
-      chatWindow.style.display = "none";
-    });
-
-    function formatMessageWithLinks(text) {
-      const escaped = text
+    function formatBotText(text) {
+      let safe = text
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;");
-      // Ubah markdown link [teks](url) atau URL biasa menjadi tag <a>
-      const withMarkdownLinks = escaped.replace(
+
+      safe = safe.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      safe = safe.replace(/\*([^*]+)\*/g, "<strong>$1</strong>");
+
+      safe = safe.replace(
         /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
-        '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
+        '<a href="$2" target="_blank" rel="noopener noreferrer">🔗 $1</a>'
       );
-      const withPlainLinks = withMarkdownLinks.replace(
+
+      safe = safe.replace(
         /(^|[^"'>])(https?:\/\/[^\s<)]+)/g,
-        '$1<a href="$2" target="_blank" rel="noopener noreferrer">$2</a>'
+        '$1<a href="$2" target="_blank" rel="noopener noreferrer">🔗 Baca Artikel Sumber</a>'
       );
-      return withPlainLinks.replace(/\n/g, "<br>");
+
+      return safe.replace(/\n/g, "<br>");
     }
 
-    function addMessage(text, sender) {
-      const msgDiv = document.createElement("div");
-      msgDiv.className = `ai-msg ${sender === "user" ? "ai-msg-user" : "ai-msg-bot"}`;
+    function appendMessage(text, sender) {
+      const div = document.createElement("div");
+      div.className = "sc-msg " + (sender === "user" ? "sc-msg-user" : "sc-msg-bot");
       if (sender === "bot") {
-        msgDiv.innerHTML = formatMessageWithLinks(text);
+        div.innerHTML = formatBotText(text);
       } else {
-        msgDiv.textContent = text;
+        div.textContent = text;
       }
-      messagesBox.appendChild(msgDiv);
-      messagesBox.scrollTop = messagesBox.scrollHeight;
-      return msgDiv;
-    }
-
-    chatForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const question = chatInput.value.trim();
-      if (!question) return;
-
-      addMessage(question, "user");
-      chatInput.value = "";
-      chatInput.disabled = true;
-      sendBtn.disabled = true;
-
-      const loadingMsg = addMessage("Mencari informasi di artikel desa...", "bot");
-
-      try {
-        // Menggunakan text/plain agar Google Apps Script tidak memblokir CORS preflight
-        const response = await fetch(API_URL, {
-          method: "POST",
-          headers: {
-            "Content-Type": "text/plain;charset=utf-8",
-          },
-          body: JSON.stringify({ message: question }),
-        });
-
-        const data = await response.json();
-        loadingMsg.remove();
-
-        if (data.reply) {
-          addMessage(data.reply, "bot");
-        } else if (data.error) {
-          addMessage("Maaf: " + data.error, "bot");
-        } else {
-          addMessage("Maaf, gagal mendapatkan jawaban.", "bot");
-        }
-      } catch (err) {
-        loadingMsg.remove();
-        addMessage("Terjadi gangguan koneksi ke server asisten.", "bot");
-      } finally {
-        chatInput.disabled = false;
-        sendBtn.disabled = false;
-        chatInput.focus();
-      }
-    });
-  })();
-</script>
-<!-- SELESAI WIDGET CHATBOT DESA WANI LUMBUMPETIGO -->
-<script>
-  (function () {
-    // GANTI DENGAN URL .workers.dev ANDA (tanpa garis miring di akhir)
-    const API_URL = "TEMPEL_URL_WORKERS_ANDA";
-
-    const toggleBtn = document.getElementById("ai-chat-toggle");
-    const closeBtn = document.getElementById("ai-chat-close");
-    const chatWindow = document.getElementById("ai-chat-window");
-    const chatForm = document.getElementById("ai-chat-form");
-    const chatInput = document.getElementById("ai-chat-input");
-    const sendBtn = document.getElementById("ai-chat-send");
-    const messagesBox = document.getElementById("ai-chat-messages");
-
-    toggleBtn.addEventListener("click", () => {
-      const isHidden = chatWindow.style.display === "none" || chatWindow.style.display === "";
-      chatWindow.style.display = isHidden ? "flex" : "none";
-      if (isHidden) chatInput.focus();
-    });
-
-    closeBtn.addEventListener("click", () => {
-      chatWindow.style.display = "none";
-    });
-
-    function formatMessageWithLinks(text) {
-      const escaped = text
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
-      const withMarkdownLinks = escaped.replace(
-        /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
-        '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
-      );
-      const withPlainLinks = withMarkdownLinks.replace(
-        /(^|[^"'>])(https?:\/\/[^\s<)]+)/g,
-        '$1<a href="$2" target="_blank" rel="noopener noreferrer">$2</a>'
-      );
-      return withPlainLinks.replace(/\n/g, "<br>");
-    }
-
-    function addMessage(text, sender) {
-      const msgDiv = document.createElement("div");
-      msgDiv.className = `ai-msg ${sender === "user" ? "ai-msg-user" : "ai-msg-bot"}`;
-      if (sender === "bot") {
-        msgDiv.innerHTML = formatMessageWithLinks(text);
-      } else {
-        msgDiv.textContent = text;
-      }
-      messagesBox.appendChild(msgDiv);
-      messagesBox.scrollTop = messagesBox.scrollHeight;
-      return msgDiv;
-    }
-
-    chatForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const question = chatInput.value.trim();
-      if (!question) return;
-
-      addMessage(question, "user");
-      chatInput.value = "";
-      chatInput.disabled = true;
-      sendBtn.disabled = true;
-
-      const loadingMsg = addMessage("Mencari informasi di artikel desa...", "bot");
-
-      try {
-        const response = await fetch(API_URL, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ message: question }),
-        });
-
-        const data = await response.json();
-        loadingMsg.remove();
-
-        if (data.reply) {
-          addMessage(data.reply, "bot");
-        } else if (data.error) {
-          addMessage("Info Server: " + data.error, "bot");
-        } else {
-          addMessage("Maaf, gagal mendapatkan jawaban.", "bot");
-        }
-      } catch (err) {
-        loadingMsg.remove();
-        addMessage("Gangguan koneksi: " + err.message, "bot");
-      } finally {
-        chatInput.disabled = false;
-        sendBtn.disabled = false;
-        chatInput.focus();
-      }
-    });
-  })();
+      messagesBox.appendChild(div);
+messagesBox.scrollTop = messagesBox.scrollHeight;
+return div;
+}
+async function sendQuestion(questionText) {
+const question = questionText.trim();
+if (!question) return;
+appendMessage(question, "user");
+input.value = "";
+input.disabled = true;
+sendBtn.disabled = true;
+const loadingDiv = appendMessage("Sedang mencari informasi di arsip artikel desa...", "bot");
+try {
+const response = await fetch(API_URL, {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({ message: question }),
+});
+const data = await response.json();
+loadingDiv.remove();
+if (data.reply) {
+appendMessage(data.reply, "bot");
+} else if (data.error) {
+appendMessage("Maaf: " + data.error, "bot");
+} else {
+appendMessage("Maaf, gagal mendapatkan jawaban.", "bot");
+}
+} catch (err) {
+loadingDiv.remove();
+appendMessage("Terjadi gangguan koneksi ke server asisten.", "bot");
+} finally {
+input.disabled = false;
+sendBtn.disabled = false;
+input.focus();
+}
+}
+form.addEventListener("submit", function (e) {
+e.preventDefault();
+sendQuestion(input.value);
+});
+chips.forEach(function (chip) {
+chip.addEventListener("click", function () {
+if (!input.disabled) {
+sendQuestion(chip.getAttribute("data-q"));
+}
+});
+});
+resetBtn.addEventListener("click", function () {
+messagesBox.innerHTML =
+'Percakapan telah dibersihkan. Silakan ajukan pertanyaan baru seputar Desa Wani Lumbumpetigo!';
+});
+})();
 </script>
