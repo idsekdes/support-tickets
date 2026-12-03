@@ -87,63 +87,162 @@
     width: 100%;
   }
 
+    /* Header Modern & Elegan ala WhatsApp Business */
   .sc-card-topbar {
-    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+    background: linear-gradient(135deg, #075e54 0%, #128c7e 100%);
     color: #ffffff;
-    padding: 15px 18px;
+    padding: 14px 18px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 12px;
+    box-shadow: 0 4px 12px rgba(7, 94, 84, 0.18);
+    position: relative;
+    z-index: 10;
   }
 
   .sc-bot-profile {
     display: flex;
     align-items: center;
     gap: 12px;
+    min-width: 0;
+  }
+
+  .sc-avatar-wrap {
+    position: relative;
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
   }
 
   .sc-avatar {
-    width: 40px;
-    height: 40px;
-    min-width: 40px;
-    background-color: rgba(255, 255, 255, 0.2);
-    border-radius: 12px;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(6px);
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    font-size: 22px;
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  }
+
+  .sc-online-indicator {
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 12px;
+    height: 12px;
+    background-color: #25d366;
+    border: 2px solid #075e54;
+    border-radius: 50%;
+  }
+
+  .sc-bot-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .sc-bot-title-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
   }
 
   .sc-bot-info h3 {
-    font-size: 15px;
+    font-size: 15.5px;
     font-weight: 700;
     margin: 0;
     color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: -0.2px;
   }
 
-  .sc-bot-info span {
+  .sc-verified-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    background-color: #25d366;
+    color: #ffffff;
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: 800;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  }
+
+  .sc-bot-status {
     font-size: 12px;
-    opacity: 0.92;
-    display: block;
+    color: #d1fae5;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sc-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
 
   .sc-clear-btn {
-    background: rgba(255, 255, 255, 0.16);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(4px);
     color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    padding: 6px 12px;
-    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 7px 13px;
+    border-radius: 999px;
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
+    transition: all 0.2s ease;
+    font-family: inherit;
   }
 
   .sc-clear-btn:hover {
-    background: rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.26);
+    transform: translateY(-1px);
   }
+
+  .sc-clear-btn:active {
+    transform: scale(0.97);
+  }
+
+  @media (max-width: 480px) {
+    .sc-card-topbar {
+      padding: 12px 14px;
+    }
+    .sc-avatar-wrap {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+    }
+    .sc-bot-info h3 {
+      font-size: 14.5px;
+    }
+    .sc-clear-btn span.sc-btn-text {
+      display: none; /* Di layar HP kecil hanya tampil ikon refresh agar nama desa tetap lega */
+    }
+    .sc-clear-btn {
+      padding: 8px;
+    }
+  }
+
 
   /* Area Percakapan */
   .sc-messages {
@@ -318,17 +417,32 @@
       <p>Tanyakan informasi seputar profil desa, sejarah, program kerja, APBDes, hingga berita terbaru langsung dari arsip resmi website desa.</p>
     </div>
 
-    <div class="sc-chat-card">
       <div class="sc-card-topbar">
         <div class="sc-bot-profile">
-          <div class="sc-avatar">🏛️</div>
+          <div class="sc-avatar-wrap">
+            <div class="sc-avatar">🏛️</div>
+            <span class="sc-online-indicator" title="Online"></span>
+          </div>
           <div class="sc-bot-info">
-            <h3>Asisten Virtual Desa</h3>
-            <span>Terhubung dengan Database Artikel Resmi</span>
+            <div class="sc-bot-title-row">
+              <h3>Pemdes Wani Lumbumpetigo</h3>
+              <span class="sc-verified-badge" title="Akun Resmi Terverifikasi">✓</span>
+            </div>
+            <span class="sc-bot-status">Online &bull; Asisten Informasi Desa</span>
           </div>
         </div>
-        <button type="button" class="sc-clear-btn" id="sc-reset">Reset Chat</button>
+
+        <div class="sc-header-actions">
+          <button type="button" class="sc-clear-btn" id="sc-reset" title="Bersihkan Percakapan">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+            <span class="sc-btn-text">Reset</span>
+          </button>
+        </div>
       </div>
+
 
       <div class="sc-messages" id="sc-messages">
         <div class="sc-msg sc-msg-bot">
