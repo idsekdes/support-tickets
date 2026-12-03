@@ -9,1044 +9,809 @@
 <link rel="icon" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEggGbqNiUbZmqKIaxT_qPDDMbBes9Hsy-XX88Cr7Ql-DBbrxNMX5RDrLlK2J8gk7_4KybGYVYiK09F7eo2MTHGszfppclIU_ZvW8iaQKhwq2sM_s61fSM2l0SD03me9okqbnUaZikaPXw4LnOUsXZBNHmoCv-FKjSiTMDWPP3nHhTmeOp_6WyQQZqKUMMlO/s120/logo%20donggala-fix-2025.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
-    :root {
-        --hijau: #008069;
-        --hijau-gelap: #005c4b;
-        --hijau2: #00a884;
-        --wa: #25d366;
-        --wa-hover: #1ebe5d;
-        --bg-page: #f1f5f9;
-        --bg-chat: #efeae2;
-        --permukaan: #ffffff;
-        --masuk: #ffffff;
-        --keluar: #d9fdd3;
-        --ink: #0f172a;
-        --mut: #64748b;
-        --biru: #53bdeb;
-        --garis: #e2e8f0;
-        --foto-admin: url("https://res.cloudinary.com/di8stbg60/image/upload/v1751214851/SYAM-DIGITAL_qp3cfw.png");
-    }
+  :root {
+    --hijau: #008069;
+    --hijau-gelap: #005c4b;
+    --hijau2: #00a884;
+    --wa: #25d366;
+    --wa-hover: #1ebe5d;
+    --bg-luar: #f1f5f9;
+    --bg-chat: #efeae2;
+    --masuk: #ffffff;
+    --keluar: #d9fdd3;
+    --ink: #111b21;
+    --mut: #667781;
+    --biru: #53bdeb;
+    --garis: #e2e8f0;
+    --foto-admin: url("https://res.cloudinary.com/di8stbg60/image/upload/v1751214851/SYAM-DIGITAL_qp3cfw.png");
+  }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-    html {
-        scroll-behavior: smooth;
-    }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--bg-luar);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    display: flex;
+    justify-content: center;
+    padding: 12px;
+  }
 
-    body {
-        margin: 0;
-        min-height: 100vh;
-        background: var(--bg-page);
-        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        color: var(--ink);
-        line-height: 1.55;
-        padding-bottom: env(safe-area-inset-bottom);
-    }
+  .widget {
+    width: 100%;
+    max-width: 640px;
+    height: calc(100dvh - 24px);
+    min-height: 520px;
+    background: var(--bg-chat);
+    border: 1px solid var(--garis);
+    border-radius: 14px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
 
-    .scalev-canvas {
-        width: 100%;
-        max-width: 640px;
-        margin: 0 auto;
-        background: var(--permukaan);
-        min-height: 100vh;
-        box-shadow: 0 10px 40px rgba(15, 23, 42, 0.07);
-        border-left: 1px solid var(--garis);
-        border-right: 1px solid var(--garis);
-        overflow-x: clip;
-    }
+  .header {
+    background: var(--hijau);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    position: relative;
+    z-index: 10;
+  }
 
-    /* 1. Top Announcement Bar */
-    .top-bar {
-        background: #07111f;
-        color: #f8fafc;
-        font-size: 0.78rem;
-        font-weight: 600;
-        padding: 8px 16px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .top-bar a {
-        color: #cbd5e1;
-        text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        transition: color 0.15s;
-    }
-    .top-bar a:hover { color: #ffffff; }
-    .badge-gratis {
-        background: rgba(37, 211, 102, 0.18);
-        color: #4ade80;
-        border: 1px solid rgba(74, 222, 128, 0.35);
-        padding: 2px 10px;
-        border-radius: 999px;
-        font-size: 0.7rem;
-        font-weight: 700;
-        letter-spacing: 0.02em;
-        white-space: nowrap;
-    }
+  .ava {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #fff var(--foto-admin) center/cover no-repeat;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .ava::after {
+    content: '';
+    position: absolute;
+    right: -1px;
+    bottom: -1px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--wa);
+    border: 2px solid var(--hijau);
+  }
 
-    /* 2. Banner Identitas Resmi Desa */
-    .desa-banner {
-        position: relative;
-        background: linear-gradient(135deg, #0b192c 0%, #102a43 55%, #005c4b 100%);
-        color: #ffffff;
-        padding: 18px 20px;
-        border-bottom: 3px solid #f59e0b;
-        overflow: hidden;
-    }
-    .desa-banner::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-        background-size: 16px 16px;
-        pointer-events: none;
-    }
-    .desa-banner-inner {
-        position: relative;
-        z-index: 1;
-        display: flex;
-        align-items: center;
-        gap: 14px;
-    }
-    .desa-emblem {
-        width: 54px;
-        height: 54px;
-        border-radius: 14px;
-        background: rgba(255, 255, 255, 0.1);
-        border: 1px solid rgba(255, 255, 255, 0.22);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        padding: 6px;
-    }
-    .desa-emblem img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        display: block;
-    }
-    .desa-title-group {
-        min-width: 0;
-        flex: 1;
-    }
-    .desa-kab {
-        font-size: 0.68rem;
-        font-weight: 700;
-        letter-spacing: 0.09em;
-        text-transform: uppercase;
-        color: #fbbf24;
-        margin-bottom: 2px;
-    }
-    .desa-nama {
-        font-size: clamp(1.05rem, 3.5vw, 1.32rem);
-        font-weight: 800;
-        letter-spacing: -0.01em;
-        line-height: 1.2;
-        color: #ffffff;
-        margin: 0;
-    }
-    .desa-sub {
-        font-size: 0.74rem;
-        color: #cbd5e1;
-        margin-top: 3px;
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        flex-wrap: wrap;
-    }
-    .desa-sub i {
-        color: #34d399;
-        font-size: 0.72rem;
-    }
+  .nm { flex: 1; min-width: 0; line-height: 1.25; }
+  .nm b {
+    display: block;
+    font-size: 0.94rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .nm small { font-size: 0.74rem; opacity: 0.9; display: block; }
 
-    /* 3. Hero Section */
-    .hero {
-        padding: 22px 20px;
-        text-align: center;
-        background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%);
-        border-bottom: 1px solid var(--garis);
-    }
-    .hero-eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        background: #d1fae5;
-        color: var(--hijau-gelap);
-        font-size: 0.75rem;
-        font-weight: 700;
-        padding: 5px 12px;
-        border-radius: 999px;
-        margin-bottom: 10px;
-    }
-    .hero h1 {
-        margin: 0;
-        font-size: clamp(1.35rem, 4vw, 1.75rem);
-        font-weight: 800;
-        line-height: 1.25;
-        letter-spacing: -0.02em;
-        color: #0f172a;
-    }
+  .btn-reset {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    padding: 5px 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font: 600 0.76rem/1 inherit;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .btn-reset:hover { background: rgba(255, 255, 255, 0.26); }
 
-    /* 4. Section Container */
-    .section {
-        padding: 20px 16px 20px;
-    }
-    .section-title {
-        text-align: center;
-        margin-bottom: 14px;
-    }
-    .section-title h2 {
-        margin: 0 0 4px;
-        font-size: 1.12rem;
-        font-weight: 800;
-        color: var(--ink);
-    }
-    .section-title p {
-        margin: 0;
-        font-size: 0.82rem;
-        color: var(--mut);
-    }
+  .icon-btn {
+    color: #fff;
+    background: none;
+    border: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .icon-btn:hover { background: rgba(255, 255, 255, 0.16); }
 
-    /* 5. Widget Chat Interaktif Ala WhatsApp */
-    .chat-widget {
-        border: 1.5px solid #cbd5e1;
-        border-radius: 18px;
-        overflow: hidden;
-        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
-        background: var(--bg-chat);
-        display: flex;
-        flex-direction: column;
-    }
+  .menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 12px;
+    background: #fff;
+    border: 1px solid var(--garis);
+    border-radius: 10px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.15);
+    padding: 5px 0;
+    display: none;
+    z-index: 20;
+    min-width: 200px;
+  }
+  .menu.on { display: block; }
+  .menu button, .menu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 9px 14px;
+    background: none;
+    border: 0;
+    text-align: left;
+    font: 500 0.84rem/1.3 inherit;
+    color: var(--ink);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .menu button:hover, .menu a:hover { background: #f8fafc; }
+  .menu i { width: 16px; color: var(--mut); }
 
-    .chat-header {
-        background: var(--hijau);
-        color: #fff;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 11px 14px;
-        position: relative;
-        z-index: 5;
-    }
-    .ava {
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        background-color: #fff;
-        background-image: var(--foto-admin);
-        background-position: center;
-        background-size: cover;
-        flex-shrink: 0;
-        position: relative;
-        border: 2px solid rgba(255, 255, 255, 0.5);
-    }
-    .ava::after {
-        content: '';
-        position: absolute;
-        right: -1px;
-        bottom: -1px;
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        background: #25d366;
-        border: 2px solid var(--hijau);
-    }
-    .nm { flex: 1; min-width: 0; line-height: 1.25; }
-    .nm b {
-        display: block;
-        font-size: 0.94rem;
-        font-weight: 700;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-    .nm small { font-size: 0.74rem; opacity: 0.9; display: block; }
+  .chat {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px 14px 18px;
+    overscroll-behavior: contain;
+    background-color: var(--bg-chat);
+    background-image: radial-gradient(rgba(0, 0, 0, 0.04) 1.2px, transparent 1.3px);
+    background-size: 22px 22px;
+    display: flex;
+    flex-direction: column;
+  }
 
-    .btn-hapus-top {
-        color: #fff;
-        background: rgba(255, 255, 255, 0.16);
-        border: 1px solid rgba(255, 255, 255, 0.25);
-        border-radius: 999px;
-        padding: 5px 11px;
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        font-family: inherit;
-        font-size: 0.75rem;
-        font-weight: 600;
-        cursor: pointer;
-        flex-shrink: 0;
-        transition: background 0.15s;
-    }
-    .btn-hapus-top:hover { background: rgba(255, 255, 255, 0.28); }
+  .tgl { text-align: center; margin: 0 0 10px; }
+  .tgl span {
+    display: inline-block;
+    background: #fff;
+    color: var(--mut);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 999px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  }
 
-    .icon-btn {
-        color: #fff;
-        background: none;
-        border: 0;
-        width: 34px;
-        height: 34px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1rem;
-        cursor: pointer;
-        flex-shrink: 0;
-    }
-    .icon-btn:hover { background: rgba(255, 255, 255, 0.16); }
+  .info {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #78350f;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    text-align: center;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+  .info i { color: #d97706; margin-right: 4px; }
 
-    .menu {
-        position: absolute;
-        top: calc(100% + 6px);
-        right: 12px;
-        background: #fff;
-        border: 1px solid var(--garis);
-        border-radius: 12px;
-        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
-        padding: 6px 0;
-        display: none;
-        z-index: 20;
-        min-width: 220px;
-    }
-    .menu.on { display: block; }
-    .menu button, .menu a {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        width: 100%;
-        padding: 10px 16px;
-        background: none;
-        border: 0;
-        text-align: left;
-        font-family: inherit;
-        font-size: 0.85rem;
-        color: var(--ink);
-        cursor: pointer;
-        text-decoration: none;
-    }
-    .menu button:hover, .menu a:hover { background: #f8fafc; }
-    .menu i { width: 16px; color: var(--mut); }
+  .b { display: flex; align-items: flex-start; gap: 7px; margin: 4px 0; }
+  .b.out { justify-content: flex-end; }
+  .b + .b.ganti { margin-top: 10px; }
 
-    /* Area Chat */
-    .chat {
-        height: 460px;
-        overflow-y: auto;
-        padding: 16px 14px 20px;
-        overscroll-behavior: contain;
-        background-color: var(--bg-chat);
-        background-image: radial-gradient(rgba(0,0,0,.04) 1.2px, transparent 1.3px);
-        background-size: 22px 22px;
-        display: flex;
-        flex-direction: column;
-    }
-    .tgl { text-align: center; margin: 0 0 10px; }
-    .tgl span {
-        display: inline-block;
-        background: #fff;
-        color: var(--mut);
-        font-size: 0.72rem;
-        font-weight: 600;
-        padding: 4px 13px;
-        border-radius: 999px;
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
-    }
-    .info {
-        background: #fffbeb;
-        border: 1px solid #fde68a;
-        color: #78350f;
-        font-size: 0.78rem;
-        line-height: 1.45;
-        text-align: center;
-        padding: 8px 14px;
-        border-radius: 10px;
-        margin-bottom: 14px;
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-    }
-    .info i { color: #d97706; margin-right: 4px; }
+  .bub-ava {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #fff var(--foto-admin) center/cover no-repeat;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .bub-ava-spacer { width: 28px; flex-shrink: 0; }
 
-    .b { display: flex; align-items: flex-start; gap: 7px; margin: 4px 0; }
-    .b.out { justify-content: flex-end; }
-    .b + .b.ganti { margin-top: 10px; }
-    .bub-ava {
-        width: 28px;
-        height: 28px;
-        border-radius: 50%;
-        background-color: #fff;
-        background-image: var(--foto-admin);
-        background-position: center;
-        background-size: cover;
-        flex-shrink: 0;
-        margin-top: 2px;
-        border: 1px solid rgba(0, 0, 0, 0.08);
-    }
-    .bub-ava-spacer { width: 28px; flex-shrink: 0; }
-    .bub {
-        position: relative;
-        max-width: 82%;
-        padding: 8px 12px 10px;
-        border-radius: 12px;
-        font-size: 0.88rem;
-        line-height: 1.5;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.07);
-        overflow-wrap: break-word;
-        animation: muncul 0.15s ease-out;
-    }
-    @keyframes muncul { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-    .in .bub { background: var(--masuk); border-top-left-radius: 2px; }
-    .out .bub { background: var(--keluar); border-top-right-radius: 2px; }
-    .out .bub .t { white-space: pre-wrap; }
-    .bub .t p { margin: 0 0 6px; }
-    .bub .t p:last-child { margin: 0; }
-    .bub .t ul, .bub .t ol { margin: 4px 0 8px; padding-left: 18px; }
-    .bub .t li { margin: 3px 0; }
-    .bub .t a { color: #027eb5; }
-    .bub .t a.wa-chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        margin-top: 8px;
-        padding: 6px 13px;
-        border-radius: 999px;
-        background: var(--wa);
-        color: #fff;
-        font-size: 0.78rem;
-        font-weight: 700;
-        text-decoration: none;
-        box-shadow: 0 2px 6px rgba(37, 211, 102, 0.32);
-        transition: background 0.15s, transform 0.12s;
-    }
-    .bub .t a.wa-chip:hover {
-        background: var(--wa-hover);
-        transform: translateY(-1px);
-    }
-    .meta {
-        position: absolute;
-        right: 9px;
-        bottom: 4px;
-        font-size: 0.66rem;
-        color: var(--mut);
-        display: flex;
-        align-items: center;
-        gap: 3px;
-    }
-    .sp { display: inline-block; width: 44px; height: 1px; }
-    .out .sp { width: 60px; }
-    .meta i { color: var(--biru); }
+  .bub {
+    position: relative;
+    max-width: 82%;
+    padding: 8px 12px 10px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    overflow-wrap: break-word;
+  }
+  .in .bub { background: var(--masuk); border-top-left-radius: 2px; }
+  .out .bub { background: var(--keluar); border-top-right-radius: 2px; }
+  .out .bub .t { white-space: pre-wrap; }
+  .bub .t p { margin: 0 0 6px; }
+  .bub .t p:last-child { margin: 0; }
+  .bub .t ul, .bub .t ol { margin: 4px 0 8px; padding-left: 18px; }
+  .bub .t li { margin: 3px 0; }
+  .bub .t a { color: #027eb5; }
 
-    /* Pill Pertanyaan Cepat */
-    .saran {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: flex-end;
-        gap: 7px;
-        margin-top: 12px;
-        padding-left: 34px;
-    }
-    .saran button {
-        background: #ffffff;
-        border: 1px solid rgba(0, 128, 105, 0.28);
-        color: var(--hijau-gelap);
-        font-size: 0.78rem;
-        font-weight: 600;
-        line-height: 1.3;
-        padding: 7px 14px;
-        border-radius: 999px;
-        cursor: pointer;
-        font-family: inherit;
-        text-align: left;
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
-        transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
-    }
-    .saran button:hover,
-    .saran button:focus-visible {
-        background: #f0fdf4;
-        border-color: var(--hijau2);
-        box-shadow: 0 0 0 2px rgba(0, 168, 132, 0.16);
-        outline: none;
-    }
-    .saran button:active {
-        transform: scale(0.97);
-    }
+  .bub .t a.wa-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: var(--wa);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .bub .t a.wa-chip:hover { background: var(--wa-hover); }
 
-    /* Input Bar Ala WhatsApp */
-    .kaki {
-        display: flex;
-        align-items: flex-end;
-        gap: 8px;
-        padding: 10px 12px;
-        background: var(--bg-chat);
-    }
-    .kotak {
-        flex: 1;
-        display: flex;
-        align-items: flex-end;
-        background: #fff;
-        border: 1px solid rgba(15, 23, 42, 0.08);
-        border-radius: 999px;
-        padding: 4px 14px;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
-        min-width: 0;
-    }
-    .kotak:focus-within {
-        border-color: var(--hijau2);
-        box-shadow: 0 0 0 2px rgba(0, 168, 132, 0.14);
-    }
-    .emoji-btn {
-        background: none;
-        border: 0;
-        color: #94a3b8;
-        font-size: 1.15rem;
-        padding: 8px 9px 8px 0;
-        cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        transition: color 0.15s;
-    }
-    .emoji-btn:hover { color: var(--hijau); }
-    textarea {
-        flex: 1;
-        border: 0;
-        outline: 0;
-        resize: none;
-        font: inherit;
-        font-size: 0.9rem;
-        line-height: 1.4;
-        max-height: 100px;
-        padding: 8px 0;
-        background: transparent;
-        color: var(--ink);
-        min-width: 0;
-    }
-    .kirim {
-        width: 42px;
-        height: 42px;
-        border-radius: 50%;
-        border: 0;
-        background: var(--hijau2);
-        color: #fff;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 0.95rem;
-        cursor: pointer;
-        flex-shrink: 0;
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
-        transition: background 0.15s, transform 0.12s;
-    }
-    .kirim:hover:not(:disabled) { background: var(--hijau); }
-    .kirim:disabled { background: #8696a0; box-shadow: none; cursor: not-allowed; }
+  .meta {
+    position: absolute;
+    right: 9px;
+    bottom: 4px;
+    font-size: 0.66rem;
+    color: var(--mut);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .sp { display: inline-block; width: 42px; height: 1px; }
+  .out .sp { width: 58px; }
+  .meta i { color: var(--biru); }
 
-    /* Tautan Tambahan (CSS Murni, Pengganti Class Tailwind) */
-    .tautan-section {
-        padding: 8px 16px 18px;
-    }
-    .tautan-label {
-        font-size: 0.68rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--mut);
-        padding: 0 6px 6px;
-    }
-    .tautan-link {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 10px 12px;
-        border-radius: 12px;
-        font-size: 0.78rem;
-        font-weight: 700;
-        color: #334155;
-        text-decoration: none;
-        background: #f8fafc;
-        border: 1px solid var(--garis);
-        transition: background 0.15s, border-color 0.15s, color 0.15s;
-    }
-    .tautan-link:hover {
-        background: #ecfdf5;
-        border-color: #a7f3d0;
-        color: var(--hijau-gelap);
-    }
-    .tautan-link svg {
-        width: 16px;
-        height: 16px;
-        flex-shrink: 0;
-        color: var(--hijau);
-    }
+  .saran {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 7px;
+    margin-top: 12px;
+    padding-left: 34px;
+  }
+  .saran button {
+    background: #fff;
+    border: 1px solid rgba(0, 128, 105, 0.28);
+    color: var(--hijau-gelap);
+    font: 600 0.78rem/1.3 inherit;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  }
+  .saran button:hover {
+    background: #f0fdf4;
+    border-color: var(--hijau2);
+  }
 
-    /* 6. Footer Info Desa */
-    .footer-desa {
-        background: #f8fafc;
-        border-top: 1px solid var(--garis);
-        padding: 22px 20px 28px;
-        text-align: center;
-        font-size: 0.8rem;
-        color: var(--mut);
-    }
-    .footer-desa strong {
-        display: block;
-        color: var(--ink);
-        font-size: 0.9rem;
-        margin-bottom: 4px;
-    }
+  .kaki {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 10px 12px;
+    background: var(--bg-chat);
+  }
 
-    @media (max-width: 480px) {
-        .desa-banner { padding: 14px 16px; }
-        .desa-emblem { width: 46px; height: 46px; border-radius: 11px; }
-        .btn-hapus-top span { display: none; }
-        .chat { height: 420px; }
-        .saran { padding-left: 16px; }
-    }
+  .kotak {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    background: #fff;
+    border-radius: 999px;
+    padding: 4px 14px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    min-width: 0;
+  }
+
+  .emoji-btn {
+    background: none;
+    border: 0;
+    color: #94a3b8;
+    font-size: 1.15rem;
+    padding: 8px 9px 8px 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+  }
+  .emoji-btn:hover { color: var(--hijau); }
+
+  textarea {
+    flex: 1;
+    border: 0;
+    outline: 0;
+    resize: none;
+    font: 400 0.9rem/1.4 inherit;
+    max-height: 100px;
+    padding: 8px 0;
+    background: transparent;
+    color: var(--ink);
+    min-width: 0;
+  }
+
+  .kirim {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--hijau2);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .kirim:hover:not(:disabled) { background: var(--hijau); }
+  .kirim:disabled { background: #8696a0; cursor: not-allowed; }
+
+  @media (max-width: 520px) {
+    body { padding: 0; }
+    .widget { height: 100dvh; border-radius: 0; border: 0; min-height: 0; }
+    .btn-reset span { display: none; }
+    .saran { padding-left: 12px; }
+  }
 </style>
 </head>
 <body>
 
-<main class="scalev-canvas">
-    <!-- Top Navigation Bar -->
-    <div class="top-bar">
-        <a href="https://wanilumbumpetigo.desa.id/" id="btnKembali"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Beranda Desa</a>
-        <span class="badge-gratis"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> 100% LAYANAN GRATIS</span>
+<div class="widget">
+  <div class="header">
+    <div class="ava" role="img" aria-label="Foto Admin"></div>
+    <div class="nm">
+      <b>Admin Desa Wani Lumbumpetigo</b>
+      <small id="status">online &middot; Respon Otomatis 24 Jam</small>
     </div>
-
-    <!-- Banner Identitas Resmi Desa -->
-    <div class="desa-banner">
-        <div class="desa-banner-inner">
-            <div class="desa-emblem">
-                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEggGbqNiUbZmqKIaxT_qPDDMbBes9Hsy-XX88Cr7Ql-DBbrxNMX5RDrLlK2J8gk7_4KybGYVYiK09F7eo2MTHGszfppclIU_ZvW8iaQKhwq2sM_s61fSM2l0SD03me9okqbnUaZikaPXw4LnOUsXZBNHmoCv-FKjSiTMDWPP3nHhTmeOp_6WyQQZqKUMMlO/s120/logo%20donggala-fix-2025.png" alt="Lambang Kabupaten Donggala">
-            </div>
-            <div class="desa-title-group">
-                <div class="desa-kab">Pemerintah Kabupaten Donggala</div>
-                <p class="desa-nama">DESA WANI LUMBUMPETIGO</p>
-                <div class="desa-sub">
-                    <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Kec. Tanantovea &bull; Sulawesi Tengah</span>
-                </div>
-            </div>
-        </div>
+    <button type="button" class="btn-reset" id="btnReset" title="Reset Chat">
+      <i class="fa-solid fa-rotate-right" aria-hidden="true"></i><span>Reset</span>
+    </button>
+    <button type="button" class="icon-btn" id="btnMenu" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="menu">
+      <i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i>
+    </button>
+    <div class="menu" id="menu" role="menu">
+      <button type="button" id="btnHapus" role="menuitem"><i class="fa-solid fa-trash-can" aria-hidden="true"></i>Hapus percakapan</button>
+      <a id="linkWaMenu" href="https://wa.me/6281343302563" target="_blank" rel="noopener noreferrer" role="menuitem"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Chat WhatsApp</a>
+      <a href="https://wanilumbumpetigo.desa.id/" role="menuitem"><i class="fa-solid fa-house" aria-hidden="true"></i>Beranda website</a>
     </div>
+  </div>
 
-    <!-- Hero Section -->
-    <header class="hero">
-        <div class="hero-eyebrow"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Cek Syarat Surat Tanpa Antre</div>
-        <h1>Pusat Informasi &amp; Persyaratan Surat Desa Wani Lumbumpetigo</h1>
-    </header>
+  <div class="chat" id="chat" aria-live="polite">
+    <div class="tgl"><span>Hari ini</span></div>
+    <div class="info"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>Klik pilihan surat atau info desa di dalam chat, atau ketik pertanyaan Anda.</div>
+    <div id="pesan"></div>
+    <div class="saran" id="saran"></div>
+  </div>
 
-    <!-- Interactive Assistant Section -->
-    <section class="section" id="asisten-surat">
-        <div class="section-title">
-            <h2>Tanya Asisten Surat Otomatis</h2>
-            <p>Pilih tombol jenis surat di dalam chat atau ketik kata kunci surat yang Anda butuhkan</p>
-        </div>
-
-        <div class="chat-widget">
-            <div class="chat-header">
-                <div class="ava" role="img" aria-label="Foto Admin"></div>
-                <div class="nm">
-                    <b>Admin Desa Wani Lumbumpetigo</b>
-                    <small id="status">online &middot; Respon Otomatis 24 Jam</small>
-                </div>
-                <button type="button" class="btn-hapus-top" id="btnHapusTop" title="Reset Chat"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i><span>Reset</span></button>
-                <button type="button" class="icon-btn" id="btnMenu" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="menu"><i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i></button>
-                <div class="menu" id="menu" role="menu">
-                    <button type="button" id="btnHapus" role="menuitem"><i class="fa-solid fa-trash-can" aria-hidden="true"></i>Hapus percakapan</button>
-                    <a id="linkWaMenu" href="https://wa.me/6281343302563?text=Halo%20Admin%20Desa%20Wani%20Lumbumpetigo%2C%20saya%20ingin%20bertanya%20mengenai%20layanan%20dan%20persyaratan%20surat." target="_blank" rel="noopener noreferrer" role="menuitem"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Chat WhatsApp</a>
-                    <a href="https://wanilumbumpetigo.desa.id/" role="menuitem"><i class="fa-solid fa-house" aria-hidden="true"></i>Beranda website</a>
-                </div>
-            </div>
-
-            <div class="chat" id="chat" aria-live="polite">
-                <div class="tgl"><span>Hari ini</span></div>
-                <div class="info"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>Klik pilihan surat di dalam chat atau ketik nama surat (contoh: <b>SKTM</b>, <b>SKU</b>, <b>Domisili</b>).</div>
-                <div id="pesan"></div>
-                <div class="saran" id="saran"></div>
-            </div>
-
-            <form class="kaki" id="form" autocomplete="off">
-                <div class="kotak">
-                    <button type="button" class="emoji-btn" id="btnEmoji" aria-label="Sisipkan salam" title="Sisipkan salam">
-                        <i class="fa-regular fa-face-smile" aria-hidden="true"></i>
-                    </button>
-                    <textarea id="masukan" rows="1" maxlength="1000" placeholder="Ketik nama surat atau kata kunci..." aria-label="Ketik pertanyaan" enterkeyhint="send"></textarea>
-                </div>
-                <button type="submit" class="kirim" id="kirim" aria-label="Kirim" disabled><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
-            </form>
-        </div>
-    </section>
-
-    <!-- Tautan Tambahan -->
-    <div class="tautan-section">
-        <div class="tautan-label">Tautan</div>
-        <a href="https://wanilumbumpetigo.desa.id/" target="_blank" rel="noopener noreferrer" class="tautan-link">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
-                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
-            </svg>
-            <span>KEMBALI KE WEBSITE DESA</span>
-        </a>
+  <form class="kaki" id="form" autocomplete="off">
+    <div class="kotak">
+      <button type="button" class="emoji-btn" id="btnEmoji" aria-label="Sisipkan salam" title="Sisipkan salam">
+        <i class="fa-regular fa-face-smile" aria-hidden="true"></i>
+      </button>
+      <textarea id="masukan" rows="1" maxlength="1000" placeholder="Ketik nama surat atau kata kunci..." aria-label="Ketik pertanyaan" enterkeyhint="send"></textarea>
     </div>
-
-    <!-- Footer -->
-    <footer class="footer-desa">
-        <strong>Pemerintah Desa Wani Lumbumpetigo</strong>
-        Kecamatan Tanantovea, Kabupaten Donggala, Sulawesi Tengah<br>
-        Website Resmi: <a href="https://wanilumbumpetigo.desa.id/" style="color:var(--hijau);text-decoration:none;font-weight:600;">wanilumbumpetigo.desa.id</a>
-    </footer>
-</main>
+    <button type="submit" class="kirim" id="kirim" aria-label="Kirim" disabled>
+      <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+    </button>
+  </form>
+</div>
 
 <script>
 (function () {
-    var NO_WA = "6281343302563";
-    var PESAN_WA_DEFAULT = "Halo Admin Desa Wani Lumbumpetigo, saya ingin bertanya mengenai layanan dan persyaratan surat.";
+  var GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbx7M9G7P-N_OPWicwL5Vwk8mUPzy5fRBIjxp3trp5FgTApeJAQtpGQVyEWS9WWGOcrL/exec";
+  var TAMPILKAN_ERROR_TEKNIS = true;
+  var NO_WA = "6281343302563";
+  var PESAN_WA_DEFAULT = "Halo Admin Desa Wani Lumbumpetigo, saya ingin bertanya mengenai layanan dan persyaratan surat.";
 
-    function buatUrlWa(topik) {
-        var pesan = topik
-            ? "Halo Admin Desa Wani Lumbumpetigo, saya ingin bertanya lebih lanjut mengenai: " + topik + "."
-            : PESAN_WA_DEFAULT;
-        return "https://wa.me/" + NO_WA + "?text=" + encodeURIComponent(pesan);
+  function buatUrlWa(topik) {
+    var pesan = topik
+      ? "Halo Admin Desa Wani Lumbumpetigo, saya ingin bertanya lebih lanjut mengenai: " + topik + "."
+      : PESAN_WA_DEFAULT;
+    return "https://wa.me/" + NO_WA + "?text=" + encodeURIComponent(pesan);
+  }
+
+  var URL_WA = buatUrlWa();
+  var linkWaMenu = document.getElementById("linkWaMenu");
+  if (linkWaMenu) linkWaMenu.href = URL_WA;
+
+  var FAQ = [
+    {
+      q: "Nama Kepala Desa",
+      kataKunci: ["kepala desa", "kades", "nama kades", "siapa kepala desa", "pemimpin desa"],
+      a: "**Kepala Desa Wani Lumbumpetigo:**\n**AMIR RAMANG**\n\nLihat informasi Kepala Desa selengkapnya di:\n[Data Kepala Desa](https://appdesa.my.id/kades)"
+    },
+      {
+      q: "Nama Sekretaris Desa",
+      kataKunci: ["Sekretaris desa", "Sekdes", "nama Sekdes", "siapa Sekretaris desa", "Sekretaris desa"],
+      a: "**Sekretaris Desa Wani Lumbumpetigo:**\n**SYAMSUDDIN**\n\nLihat informasi Sekretaris Desa selengkapnya di:\n[Data Sekretaris Desa](https://appdesa.my.id/perangkat-desa)"
+    },
+    {
+      q: "Perangkat Desa",
+      kataKunci: ["perangkat desa", "staf desa", "sekdes", "sekretaris desa", "kaur", "kasi", "aparat desa"],
+      a: "**Informasi Perangkat Desa Wani Lumbumpetigo:**\nDaftar lengkap Perangkat Desa dapat dilihat melalui halaman resmi berikut:\n[Data Perangkat Desa](https://appdesa.my.id/perangkat-desa)"
+    },
+    {
+      q: "Anggota BPD",
+      kataKunci: ["bpd", "anggota bpd", "badan permusyawaratan desa"],
+      a: "**Informasi Anggota BPD (Badan Permusyawaratan Desa):**\nDaftar lengkap Anggota BPD Desa Wani Lumbumpetigo tersedia di:\n[Data Anggota BPD](https://appdesa.my.id/bpd)"
+    },
+    {
+      q: "Profil Desa",
+      kataKunci: ["profil desa", "tentang desa", "wilayah desa", "dusun", "tanantovea", "donggala"],
+      a: "**Profil Desa Wani Lumbumpetigo**\nKecamatan Tanantovea, Kabupaten Donggala, Sulawesi Tengah.\n\nBaca profil lengkap desa pada tautan berikut:\n[Profil Desa Wani Lumbumpetigo](https://wanilumbumpetigo.desa.id/artikel/2026/11/06/profil-desa-wani-lumbumpetigo-1)"
+    },
+    {
+      q: "Daftar Jenis Surat",
+      kataKunci: ["daftar surat", "jenis surat", "macam surat", "surat apa saja", "layanan surat", "persyaratan surat"],
+      a: "**Daftar Jenis Surat yang Umum Dilayani Desa:**\n- **SKTM** (Surat Keterangan Tidak Mampu)\n- **SKU** (Surat Keterangan Usaha)\n- **Surat Keterangan Domisili**\n- **Surat Keterangan Kelahiran & Kematian**\n- **Surat Keterangan Pindah Penduduk**\n- **Surat Keterangan Belum Menikah**\n- **Surat Keterangan Penghasilan**\n- **Surat Keterangan Ahli Waris**\n- **Surat Keterangan Tanah**\n\nLayanan ini Gratis (tidak dipungut biaya). Senin - Jumat, pukul 08.00 - 15.00 WITA."
+    },
+    {
+      q: "Syarat SKTM (Tidak Mampu)",
+      kataKunci: ["sktm", "tidak mampu", "beasiswa", "kip", "kis", "bpjs", "sekolah", "rumah sakit"],
+      a: "**Persyaratan SKTM:**\n- Fotokopi / foto **KTP** pemohon\n- Fotokopi / foto **Kartu Keluarga (KK)**\n- Surat pengantar RT/Dusun setempat\n- Keterangan tujuan pembuatan surat"
+    },
+    {
+      q: "Syarat SKU (Keterangan Usaha)",
+      kataKunci: ["sku", "usaha", "dagang", "toko", "warung", "keterangan usaha", "umkm"],
+      a: "**Persyaratan SKU:**\n- Fotokopi / foto **KTP** pemohon\n- Fotokopi / foto **Kartu Keluarga (KK)**\n- Keterangan jenis usaha & lokasi usaha (Dusun/RT)"
+    },
+    {
+      q: "Syarat Surat Domisili",
+      kataKunci: ["domisili", "tinggal", "alamat", "menetap"],
+      a: "**Persyaratan Surat Keterangan Domisili:**\n- Fotokopi / foto **KTP** dan **KK**\n- Surat pengantar RT/Dusun *(jika diminta)*\n- Alamat tempat tinggal saat ini di Desa Wani Lumbumpetigo"
+    },
+    {
+      q: "Syarat Surat Kelahiran / Kematian",
+      kataKunci: ["kelahiran", "lahir", "bayi", "akta lahir", "kematian", "meninggal", "akta kematian"],
+      a: "**Persyaratan Surat Keterangan Kelahiran / Kematian:**\n- Fotokopi **KTP** dan **KK** terkait\n- Surat keterangan lahir dari bidan/RS atau data waktu & tempat meninggal\n- Data saksi / pelapor"
+    },
+    {
+      q: "Syarat Surat Pindah Penduduk",
+      kataKunci: ["pindah", "pindah penduduk", "pindah domisili", "skpwni"],
+      a: "**Persyaratan Surat Pindah Penduduk:**\n- Fotokopi **KTP** dan **Kartu Keluarga (KK)**\n- Data alamat tujuan pindah lengkap\n- Data anggota keluarga yang ikut pindah *(jika ada)*"
+    },
+    {
+      q: "Syarat Surat Belum Menikah",
+      kataKunci: ["belum menikah", "belum kawin", "janda", "duda", "status perkawinan"],
+      a: "**Persyaratan Surat Keterangan Belum Menikah:**\n- Fotokopi / foto **KTP** dan **KK**\n- Surat pengantar RT/Dusun\n- Keterangan keperluan surat"
+    },
+    {
+      q: "Syarat Surat Penghasilan",
+      kataKunci: ["penghasilan", "gaji", "pendapatan", "ukt", "keringanan biaya"],
+      a: "**Persyaratan Surat Keterangan Penghasilan:**\n- Fotokopi / foto **KTP** dan **KK**\n- Surat pengantar RT/Dusun\n- Informasi perkiraan penghasilan & keperluan surat"
+    },
+    {
+      q: "Syarat Surat Ahli Waris",
+      kataKunci: ["waris", "ahli waris", "saksi waris"],
+      a: "**Persyaratan Surat Keterangan Ahli Waris:**\n- Fotokopi **KTP** dan **KK** pewaris/pemohon\n- Fotokopi **KTP** ahli waris & saksi\n- Dokumen pendukung terkait"
+    },
+    {
+      q: "Syarat Surat Keterangan Tanah",
+      kataKunci: ["tanah", "lahan", "sertifikat", "sporadik", "riwayat tanah", "batas tanah"],
+      a: "**Persyaratan Surat Keterangan Tanah:**\n- Fotokopi **KTP** dan **Kartu Keluarga (KK)**\n- Surat pengantar RT/Dusun\n- Lokasi, luas, batas tanah (Utara, Timur, Selatan, Barat), dan berkas pendukung"
+    },
+    {
+      q: "Bagaimana cara mengajukan surat?",
+      kataKunci: ["bagaimana cara mengajukan surat", "cara mengajukan surat", "cara mengajukan", "ajukan surat", "buat surat", "prosedur", "alur"],
+      a: "**Cara Mengajukan Surat:**\n1. Siapkan **KTP/KK** dan dokumen pendukung.\n2. Datang ke **Kantor Desa Wani Lumbumpetigo** pada jam kerja atau hubungi via WhatsApp.\n3. Sampaikan jenis surat & keperluannya untuk diproses petugas."
+    },
+    {
+      q: "Jam berapa kantor desa buka?",
+      kataKunci: ["jam", "buka", "tutup", "pelayanan", "hari kerja", "kantor", "jadwal"],
+      a: "**Jam Pelayanan Kantor Desa:**\n- **Senin - Jumat:** 08.00 - 15.00 WITA\n- **Sabtu, Minggu & Hari Libur Nasional:** Tutup\n\nLayanan surat desa **Gratis**."
+    },
+    {
+      q: "Chat",
+      kataKunci: ["chat", "whatsapp", "wa", "admin", "petugas", "hubungi", "kontak"],
+      a: "Silakan hubungi **Petugas Desa Wani Lumbumpetigo** melalui tombol WhatsApp di bawah ini:\n[Chat WhatsApp](" + URL_WA + ")"
     }
+  ];
 
-    var URL_WA = buatUrlWa();
+  var SAPAAN = "Halo! Asisten Info Desa Wani Lumbumpetigo siap membantu. Klik salah satu pilihan di bawah ini:";
+  var JAWABAN_DEFAULT = "Maaf, saya belum menemukan jawaban otomatis untuk kata kunci tersebut. Silakan hubungi **Petugas Desa**:\n[Chat WhatsApp](" + URL_WA + ")";
 
-    var linkWaMenu = document.getElementById('linkWaMenu');
-    if (linkWaMenu) linkWaMenu.href = URL_WA;
+  var chat = document.getElementById("chat");
+  var wadah = document.getElementById("pesan");
+  var form = document.getElementById("form");
+  var masukan = document.getElementById("masukan");
+  var kirim = document.getElementById("kirim");
+  var saran = document.getElementById("saran");
+  var statusEl = document.getElementById("status");
+  var sedangMemproses = false;
+  var terakhir = null;
 
-    // =========================================================================
-    // DAFTAR JENIS SURAT, PERSYARATAN & INFO LAYANAN DESA
-    // =========================================================================
-    var FAQ = [
-        {
-            q: "Daftar Jenis Surat",
-            kataKunci: ["daftar surat", "jenis surat", "macam surat", "surat apa saja", "layanan surat", "persyaratan surat"],
-            a: "**Daftar Jenis Surat yang Umum Dilayani Desa:**\n- **SKTM** (Surat Keterangan Tidak Mampu)\n- **SKU** (Surat Keterangan Usaha)\n- **Surat Keterangan Domisili**\n- **Surat Keterangan Kelahiran & Kematian**\n- **Surat Keterangan Pindah Penduduk**\n- **Surat Keterangan Belum Menikah**\n- **Surat Keterangan Penghasilan**\n- **Surat Keterangan Ahli Waris**\n- **Surat Keterangan Tanah**\n\nKlik tombol surat yang ingin dilihat syaratnya atau ketik nama suratnya.\n\nLayanan ini Gratis (tidak dipungut biaya). Bapak/Ibu dapat datang langsung ke kantor desa pada hari pelayanan (Senin s/d Jumat, pukul 08:00 s/d 15:00 WITA)"
-        },
-        {
-            q: "Syarat SKTM (Tidak Mampu)",
-            kataKunci: ["sktm", "tidak mampu", "beasiswa", "kip", "kis", "bpjs", "sekolah", "rumah sakit"],
-            a: "**Persyaratan Surat Keterangan Tidak Mampu (SKTM):**\n- Fotokopi / foto **KTP** pemohon\n- Fotokopi / foto **Kartu Keluarga (KK)**\n- Surat pengantar RT/Dusun setempat\n- Keterangan tujuan pembuatan surat *(misalnya untuk pendidikan/beasiswa atau layanan kesehatan)*"
-        },
-        {
-            q: "Syarat SKU (Keterangan Usaha)",
-            kataKunci: ["sku", "usaha", "dagang", "toko", "warung", "keterangan usaha", "umkm"],
-            a: "**Persyaratan Surat Keterangan Usaha (SKU):**\n- Fotokopi / foto **KTP** pemohon\n- Fotokopi / foto **Kartu Keluarga (KK)**\n- Keterangan jenis usaha & lokasi usaha (Dusun/RT)\n- Foto kegiatan atau tempat usaha *(jika diperlukan petugas)*"
-        },
-        {
-            q: "Syarat Surat Domisili",
-            kataKunci: ["domisili", "tinggal", "alamat", "menetap"],
-            a: "**Persyaratan Surat Keterangan Domisili:**\n- Fotokopi / foto **KTP** dan **KK**\n- Surat pengantar RT/Dusun *(jika diminta)*\n- Keterangan alamat tempat tinggal saat ini di Desa Wani Lumbumpetigo"
-        },
-        {
-            q: "Syarat Surat Kelahiran / Kematian",
-            kataKunci: ["kelahiran", "lahir", "bayi", "akta lahir", "kematian", "meninggal", "akta kematian"],
-            a: "**Persyaratan Surat Keterangan Kelahiran / Kematian:**\n- Fotokopi **KTP** dan **KK** terkait\n- Surat keterangan lahir dari bidan/RS atau data waktu & tempat meninggal\n- Data saksi / pelapor sesuai ketentuan pencatatan"
-        },
-        {
-            q: "Syarat Surat Pindah Penduduk",
-            kataKunci: ["pindah", "pindah penduduk", "pindah domisili", "skpwni"],
-            a: "**Persyaratan Surat Keterangan Pindah Penduduk:**\n- Fotokopi **KTP** dan **Kartu Keluarga (KK)** asli/fotokopi sesuai ketentuan\n- Data alamat tujuan pindah lengkap\n- Kelengkapan data anggota keluarga yang ikut pindah *(jika ada)*"
-        },
-        {
-            q: "Syarat Surat Belum Menikah",
-            kataKunci: ["belum menikah", "belum kawin", "janda", "duda", "status perkawinan"],
-            a: "**Persyaratan Surat Keterangan Belum Menikah:**\n- Fotokopi / foto **KTP** dan **KK** yang bersangkutan\n- Surat pengantar RT/Dusun\n- Keterangan keperluan surat *(misalnya administrasi pekerjaan atau pendaftaran)*"
-        },
-        {
-            q: "Syarat Surat Penghasilan",
-            kataKunci: ["penghasilan", "gaji", "pendapatan", "ukt", "keringanan biaya"],
-            a: "**Persyaratan Surat Keterangan Penghasilan:**\n- Fotokopi / foto **KTP** dan **KK** orang tua / pemohon\n- Surat pengantar RT/Dusun\n- Informasi perkiraan penghasilan & keperluan pembuatan surat"
-        },
-        {
-            q: "Syarat Surat Ahli Waris",
-            kataKunci: ["waris", "ahli waris", "saksi waris"],
-            a: "**Persyaratan Surat Keterangan Ahli Waris:**\n- Fotokopi **KTP** dan **KK** pewaris / pemohon\n- Fotokopi **KTP** seluruh ahli waris & saksi\n- Dokumen pendukung terkait *(pastikan kelengkapan berkas ke kantor desa)*"
-        },
-        {
-            q: "Syarat Surat Keterangan Tanah",
-            kataKunci: ["tanah", "lahan", "sertifikat", "sporadik", "riwayat tanah", "batas tanah"],
-            a: "**Persyaratan Surat Keterangan Tanah:**\n- Fotokopi **KTP** dan **Kartu Keluarga (KK)** pemohon\n- Surat pengantar RT/Dusun setempat\n- Data lokasi, luas, serta batas-batas tanah (Utara, Timur, Selatan, Barat)\n- Dokumen pendukung kepemilikan/riwayat tanah *(jika ada)*"
-        },
-        {
-            q: "Bagaimana cara mengajukan surat?",
-            kataKunci: ["bagaimana cara mengajukan surat", "cara mengajukan surat", "cara mengajukan", "ajukan surat", "buat surat", "prosedur", "alur", "syarat mengajukan"],
-            a: "**Cara Mengajukan Surat:**\n1. Siapkan data diri (**KTP/KK**) serta dokumen pendukung sesuai jenis surat.\n2. Datang langsung ke **Kantor Desa Wani Lumbumpetigo** pada jam kerja atau hubungi petugas desa melalui WhatsApp.\n3. Sampaikan jenis surat dan keperluannya agar diperiksa dan diproses oleh petugas desa.\n4. Setelah selesai diproses/disahkan, ambil berkas atau ikuti informasi status dari petugas."
-        },
-        {
-            q: "Jam berapa kantor desa buka?",
-            kataKunci: ["jam", "buka", "tutup", "pelayanan", "hari kerja", "kantor", "jadwal"],
-            a: "**Jam Pelayanan Kantor Desa Wani Lumbumpetigo:**\n- **Senin - Jumat:** 08.00 - 15.00 WITA\n- **Sabtu, Minggu & Hari Libur Nasional:** Tutup\n\n*Catatan: Jam pelayanan dapat menyesuaikan apabila ada kegiatan/musyawarah desa.*"
-        },
-        {
-            q: "Chat",
-            kataKunci: ["chat", "whatsapp", "wa", "admin", "petugas", "hubungi", "kontak"],
-            a: "Untuk terhubung langsung dengan **Petugas Desa Wani Lumbumpetigo**, silakan klik tombol WhatsApp di bawah ini:\n[Chat WhatsApp](" + URL_WA + ")"
-        }
-    ];
+  function esc(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
 
-    var SAPAAN = "Halo! Asisten Info Desa Wani Lumbumpetigo siap membantu. Klik salah satu daftar surat atau pertanyaan di bawah ini:";
-    var JAWABAN_DEFAULT = "Maaf, saya belum menemukan jawaban otomatis untuk kata kunci tersebut. Klik **Daftar Jenis Surat** atau hubungi **Petugas Desa**:\n[Chat WhatsApp](" + URL_WA + ")";
+  function isSafeUrl(u) {
+    return /^https?:\/\//i.test(u);
+  }
 
-    var chat = document.getElementById('chat'),
-        wadah = document.getElementById('pesan'),
-        form = document.getElementById('form'),
-        masukan = document.getElementById('masukan'),
-        kirim = document.getElementById('kirim'),
-        saran = document.getElementById('saran');
+  function inline(s) {
+    s = esc(s);
+    s = s.replace(/\[([^\]]{1,120})\]\(([^\s)]+)\)/g, function (m, t, u) {
+      var amanUrl = u.replace(/&amp;/g, "&");
+      if (!isSafeUrl(amanUrl)) return m;
+      if (/^https?:\/\/(?:wa\.me|whatsapp\.com)/i.test(amanUrl)) {
+        return '<a href="' + amanUrl + '" class="wa-chip" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>' + t + '</span></a>';
+      }
+      return '<a href="' + amanUrl + '" target="_blank" rel="noopener noreferrer">' + t + '</a>';
+    });
+    s = s.replace(/(^|[\s(])((?:https?:\/\/)[^\s<)]+)/g, function (m, a, u) {
+      var amanUrl = u.replace(/&amp;/g, "&");
+      if (!isSafeUrl(amanUrl)) return m;
+      return a + '<a href="' + amanUrl + '" target="_blank" rel="noopener noreferrer">' + u + '</a>';
+    });
+    s = s.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+         .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, "$1<i>$2</i>")
+         .replace(/`([^`]+)`/g, "<code>$1</code>");
+    return s;
+  }
 
-    function esc(s) {
-        return String(s)
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#39;');
-    }
-
-    function isSafeUrl(u) {
-        return /^https?:\/\//i.test(u) || /^[a-z0-9_\-]+\.php(?:\?[^\s)]*)?$/i.test(u);
-    }
-
-    function inline(s) {
-        s = esc(s);
-        s = s.replace(/\[([^\]]{1,120})\]\(([^\s)]+)\)/g, function (m, t, u) {
-            var amanUrl = u.replace(/&amp;/g, '&');
-            if (!isSafeUrl(amanUrl)) return m;
-            if (/^https?:\/\/(?:wa\.me|whatsapp\.com)/i.test(amanUrl)) {
-                return '<a href="' + amanUrl + '" class="wa-chip" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>' + t + '</span></a>';
-            }
-            return '<a href="' + amanUrl + '" target="_blank" rel="noopener noreferrer">' + t + '</a>';
-        });
-        s = s.replace(/(^|[\s(])((?:https?:\/\/)[^\s<)]+)/g, function (m, a, u) {
-            var amanUrl = u.replace(/&amp;/g, '&');
-            if (!isSafeUrl(amanUrl)) return m;
-            return a + '<a href="' + amanUrl + '" target="_blank" rel="noopener noreferrer">' + u + '</a>';
-        });
-        s = s.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
-             .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<i>$2</i>')
-             .replace(/`([^`]+)`/g, '<code>$1</code>');
-        return s;
-    }
-
-    function format(teks) {
-        var baris = String(teks).replace(/\r/g, '').split('\n'), html = '', daftar = null, para = [];
-        function tutupPara() { if (para.length) { html += '<p>' + para.map(inline).join('<br>') + '</p>'; para = []; } }
-        function tutupDaftar() { if (daftar) { html += '</' + daftar + '>'; daftar = null; } }
-        baris.forEach(function (b) {
-            var u = b.match(/^\s*[-*•]\s+(.*)$/), o = b.match(/^\s*\d+[.)]\s+(.*)$/), h = b.match(/^\s*#{1,4}\s+(.*)$/);
-            if (u || o) {
-                tutupPara();
-                var jenis = u ? 'ul' : 'ol';
-                if (daftar !== jenis) { tutupDaftar(); html += '<' + jenis + '>'; daftar = jenis; }
-                html += '<li>' + inline((u || o)[1]) + '</li>';
-            } else if (h) {
-                tutupPara(); tutupDaftar(); html += '<p><b>' + inline(h[1]) + '</b></p>';
-            } else if (!b.trim()) {
-                tutupPara(); tutupDaftar();
-            } else {
-                tutupDaftar(); para.push(b);
-            }
-        });
+  function format(teks) {
+    var baris = String(teks).replace(/\r/g, "").split("\n"), html = "", daftar = null, para = [];
+    function tutupPara() { if (para.length) { html += "<p>" + para.map(inline).join("<br>") + "</p>"; para = []; } }
+    function tutupDaftar() { if (daftar) { html += "</" + daftar + ">"; daftar = null; } }
+    baris.forEach(function (b) {
+      var u = b.match(/^\s*[-*•]\s+(.*)$/), o = b.match(/^\s*\d+[.)]\s+(.*)$/), h = b.match(/^\s*#{1,4}\s+(.*)$/);
+      if (u || o) {
+        tutupPara();
+        var jenis = u ? "ul" : "ol";
+        if (daftar !== jenis) { tutupDaftar(); html += "<" + jenis + ">"; daftar = jenis; }
+        html += "<li>" + inline((u || o)[1]) + "</li>";
+      } else if (h) {
+        tutupPara(); tutupDaftar(); html += "<p><b>" + inline(h[1]) + "</b></p>";
+      } else if (!b.trim()) {
         tutupPara(); tutupDaftar();
-        return html || '<p></p>';
+      } else {
+        tutupDaftar(); para.push(b);
+      }
+    });
+    tutupPara(); tutupDaftar();
+    return html || "<p></p>";
+  }
+
+  function jam() {
+    var d = new Date();
+    return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  }
+
+  function bawah() {
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  function gelembung(peran, teks, topikWa) {
+    var gantiPeran = terakhir !== peran;
+    var b = document.createElement("div");
+    b.className = "b " + (peran === "user" ? "out" : "in") + (gantiPeran ? " ganti" : "");
+
+    if (peran !== "user") {
+      if (gantiPeran) {
+        var ava = document.createElement("div");
+        ava.className = "bub-ava";
+        ava.setAttribute("role", "img");
+        ava.setAttribute("aria-label", "Admin");
+        b.appendChild(ava);
+      } else {
+        var spc = document.createElement("div");
+        spc.className = "bub-ava-spacer";
+        b.appendChild(spc);
+      }
     }
 
-    function jam() {
-        var d = new Date();
-        return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    var bub = document.createElement("div");
+    bub.className = "bub";
+    var t = document.createElement("div");
+    t.className = "t";
+
+    if (peran === "user") {
+      t.textContent = teks;
+    } else {
+      t.innerHTML = format(teks);
+      if (!t.querySelector("a.wa-chip")) {
+        var btnWa = document.createElement("a");
+        btnWa.href = buatUrlWa(topikWa);
+        btnWa.className = "wa-chip";
+        btnWa.target = "_blank";
+        btnWa.rel = "noopener noreferrer";
+        btnWa.innerHTML = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Chat WhatsApp</span>';
+        t.appendChild(btnWa);
+      }
     }
 
-    function bawah() {
-        chat.scrollTop = chat.scrollHeight;
+    var meta = document.createElement("span");
+    meta.className = "meta";
+    meta.innerHTML = jam() + (peran === "user" ? ' <i class="fa-solid fa-check-double" aria-hidden="true"></i>' : "");
+
+    var ujung = t.lastElementChild && /^(P|UL|OL|A)$/.test(t.lastElementChild.tagName)
+      ? (t.lastElementChild.tagName === "P" ? t.lastElementChild : (t.lastElementChild.lastElementChild || t))
+      : t;
+    var sp = document.createElement("span");
+    sp.className = "sp";
+    ujung.appendChild(sp);
+
+    bub.appendChild(t);
+    bub.appendChild(meta);
+    b.appendChild(bub);
+    wadah.appendChild(b);
+    terakhir = peran;
+    bawah();
+    return b;
+  }
+
+  function cariJawabanFaq(teks) {
+    var rendah = teks.toLowerCase().replace(/\s+/g, " ").trim();
+    if (!rendah) return null;
+
+    for (var i = 0; i < FAQ.length; i++) {
+      if (FAQ[i].q.toLowerCase() === rendah) return FAQ[i].a;
     }
 
-    var terakhir = null;
-    function gelembung(peran, teks, topikWa) {
-        var gantiPeran = terakhir !== peran;
-        var b = document.createElement('div');
-        b.className = 'b ' + (peran === 'user' ? 'out' : 'in') + (gantiPeran ? ' ganti' : '');
+    var terbaik = null;
+    var skorTertinggi = 0;
 
-        if (peran !== 'user') {
-            if (gantiPeran) {
-                var ava = document.createElement('div');
-                ava.className = 'bub-ava';
-                ava.setAttribute('role', 'img');
-                ava.setAttribute('aria-label', 'Admin');
-                b.appendChild(ava);
-            } else {
-                var spc = document.createElement('div');
-                spc.className = 'bub-ava-spacer';
-                b.appendChild(spc);
-            }
+    for (var j = 0; j < FAQ.length; j++) {
+      var keys = FAQ[j].kataKunci || [];
+      var skor = 0;
+      for (var k = 0; k < keys.length; k++) {
+        var key = keys[k].toLowerCase();
+        if (rendah.indexOf(key) !== -1 && key.length + 5 > skor) {
+          skor = key.length + 5;
         }
-
-        var bub = document.createElement('div');
-        bub.className = 'bub';
-        var t = document.createElement('div');
-        t.className = 't';
-        if (peran === 'user') {
-            t.textContent = teks;
-        } else {
-            t.innerHTML = format(teks);
-            if (!t.querySelector('a.wa-chip')) {
-                var btnWa = document.createElement('a');
-                btnWa.href = buatUrlWa(topikWa);
-                btnWa.className = 'wa-chip';
-                btnWa.target = '_blank';
-                btnWa.rel = 'noopener noreferrer';
-                btnWa.innerHTML = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Chat WhatsApp</span>';
-                t.appendChild(btnWa);
-            }
-        }
-
-        var meta = document.createElement('span');
-        meta.className = 'meta';
-        meta.innerHTML = jam() + (peran === 'user' ? ' <i class="fa-solid fa-check-double" aria-hidden="true"></i>' : '');
-
-        var ujung = t.lastElementChild && /^(P|UL|OL|A)$/.test(t.lastElementChild.tagName)
-            ? (t.lastElementChild.tagName === 'P' ? t.lastElementChild : (t.lastElementChild.lastElementChild || t))
-            : t;
-        var sp = document.createElement('span');
-        sp.className = 'sp';
-        ujung.appendChild(sp);
-
-        bub.appendChild(t);
-        bub.appendChild(meta);
-        b.appendChild(bub);
-        wadah.appendChild(b);
-        terakhir = peran;
-        bawah();
+      }
+      if (skor > skorTertinggi) {
+        skorTertinggi = skor;
+        terbaik = FAQ[j].a;
+      }
     }
 
-    function cariJawaban(teks) {
-        var rendah = teks.toLowerCase().replace(/\s+/g, ' ').trim();
-        if (!rendah) return JAWABAN_DEFAULT;
+    return terbaik;
+  }
 
-        for (var i = 0; i < FAQ.length; i++) {
-            if (FAQ[i].q.toLowerCase() === rendah) return FAQ[i].a;
-        }
-
-        var terbaik = null;
-        var skorTertinggi = 0;
-
-        for (var j = 0; j < FAQ.length; j++) {
-            var keys = FAQ[j].kataKunci || [];
-            var skor = 0;
-            for (var k = 0; k < keys.length; k++) {
-                var key = keys[k].toLowerCase();
-                if (rendah.indexOf(key) !== -1) {
-                    skor += key.length + 5;
-                }
-            }
-            if (skor > skorTertinggi) {
-                skorTertinggi = skor;
-                terbaik = FAQ[j].a;
-            }
-        }
-
-        return terbaik || JAWABAN_DEFAULT;
+  async function tanyaKeAppsScript(pertanyaan) {
+    var url = String(GAS_WEB_APP_URL || "").trim();
+    if (!url || url.indexOf("https://script.google.com/macros/s/") !== 0) {
+      return JAWABAN_DEFAULT;
     }
 
-    function jawabLangsung(pertanyaan) {
-        var bersih = String(pertanyaan || '').trim();
-        if (!bersih) return;
-        gelembung('user', bersih);
-        gelembung('model', cariJawaban(bersih), bersih);
-    }
-
-    // Render tombol pertanyaan di dalam area chat
-    FAQ.forEach(function (item) {
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.textContent = item.q;
-        btn.addEventListener('click', function () {
-            jawabLangsung(item.q);
-        });
-        saran.appendChild(btn);
+    var res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ prompt: pertanyaan })
     });
 
-    // Tampilkan sapaan awal
-    gelembung('model', SAPAAN);
+    var data = await res.json();
+    if (!data || !data.ok || !data.reply) {
+      throw new Error((data && data.error) || "Respons tidak valid dari server.");
+    }
+    return String(data.reply).trim();
+  }
 
-    function aturTombol() { kirim.disabled = !masukan.value.trim(); }
-    function tinggi() { masukan.style.height = 'auto'; masukan.style.height = Math.min(masukan.scrollHeight, 100) + 'px'; }
+  async function jawabPertanyaan(pertanyaan) {
+    var bersih = String(pertanyaan || "").trim();
+    if (!bersih || sedangMemproses) return;
 
-    document.getElementById('btnEmoji').addEventListener('click', function () {
-        var prefix = masukan.value && !/\s$/.test(masukan.value) ? ' ' : '';
-        masukan.value += prefix + 'Assalamualaikum ';
-        tinggi();
-        aturTombol();
-        masukan.focus();
-    });
+    sedangMemproses = true;
+    aturTombol();
+    gelembung("user", bersih);
 
-    form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var t = masukan.value;
-        masukan.value = '';
-        tinggi();
-        aturTombol();
-        jawabLangsung(t);
-    });
+    var jawabanLokal = cariJawabanFaq(bersih);
+    if (jawabanLokal) {
+      gelembung("model", jawabanLokal, bersih);
+      sedangMemproses = false;
+      aturTombol();
+      return;
+    }
 
-    masukan.addEventListener('input', function () { tinggi(); aturTombol(); });
-    masukan.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' && !e.shiftKey && window.matchMedia('(pointer:fine)').matches) {
-            e.preventDefault();
-            if (form.requestSubmit) form.requestSubmit();
-            else form.dispatchEvent(new Event('submit'));
-        }
-    });
+    var bubMengetik = gelembung("model", "_Sedang memeriksa informasi..._", bersih);
+    if (statusEl) statusEl.textContent = "sedang mengetik...";
 
-    function resetPercakapan() {
-        wadah.innerHTML = '';
+    try {
+      var balasanAi = await tanyaKeAppsScript(bersih);
+      if (bubMengetik && bubMengetik.parentNode) {
+        bubMengetik.parentNode.removeChild(bubMengetik);
         terakhir = null;
-        gelembung('model', SAPAAN);
+      }
+      gelembung("model", balasanAi, bersih);
+    } catch (err) {
+      if (bubMengetik && bubMengetik.parentNode) {
+        bubMengetik.parentNode.removeChild(bubMengetik);
+        terakhir = null;
+      }
+      if (TAMPILKAN_ERROR_TEKNIS && err && err.message) {
+        gelembung("model", "**Kendala sistem:** " + err.message, bersih);
+      } else {
+        gelembung("model", JAWABAN_DEFAULT, bersih);
+      }
+    } finally {
+      if (statusEl) statusEl.textContent = "online · Respon Otomatis 24 Jam";
+      sedangMemproses = false;
+      aturTombol();
     }
+  }
 
-    var btnMenu = document.getElementById('btnMenu');
-    var menu = document.getElementById('menu');
+  FAQ.forEach(function (item) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = item.q;
+    btn.addEventListener("click", function () {
+      jawabPertanyaan(item.q);
+    });
+    saran.appendChild(btn);
+  });
 
-    function tutupMenu() {
-        menu.classList.remove('on');
-        btnMenu.setAttribute('aria-expanded', 'false');
+  gelembung("model", SAPAAN);
+
+  function aturTombol() { kirim.disabled = sedangMemproses || !masukan.value.trim(); }
+  function tinggi() { masukan.style.height = "auto"; masukan.style.height = Math.min(masukan.scrollHeight, 100) + "px"; }
+
+  document.getElementById("btnEmoji").addEventListener("click", function () {
+    var prefix = masukan.value && !/\s$/.test(masukan.value) ? " " : "";
+    masukan.value += prefix + "Assalamualaikum ";
+    tinggi();
+    aturTombol();
+    masukan.focus();
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (sedangMemproses) return;
+    var t = masukan.value;
+    masukan.value = "";
+    tinggi();
+    aturTombol();
+    jawabPertanyaan(t);
+  });
+
+  masukan.addEventListener("input", function () { tinggi(); aturTombol(); });
+  masukan.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !e.shiftKey && window.matchMedia("(pointer:fine)").matches) {
+      e.preventDefault();
+      if (form.requestSubmit) form.requestSubmit();
+      else form.dispatchEvent(new Event("submit"));
     }
+  });
 
-    btnMenu.addEventListener('click', function (e) {
-        e.stopPropagation();
-        var terbuka = menu.classList.toggle('on');
-        btnMenu.setAttribute('aria-expanded', terbuka ? 'true' : 'false');
-    });
+  function resetPercakapan() {
+    wadah.innerHTML = "";
+    terakhir = null;
+    gelembung("model", SAPAAN);
+  }
 
-    document.addEventListener('click', function (e) {
-        if (!menu.contains(e.target) && !btnMenu.contains(e.target)) {
-            tutupMenu();
-        }
-    });
+  var btnMenu = document.getElementById("btnMenu");
+  var menu = document.getElementById("menu");
 
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') tutupMenu();
-    });
+  function tutupMenu() {
+    menu.classList.remove("on");
+    btnMenu.setAttribute("aria-expanded", "false");
+  }
 
-    document.getElementById('btnHapusTop').addEventListener('click', function () {
-        resetPercakapan();
-        tutupMenu();
-    });
-    document.getElementById('btnHapus').addEventListener('click', function () {
-        resetPercakapan();
-        tutupMenu();
-    });
-    document.getElementById('btnKembali').addEventListener('click', function (e) {
-        if (document.referrer && document.referrer.indexOf(location.host) !== -1 && history.length > 1) {
-            e.preventDefault();
-            history.back();
-        }
-    });
+  btnMenu.addEventListener("click", function (e) {
+    e.stopPropagation();
+    var terbuka = menu.classList.toggle("on");
+    btnMenu.setAttribute("aria-expanded", terbuka ? "true" : "false");
+  });
+
+  document.addEventListener("click", function (e) {
+    if (!menu.contains(e.target) && !btnMenu.contains(e.target)) tutupMenu();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") tutupMenu();
+  });
+
+  document.getElementById("btnReset").addEventListener("click", function () {
+    resetPercakapan();
+    tutupMenu();
+  });
+
+  document.getElementById("btnHapus").addEventListener("click", function () {
+    resetPercakapan();
+    tutupMenu();
+  });
 })();
 </script>
 </body>
