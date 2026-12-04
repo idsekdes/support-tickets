@@ -532,8 +532,8 @@
     <!-- KARTU BANNER UTAMA -->
     <div class="bs-hero-card">
       <img
-        src="https://res.cloudinary.com/di8stbg60/image/upload/v1795729583/Syamsuddin_dengan_Latar_Garuda_Hijau_Kuning_clfehp.png"
-        alt="Syamsuddin dengan Latar Garuda Hijau Kuning"
+        src="https://res.cloudinary.com/di8stbg60/image/upload/v1796383003/Sistem_Pencarian_Data_Penduduk_Desa_Wani_Lumbumpetigo_2026_pnme98.png"
+        alt="Sistem Pencarian Data Penduduk Desa Wani Lumbumpetigo"
         class="bs-banner-img"
         onerror="this.parentElement.style.display='none'"
       >
@@ -593,22 +593,9 @@
     // Link CSV Google Sheets Anda
     var bsCsvUrl = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vToaXv1XacJz-lCe-jyfv5mkxNg0qDWduyLJdGw1FcRbE-tiq0SLrdsRHRkT3TOOtXyEAkHtvwhJnxW/pub?output=csv';
 
-    // URL foto aktif
-    var BS_ACTIVE_PHOTO_URL = 'https://res.cloudinary.com/di8stbg60/image/upload/v1795729583/Syamsuddin_dengan_Latar_Garuda_Hijau_Kuning_clfehp.png';
-    var BS_REPLACED_PHOTO_URL = 'https://res.cloudinary.com/dpr2vc3b0/image/upload/v1794846724/Poster_Identitas_Resmi_Syamsuddin_krstfh.png';
-
     var bsAllData = [];
     var bsDisplayedData = [];
     var bsHeaders = [];
-
-    function bsRestorePhotoUrl(val) {
-      if (val === null || val === undefined) return '';
-      var str = String(val).trim();
-      if (str === BS_REPLACED_PHOTO_URL) {
-        return BS_ACTIVE_PHOTO_URL;
-      }
-      return str.split(BS_REPLACED_PHOTO_URL).join(BS_ACTIVE_PHOTO_URL);
-    }
 
     function bsIsImageUrl(val) {
       if (!val) return false;
@@ -667,14 +654,8 @@
         skipEmptyLines: true,
         complete: function(results) {
           if (results.data && results.data.length > 0) {
-            bsAllData = results.data.map(function(row) {
-              var updatedRow = {};
-              Object.keys(row).forEach(function(k) {
-                updatedRow[k] = bsRestorePhotoUrl(row[k]);
-              });
-              return updatedRow;
-            });
-            bsDisplayedData = bsAllData;
+            bsAllData = results.data;
+            bsDisplayedData = results.data;
             bsHeaders = results.meta.fields;
 
             bsRenderHeader(bsHeaders);
@@ -783,7 +764,7 @@
 
       for (var i = 0; i < bsHeaders.length; i++) {
         var key = bsHeaders[i];
-        var rawVal = bsRestorePhotoUrl(rowData[key]);
+        var rawVal = rowData[key];
         var val = bsEscapeHtml(rawVal);
         var cleanKey = key.toLowerCase().trim();
 
