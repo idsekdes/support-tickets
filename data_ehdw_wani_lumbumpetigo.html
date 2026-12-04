@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laporan Skor Konvergensi Desa (e-HDW) - Desa Wani Lumbumpetigo</title>
+  <style>
+    :root {
+      --ehdw-bg: #f4f6f9;
+      --ehdw-surface: #ffffff;
+      --ehdw-surface-soft: #f8fafc;
+      --ehdw-text: #1e293b;
+      --ehdw-muted: #64748b;
+      --ehdw-border: #e2e8f0;
+      --ehdw-primary: #1d4ed8;
+      --ehdw-primary-soft: #eff6ff;
+      --ehdw-success: #15803d;
+      --ehdw-success-soft: #f0fdf4;
+      --ehdw-warning: #b45309;
+      --ehdw-warning-soft: #fffbeb;
+      --ehdw-danger: #b91c1c;
+      --ehdw-danger-soft: #fef2f2;
+      --ehdw-radius: 14px;
+      --ehdw-radius-sm: 8px;
+      --ehdw-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    .ehdw-wrapper {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--ehdw-bg);
+      color: var(--ehdw-text);
+      padding: 20px;
+      border-radius: var(--ehdw-radius);
+      max-width: 1120px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    /* Top Header & Metadata */
+    .ehdw-topbar {
+      background: var(--ehdw-surface);
+      border: 1px solid var(--ehdw-border);
+      border-radius: var(--ehdw-radius);
+      padding: 18px 22px;
+      box-shadow: var(--ehdw-shadow);
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ehdw-brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ehdw-primary-soft);
+      color: var(--ehdw-primary);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .ehdw-title {
+      margin: 0 0 4px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ehdw-text);
+    }
+
+    .ehdw-subtitle {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ehdw-muted);
+    }
+
+    .ehdw-meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .ehdw-pill {
+      background: var(--ehdw-surface-soft);
+      border: 1px solid var(--ehdw-border);
+      padding: 6px 12px;
+      border-radius: var(--ehdw-radius-sm);
+      font-size: 12px;
+      color: var(--ehdw-text);
+    }
+
+    .ehdw-pill strong {
+      color: var(--ehdw-primary);
+    }
+
+    /* Hero Summary Section */
+    .ehdw-hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .ehdw-card {
+      background: var(--ehdw-surface);
+      border: 1px solid var(--ehdw-border);
+      border-radius: var(--ehdw-radius);
+      padding: 20px;
+      box-shadow: var(--ehdw-shadow);
+    }
+
+    .ehdw-score-main {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 10px 0 14px;
+    }
+
+    .ehdw-score-value {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--ehdw-primary);
+      letter-spacing: -0.5px;
+    }
+
+    .ehdw-score-sub {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ehdw-muted);
+      background: var(--ehdw-surface-soft);
+      padding: 6px 12px;
+      border-radius: var(--ehdw-radius-sm);
+      border: 1px solid var(--ehdw-border);
+    }
+
+    .ehdw-progress-track {
+      width: 100%;
+      height: 11px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .ehdw-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563eb, #0ea5e9);
+      transition: width 0.4s ease;
+    }
+
+    .ehdw-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--ehdw-muted);
+    }
+
+    .ehdw-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ehdw-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .ehdw-dot-red { background: #ef4444; }
+    .ehdw-dot-amber { background: #f59e0b; }
+    .ehdw-dot-green { background: #22c55e; }
+
+    /* Info List inside Hero Right Card */
+    .ehdw-info-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .ehdw-info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--ehdw-border);
+    }
+
+    .ehdw-info-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .ehdw-info-label {
+      color: var(--ehdw-muted);
+      font-weight: 500;
+    }
+
+    .ehdw-info-val {
+      font-weight: 600;
+      text-align: right;
+      color: var(--ehdw-text);
+    }
+
+    .ehdw-badge-valid {
+      background: var(--ehdw-success-soft);
+      color: var(--ehdw-success);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-top: 2px;
+    }
+
+    /* Section Headings */
+    .ehdw-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 22px 0 12px;
+    }
+
+    .ehdw-section-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ehdw-text);
+    }
+
+    /* Sasaran Cards Grid */
+    .ehdw-sasaran-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .ehdw-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .ehdw-card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .ehdw-card-age {
+      font-size: 12px;
+      color: var(--ehdw-muted);
+      margin-top: 2px;
+    }
+
+    .ehdw-score-chip {
+      text-align: right;
+      background: var(--ehdw-surface-soft);
+      border: 1px solid var(--ehdw-border);
+      padding: 6px 10px;
+      border-radius: var(--ehdw-radius-sm);
+      min-width: 105px;
+    }
+
+    .ehdw-score-chip strong {
+      display: block;
+      font-size: 16px;
+      color: var(--ehdw-primary);
+    }
+
+    .ehdw-score-chip small {
+      font-size: 11px;
+      color: var(--ehdw-muted);
+    }
+
+    .ehdw-kpi-box {
+      background: var(--ehdw-surface-soft);
+      border: 1px solid var(--ehdw-border);
+      border-radius: var(--ehdw-radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .ehdw-status-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .ehdw-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+
+    .ehdw-tag-neutral {
+      background: var(--ehdw-surface-soft);
+      color: var(--ehdw-text);
+      border-color: var(--ehdw-border);
+    }
+
+    .ehdw-tag-ok {
+      background: var(--ehdw-success-soft);
+      color: var(--ehdw-success);
+    }
+
+    .ehdw-tag-warn {
+      background: var(--ehdw-warning-soft);
+      color: var(--ehdw-warning);
+    }
+
+    .ehdw-tag-alert {
+      background: var(--ehdw-danger-soft);
+      color: var(--ehdw-danger);
+    }
+
+    /* Layanan List */
+    .ehdw-layanan-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--ehdw-muted);
+      margin: 0 0 8px;
+    }
+
+    .ehdw-layanan-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .ehdw-layanan-item {
+      font-size: 12.5px;
+    }
+
+    .ehdw-layanan-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .ehdw-layanan-name {
+      color: var(--ehdw-text);
+      font-weight: 500;
+    }
+
+    .ehdw-layanan-stat {
+      font-weight: 700;
+      white-space: nowrap;
+      color: var(--ehdw-text);
+    }
+
+    .ehdw-mini-bar {
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .ehdw-mini-fill {
+      height: 100%;
+      background: #3b82f6;
+      border-radius: 999px;
+    }
+
+    /* Fasilitasi Desa Section */
+    .ehdw-fasilitasi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 18px;
+    }
+
+    .ehdw-budget-item {
+      background: var(--ehdw-surface-soft);
+      border: 1px solid var(--ehdw-border);
+      border-radius: var(--ehdw-radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .ehdw-budget-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .ehdw-budget-amount {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .ehdw-gap-neg {
+      color: var(--ehdw-danger);
+    }
+
+    .ehdw-checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .ehdw-check-item {
+      background: var(--ehdw-surface-soft);
+      border: 1px solid var(--ehdw-border);
+      border-radius: var(--ehdw-radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ehdw-check-badge {
+      background: var(--ehdw-success-soft);
+      color: var(--ehdw-success);
+      font-weight: 700;
+      font-size: 11.5px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .ehdw-footer {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--ehdw-border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--ehdw-muted);
+    }
+
+    .ehdw-footer a {
+      color: var(--ehdw-primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media (max-width: 820px) {
+      .ehdw-hero-grid,
+      .ehdw-sasaran-grid,
+      .ehdw-fasilitasi-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ehdw-wrapper {
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<section class="ehdw-wrapper" aria-label="Laporan Skor Konvergensi Desa e-HDW">
+  <!-- Header -->
+  <header class="ehdw-topbar">
+    <div>
+      <span class="ehdw-brand-badge">e-HDW KEMENDESA • DASHBOARD DATA KONVERGENSI</span>
+      <h1 class="ehdw-title">Laporan Skor Konvergensi Desa (e-HDW)</h1>
+      <p class="ehdw-subtitle">
+        Kode Wilayah: <strong>7203192010</strong> — Desa Wani Lumbumpetigo, Kec. Tanantovea, Kab. Donggala, Sulawesi Tengah
+      </p>
+    </div>
+    <div class="ehdw-meta-pills">
+      <div class="ehdw-pill">Periode: <strong>Tahun 2026 Triwulan 4</strong></div>
+      <div class="ehdw-pill">Operator: <strong>SYAMSUDDIN (ADMIN DESA)</strong></div>
+    </div>
+  </header>
+
+  <!-- Ringkasan Skor & Metadata -->
+  <div class="ehdw-hero-grid">
+    <div class="ehdw-card">
+      <div class="ehdw-layanan-title">Total Skor Konvergensi Desa</div>
+      <div class="ehdw-score-main">
+        <div class="ehdw-score-value">59,21%</div>
+        <div class="ehdw-score-sub">1.022 / 1.726 Layanan</div>
+      </div>
+      <div class="ehdw-progress-track">
+        <div class="ehdw-progress-fill" style="width: 59.21%;"></div>
+      </div>
+      <div class="ehdw-legend">
+        <span><i class="ehdw-dot ehdw-dot-red"></i> 0%–50%</span>
+        <span><i class="ehdw-dot ehdw-dot-amber"></i> 51%–75% (Capaian Saat Ini)</span>
+        <span><i class="ehdw-dot ehdw-dot-green"></i> 76%–100%</span>
+      </div>
+    </div>
+
+    <div class="ehdw-card">
+      <div class="ehdw-layanan-title">Status Validasi &amp; Penanggung Jawab</div>
+      <div class="ehdw-info-rows">
+        <div class="ehdw-info-row">
+          <span class="ehdw-info-label">Tanda Tangan Digital</span>
+          <span class="ehdw-info-val">
+            EHDW DIGITAL SIGN
+            <span class="ehdw-badge-valid">Berlaku Hingga 2028</span>
+          </span>
+        </div>
+        <div class="ehdw-info-row">
+          <span class="ehdw-info-label">PIC KPM</span>
+          <span class="ehdw-info-val">MELDA KURNIAWATI (NIK Disensor)</span>
+        </div>
+        <div class="ehdw-info-row">
+          <span class="ehdw-info-label">Pembaruan Data</span>
+          <span class="ehdw-info-val">3 Desember 2026, 06.26 WITA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kelompok Sasaran -->
+  <div class="ehdw-section-header">
+    <h2 class="ehdw-section-title">Capaian per Kelompok Sasaran</h2>
+  </div>
+
+  <div class="ehdw-sasaran-grid">
+    <!-- 1. Remaja Putri -->
+    <article class="ehdw-card">
+      <div class="ehdw-card-head">
+        <div>
+          <h3 class="ehdw-card-title">Remaja Putri</h3>
+          <div class="ehdw-card-age">Umur 10 – 24 Tahun</div>
+        </div>
+        <div class="ehdw-score-chip">
+          <strong>4,1%</strong>
+          <small>11 / 268 Layanan</small>
+        </div>
+      </div>
+
+      <div class="ehdw-kpi-box">
+        <span>Sasaran Terdata (Terpantau)</span>
+        <strong>138 Rematri</strong>
+      </div>
+
+      <div class="ehdw-status-tags">
+        <span class="ehdw-tag ehdw-tag-ok">Normal: 138</span>
+        <span class="ehdw-tag ehdw-tag-neutral">Anemia: 0</span>
+      </div>
+
+      <div class="ehdw-layanan-title">Rincian Layanan</div>
+      <ul class="ehdw-layanan-list">
+        <li class="ehdw-layanan-item">
+          <div class="ehdw-layanan-top">
+            <span class="ehdw-layanan-name">1. Pemeriksaan Status Anemia (HB)</span>
+            <span class="ehdw-layanan-stat">1,49% (2 / 134)</span>
+          </div>
+          <div class="ehdw-mini-bar"><div class="ehdw-mini-fill" style="width: 1.49%;"></div></div>
+        </li>
+        <li class="ehdw-layanan-item">
+          <div class="ehdw-layanan-top">
+            <span class="ehdw-layanan-name">2. Mendapat Tablet Tambah Darah</span>
+            <span class="ehdw-layanan-stat">6,72% (9 / 134)</span>
+          </div>
+          <div class="ehdw-mini-bar"><div class="ehdw-mini-fill" style="width: 6.72%;"></div></div>
+        </li>
+      </ul>
+    </article>
+
+    <!-- 2. Calon Pengantin -->
+    <article class="ehdw-card">
+      <div class="ehdw-card-head">
+        <div>
+          <h3 class="ehdw-card-title">Calon Pengantin</h3>
+          <div class="ehdw-card-age">Sasaran Catin Terdata</div>
+        </div>
+        <div class="ehdw-score-chip">
+          <strong>0%</strong>
+          <small>0 / 0 Layanan</small>
+        </div>
+      </div>
+
+      <div class="ehdw-kpi-box">
+        <span>Sasaran Terdata (Terpantau)</span>
+        <strong>0 Catin</strong>
+      </div>
+
+      <div class="ehdw-status-tags">
+        <span class="ehdw-tag ehdw-tag-neutral">Belum Ada Sasaran Terdata</span>
+      </div>
+
+      <div class="ehdw-layanan-title">Rincian Layanan</div>
+      <ul class="ehdw-layanan-list">
+        <li class="ehdw-layanan-item">
+          <div class="ehdw-layanan-top">
+            <span class="ehdw-layanan-name">1. Pemeriksaan Kesehatan (TTD/Vaksin)</span>
+            <span class="ehdw-layanan-stat">0% (0 / 0)</span>
+          </div>
+          <div class="ehdw-mini-bar"><div class="ehdw-mini-fill" style="width: 0%;"></div></div>
+        </li>
+        <li class="ehdw-layanan-item">
+          <div class="ehdw-layanan-top">
+            <span class="ehdw-layanan-name">2. Mengikuti Bimbingan Persiapan Perkawinan</span>
+            <span class="ehdw-layanan-stat">0% (0 / 0)</span>
+          </div>
+          <div class="ehdw-mini-bar"><div class="ehdw-mini-fill" style="width: 0%;"></div></div>
+        </li>
+      </ul>
+    </article>
+
+    <!-- 3. Ibu Hamil dan Nifas -->
+    <article class="ehdw-card">
+      <div class="ehdw-card-head">
+        <div>
+          <h3 class="ehdw-card-title">Ibu Hamil dan Nifas</h3>
+          <div class="ehdw-card-age">10 Hamil • 0 Nifas</div>
+        </div>
+        <div class="ehdw-score-chip">
+          <strong>90,48%</strong>
+          <small>19 / 21 Layanan</small>
+        </div>
+      </div>
+
+      <div class="ehdw-kpi-box">
+        <span>Sasaran Terdata (Terpantau)</span>
+        <strong>10 Bumil &amp; Nifas</strong>
+      </div>
+
+      <div class="ehdw-status-tags">
+        <span class="ehdw-tag ehdw-tag-ok">Normal: 8</span>
+        <span class="ehdw-tag ehdw-tag-warn">KEK: 2</span>
+        <span class="ehdw-tag ehdw-tag-neutral">Resti: 0</span>
+      </div>
+
+      <div class="ehdw-layanan-title">Rincian Layanan</div>
+      <ul class="ehdw-layanan-list">
+        <li class="ehdw-layanan-item">
+          <div class="ehdw-layanan-top">
+            <span class="ehdw-layanan-name">1. Periksa Kehamilan Nifas Lengkap</span>
+            <span class="ehdw-layanan-stat">80% (8 / 10)</span>
+          </div>
+          <div class="ehdw-mini-bar"><div class="ehdw-mini-fill" style="width: 80%;"></div></div>
+        </li>
+        <li class="ehdw-layanan-item">
+          <div class="ehdw-layanan-top">
+            <span class="ehdw-layanan-name">2. Peserta Keluarga Berencana (KB) Pasca Bersalin</span>
+            <span class="ehdw-layanan-stat">0% (0 / 0)</span>
+          </div>
+          <div class="ehdw-mini-bar"><div class="ehdw-mini-fill" style="width: 0%;"></div></div>
+        </li>
+        <li class="ehdw-layanan-item">
+          <div class="ehdw-layanan-top">
+            <span class="ehdw-layanan-name">3. Ibu Hamil KEK Mendapat Tambahan Asupan Gizi</span>
+            <span class="ehdw-layanan-stat">100% (2 / 2)</span>
+          </div>
+          <div class="ehdw-mini-bar"><div class="ehdw-mini-fill" style="width: 100%;"></div></div>
+        </li>
+        <li class="ehdw-layanan-item">
+          <div class="ehdw-layanan-top">
+            <span class="ehdw-layanan-name">4. Konsumsi TTD (90 Tablet Masa Kehamilan)</span>
+            <span class="ehdw-layanan-stat">90% (9 / 10)</span>
+          </div>
+          <div class="ehdw-mini-bar"><div class="ehdw-mini-fill" style="width: 90%;"></div></div>
+        </li>
+      </ul>
+    </article>
+
+    <!-- 4. Anak 0-59 Bulan -->
+    <article class="ehdw-card">
+      <div class="ehdw-card-head">
+        <div>
+          <h3 class="ehdw-card-title">Anak 0–59 Bulan</h3>
+          <div class="ehdw-card-age">Pemantauan Tumbuh Kembang Balita</div>
+        </div>
+        <div class="ehdw-score-chip">
+          <strong>32,4%</strong>
+          <small>185 / 571 Layanan</small>
+        </div>
+      </div>
+
+      <div class="ehdw-kpi-box">
+        <span>Sasaran Terdata (Terpantau)</span>
+        <strong>90 Anak</strong>
+      </div>
+
+      <div class="ehdw-status-tags">
+        <span class="ehdw-tag ehdw-tag-ok">Normal: 49</span>
+        <span class="ehdw-tag ehdw-tag-warn">Gizi Kurang: 19</span>
+        <span class="ehdw-tag ehdw-tag-alert">Gizi Buruk: 1</span>
+        <span class="ehdw-tag ehdw-tag-alert">Stunting: 21</span>
+      </div>
+
+      <div class="ehdw-layanan-title">Rincian Layanan</div>
+      <ul class="ehdw-layanan-list">
+        <li class="ehdw-layanan-item">
+          <div class="ehdw-layanan-top">
+            <span class="ehdw-layanan-name">1. Pemantauan Tumbuh Kembang</span>
+            <span class="ehdw-layanan-stat">37,19% (74 / 199)</span>
+          </div>
+          <div class="ehdw-mini-bar"><div class="ehdw-mini-fill" style="width: 37.19%;"></div></div>
+        </li>
+        <li class="ehdw-layanan-item">
+          <div class="ehdw-layanan-top">
+            <span class="ehdw-layanan-name">2. Mengikuti BKB/PAUD</span>
+            <span class="ehdw-layanan-stat">0% (0 / 199)</span>
+          </div>
+          <div class="ehdw-mini-bar"><div class="ehdw-mini-fill" style="width: 0%;"></div></div>
+        </li>
+        <li class="ehdw-layanan-item">
+          <div class="ehdw-layanan-top">
+            <span class="ehdw-layanan-name">3. Anak Gizi Kurang/Buruk/Stunting Dapat Tambahan Gizi</span>
+            <span class="ehdw-layanan-stat">43,37% (36 / 83)</span>
+          </div>
+          <div class="ehdw-mini-bar"><div class="ehdw-mini-fill" style="width: 43.37%;"></div></div>
+        </li>
+        <li class="ehdw-layanan-item">
+          <div class="ehdw-layanan-top">
+            <span class="ehdw-layanan-name">4. Imunisasi Dasar Lengkap</span>
+            <span class="ehdw-layanan-stat">83,33% (75 / 90)</span>
+          </div>
+          <div class="ehdw-mini-bar"><div class="ehdw-mini-fill" style="width: 83.33%;"></div></div>
+        </li>
+      </ul>
+    </article>
+
+    <!-- 5. Keluarga Sasaran -->
+    <article class="ehdw-card" style="grid-column: 1 / -1;">
+      <div class="ehdw-card-head">
+        <div>
+          <h3 class="ehdw-card-title">Keluarga Sasaran</h3>
+          <div class="ehdw-card-age">Akses Layanan Dasar &amp; Kesejahteraan Keluarga</div>
+        </div>
+        <div class="ehdw-score-chip">
+          <strong>93,19%</strong>
+          <small>807 / 866 Layanan</small>
+        </div>
+      </div>
+
+      <div class="ehdw-kpi-box">
+        <span>Keluarga Sasaran Terdata (Terpantau)</span>
+        <strong>163 Keluarga</strong>
+      </div>
+
+      <div class="ehdw-status-tags">
+        <span class="ehdw-tag ehdw-tag-ok">Normal: 146</span>
+        <span class="ehdw-tag ehdw-tag-warn">Rentan: 17</span>
+      </div>
+
+      <div class="ehdw-layanan-title">Rincian Layanan</div>
+      <ul class="ehdw-layanan-list">
+        <li class="ehdw-layanan-item">
+          <div class="ehdw-layanan-top">
+            <span class="ehdw-layanan-name">1. Memiliki Kartu Keluarga</span>
+            <span class="ehdw-layanan-stat">99,39% (162 / 163)</span>
+          </div>
+          <div class="ehdw-mini-bar"><div class="ehdw-mini-fill" style="width: 99.39%;"></div></div>
+        </li>
+        <li class="ehdw-layanan-item">
+          <div class="ehdw-layanan-top">
+            <span class="ehdw-layanan-name">2. Akses Sumber Air Bersih</span>
+            <span class="ehdw-layanan-stat">95,71% (156 / 163)</span>
+          </div>
+          <div class="ehdw-mini-bar"><div class="ehdw-mini-fill" style="width: 95.71%;"></div></div>
+        </li>
+        <li class="ehdw-layanan-item">
+          <div class="ehdw-layanan-top">
+            <span class="ehdw-layanan-name">3. Memiliki Akses Jamban Sehat</span>
+            <span class="ehdw-layanan-stat">95,71% (156 / 163)</span>
+          </div>
+          <div class="ehdw-mini-bar"><div class="ehdw-mini-fill" style="width: 95.71%;"></div></div>
+        </li>
+        <li class="ehdw-layanan-item">
+          <div class="ehdw-layanan-top">
+            <span class="ehdw-layanan-name">4. Memiliki Kepesertaan Jaminan Kesehatan (Subsidi/Mandiri)</span>
+            <span class="ehdw-layanan-stat">99,39% (162 / 163)</span>
+          </div>
+          <div class="ehdw-mini-bar"><div class="ehdw-mini-fill" style="width: 99.39%;"></div></div>
+        </li>
+        <li class="ehdw-layanan-item">
+          <div class="ehdw-layanan-top">
+            <span class="ehdw-layanan-name">5. Keluarga Rentan Terdaftar Bantuan Sosial</span>
+            <span class="ehdw-layanan-stat">82,35% (14 / 17)</span>
+          </div>
+          <div class="ehdw-mini-bar"><div class="ehdw-mini-fill" style="width: 82.35%;"></div></div>
+        </li>
+        <li class="ehdw-layanan-item">
+          <div class="ehdw-layanan-top">
+            <span class="ehdw-layanan-name">6. Akses Sanitasi Layak</span>
+            <span class="ehdw-layanan-stat">95,71% (156 / 163)</span>
+          </div>
+          <div class="ehdw-mini-bar"><div class="ehdw-mini-fill" style="width: 95.71%;"></div></div>
+        </li>
+        <li class="ehdw-layanan-item">
+          <div class="ehdw-layanan-top">
+            <span class="ehdw-layanan-name">7. Mendapat Pendampingan TPK</span>
+            <span class="ehdw-layanan-stat">5,88% (1 / 17)</span>
+          </div>
+          <div class="ehdw-mini-bar"><div class="ehdw-mini-fill" style="width: 5.88%;"></div></div>
+        </li>
+        <li class="ehdw-layanan-item">
+          <div class="ehdw-layanan-top">
+            <span class="ehdw-layanan-name">8. Menjadi Peserta Ketahanan Pangan</span>
+            <span class="ehdw-layanan-stat">0% (0 / 17)</span>
+          </div>
+          <div class="ehdw-mini-bar"><div class="ehdw-mini-fill" style="width: 0%;"></div></div>
+        </li>
+      </ul>
+    </article>
+  </div>
+
+  <!-- Fasilitasi Desa -->
+  <div class="ehdw-section-header">
+    <h2 class="ehdw-section-title">Fasilitasi Desa &amp; Anggaran</h2>
+  </div>
+
+  <div class="ehdw-fasilitasi-grid">
+    <div class="ehdw-card">
+      <div class="ehdw-layanan-title">Realisasi Dana Desa</div>
+      <div class="ehdw-budget-item">
+        <span>Alokasi Dana Desa</span>
+        <span class="ehdw-budget-amount">Rp. 111.119.997</span>
+      </div>
+      <div class="ehdw-budget-item">
+        <span>Realisasi Dana Desa</span>
+        <span class="ehdw-budget-amount">Rp. 101.859.998</span>
+      </div>
+      <div class="ehdw-budget-item">
+        <span>GAP</span>
+        <span class="ehdw-budget-amount ehdw-gap-neg">Rp. -9.259.999</span>
+      </div>
+    </div>
+
+    <div class="ehdw-card">
+      <div class="ehdw-layanan-title">Pelatihan, Evaluasi &amp; Kendala</div>
+      <ul class="ehdw-checklist">
+        <li class="ehdw-check-item">
+          <span>Desa memiliki KPM, TPK, Kader Posyandu yang dilatih menggunakan Modul Umum</span>
+          <span class="ehdw-check-badge">Ya, Sudah Dilatih</span>
+        </li>
+        <li class="ehdw-check-item">
+          <span>Desa melakukan rapat evaluasi minimal 2 (dua) kali dalam 1 (satu) tahun</span>
+          <span class="ehdw-check-badge">Ya, Melakukan</span>
+        </li>
+        <li class="ehdw-check-item">
+          <span>Desa melibatkan warga dan multi pihak dalam Rembuk Stunting Desa</span>
+          <span class="ehdw-check-badge">Ya, Melibatkan</span>
+        </li>
+        <li class="ehdw-check-item">
+          <span>Kendala</span>
+          <span class="ehdw-check-badge">Tidak Terdapat Kendala</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <footer class="ehdw-footer">
+    <span>Sumber Data: Dashboard e-HDW Kemendesa — Desa Wani Lumbumpetigo</span>
+    <a href="https://wanilumbumpetigo.desa.id" target="_blank" rel="noopener noreferrer">wanilumbumpetigo.desa.id</a>
+  </footer>
+</section>
+
+</body>
+</html>
