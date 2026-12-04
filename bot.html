@@ -1,413 +1,128 @@
-<!-- MULAI HALAMAN CHATBOT DESA WANI LUMBUMPETIGO (VERSI BERSIH & LENGKAP) -->
 <style>
-  @font-face {
-    font-family: 'Plus Jakarta Sans';
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url(https://gstatic.com) format('truetype');
-  }
-  @font-face {
-    font-family: 'Plus Jakarta Sans';
-    font-style: normal;
-    font-weight: 500;
-    font-display: swap;
-    src: url(https://gstatic.com) format('truetype');
-  }
-  @font-face {
-    font-family: 'Plus Jakarta Sans';
-    font-style: normal;
-    font-weight: 600;
-    font-display: swap;
-    src: url(https://gstatic.com) format('truetype');
-  }
-  @font-face {
-    font-family: 'Plus Jakarta Sans';
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
-    src: url(https://gstatic.com) format('truetype');
-  }
-  @font-face {
-    font-family: 'Plus Jakarta Sans';
-    font-style: normal;
-    font-weight: 800;
-    font-display: swap;
-    src: url(https://gstatic.com) format('truetype');
-  }
-
-  .sc-landing-wrapper {
-    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #f1f5f9;
-    color: #0f172a;
-    line-height: 1.6;
-    padding: 20px 14px 28px;
-    border-radius: 16px;
-    width: 100%;
-    box-sizing: border-box;
-    margin: 0 auto;
-  }
-
-  .sc-landing-wrapper * {
-    box-sizing: border-box;
-  }
-
-  .sc-container {
-    max-width: 680px;
-    width: 100%;
-    margin: 0 auto;
-  }
-
-  /* Kartu Utama Chatbot */
-  .sc-chat-card {
-    background-color: #ffffff;
-    border-radius: 20px;
-    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
-    border: 1px solid #e2e8f0;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-  }
-
-  /* Header Modern & Elegan ala WhatsApp Business */
-  .sc-card-topbar {
-    background: linear-gradient(135deg, #075e54 0%, #128c7e 100%);
-    color: #ffffff;
-    padding: 14px 18px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    box-shadow: 0 4px 12px rgba(7, 94, 84, 0.18);
-    position: relative;
-    z-index: 10;
-  }
-
-  .sc-bot-profile {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-width: 0;
-  }
-
-  .sc-avatar-wrap {
-    position: relative;
-    width: 46px;
-    height: 46px;
-    min-width: 46px;
-  }
-
-  .sc-avatar {
-    width: 100%;
-    height: 100%;
-    background: rgba(255, 255, 255, 0.18);
-    backdrop-filter: blur(6px);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-    border: 2px solid rgba(255, 255, 255, 0.45);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-  }
-
-  .sc-online-indicator {
-    position: absolute;
-    bottom: 1px;
-    right: 1px;
-    width: 12px;
-    height: 12px;
-    background-color: #25d366;
-    border: 2px solid #075e54;
-    border-radius: 50%;
-  }
-
-  .sc-bot-info {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-
-  .sc-bot-title-row {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .sc-bot-info h3 {
-    font-size: 15.5px;
-    font-weight: 700;
-    margin: 0;
-    color: #ffffff;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    letter-spacing: -0.2px;
-  }
-
-  .sc-verified-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 16px;
-    height: 16px;
-    min-width: 16px;
-    background-color: #25d366;
-    color: #ffffff;
-    border-radius: 50%;
-    font-size: 10px;
-    font-weight: 800;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-  }
-
-  .sc-bot-status {
-    font-size: 12px;
-    color: #d1fae5;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    margin-top: 2px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .sc-header-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .sc-clear-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(255, 255, 255, 0.14);
-    backdrop-filter: blur(4px);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    padding: 7px 13px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: all 0.2s ease;
-    font-family: inherit;
-  }
-
-  .sc-clear-btn:hover {
-    background: rgba(255, 255, 255, 0.26);
-    transform: translateY(-1px);
-  }
-
-  .sc-clear-btn:active {
-    transform: scale(0.97);
-  }
-
-  /* Area Percakapan */
-  .sc-messages {
-    height: 410px;
-    overflow-y: auto;
-    padding: 18px;
-    background-color: #f8fafc;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .sc-msg {
-    max-width: 86%;
-    padding: 12px 15px;
-    border-radius: 16px;
-    font-size: 14px;
-    line-height: 1.55;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-  }
-
-  .sc-msg-bot {
-    background-color: #ffffff;
-    color: #0f172a;
-    align-self: flex-start;
-    border: 1px solid #e2e8f0;
-    border-bottom-left-radius: 4px;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
-  }
-
-  .sc-msg-bot strong {
-    font-weight: 700;
-    color: #0f172a;
-  }
-
-  .sc-msg-bot a {
-    display: inline-block;
-    margin-top: 6px;
-    color: #15803d;
-    background-color: #dcfce7;
-    padding: 4px 10px;
-    border-radius: 6px;
-    font-size: 12.5px;
-    font-weight: 600;
-    text-decoration: none;
-    word-break: break-all;
-  }
-
-  .sc-msg-bot a:hover {
-    background-color: #bbf7d0;
-  }
-
-  .sc-msg-user {
-    background-color: #16a34a;
-    color: #ffffff;
-    align-self: flex-end;
-    border-bottom-right-radius: 4px;
-    font-weight: 500;
-  }
-
-  /* Tombol Pertanyaan Cepat */
-  .sc-quick-area {
-    padding: 12px 16px 8px;
-    background-color: #ffffff;
-    border-top: 1px solid #e2e8f0;
-  }
-
-  .sc-quick-label {
-    font-size: 11px;
-    font-weight: 700;
-    color: #64748b;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: 8px;
-  }
-
-  .sc-quick-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-  }
-
-  .sc-chip {
-    background-color: #f1f5f9;
-    color: #334155;
-    border: 1px solid #cbd5e1;
-    border-radius: 999px;
-    padding: 6px 12px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: inherit;
-  }
-
-  .sc-chip:hover {
-    background-color: #dcfce7;
-    border-color: #16a34a;
-    color: #15803d;
-  }
-
-  /* Form Input Bawah */
-  .sc-input-form {
-    display: flex;
-    gap: 8px;
-    padding: 12px 16px 16px;
-    background-color: #ffffff;
-    width: 100%;
-  }
-
-  .sc-input {
-    flex: 1;
-    min-width: 0;
-    padding: 12px 14px;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 12px;
-    font-size: 14px;
-    font-family: inherit;
-    outline: none;
-  }
-
-  .sc-input:focus {
-    border-color: #16a34a;
-  }
-
-  .sc-send-btn {
-    background-color: #16a34a;
-    color: #ffffff;
-    border: none;
-    border-radius: 12px;
-    padding: 0 20px;
-    font-size: 14px;
-    font-weight: 700;
-    font-family: inherit;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-
-  .sc-send-btn:hover {
-    background-color: #15803d;
-  }
-
-  .sc-send-btn:disabled {
-    background-color: #86efac;
-    cursor: not-allowed;
-  }
-
-  .sc-footer {
-    text-align: center;
-    margin-top: 14px;
-    font-size: 12px;
-    color: #64748b;
-  }
-
-  @media (max-width: 480px) {
-    .sc-landing-wrapper { padding: 12px 8px 20px; }
-    .sc-card-topbar { padding: 12px 14px; }
-    .sc-avatar-wrap { width: 40px; height: 40px; min-width: 40px; }
-    .sc-bot-info h3 { font-size: 14.5px; }
-    .sc-clear-btn span.sc-btn-text { display: none; }
-    .sc-clear-btn { padding: 8px; }
-    .sc-messages { height: 350px; padding: 14px; }
-    .sc-input-form { padding: 10px 12px 14px; }
-    .sc-send-btn { padding: 0 15px; }
-  }
+.sc-wrap{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f1f5f9;color:#0f172a;padding:16px 12px 24px;border-radius:16px;width:100%;box-sizing:border-box}
+.sc-wrap *{box-sizing:border-box}
+.sc-box{max-width:680px;margin:0 auto;background:#fff;border-radius:18px;box-shadow:0 8px 24px rgba(15,23,42,.08);border:1px solid #e2e8f0;overflow:hidden;display:flex;flex-direction:column}
+.sc-top{background:linear-gradient(135deg,#075e54,#128c7e);color:#fff;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sc-prof{display:flex;align-items:center;gap:11px;min-width:0}
+.sc-ava-w{position:relative;width:42px;height:42px;min-width:42px}
+.sc-ava{width:100%;height:100%;background:rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;border:2px solid rgba(255,255,255,.45)}
+.sc-dot{position:absolute;bottom:1px;right:1px;width:11px;height:11px;background:#25d366;border:2px solid #075e54;border-radius:50%}
+.sc-info{min-width:0}
+.sc-trow{display:flex;align-items:center;gap:5px}
+.sc-info h3{font-size:15px;font-weight:700;margin:0;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-ver{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;min-width:15px;background:#25d366;color:#fff;border-radius:50%;font-size:9px;font-weight:800}
+.sc-stat{font-size:11.5px;color:#d1fae5;display:block;margin-top:1px}
+.sc-rst{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3);padding:6px 12px;border-radius:99px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.sc-rst:hover{background:rgba(255,255,255,.28)}
+.sc-msgs{height:380px;overflow-y:auto;padding:16px;background:#f8fafc;display:flex;flex-direction:column;gap:12px}
+.sc-m{max-width:86%;padding:11px 14px;border-radius:15px;font-size:14px;line-height:1.5;word-wrap:break-word}
+.sc-bot{background:#fff;color:#0f172a;align-self:flex-start;border:1px solid #e2e8f0;border-bottom-left-radius:4px}
+.sc-bot a{display:inline-block;margin-top:5px;color:#15803d;background:#dcfce7;padding:3px 9px;border-radius:6px;font-size:12.5px;font-weight:600;text-decoration:none;word-break:break-all}
+.sc-usr{background:#128c7e;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.sc-qarea{padding:10px 14px 6px;background:#fff;border-top:1px solid #e2e8f0}
+.sc-qlbl{font-size:10.5px;font-weight:700;color:#64748b;text-transform:uppercase;margin-bottom:6px}
+.sc-qlist{display:flex;flex-wrap:wrap;gap:6px}
+.sc-chip{background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;border-radius:99px;padding:5px 11px;font-size:12px;font-weight:600;cursor:pointer}
+.sc-chip:hover{background:#dcfce7;border-color:#16a34a;color:#15803d}
+.sc-frm{display:flex;gap:8px;padding:10px 14px 14px;background:#fff}
+.sc-in{flex:1;min-width:0;padding:11px 13px;border:1.5px solid #cbd5e1;border-radius:11px;font-size:14px;outline:none}
+.sc-in:focus{border-color:#128c7e}
+.sc-btn{background:#128c7e;color:#fff;border:none;border-radius:11px;padding:0 18px;font-size:14px;font-weight:700;cursor:pointer}
+.sc-btn:disabled{background:#94a3b8;cursor:not-allowed}
+.sc-ft{text-align:center;margin-top:12px;font-size:11.5px;color:#64748b}
 </style>
 
-<div class="sc-landing-wrapper">
-  <div class="sc-container">
-    <div class="sc-chat-card">
-      <div class="sc-card-topbar">
-        <div class="sc-bot-profile">
-          <div class="sc-avatar-wrap">
-            <div class="sc-avatar">🏛️</div>
-            <span class="sc-online-indicator" title="Online"></span>
-          </div>
-          <div class="sc-bot-info">
-            <div class="sc-bot-title-row">
-              <h3>Pemdes Wani Lumbumpetigo</h3>
-              <span class="sc-verified-badge" title="Akun Resmi Terverifikasi">✓</span>
-            </div>
-            <span class="sc-bot-status">Online &bull; Asisten Informasi Desa</span>
-          </div>
-        </div>
-
-        <div class="sc-header-actions">
-          <button type="button" class="sc-clear-btn" id="sc-reset" title="Bersihkan Percakapan">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-              <path d="M3 3v5h5"></path>
-            </svg>
-            <span class="sc-btn-text">Reset</span>
-          </button>
+<div class="sc-wrap">
+  <div class="sc-box">
+    <div class="sc-top">
+      <div class="sc-prof">
+        <div class="sc-ava-w"><div class="sc-ava">🏛️</div><span class="sc-dot"></span></div>
+        <div class="sc-info">
+          <div class="sc-trow"><h3>Pemdes Wani Lumbumpetigo</h3><span class="sc-ver">✓</span></div>
+          <span class="sc-stat">Online &bull; Asisten Informasi Desa</span>
         </div>
       </div>
+      <button type="button" class="sc-rst" id="sc-reset">↻ Reset</button>
+    </div>
 
-      <div class="sc-messages" id="sc-messages">
-        <div class="sc-msg sc-msg-bot">
-          Halo! Selamat datang di layanan tanya jawab <strong>Desa Wani Lumbumpetigo</strong>. Silakan ketik pertanyaan Anda atau pilih salah satu topik populer di bawah ini.
-        </div>
+    <div class="sc-msgs" id="sc-messages">
+      <div class="sc-m sc-bot">Halo! Selamat datang di layanan tanya jawab <strong>Desa Wani Lumbumpetigo</strong>. Silakan ketik pertanyaan Anda atau pilih topik populer di bawah ini.</div>
+    </div>
+
+    <div class="sc-qarea">
+      <div class="sc-qlbl">Pertanyaan Populer:</div>
+      <div class="sc-qlist">
+        <button type="button" class="sc-chip" data-q="Bagaimana sejarah singkat Desa Wani Lumbumpetigo?">📜 Sejarah Desa</button>
+        <button type="button" class="sc-chip" data-q="Siapa saja profil perangkat Desa Wani Lumbumpetigo?">👥 Perangkat Desa</button>
+        <button type="button" class="sc-chip" data-q="Bagaimana laporan APBDes tahun 2025?">📊 APBDes 2025</button>
+        <button type="button" class="sc-chip" data-q="Apa saja 10 program pokok PKK?">🌺 Program PKK</button>
       </div>
+    </div>
 
-      <div class="sc-quick-area">
-        <div class="sc-quick-label">Pertanyaan Populer:</div>
-        <div class="sc-quick-list">
-          <button type="button" class="sc-chip" data-q="Bagaimana sejarah singkat Desa Wani Lumbumpetigo?">📜 Sejarah Desa</button>
+    <form class="sc-frm" id="sc-form">
+      <input type="text" class="sc-in" id="sc-input" placeholder="Ketik pertanyaan Anda..." required autocomplete="off" />
+      <button type="submit" class="sc-btn" id="sc-send">Kirim</button>
+    </form>
+  </div>
+  <div class="sc-ft">Sumber resmi: <strong>wanilumbumpetigo.desa.id</strong></div>
+</div>
+
+<script>
+(function(){
+  const API_URL=["https","://chatbot-desa",".wani-lumbumpetigo10",".workers",".dev"].join("");
+  const f=document.getElementById("sc-form"),i=document.getElementById("sc-input"),b=document.getElementById("sc-send"),m=document.getElementById("sc-messages"),r=document.getElementById("sc-reset");
+  let actx=null;
+
+  // Efek suara notifikasi "Ting" lembut menggunakan Web Audio API
+  function playTing(){
+    try{
+      if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();
+      if(actx.state==="suspended")actx.resume();
+      const now=actx.currentTime;
+      const osc=actx.createOscillator(),gain=actx.createGain();
+      osc.type="sine";
+      osc.frequency.setValueAtTime(1046.5,now); // Nada C6 jernih
+      osc.frequency.exponentialRampToValueAtTime(1318.5,now+0.07); // Naik ke E6 ("Ting")
+      gain.gain.setValueAtTime(0.001,now);
+      gain.gain.linearRampToValueAtTime(0.28,now+0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001,now+0.45);
+      osc.connect(gain);gain.connect(actx.destination);
+      osc.start(now);osc.stop(now+0.46);
+    }catch(e){}
+  }
+
+  function fmt(t){
+    let s=t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    s=s.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\*([^*]+)\*/g,"<strong>$1</strong>");
+    s=s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">🔗 $1</a>');
+    s=s.replace(/(^|[^"'>])(https?:\/\/[^\s<)]+)/g,'$1<a href="$2" target="_blank" rel="noopener">🔗 Baca Artikel Sumber</a>');
+    return s.replace(/\n/g,"<br>");
+  }
+
+  function add(t,w){
+    const d=document.createElement("div");
+    d.className="sc-m "+(w==="u"?"sc-usr":"sc-bot");
+    w==="b"?d.innerHTML=fmt(t):d.textContent=t;
+    m.appendChild(d);m.scrollTop=m.scrollHeight;return d;
+  }
+
+  async function ask(q){
+    q=q.trim();if(!q)return;
+    // Aktifkan konteks audio saat pengguna menekan tombol
+    if(!actx)try{actx=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}
+    add(q,"u");i.value="";i.disabled=true;b.disabled=true;
+    const l=add("Mencari informasi di arsip desa...","b");
+    try{
+      const res=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:q})});
+      const data=await res.json();l.remove();
+      add(data.reply||("Maaf: "+(data.error||"Gagal memproses")),"b");
+      playTing();
+    }catch(e){l.remove();add("Gangguan koneksi ke server asisten.","b");playTing();}
+    finally{i.disabled=false;b.disabled=false;i.focus();}
+  }
+
+  f.addEventListener("submit",e=>{e.preventDefault();ask(i.value);});
+  document.querySelectorAll(".sc-chip").forEach(c=>c.addEventListener("click",()=>{if(!i.disabled)ask(c.dataset.q);}));
+  r.addEventListener("click",()=>{m.innerHTML='<div class="sc-m sc-bot">Percakapan dibersihkan. Silakan ajukan pertanyaan baru!</div>';});
+})();
+</script>
