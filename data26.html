@@ -782,19 +782,27 @@
   </script>
 
   <script>
-    const clickSound = new Audio('https://syams.online/syam-audio.mp3');
-    clickSound.preload = 'auto';
+    // Audio klik bunyi di setiap klik pada elemen interaktif
+    const baseClickSound = new Audio('https://syams.online/syam-audio.mp3');
+    baseClickSound.preload = 'auto';
 
-    document.addEventListener('click', function(event) {
-      const target = event.target.closest('button, a, input[type="submit"], input[type="button"], [role="button"], .menu-item');
+    function playClickSound() {
+      const sound = baseClickSound.cloneNode(true);
+      sound.volume = 1;
+      sound.play().catch(function(error) {
+        console.log('Audio klik tidak dapat diputar:', error);
+      });
+    }
+
+    document.addEventListener('pointerdown', function(event) {
+      const target = event.target.closest(
+        'button, a, input, select, textarea, [role="button"], .bs-btn-detail, .bs-clickable-name, .bs-copy-btn, .bs-close-btn, .menu-item'
+      );
 
       if (target) {
-        clickSound.currentTime = 0;
-        clickSound.play().catch(error => {
-          console.log("Audio diblokir oleh browser:", error);
-        });
+        playClickSound();
       }
-    });
+    }, true);
   </script>
 </body>
 </html>
