@@ -3,391 +3,944 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Layanan Digital Desa Wani Lumbumpetigo</title>
-  <!-- Opsional: muat Font Awesome & Bootstrap jika belum ada di halaman utama -->
+  <title>Portal Layanan Digital Desa Wani Lumbumpetigo</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-</head>
-<body>
-
-  <!-- ================= WIDGET MELAYANG LAYANAN DESA (ANTI-MACET) ================= -->
   <style>
-    #ld-fab-btn {
-      position: fixed !important;
-      bottom: 22px !important;
-      left: 22px !important;
-      z-index: 2147483646 !important;
-      background: linear-gradient(135deg, var(--primary, #2563eb), var(--primary-dark, #1d4ed8)) !important;
-      color: #ffffff !important;
-      border: none !important;
-      border-radius: 999px !important;
-      padding: 12px 18px !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      gap: 10px !important;
-      font-weight: 700 !important;
-      font-size: 0.86rem !important;
-      font-family: system-ui, -apple-system, sans-serif;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.28) !important;
-      cursor: pointer !important;
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #16a34a;
+      --accent-dark: #15803d;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --radius: 18px;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.07);
     }
-    .ld-fab-pulse {
-      width: 10px;
-      height: 10px;
-      background: #22c55e;
-      border-radius: 50%;
-      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.35);
-      flex-shrink: 0;
+
+    * {
+      box-sizing: border-box;
     }
-    #ld-widget-box {
-      position: fixed !important;
-      bottom: 80px !important;
-      left: 22px !important;
-      width: 380px;
-      max-width: calc(100vw - 32px);
-      height: 520px;
-      max-height: calc(100vh - 105px);
-      background: #ffffff;
-      border-radius: 20px;
-      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.25);
-      border: 1px solid #e2e8f0;
-      z-index: 2147483647 !important;
-      display: none;
-      flex-direction: column;
-      overflow: hidden;
-      font-family: system-ui, -apple-system, sans-serif;
+
+    html {
+      scroll-behavior: smooth;
     }
-    .ld-w-head {
-      background: linear-gradient(135deg, var(--primary, #2563eb), var(--primary-dark, #1d4ed8));
-      color: #ffffff;
-      padding: 13px 16px;
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      padding-bottom: 76px;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 0;
+      }
+    }
+
+    .lp-container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ================= NAVBAR ================= */
+    .lp-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .lp-nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 14px;
+      min-height: 68px;
     }
-    .ld-w-avatar {
-      width: 38px;
-      height: 38px;
-      min-width: 38px;
-      background: #ffffff;
+
+    .lp-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--ink);
+      min-width: 0;
+    }
+
+    .lp-brand-logo {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
       border-radius: 50%;
-      padding: 3px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      padding: 4px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
     }
-    .ld-w-avatar img {
+
+    .lp-brand-logo img {
       width: 100%;
       height: 100%;
       object-fit: contain;
     }
-    .ld-w-tabs {
-      display: flex;
-      background: #f1f5f9;
-      border-bottom: 1px solid #e2e8f0;
+
+    .lp-brand-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .ld-w-tab {
-      flex: 1;
-      padding: 10px 8px;
+
+    .lp-brand-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .lp-nav-links {
+      display: none;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .lp-nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+    }
+
+    .lp-nav-links a:hover {
+      color: var(--primary);
+    }
+
+    @media (min-width: 860px) {
+      .lp-nav-links {
+        display: flex;
+      }
+    }
+
+    /* ================= BUTTONS ================= */
+    .btn-main {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
       border: none;
-      background: transparent;
-      font-size: 0.8rem;
       font-weight: 700;
-      color: #64748b;
+      font-size: 0.9rem;
+      text-decoration: none;
       cursor: pointer;
-      border-bottom: 2.5px solid transparent;
+      transition: transform 0.15s ease, background 0.15s ease;
     }
-    .ld-w-tab.active {
-      color: var(--primary, #2563eb);
+
+    .btn-main:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary-lp {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-wa-lp {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.22);
+    }
+
+    .btn-outline-lp {
       background: #ffffff;
-      border-bottom-color: var(--primary, #2563eb);
+      color: var(--ink);
+      border: 1px solid #cbd5e1;
     }
+
+    /* ================= HERO SECTION ================= */
+    .lp-hero {
+      padding: 44px 0 36px;
+      background: radial-gradient(circle at top right, #dbeafe 0%, transparent 48%), var(--bg);
+    }
+
+    .lp-hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .lp-hero {
+        padding: 64px 0 48px;
+      }
+      .lp-hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 36px;
+      }
+    }
+
+    .lp-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #bfdbfe;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .lp-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+    }
+
+    .lp-hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+    }
+
+    .lp-hero p {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 580px;
+    }
+
+    .lp-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .lp-trust-note {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .lp-hero-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .lp-hero-card-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .lp-pill-tag {
+      font-size: 0.72rem;
+      background: #dcfce7;
+      color: #166534;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .lp-feature-mini {
+      display: flex;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #f1f5f9;
+      margin-bottom: 10px;
+    }
+
+    .lp-feature-mini:last-child {
+      margin-bottom: 0;
+    }
+
+    .lp-feature-mini i {
+      color: var(--primary);
+      font-size: 1.1rem;
+      margin-top: 2px;
+    }
+
+    /* ================= STATS STRIP ================= */
+    .lp-stats {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: #ffffff;
+      padding: 22px 0;
+    }
+
+    .lp-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .lp-stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .lp-stat-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .lp-stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* ================= SECTIONS ================= */
+    .lp-section {
+      padding: 52px 0;
+    }
+
+    .lp-section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 32px;
+    }
+
+    .lp-section-head h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      line-height: 1.25;
+    }
+
+    .lp-section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .lp-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .lp-grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .lp-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .lp-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+    }
+
+    .lp-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+    }
+
+    .lp-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* ================= INTERACTIVE WORKSPACE (AI + WA) ================= */
+    .lp-workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .lp-workspace {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .lp-panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .lp-panel-head {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #ffffff;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .lp-panel-head-wa {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    }
+
+    .lp-panel-title {
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .lp-panel-sub {
+      font-size: 0.78rem;
+      opacity: 0.92;
+    }
+
     .ld-w-msgs {
-      flex: 1;
+      height: 330px;
       overflow-y: auto;
-      padding: 14px;
+      padding: 16px;
       background: #f8fafc;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
+
     .ld-w-msg {
       max-width: 86%;
-      padding: 10px 13px;
+      padding: 10px 14px;
       border-radius: 14px;
-      font-size: 0.84rem;
-      line-height: 1.48;
+      font-size: 0.88rem;
+      line-height: 1.5;
       word-wrap: break-word;
     }
+
     .ld-w-bot {
       background: #ffffff;
       color: #1e293b;
       align-self: flex-start;
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--line);
       border-bottom-left-radius: 4px;
     }
+
     .ld-w-bot a {
       display: inline-block;
-      margin-top: 5px;
-      color: var(--primary-dark, #1d4ed8);
-      background: var(--primary-light, #dbeafe);
-      padding: 3px 9px;
+      margin-top: 6px;
+      color: var(--primary-dark);
+      background: #dbeafe;
+      padding: 3px 10px;
       border-radius: 6px;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 700;
       text-decoration: none;
     }
+
     .ld-w-user {
-      background: var(--primary, #2563eb);
+      background: var(--primary);
       color: #ffffff;
       align-self: flex-end;
       border-bottom-right-radius: 4px;
     }
+
     .ld-w-quick {
-      padding: 8px 12px 6px;
+      padding: 10px 14px;
       background: #ffffff;
-      border-top: 1px solid #e2e8f0;
+      border-top: 1px solid var(--line);
       display: flex;
-      gap: 6px;
+      gap: 8px;
       overflow-x: auto;
       white-space: nowrap;
     }
+
     .ld-w-chip {
       background: #f1f5f9;
       color: #334155;
       border: 1px solid #cbd5e1;
       border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.73rem;
+      padding: 6px 12px;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
       flex-shrink: 0;
     }
-    .ld-w-cform {
-      padding: 8px;
-      background: #ffffff;
-      border-top: 1px solid #e2e8f0;
-      display: flex;
-      gap: 6px;
-      align-items: center;
+
+    .ld-w-chip:hover {
+      background: var(--primary-soft);
+      border-color: #93c5fd;
+      color: var(--primary-dark);
     }
+
+    .ld-w-cform {
+      padding: 12px 14px;
+      background: #ffffff;
+      border-top: 1px solid var(--line);
+      display: flex;
+      gap: 8px;
+    }
+
     .ld-w-input {
       flex: 1;
-      padding: 7px 10px;
+      padding: 10px 12px;
       border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.84rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
       outline: none;
     }
+
+    .ld-w-input:focus,
+    .ld-w-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
     .ld-w-send-btn {
-      padding: 7px 12px;
+      padding: 0 16px;
       border: none;
-      border-radius: 8px;
-      background: var(--primary, #2563eb);
+      border-radius: 10px;
+      background: var(--primary);
       color: #ffffff;
       font-weight: 700;
       cursor: pointer;
     }
+
     #ld-w-wa-panel {
-      flex: 1;
-      overflow-y: auto;
-      padding: 14px;
+      padding: 20px;
       background: #ffffff;
-      display: none;
     }
+
     .ld-w-field {
-      margin-bottom: 10px;
+      margin-bottom: 13px;
     }
+
     .ld-w-label {
       display: block;
       font-weight: 700;
-      margin-bottom: 4px;
-      font-size: 0.78rem;
+      margin-bottom: 5px;
+      font-size: 0.82rem;
       color: #334155;
     }
+
     .ld-w-control {
       width: 100%;
-      box-sizing: border-box;
-      padding: 6px 9px;
+      padding: 9px 11px;
       border: 1px solid #cbd5e1;
-      border-radius: 7px;
-      font-size: 0.82rem;
+      border-radius: 9px;
+      font-size: 0.88rem;
       font-family: inherit;
+      background: #ffffff;
+      outline: none;
     }
+
     .ld-w-wa-btn {
       width: 100%;
-      padding: 9px 12px;
+      padding: 11px 14px;
       border: none;
-      border-radius: 8px;
-      background: #16a34a;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
       color: #ffffff;
-      font-size: 0.83rem;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
     }
+
     .ld-w-alert {
-      margin-top: 8px;
-      padding: 7px 10px;
-      border-radius: 8px;
-      font-size: 0.76rem;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 0.82rem;
       display: none;
     }
+
     .ld-w-alert-ok {
       background: #dcfce7;
       color: #166534;
       border: 1px solid #86efac;
     }
+
     .ld-w-alert-err {
       background: #fee2e2;
       color: #991b1b;
       border: 1px solid #fca5a5;
     }
-    @media (max-width: 480px) {
-      #ld-fab-btn {
-        bottom: 16px !important;
-        left: 16px !important;
-        padding: 11px 15px !important;
-        font-size: 0.8rem !important;
-      }
-      #ld-widget-box {
-        left: 12px !important;
-        bottom: 72px !important;
-        width: calc(100vw - 24px);
-        height: 74vh;
+
+    /* ================= FAQ ================= */
+    .lp-faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    .lp-faq-item {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+
+    .lp-faq-item summary {
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .lp-faq-item p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* ================= FOOTER & MOBILE STICKY BAR ================= */
+    .lp-footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 32px 0;
+      font-size: 0.86rem;
+    }
+
+    .lp-footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .lp-mobile-sticky {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 99;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--line);
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .lp-mobile-sticky {
+        display: none;
       }
     }
   </style>
+</head>
+<body>
 
-  <!-- TOMBOL MELAYANG DENGAN ONCLICK LANGSUNG -->
-  <button
-    type="button"
-    id="ld-fab-btn"
-    onclick="var b=document.getElementById('ld-widget-box');b.style.display=(b.style.display==='flex'?'none':'flex');if(b.style.display==='flex'){var inp=document.getElementById('ld-w-cinput');if(inp)inp.focus();}"
-  >
-    <span class="ld-fab-pulse"></span>
-    <i class="fas fa-robot"></i>
-    <span>Asisten Desa</span>
-  </button>
-
-  <!-- JENDELA POPUP WIDGET -->
-  <div id="ld-widget-box" role="dialog" aria-label="Asisten Desa Wani Lumbumpetigo">
-    <div class="ld-w-head">
-      <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-        <div class="ld-w-avatar"><img id="ld-w-logo" alt="Logo Desa Wani Lumbumpetigo" /></div>
+  <!-- NAVBAR -->
+  <header class="lp-nav">
+    <div class="lp-container lp-nav-inner">
+      <a href="#" class="lp-brand">
+        <div class="lp-brand-logo"><img id="ld-w-logo" alt="Logo Desa Wani Lumbumpetigo" /></div>
         <div style="min-width:0;">
-          <div style="font-weight:700;font-size:0.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-            Pemdes Wani Lumbumpetigo
+          <div class="lp-brand-title">Pemdes Wani Lumbumpetigo</div>
+          <div class="lp-brand-sub">Kec. Tanantovea, Kab. Donggala</div>
+        </div>
+      </a>
+      <nav class="lp-nav-links">
+        <a href="#keunggulan">Keunggulan</a>
+        <a href="#layanan-interaktif">Tanya AI</a>
+        <a href="#form-wa">Surat &amp; Laporan</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="#form-wa" class="btn-main btn-primary-lp" style="padding:9px 15px;font-size:0.84rem;">
+        Ajukan Layanan
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="lp-hero">
+    <div class="lp-container lp-hero-grid">
+      <div>
+        <div class="lp-badge">
+          <span class="lp-dot"></span>
+          Layanan Digital Desa Aktif 24 Jam
+        </div>
+        <h1>Akses Informasi &amp; Layanan Desa Lebih Cepat dari Mana Saja</h1>
+        <p>
+          Portal layanan warga Desa Wani Lumbumpetigo untuk menanyakan profil desa, data kependudukan, APBDes, e-HDW, hingga mengirim permohonan surat dan aspirasi dengan notifikasi WhatsApp.
+        </p>
+        <div class="lp-cta-row">
+          <a href="#layanan-interaktif" class="btn-main btn-primary-lp">
+            <i class="fas fa-robot"></i> Mulai Tanya Asisten AI
+          </a>
+          <a href="#form-wa" class="btn-main btn-wa-lp">
+            <i class="fab fa-whatsapp"></i> Lapor / Surat via WA
+          </a>
+        </div>
+        <div class="lp-trust-note">
+          <span><i class="fas fa-check-circle" style="color:#16a34a;"></i> Gratis untuk warga</span>
+          <span><i class="fas fa-shield-halved" style="color:#2563eb;"></i> Data terarah ke layanan resmi</span>
+          <span><i class="fas fa-mobile-screen" style="color:#2563eb;"></i> Responsif di HP &amp; Laptop</span>
+        </div>
+      </div>
+
+      <div class="lp-hero-card">
+        <div class="lp-hero-card-title">
+          <span>Ringkasan Layanan Warga</span>
+          <span class="lp-pill-tag">Siap Pakai</span>
+        </div>
+        <div class="lp-feature-mini">
+          <i class="fas fa-comments"></i>
+          <div>
+            <strong>Tanya Jawab Instan (AI)</strong>
+            <div style="font-size:0.83rem;color:#475569;">Cari info sejarah desa, jumlah penduduk per dusun, skor e-HDW, APBDes, dan panduan cek Bansos.</div>
           </div>
-          <div style="font-size:0.7rem;opacity:0.9;">Online &bull; Layanan Digital 24 Jam</div>
+        </div>
+        <div class="lp-feature-mini">
+          <i class="fab fa-whatsapp"></i>
+          <div>
+            <strong>Pengajuan Surat &amp; Aspirasi WA</strong>
+            <div style="font-size:0.83rem;color:#475569;">Kirim kebutuhan SKU, SKTM, domisili, pembaruan data, atau laporan dusun langsung ke gateway WA.</div>
+          </div>
+        </div>
+        <div class="lp-feature-mini">
+          <i class="fas fa-map-location-dot"></i>
+          <div>
+            <strong>Cakup 3 Wilayah Dusun</strong>
+            <div style="font-size:0.83rem;color:#475569;">Melayani warga Dusun I Petigo, Dusun II Lumbum, dan Dusun III Kavatua.</div>
+          </div>
         </div>
       </div>
-      <div style="display:flex;align-items:center;gap:4px;">
-        <button
-          type="button"
-          id="ld-w-reset"
-          style="background:none;border:none;color:#fff;padding:4px 6px;cursor:pointer;"
-          title="Reset Chat"
-        >
-          <i class="fas fa-rotate-right"></i>
-        </button>
-        <button
-          type="button"
-          onclick="document.getElementById('ld-widget-box').style.display='none';"
-          style="background:none;border:none;color:#fff;font-size:22px;line-height:1;padding:2px 6px;cursor:pointer;"
-          title="Tutup"
-        >
-          &times;
-        </button>
+    </div>
+  </section>
+
+  <!-- STATS STRIP -->
+  <section class="lp-stats">
+    <div class="lp-container lp-stats-grid">
+      <div>
+        <div class="lp-stat-num">24 / 7</div>
+        <div class="lp-stat-label">Akses informasi &amp; formulir digital</div>
+      </div>
+      <div>
+        <div class="lp-stat-num">3 Dusun</div>
+        <div class="lp-stat-label">Petigo, Lumbum &amp; Kavatua</div>
+      </div>
+      <div>
+        <div class="lp-stat-num">2 Kanal</div>
+        <div class="lp-stat-label">Asisten AI &amp; Notifikasi WhatsApp</div>
+      </div>
+      <div>
+        <div class="lp-stat-num">Rp 0</div>
+        <div class="lp-stat-label">Tanpa biaya pengecekan &amp; tanya jawab</div>
       </div>
     </div>
+  </section>
 
-    <div class="ld-w-tabs">
-      <button
-        type="button"
-        class="ld-w-tab active"
-        id="ld-w-tchat"
-        onclick="this.classList.add('active');document.getElementById('ld-w-twa').classList.remove('active');document.getElementById('ld-w-chat-panel').style.display='flex';document.getElementById('ld-w-wa-panel').style.display='none';"
-      >
-        <i class="fas fa-comments"></i> Tanya AI
-      </button>
-      <button
-        type="button"
-        class="ld-w-tab"
-        id="ld-w-twa"
-        onclick="this.classList.add('active');document.getElementById('ld-w-tchat').classList.remove('active');document.getElementById('ld-w-wa-panel').style.display='block';document.getElementById('ld-w-chat-panel').style.display='none';"
-      >
-        <i class="fab fa-whatsapp"></i> Lapor / Surat WA
-      </button>
-    </div>
-
-    <!-- TAB 1: CHATBOT AI -->
-    <div id="ld-w-chat-panel" style="display:flex;flex-direction:column;flex:1;min-height:0;">
-      <div class="ld-w-msgs" id="ld-w-msgs">
-        <div class="ld-w-msg ld-w-bot">
-          Halo! Ada informasi <strong>Desa Wani Lumbumpetigo</strong> yang ingin Anda cari? Silakan ketik pertanyaan atau pilih topik di bawah.
+  <!-- KEUNGGULAN -->
+  <section id="keunggulan" class="lp-section">
+    <div class="lp-container">
+      <div class="lp-section-head">
+        <h2>Dirancang Sederhana &amp; Cepat untuk Semua Warga</h2>
+        <p>Tanpa alur rumit—pilih topik cepat atau isi formulir singkat untuk terhubung dengan layanan desa.</p>
+      </div>
+      <div class="lp-grid-3">
+        <div class="lp-card">
+          <div class="lp-icon-box"><i class="fas fa-bolt"></i></div>
+          <h3>Jawaban Cepat &amp; Terstruktur</h3>
+          <p>Dapatkan rangkuman informasi resmi desa dalam hitungan detik melalui pertanyaan ketik maupun tombol topik cepat.</p>
+        </div>
+        <div class="lp-card">
+          <div class="lp-icon-box"><i class="fas fa-file-signature"></i></div>
+          <h3>Pengajuan Lebih Terarah</h3>
+          <p>Formulir terstruktur memilih nama, nomor WA, dusun, dan jenis layanan agar admin desa mudah menindaklanjuti.</p>
+        </div>
+        <div class="lp-card">
+          <div class="lp-icon-box"><i class="fas fa-lock"></i></div>
+          <h3>Imbauan Keamanan Data</h3>
+          <p>Pengecekan Bansos diarahkan ke kanal resmi Kemensos tanpa meminta data sensitif seperti OTP atau PIN.</p>
         </div>
       </div>
-
-      <div class="ld-w-quick">
-        <button type="button" class="ld-w-chip" data-q="Bagaimana sejarah singkat Desa Wani Lumbumpetigo?">Sejarah</button>
-        <button type="button" class="ld-w-chip" data-q="Berapa total penduduk Desa Wani Lumbumpetigo dan berapa per dusunnya?">Penduduk</button>
-        <button type="button" class="ld-w-chip" data-q="Berapa skor konvergensi desa (e-HDW) tahun 2026?">Skor e-HDW</button>
-        <button type="button" class="ld-w-chip" data-q="Bagaimana laporan realisasi APBD Desa tahun 2026?">APBDes</button>
-        <button type="button" class="ld-w-chip" data-q="Bagaimana cara cek data penerima bantuan sosial (Bansos)?">Bansos</button>
-      </div>
-
-      <form id="ld-w-cform" class="ld-w-cform">
-        <input
-          type="text"
-          id="ld-w-cinput"
-          class="ld-w-input"
-          placeholder="Ketik pertanyaan..."
-          required
-          autocomplete="off"
-        />
-        <button type="submit" id="ld-w-csend" class="ld-w-send-btn" title="Kirim">
-          <i class="fas fa-paper-plane"></i>
-        </button>
-      </form>
     </div>
+  </section>
 
-    <!-- TAB 2: FORMULIR NOTIFIKASI WA -->
-    <form id="ld-w-wa-panel">
-      <div class="ld-w-field">
-        <label class="ld-w-label" for="ld-w-nama">Nama Lengkap Warga *</label>
-        <input type="text" id="ld-w-nama" class="ld-w-control" placeholder="Nama lengkap Anda..." required />
+  <!-- WORKSPACE INTERAKTIF: CHATBOT AI + FORM WA -->
+  <section id="layanan-interaktif" class="lp-section" style="padding-top:12px;">
+    <div class="lp-container lp-workspace">
+
+      <!-- KOLOM KIRI: CHATBOT AI -->
+      <div class="lp-panel">
+        <div class="lp-panel-head">
+          <div>
+            <div class="lp-panel-title"><i class="fas fa-robot"></i> Asisten AI Desa Wani Lumbumpetigo</div>
+            <div class="lp-panel-sub">Tanyakan sejarah, penduduk, skor e-HDW, APBDes, atau Bansos</div>
+          </div>
+          <button
+            type="button"
+            id="ld-w-reset"
+            style="background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.35);color:#fff;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:0.8rem;font-weight:700;"
+            title="Reset Chat"
+          >
+            <i class="fas fa-rotate-right"></i> Reset
+          </button>
+        </div>
+
+        <div class="ld-w-msgs" id="ld-w-msgs">
+          <div class="ld-w-msg ld-w-bot">
+            Halo! Ada informasi <strong>Desa Wani Lumbumpetigo</strong> yang ingin Anda cari? Silakan ketik pertanyaan atau pilih topik di bawah.
+          </div>
+        </div>
+
+        <div class="ld-w-quick">
+          <button type="button" class="ld-w-chip" data-q="Bagaimana sejarah singkat Desa Wani Lumbumpetigo?">Sejarah</button>
+          <button type="button" class="ld-w-chip" data-q="Berapa total penduduk Desa Wani Lumbumpetigo dan berapa per dusunnya?">Penduduk</button>
+          <button type="button" class="ld-w-chip" data-q="Berapa skor konvergensi desa (e-HDW) tahun 2026?">Skor e-HDW</button>
+          <button type="button" class="ld-w-chip" data-q="Bagaimana laporan realisasi APBD Desa tahun 2026?">APBDes</button>
+          <button type="button" class="ld-w-chip" data-q="Bagaimana cara cek data penerima bantuan sosial (Bansos)?">Bansos</button>
+        </div>
+
+        <form id="ld-w-cform" class="ld-w-cform">
+          <input
+            type="text"
+            id="ld-w-cinput"
+            class="ld-w-input"
+            placeholder="Ketik pertanyaan Anda tentang desa..."
+            required
+            autocomplete="off"
+          />
+          <button type="submit" id="ld-w-csend" class="ld-w-send-btn" title="Kirim Pertanyaan">
+            <i class="fas fa-paper-plane"></i> Kirim
+          </button>
+        </form>
       </div>
-      <div class="ld-w-field">
-        <label class="ld-w-label" for="ld-w-nomor">Nomor WhatsApp Aktif *</label>
-        <input type="tel" id="ld-w-nomor" class="ld-w-control" placeholder="0852xxxxxxxx" required />
+
+      <!-- KOLOM KANAN: FORMULIR NOTIFIKASI WA -->
+      <div id="form-wa" class="lp-panel">
+        <div class="lp-panel-head lp-panel-head-wa">
+          <div>
+            <div class="lp-panel-title"><i class="fab fa-whatsapp"></i> Formulir Surat / Laporan WA</div>
+            <div class="lp-panel-sub">Kirim permohonan atau aspirasi &amp; terima notifikasi WA</div>
+          </div>
+        </div>
+
+        <form id="ld-w-wa-panel">
+          <div class="ld-w-field">
+            <label class="ld-w-label" for="ld-w-nama">Nama Lengkap Warga *</label>
+            <input type="text" id="ld-w-nama" class="ld-w-control" placeholder="Nama lengkap Anda..." required />
+          </div>
+          <div class="ld-w-field">
+            <label class="ld-w-label" for="ld-w-nomor">Nomor WhatsApp Aktif *</label>
+            <input type="tel" id="ld-w-nomor" class="ld-w-control" placeholder="0852xxxxxxxx" required />
+          </div>
+          <div class="ld-w-field">
+            <label class="ld-w-label" for="ld-w-dusun">Wilayah Dusun *</label>
+            <select id="ld-w-dusun" class="ld-w-control">
+              <option value="Dusun I Petigo">Dusun I Petigo</option>
+              <option value="Dusun II Lumbum">Dusun II Lumbum</option>
+              <option value="Dusun III Kavatua">Dusun III Kavatua</option>
+            </select>
+          </div>
+          <div class="ld-w-field">
+            <label class="ld-w-label" for="ld-w-jenis">Jenis Layanan *</label>
+            <select id="ld-w-jenis" class="ld-w-control">
+              <option value="Permohonan Surat Keterangan">Permohonan Surat (SKU/SKTM/Domisili)</option>
+              <option value="Pembaruan Data Kependudukan">Pembaruan Data Kependudukan</option>
+              <option value="Pengaduan & Aspirasi Warga">Pengaduan &amp; Aspirasi Masyarakat</option>
+              <option value="Informasi Bantuan Sosial">Informasi Bansos / e-HDW</option>
+            </select>
+          </div>
+          <div class="ld-w-field">
+            <label class="ld-w-label" for="ld-w-pesan">Rincian Keperluan / Pesan *</label>
+            <textarea id="ld-w-pesan" class="ld-w-control" rows="3" placeholder="Tuliskan detail keperluan Anda..." required></textarea>
+          </div>
+          <button type="submit" id="ld-w-wasubmit" class="ld-w-wa-btn">
+            <i class="fab fa-whatsapp"></i> Kirim &amp; Terima Notifikasi WA
+          </button>
+          <div id="ld-w-waalert" class="ld-w-alert"></div>
+        </form>
       </div>
-      <div class="ld-w-field">
-        <label class="ld-w-label" for="ld-w-dusun">Wilayah Dusun *</label>
-        <select id="ld-w-dusun" class="ld-w-control">
-          <option value="Dusun I Petigo">Dusun I Petigo</option>
-          <option value="Dusun II Lumbum">Dusun II Lumbum</option>
-          <option value="Dusun III Kavatua">Dusun III Kavatua</option>
-        </select>
+
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="lp-section" style="padding-top:12px;">
+    <div class="lp-container">
+      <div class="lp-section-head">
+        <h2>Pertanyaan yang Sering Diajukan</h2>
+        <p>Informasi singkat seputar penggunaan layanan digital desa.</p>
       </div>
-      <div class="ld-w-field">
-        <label class="ld-w-label" for="ld-w-jenis">Jenis Layanan *</label>
-        <select id="ld-w-jenis" class="ld-w-control">
-          <option value="Permohonan Surat Keterangan">Permohonan Surat (SKU/SKTM/Domisili)</option>
-          <option value="Pembaruan Data Kependudukan">Pembaruan Data Kependudukan</option>
-          <option value="Pengaduan & Aspirasi Warga">Pengaduan &amp; Aspirasi Masyarakat</option>
-          <option value="Informasi Bantuan Sosial">Informasi Bansos / e-HDW</option>
-        </select>
+      <div class="lp-faq-list">
+        <details class="lp-faq-item" open>
+          <summary>Apakah layanan Tanya AI dan pengiriman formulir ini dipungut biaya?</summary>
+          <p>Tidak. Seluruh layanan informasi dan pengajuan formulir warga disediakan gratis tanpa pungutan biaya.</p>
+        </details>
+        <details class="lp-faq-item">
+          <summary>Bagaimana cara mengecek status penerima bantuan sosial (Bansos)?</summary>
+          <p>Anda dapat menanyakan panduannya ke Asisten AI atau mengecek langsung melalui situs resmi Kementerian Sosial.</p>
+        </details>
+        <details class="lp-faq-item">
+          <summary>Bagaimana jika pesan notifikasi WA belum masuk?</summary>
+          <p>Pastikan nomor WhatsApp ditulis dengan angka aktif (minimal 10 digit) dan periksa kembali koneksi jaringan Anda.</p>
+        </details>
       </div>
-      <div class="ld-w-field">
-        <label class="ld-w-label" for="ld-w-pesan">Rincian Keperluan / Pesan *</label>
-        <textarea id="ld-w-pesan" class="ld-w-control" rows="2" placeholder="Tuliskan detail keperluan..." required></textarea>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="lp-footer">
+    <div class="lp-container lp-footer-inner">
+      <div>
+        <strong>Pemerintah Desa Wani Lumbumpetigo</strong><br />
+        Kecamatan Tanantovea, Kabupaten Donggala, Sulawesi Tengah
       </div>
-      <button type="submit" id="ld-w-wasubmit" class="ld-w-wa-btn">
-        <i class="fab fa-whatsapp"></i> Kirim &amp; Terima Notifikasi WA
-      </button>
-      <div id="ld-w-waalert" class="ld-w-alert"></div>
-    </form>
+      <div>Layanan Publik Digital &bull; Transparan &amp; Responsif</div>
+    </div>
+  </footer>
+
+  <!-- STICKY CTA MOBILE -->
+  <div class="lp-mobile-sticky">
+    <a href="#layanan-interaktif" class="btn-main btn-primary-lp" style="padding:10px 12px;font-size:0.84rem;">
+      <i class="fas fa-robot"></i> Tanya AI
+    </a>
+    <a href="#form-wa" class="btn-main btn-wa-lp" style="padding:10px 12px;font-size:0.84rem;">
+      <i class="fab fa-whatsapp"></i> Surat / WA
+    </a>
   </div>
 
   <script crossorigin="anonymous">
