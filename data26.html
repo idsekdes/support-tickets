@@ -532,8 +532,8 @@
     <!-- KARTU BANNER UTAMA -->
     <div class="bs-hero-card">
       <img
-        src="https://res.cloudinary.com/dpr2vc3b0/image/upload/v1794846724/Poster_Identitas_Resmi_Syamsuddin_krstfh.png"
-        alt="Poster Identitas Resmi Syamsuddin"
+        src="https://res.cloudinary.com/di8stbg60/image/upload/v1795729583/Syamsuddin_dengan_Latar_Garuda_Hijau_Kuning_clfehp.png"
+        alt="Syamsuddin dengan Latar Garuda Hijau Kuning"
         class="bs-banner-img"
         onerror="this.parentElement.style.display='none'"
       >
@@ -593,21 +593,21 @@
     // Link CSV Google Sheets Anda
     var bsCsvUrl = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vToaXv1XacJz-lCe-jyfv5mkxNg0qDWduyLJdGw1FcRbE-tiq0SLrdsRHRkT3TOOtXyEAkHtvwhJnxW/pub?output=csv';
 
-    // Mapping URL foto lama ke URL foto baru
-    var BS_OLD_PHOTO_URL = 'https://res.cloudinary.com/di8stbg60/image/upload/v1795729583/Syamsuddin_dengan_Latar_Garuda_Hijau_Kuning_clfehp.png';
-    var BS_NEW_PHOTO_URL = 'https://res.cloudinary.com/dpr2vc3b0/image/upload/v1794846724/Poster_Identitas_Resmi_Syamsuddin_krstfh.png';
+    // URL foto aktif
+    var BS_ACTIVE_PHOTO_URL = 'https://res.cloudinary.com/di8stbg60/image/upload/v1795729583/Syamsuddin_dengan_Latar_Garuda_Hijau_Kuning_clfehp.png';
+    var BS_REPLACED_PHOTO_URL = 'https://res.cloudinary.com/dpr2vc3b0/image/upload/v1794846724/Poster_Identitas_Resmi_Syamsuddin_krstfh.png';
 
     var bsAllData = [];
     var bsDisplayedData = [];
     var bsHeaders = [];
 
-    function bsReplacePhotoUrl(val) {
+    function bsRestorePhotoUrl(val) {
       if (val === null || val === undefined) return '';
       var str = String(val).trim();
-      if (str === BS_OLD_PHOTO_URL) {
-        return BS_NEW_PHOTO_URL;
+      if (str === BS_REPLACED_PHOTO_URL) {
+        return BS_ACTIVE_PHOTO_URL;
       }
-      return str.split(BS_OLD_PHOTO_URL).join(BS_NEW_PHOTO_URL);
+      return str.split(BS_REPLACED_PHOTO_URL).join(BS_ACTIVE_PHOTO_URL);
     }
 
     function bsIsImageUrl(val) {
@@ -670,7 +670,7 @@
             bsAllData = results.data.map(function(row) {
               var updatedRow = {};
               Object.keys(row).forEach(function(k) {
-                updatedRow[k] = bsReplacePhotoUrl(row[k]);
+                updatedRow[k] = bsRestorePhotoUrl(row[k]);
               });
               return updatedRow;
             });
@@ -783,7 +783,7 @@
 
       for (var i = 0; i < bsHeaders.length; i++) {
         var key = bsHeaders[i];
-        var rawVal = bsReplacePhotoUrl(rowData[key]);
+        var rawVal = bsRestorePhotoUrl(rowData[key]);
         var val = bsEscapeHtml(rawVal);
         var cleanKey = key.toLowerCase().trim();
 
