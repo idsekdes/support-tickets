@@ -1,0 +1,136 @@
+<style>
+.sc-wrap{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f1f5f9;color:#0f172a;padding:16px 12px 24px;border-radius:16px;width:100%;box-sizing:border-box}
+.sc-wrap *{box-sizing:border-box}
+.sc-box{max-width:680px;margin:0 auto;background:#fff;border-radius:18px;box-shadow:0 8px 24px rgba(15,23,42,.08);border:1px solid #e2e8f0;overflow:hidden;display:flex;flex-direction:column}
+.sc-top{background:linear-gradient(135deg,#075e54,#128c7e);color:#fff;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sc-prof{display:flex;align-items:center;gap:11px;min-width:0}
+.sc-ava-w{position:relative;width:44px;height:44px;min-width:44px}
+.sc-ava{width:100%;height:100%;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;border:2px solid rgba(255,255,255,.75);padding:3px}
+.sc-ava img{width:100%;height:100%;object-fit:contain}
+.sc-dot{position:absolute;bottom:1px;right:1px;width:11px;height:11px;background:#25d366;border:2px solid #075e54;border-radius:50%}
+.sc-info{min-width:0}
+.sc-trow{display:flex;align-items:center;gap:5px}
+.sc-info h3{font-size:15px;font-weight:700;margin:0;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-ver{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;min-width:15px;background:#25d366;color:#fff;border-radius:50%;font-size:9px;font-weight:800}
+.sc-stat{font-size:11.5px;color:#d1fae5;display:block;margin-top:1px}
+.sc-rst{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3);padding:6px 12px;border-radius:99px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.sc-rst:hover{background:rgba(255,255,255,.28)}
+.sc-msgs{height:380px;overflow-y:auto;padding:16px;background:#f8fafc;display:flex;flex-direction:column;gap:12px}
+.sc-m{max-width:86%;padding:11px 14px;border-radius:15px;font-size:14px;line-height:1.5;word-wrap:break-word}
+.sc-bot{background:#fff;color:#0f172a;align-self:flex-start;border:1px solid #e2e8f0;border-bottom-left-radius:4px}
+.sc-bot a{display:inline-block;margin-top:5px;color:#15803d;background:#dcfce7;padding:3px 9px;border-radius:6px;font-size:12.5px;font-weight:600;text-decoration:none;word-break:break-all}
+.sc-usr{background:#128c7e;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.sc-qarea{padding:10px 14px 6px;background:#fff;border-top:1px solid #e2e8f0}
+.sc-qlbl{font-size:10.5px;font-weight:700;color:#64748b;text-transform:uppercase;margin-bottom:6px}
+.sc-qlist{display:flex;flex-wrap:wrap;gap:6px}
+.sc-chip{background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;border-radius:99px;padding:5px 11px;font-size:12px;font-weight:600;cursor:pointer}
+.sc-chip:hover{background:#dcfce7;border-color:#16a34a;color:#15803d}
+.sc-frm{display:flex;gap:8px;padding:10px 14px 14px;background:#fff}
+.sc-in{flex:1;min-width:0;padding:11px 13px;border:1.5px solid #cbd5e1;border-radius:11px;font-size:14px;outline:none}
+.sc-in:focus{border-color:#128c7e}
+.sc-btn{background:#128c7e;color:#fff;border:none;border-radius:11px;padding:0 18px;font-size:14px;font-weight:700;cursor:pointer}
+.sc-btn:disabled{background:#94a3b8;cursor:not-allowed}
+.sc-ft{text-align:center;margin-top:12px;font-size:11.5px;color:#64748b}
+</style>
+
+<div class="sc-wrap">
+  <div class="sc-box">
+    <div class="sc-top">
+      <div class="sc-prof">
+        <div class="sc-ava-w"><div class="sc-ava"><img id="sc-logo" alt="Logo Desa" /></div><span class="sc-dot"></span></div>
+        <div class="sc-info">
+          <div class="sc-trow"><h3>Pemdes Wani Lumbumpetigo</h3><span class="sc-ver">✓</span></div>
+          <span class="sc-stat">Online &bull; Asisten Informasi Desa</span>
+        </div>
+      </div>
+      <button type="button" class="sc-rst" id="sc-reset">↻ Reset</button>
+    </div>
+
+    <div class="sc-msgs" id="sc-messages">
+      <div class="sc-m sc-bot">Halo! Selamat datang di layanan tanya jawab <strong>Desa Wani Lumbumpetigo</strong>. Silakan ketik pertanyaan Anda atau pilih topik populer di bawah ini.</div>
+    </div>
+
+    <div class="sc-qarea">
+      <div class="sc-qlbl">Pertanyaan Populer:</div>
+      <div class="sc-qlist">
+        <button type="button" class="sc-chip" data-q="Bagaimana sejarah singkat Desa Wani Lumbumpetigo?">📜 Sejarah Desa</button>
+        <button type="button" class="sc-chip" data-q="Siapa saja profil perangkat Desa Wani Lumbumpetigo?">👥 Perangkat Desa</button>
+        <button type="button" class="sc-chip" data-q="Bagaimana laporan APBDes tahun 2025?">📊 APBDes 2025</button>
+        <button type="button" class="sc-chip" data-q="Apa saja 10 program pokok PKK?">🌺 Program PKK</button>
+      </div>
+    </div>
+
+    <form class="sc-frm" id="sc-form">
+      <input type="text" class="sc-in" id="sc-input" placeholder="Ketik pertanyaan Anda..." required autocomplete="off" />
+      <button type="submit" class="sc-btn" id="sc-send">Kirim</button>
+    </form>
+  </div>
+  <div class="sc-ft">Sumber resmi: <strong>wanilumbumpetigo.desa.id</strong></div>
+</div>
+
+<script>
+(function(){
+  const API_URL=["https","://chatbot-desa",".wani-lumbumpetigo10",".workers",".dev"].join("");
+  const LOGO_URL=["https","://wanilumbumpetigo",".desa",".id/desa/upload/media/Logo-donggala-2026-by-dwebsite_desa-wani-lumbumpetigo.png"].join("");
+
+  // Pasang Favicon & Logo Profil secara otomatis (anti-potong URL)
+  const fav=document.querySelector("link[rel*='icon']")||document.createElement("link");
+  fav.type="image/png";fav.rel="shortcut icon";fav.href=LOGO_URL;
+  document.head.appendChild(fav);
+  const logoImg=document.getElementById("sc-logo");
+  if(logoImg)logoImg.src=LOGO_URL;
+
+  const f=document.getElementById("sc-form"),i=document.getElementById("sc-input"),b=document.getElementById("sc-send"),m=document.getElementById("sc-messages"),r=document.getElementById("sc-reset");
+  let actx=null;
+
+  function playTing(){
+    try{
+      if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();
+      if(actx.state==="suspended")actx.resume();
+      const now=actx.currentTime;
+      const osc=actx.createOscillator(),gain=actx.createGain();
+      osc.type="sine";
+      osc.frequency.setValueAtTime(1046.5,now);
+      osc.frequency.exponentialRampToValueAtTime(1318.5,now+0.07);
+      gain.gain.setValueAtTime(0.001,now);
+      gain.gain.linearRampToValueAtTime(0.28,now+0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001,now+0.45);
+      osc.connect(gain);gain.connect(actx.destination);
+      osc.start(now);osc.stop(now+0.46);
+    }catch(e){}
+  }
+
+  function fmt(t){
+    let s=t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    s=s.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\*([^*]+)\*/g,"<strong>$1</strong>");
+    s=s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">🔗 $1</a>');
+    s=s.replace(/(^|[^"'>])(https?:\/\/[^\s<)]+)/g,'$1<a href="$2" target="_blank" rel="noopener">🔗 Baca Artikel Sumber</a>');
+    return s.replace(/\n/g,"<br>");
+  }
+
+  function add(t,w){
+    const d=document.createElement("div");
+    d.className="sc-m "+(w==="u"?"sc-usr":"sc-bot");
+    w==="b"?d.innerHTML=fmt(t):d.textContent=t;
+    m.appendChild(d);m.scrollTop=m.scrollHeight;return d;
+  }
+
+  async function ask(q){
+    q=q.trim();if(!q)return;
+    if(!actx)try{actx=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}
+    add(q,"u");i.value="";i.disabled=true;b.disabled=true;
+    const l=add("Mencari informasi di arsip desa...","b");
+    try{
+      const res=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:q})});
+      const data=await res.json();l.remove();
+      add(data.reply||("Maaf: "+(data.error||"Gagal memproses")),"b");
+      playTing();
+    }catch(e){l.remove();add("Gangguan koneksi ke server asisten.","b");playTing();}
+    finally{i.disabled=false;b.disabled=false;i.focus();}
+  }
+
+  f.addEventListener("submit",e=>{e.preventDefault();ask(i.value);});
+  document.querySelectorAll(".sc-chip").forEach(c=>c.addEventListener("click",()=>{if(!i.disabled)ask(c.dataset.q);}));
+  r.addEventListener("click",()=>{m.innerHTML='<div class="sc-m sc-bot">Percakapan dibersihkan. Silakan ajukan pertanyaan baru!</div>';});
+})();
+</script>
