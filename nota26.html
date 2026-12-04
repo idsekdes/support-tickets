@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nota Toko NAGAYA (Print 12.56 x 15.48 cm)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Arvo:wght@700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink-color: #4a4846;
+      --handwriting-color: #1b2845;
+      --paper-bg: #f8f7f3;
+      /* Lebar: 12.56cm (tetap) */
+      /* Tinggi: 17.2cm dikurangi 10% = 15.48cm */
+      --nota-width: 12.56cm;
+      --nota-height: 15.48cm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #dde1e6;
+      font-family: 'Inter', sans-serif;
+      color: var(--ink-color);
+      padding: 18px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .controls {
+      margin-bottom: 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      background-color: #2b579a;
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    }
+
+    .btn:hover {
+      background-color: #1e3f73;
+    }
+
+    .btn-secondary {
+      background-color: #5a6268;
+    }
+
+    .btn-secondary:hover {
+      background-color: #43494e;
+    }
+
+    .nota-wrapper {
+      width: var(--nota-width);
+      max-width: 100%;
+      min-height: var(--nota-height);
+      background-color: var(--paper-bg);
+      padding: 0.5cm 0.52cm 0.45cm 0.52cm;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .editable-handwriting {
+      font-family: 'Architects Daughter', cursive;
+      color: var(--handwriting-color);
+      font-size: 10px;
+      letter-spacing: 0.25px;
+      outline: none;
+      cursor: text;
+    }
+
+    .editable-handwriting:hover,
+    .editable-handwriting:focus {
+      background-color: rgba(255, 243, 176, 0.5);
+      border-radius: 2px;
+    }
+
+    /* Header */
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .store-info .toko-label {
+      font-family: 'Arvo', serif;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .store-info .store-name {
+      font-family: 'Arvo', serif;
+      font-size: 19.5px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      line-height: 1.05;
+      margin: 1px 0 2px 0;
+    }
+
+    .store-info .store-desc {
+      font-family: 'Arvo', serif;
+      font-size: 7.5px;
+      font-weight: 700;
+    }
+
+    .recipient-box {
+      flex: 1;
+      display: flex;
+      gap: 5px;
+      padding-top: 2px;
+    }
+
+    .recipient-label {
+      font-size: 7.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      padding-top: 6px;
+    }
+
+    .recipient-label span {
+      display: block;
+    }
+
+    .recipient-label span:first-child {
+      border-bottom: 0.8px solid var(--ink-color);
+    }
+
+    .recipient-lines {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .dotted-line {
+      border-bottom: 1.2px dotted var(--ink-color);
+      padding: 0 2px;
+      min-height: 12.5px;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .dotted-line.align-right {
+      width: 68%;
+      align-self: flex-end;
+    }
+
+    /* Nomor Nota */
+    .nota-number-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      margin-bottom: 5px;
+    }
+
+    .nota-number-row label {
+      font-family: 'Arvo', serif;
+      font-size: 9.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .nota-number-row .dotted-line {
+      width: 116px;
+      min-height: 12.5px;
+      font-size: 9.5px;
+    }
+
+    /* Tabel Barang */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.nota-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--ink-color);
+    }
+
+    table.nota-table th {
+      border: 1px solid var(--ink-color);
+      padding: 3.5px 3px;
+      font-size: 7.2px;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    table.nota-table td {
+      border: 0.8px solid var(--ink-color);
+      /* Tinggi baris disesuaikan agar muat rapi pada tinggi 15.48cm */
+      height: 0.52cm;
+      padding: 0.5px 4px;
+      vertical-align: middle;
+    }
+
+    .col-qty { width: 15%; text-align: center; }
+    .col-name { width: 47%; text-align: left; }
+    .col-price { width: 17%; text-align: right; }
+    .col-total { width: 21%; text-align: right; }
+
+    .total-row td {
+      border: none !important;
+      padding-top: 2.5px;
+      height: 17px;
+    }
+
+    .total-row td.total-label {
+      text-align: right;
+      font-weight: 700;
+      font-size: 8.5px;
+      padding-right: 6px;
+    }
+
+    .total-row td.total-box {
+      border: 1px solid var(--ink-color) !important;
+      text-align: right;
+      padding: 1px 4px;
+      font-weight: 700;
+    }
+
+    /* Tanda Tangan */
+    .footer-signatures {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 4px;
+      padding: 0 20px;
+      font-size: 8.5px;
+      font-weight: 600;
+    }
+
+    .sig-block {
+      text-align: center;
+      min-width: 80px;
+    }
+
+    .sig-space {
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (max-width: 540px) {
+      .nota-wrapper {
+        width: 100%;
+        min-height: auto;
+        padding: 14px 12px 18px 12px;
+      }
+
+      .header-top {
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .recipient-box {
+        width: 100%;
+      }
+
+      table.nota-table td {
+        height: 24px;
+      }
+
+      .editable-handwriting {
+        font-size: 11.5px;
+      }
+    }
+
+    /* Pengaturan Print Out: Lebar 12.56cm x Tinggi 15.48cm */
+    @page {
+      size: 12.56cm 15.48cm;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+        margin: 0;
+        display: block;
+      }
+
+      .controls {
+        display: none !important;
+      }
+
+      .nota-wrapper {
+        width: 12.56cm;
+        height: 15.48cm;
+        min-height: 15.48cm;
+        max-width: 12.56cm;
+        box-shadow: none;
+        padding: 0.5cm 0.52cm 0.42cm 0.52cm;
+        page-break-after: avoid;
+      }
+
+      .editable-handwriting:hover,
+      .editable-handwriting:focus {
+        background-color: transparent;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="controls">
+    <button class="btn" onclick="window.print()">🖨️ Cetak (12.56 × 15.48 cm)</button>
+    <button class="btn btn-secondary" onclick="tambahBaris()">➕ Tambah Baris</button>
+    <button class="btn btn-secondary" onclick="bersihkanIsian()">🧹 Kosongkan Tulisan</button>
+  </div>
+
+  <div class="nota-wrapper">
+    <div>
+      <div class="header-top">
+        <div class="store-info">
+          <div class="toko-label">Toko</div>
+          <div class="store-name">NAGAYA</div>
+          <div class="store-desc">Jual Bahan Bangunan &amp; Alat Listrik</div>
+        </div>
+
+        <div class="recipient-box">
+          <div class="recipient-label">
+            <span>Tuan</span>
+            <span>Toko</span>
+          </div>
+          <div class="recipient-lines">
+            <div class="dotted-line editable-handwriting" contenteditable="true">LIVIANA</div>
+            <div class="dotted-line editable-handwriting" contenteditable="true">JL. TANDU LE...</div>
+            <div class="dotted-line align-right editable-handwriting" contenteditable="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nota-number-row">
+        <label>Nota No.</label>
+        <div class="dotted-line editable-handwriting" contenteditable="true"></div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="nota-table">
+          <thead>
+            <tr>
+              <th class="col-qty">BANYAKNYA</th>
+              <th class="col-name">NAMA BARANG</th>
+              <th class="col-price">HARGA</th>
+              <th class="col-total">JUMLAH</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyBarang">
+            <tr><td class="col-qty editable-handwriting" contenteditable="true"></td><td class="col-name editable-handwriting" contenteditable="true"></td><td class="col-price editable-handwriting" contenteditable="true"></td><td class="col-total editable-handwriting" contenteditable="true"></td></tr>
+            <tr><td class="col-qty editable-handwriting" contenteditable="true"></td><td class="col-name editable-handwriting" contenteditable="true"></td><td class="col-price editable-handwriting" contenteditable="true"></td><td class="col-total editable-handwriting" contenteditable="true"></td></tr>
+            <tr><td class="col-qty editable-handwriting" contenteditable="true"></td><td class="col-name editable-handwriting" contenteditable="true"></td><td class="col-price editable-handwriting" contenteditable="true"></td><td class="col-total editable-handwriting" contenteditable="true"></td></tr>
+            <tr><td class="col-qty editable-handwriting" contenteditable="true"></td><td class="col-name editable-handwriting" contenteditable="true"></td><td class="col-price editable-handwriting" contenteditable="true"></td><td class="col-total editable-handwriting" contenteditable="true"></td></tr>
+            <tr><td class="col-qty editable-handwriting" contenteditable="true"></td><td class="col-name editable-handwriting" contenteditable="true"></td><td class="col-price editable-handwriting" contenteditable="true"></td><td class="col-total editable-handwriting" contenteditable="true"></td></tr>
+            <tr><td class="col-qty editable-handwriting" contenteditable="true"></td><td class="col-name editable-handwriting" contenteditable="true"></td><td class="col-price editable-handwriting" contenteditable="true"></td><td class="col-total editable-handwriting" contenteditable="true"></td></tr>
+            <tr><td class="col-qty editable-handwriting" contenteditable="true"></td><td class="col-name editable-handwriting" contenteditable="true"></td><td class="col-price editable-handwriting" contenteditable="true"></td><td class="col-total editable-handwriting" contenteditable="true"></td></tr>
+            <tr><td class="col-qty editable-handwriting" contenteditable="true"></td><td class="col-name editable-handwriting" contenteditable="true"></td><td class="col-price editable-handwriting" contenteditable="true"></td><td class="col-total editable-handwriting" contenteditable="true"></td></tr>
+            <tr><td class="col-qty editable-handwriting" contenteditable="true"></td><td class="col-name editable-handwriting" contenteditable="true"></td><td class="col-price editable-handwriting" contenteditable="true"></td><td class="col-total editable-handwriting" contenteditable="true"></td></tr>
+            <tr><td class="col-qty editable-handwriting" contenteditable="true"></td><td class="col-name editable-handwriting" contenteditable="true"></td><td class="col-price editable-handwriting" contenteditable="true"></td><td class="col-total editable-handwriting" contenteditable="true"></td></tr>
+            <tr><td class="col-qty editable-handwriting" contenteditable="true"></td><td class="col-name editable-handwriting" contenteditable="true"></td><td class="col-price editable-handwriting" contenteditable="true"></td><td class="col-total editable-handwriting" contenteditable="true"></td></tr>
+            <tr><td class="col-qty editable-handwriting" contenteditable="true"></td><td class="col-name editable-handwriting" contenteditable="true"></td><td class="col-price editable-handwriting" contenteditable="true"></td><td class="col-total editable-handwriting" contenteditable="true"></td></tr>
+            <tr><td class="col-qty editable-handwriting" contenteditable="true"></td><td class="col-name editable-handwriting" contenteditable="true"></td><td class="col-price editable-handwriting" contenteditable="true"></td><td class="col-total editable-handwriting" contenteditable="true"></td></tr>
+            <tr><td class="col-qty editable-handwriting" contenteditable="true"></td><td class="col-name editable-handwriting" contenteditable="true"></td><td class="col-price editable-handwriting" contenteditable="true"></td><td class="col-total editable-handwriting" contenteditable="true"></td></tr>
+            <tr><td class="col-qty editable-handwriting" contenteditable="true"></td><td class="col-name editable-handwriting" contenteditable="true"></td><td class="col-price editable-handwriting" contenteditable="true"></td><td class="col-total editable-handwriting" contenteditable="true"></td></tr>
+            <tr><td class="col-qty editable-handwriting" contenteditable="true"></td><td class="col-name editable-handwriting" contenteditable="true"></td><td class="col-price editable-handwriting" contenteditable="true"></td><td class="col-total editable-handwriting" contenteditable="true"></td></tr>
+            <tr><td class="col-qty editable-handwriting" contenteditable="true"></td><td class="col-name editable-handwriting" contenteditable="true"></td><td class="col-price editable-handwriting" contenteditable="true"></td><td class="col-total editable-handwriting" contenteditable="true"></td></tr>
+            <tr><td class="col-qty editable-handwriting" contenteditable="true"></td><td class="col-name editable-handwriting" contenteditable="true"></td><td class="col-price editable-handwriting" contenteditable="true"></td><td class="col-total editable-handwriting" contenteditable="true"></td></tr>
+          </tbody>
+          <tfoot>
+            <tr class="total-row">
+              <td colspan="3" class="total-label">TOTAL Rp.</td>
+              <td id="grandTotalCell" class="total-box editable-handwriting" contenteditable="true"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+    <div class="footer-signatures">
+      <div class="sig-block">
+        <div>Tanda Terima</div>
+        <div class="sig-space editable-handwriting" contenteditable="true"></div>
+      </div>
+      <div class="sig-block">
+        <div>Hormat Kami,</div>
+        <div class="sig-space editable-handwriting" contenteditable="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tbody = document.getElementById('tbodyBarang');
+    const grandTotalCell = document.getElementById('grandTotalCell');
+
+    function parseAngka(teks) {
+      if (!teks) return 0;
+      let bersih = teks.replace(/[^\d.,-]/g, '').trim();
+      if (!bersih) return 0;
+
+      if (bersih.includes(',') && bersih.includes('.')) {
+        bersih = bersih.replace(/\./g, '').replace(',', '.');
+      } else if (bersih.includes(',')) {
+        bersih = bersih.replace(',', '.');
+      } else {
+        const bagian = bersih.split('.');
+        if (bagian.length > 1 && bagian[bagian.length - 1].length === 3) {
+          bersih = bersih.replace(/\./g, '');
+        }
+      }
+
+      const nilai = parseFloat(bersih);
+      return isNaN(nilai) ? 0 : nilai;
+    }
+
+    function formatRibuan(angka) {
+      if (!angka || isNaN(angka)) return '';
+      return new Intl.NumberFormat('id-ID', {
+        maximumFractionDigits: 2
+      }).format(angka);
+    }
+
+    function hitungUlangSemua(sourceElement) {
+      const rows = tbody.querySelectorAll('tr');
+      let totalKeseluruhan = 0;
+
+      rows.forEach(row => {
+        const qtyCell = row.querySelector('.col-qty');
+        const priceCell = row.querySelector('.col-price');
+        const totalCell = row.querySelector('.col-total');
+
+        const qtyText = qtyCell ? qtyCell.textContent.trim() : '';
+        const priceText = priceCell ? priceCell.textContent.trim() : '';
+        const qty = parseAngka(qtyText);
+        const price = parseAngka(priceText);
+
+        if (sourceElement === totalCell) {
+          totalKeseluruhan += parseAngka(totalCell.textContent);
+          return;
+        }
+
+        if (qtyText !== '' && priceText !== '') {
+          const subtotal = qty * price;
+          totalCell.textContent = formatRibuan(subtotal);
+          totalKeseluruhan += subtotal;
+        } else {
+          const manualTotal = parseAngka(totalCell.textContent);
+          if (qtyText === '' && priceText === '' && manualTotal > 0) {
+            totalKeseluruhan += manualTotal;
+          } else if (qtyText === '' || priceText === '') {
+            if (sourceElement === qtyCell || sourceElement === priceCell) {
+              totalCell.textContent = '';
+            }
+          }
+        }
+      });
+
+      if (sourceElement !== grandTotalCell) {
+        grandTotalCell.textContent = totalKeseluruhan > 0 ? formatRibuan(totalKeseluruhan) : '';
+      }
+    }
+
+    tbody.addEventListener('input', (e) => {
+      if (e.target.classList.contains('editable-handwriting')) {
+        hitungUlangSemua(e.target);
+      }
+    });
+
+    function tambahBaris() {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="col-qty editable-handwriting" contenteditable="true"></td>
+        <td class="col-name editable-handwriting" contenteditable="true"></td>
+        <td class="col-price editable-handwriting" contenteditable="true"></td>
+        <td class="col-total editable-handwriting" contenteditable="true"></td>
+      `;
+      tbody.appendChild(tr);
+    }
+
+    function bersihkanIsian() {
+      if (confirm('Kosongkan semua tulisan pada nota ini?')) {
+        document.querySelectorAll('.editable-handwriting').forEach(el => {
+          el.textContent = '';
+        });
+      }
+    }
+  </script>
+
+</body>
+</html>
