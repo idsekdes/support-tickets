@@ -1,0 +1,126 @@
+<style>
+.wa-wrap{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f1f5f9;color:#0f172a;padding:18px 12px 28px;border-radius:16px;width:100%;box-sizing:border-box}
+.wa-wrap *{box-sizing:border-box}
+.wa-card{max-width:600px;margin:0 auto;background:#fff;border-radius:18px;box-shadow:0 8px 24px rgba(15,23,42,.08);border:1px solid #e2e8f0;overflow:hidden}
+.wa-head{background:linear-gradient(135deg,#075e54,#128c7e);color:#fff;padding:16px 20px;display:flex;align-items:center;gap:12px}
+.wa-logo{width:44px;height:44px;min-width:44px;background:#fff;border-radius:50%;padding:3px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wa-logo img{width:100%;height:100%;object-fit:contain}
+.wa-head h3{margin:0;font-size:16px;font-weight:700;color:#fff}
+.wa-head span{font-size:12px;color:#d1fae5;display:block;margin-top:2px}
+.wa-body{padding:20px}
+.wa-grp{margin-bottom:14px}
+.wa-lbl{display:block;font-size:13px;font-weight:700;color:#1e293b;margin-bottom:6px}
+.wa-inp,.wa-sel,.wa-txt{width:100%;padding:11px 13px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:14px;font-family:inherit;outline:none;background:#fff;color:#0f172a}
+.wa-inp:focus,.wa-sel:focus,.wa-txt:focus{border-color:#128c7e;box-shadow:0 0 0 3px rgba(18,140,126,.12)}
+.wa-txt{min-height:95px;resize:vertical}
+.wa-hint{font-size:11.5px;color:#64748b;margin-top:4px;display:block}
+.wa-btn{width:100%;background:#16a34a;color:#fff;border:none;border-radius:11px;padding:13px;font-size:15px;font-weight:700;cursor:pointer;margin-top:4px}
+.wa-btn:hover{background:#15803d}
+.wa-btn:disabled{background:#94a3b8;cursor:not-allowed}
+.wa-alert{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:13.5px;font-weight:600;display:none}
+.wa-ok{background:#dcfce7;color:#15803d;border:1px solid #86efac}
+.wa-err{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5}
+</style>
+
+<div class="wa-wrap">
+  <div class="wa-card">
+    <div class="wa-head">
+      <div class="wa-logo"><img id="wa-logo-img" alt="Logo" /></div>
+      <div>
+        <h3>Layanan &amp; Pengaduan Online Desa</h3>
+        <span>Pemdes Wani Lumbumpetigo • Notifikasi WhatsApp Otomatis</span>
+      </div>
+    </div>
+
+    <form class="wa-body" id="wa-form">
+      <div class="wa-grp">
+        <label class="wa-lbl" for="wa-nama">Nama Lengkap Warga *</label>
+        <input type="text" class="wa-inp" id="wa-nama" placeholder="Masukkan nama lengkap Anda..." required />
+      </div>
+
+      <div class="wa-grp">
+        <label class="wa-lbl" for="wa-nomor">Nomor WhatsApp Aktif *</label>
+        <input type="tel" class="wa-inp" id="wa-nomor" placeholder="Contoh: 0852xxxxxxxx" required />
+        <span class="wa-hint">Notifikasi tanda terima laporan akan dikirim otomatis ke nomor ini.</span>
+      </div>
+
+      <div class="wa-grp">
+        <label class="wa-lbl" for="wa-dusun">Wilayah Dusun *</label>
+        <select class="wa-sel" id="wa-dusun" required>
+          <option value="Dusun I Petigo">Dusun I Petigo</option>
+          <option value="Dusun II Lumbum">Dusun II Lumbum</option>
+          <option value="Dusun III Kavatua">Dusun III Kavatua</option>
+        </select>
+      </div>
+
+      <div class="wa-grp">
+        <label class="wa-lbl" for="wa-jenis">Jenis Keperluan *</label>
+        <select class="wa-sel" id="wa-jenis" required>
+          <option value="Permohonan Surat Keterangan">Permohonan Surat Keterangan (SKU/SKTM/Domisili)</option>
+          <option value="Pembaruan Data Kependudukan">Pembaruan / Perbaikan Data Kependudukan</option>
+          <option value="Pengaduan & Aspirasi Warga">Pengaduan &amp; Aspirasi Masyarakat</option>
+          <option value="Informasi Bantuan Sosial">Informasi Bantuan Sosial / e-HDW</option>
+        </select>
+      </div>
+
+      <div class="wa-grp">
+        <label class="wa-lbl" for="wa-pesan">Rincian Pesan / Keperluan *</label>
+        <textarea class="wa-txt" id="wa-pesan" placeholder="Tuliskan keperluan surat atau detail laporan Anda di sini..." required></textarea>
+      </div>
+
+      <button type="submit" class="wa-btn" id="wa-submit">📲 Kirim Laporan &amp; Terima Notifikasi WA</button>
+      <div class="wa-alert" id="wa-alert"></div>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  const WA_API=["https","://wa-desa",".wani-lumbumpetigo10",".workers",".dev"].join("");
+  const LOGO_URL=["https","://wanilumbumpetigo",".desa",".id/desa/upload/media/Logo-donggala-2026-by-dwebsite_desa-wani-lumbumpetigo.png"].join("");
+  const img=document.getElementById("wa-logo-img");if(img)img.src=LOGO_URL;
+
+  const form=document.getElementById("wa-form"),btn=document.getElementById("wa-submit"),alertBox=document.getElementById("wa-alert");
+
+  form.addEventListener("submit",async function(e){
+    e.preventDefault();
+    const nama=document.getElementById("wa-nama").value.trim();
+    const no_wa=document.getElementById("wa-nomor").value.replace(/\D/g,"");
+    const dusun=document.getElementById("wa-dusun").value;
+    const jenis_layanan=document.getElementById("wa-jenis").value;
+    const pesan=document.getElementById("wa-pesan").value.trim();
+
+    if(no_wa.length<10){
+      alertBox.className="wa-alert wa-err";
+      alertBox.textContent="⚠️ Masukkan nomor WhatsApp yang valid (minimal 10 digit).";
+      alertBox.style.display="block";return;
+    }
+
+    btn.disabled=true;btn.textContent="Mengirim notifikasi WhatsApp...";
+    alertBox.style.display="none";
+
+    try{
+      const res=await fetch(WA_API,{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({nama,no_wa,dusun,jenis_layanan,pesan})
+      });
+      const data=await res.json();
+      if(data.success){
+        alertBox.className="wa-alert wa-ok";
+        alertBox.textContent="✅ "+data.message;
+        form.reset();
+      }else{
+        alertBox.className="wa-alert wa-err";
+        alertBox.textContent="❌ "+(data.error||"Gagal mengirim pesan WhatsApp.");
+      }
+    }catch(err){
+      alertBox.className="wa-alert wa-err";
+      alertBox.textContent="❌ Terjadi gangguan koneksi ke server gateway WhatsApp.";
+    }finally{
+      alertBox.style.display="block";
+      btn.disabled=false;btn.textContent="📲 Kirim Laporan & Terima Notifikasi WA";
+    }
+  });
+})();
+</script>
