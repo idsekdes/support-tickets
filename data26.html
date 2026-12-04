@@ -3,123 +3,337 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pencarian Data Google Sheets</title>
-  
+  <title>Layanan Pengecekan Mandiri Data Kependudukan - Desa Wani Lumbumpetigo</title>
+
   <!-- FAVICON -->
   <link rel="icon" type="image/png" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEggGbqNiUbZmqKIaxT_qPDDMbBes9Hsy-XX88Cr7Ql-DBbrxNMX5RDrLlK2J8gk7_4KybGYVYiK09F7eo2MTHGszfppclIU_ZvW8iaQKhwq2sM_s61fSM2l0SD03me9okqbnUaZikaPXw4LnOUsXZBNHmoCv-FKjSiTMDWPP3nHhTmeOp_6WyQQZqKUMMlO/s120/logo%20donggala-fix-2025.png">
 
   <style>
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: #f4f6f9;
-      margin: 20px;
-    }
-    .bs-search-container {
-      background-color: #ffffff;
-      padding: 20px;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-      max-width: 1100px;
-      margin: 0 auto;
+    :root {
+      --bs-primary: #1d70b8;
+      --bs-primary-dark: #0f4c81;
+      --bs-accent: #2563eb;
+      --bs-bg-top: #edf5ff;
+      --bs-bg-bottom: #f8fafc;
+      --bs-card-bg: #ffffff;
+      --bs-text-main: #0f172a;
+      --bs-text-muted: #64748b;
+      --bs-border: #e2e8f0;
+      --bs-soft-blue: #eff6ff;
     }
 
-    /* HEADER & LOGO UTAMA */
-    .bs-header-wrapper {
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(180deg, var(--bs-bg-top) 0%, var(--bs-bg-bottom) 420px, var(--bs-bg-bottom) 100%);
+      color: var(--bs-text-main);
+      margin: 0;
+      min-height: 100vh;
+    }
+
+    /* TOP BAR ALA PORTAL PUBLIK */
+    .bs-topbar {
+      background: linear-gradient(90deg, #1b6ec2 0%, #2d87e2 100%);
+      color: #ffffff;
+      padding: 10px 20px;
+      box-shadow: 0 2px 10px rgba(15, 76, 129, 0.12);
+    }
+
+    .bs-topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .bs-brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bs-main-logo {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 3px 6px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .bs-brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bs-brand-code {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      line-height: 1.1;
+    }
+
+    .bs-brand-sub {
+      font-size: 11px;
+      opacity: 0.92;
+      line-height: 1.25;
+    }
+
+    .bs-topbar-badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* KONTAINER UTAMA */
+    .bs-search-container {
+      max-width: 1140px;
+      margin: 22px auto 40px;
+      padding: 0 16px;
+    }
+
+    /* BANNER UTAMA */
+    .bs-hero-card {
+      background: var(--bs-card-bg);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 10px 28px rgba(15, 41, 77, 0.08);
+      border: 1px solid #e6eef8;
+      margin-bottom: 24px;
+    }
+
+    .bs-banner-img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+
+    /* JUDUL HALAMAN */
+    .bs-hero-heading {
+      text-align: center;
+      margin: 22px 0 24px;
+    }
+
+    .bs-title {
+      margin: 0;
+      color: #0b3c6d;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .bs-subtitle {
+      margin: 6px 0 0;
+      color: var(--bs-text-muted);
+      font-size: 14px;
+    }
+
+    /* GRID 2 KOLOM: PETUNJUK & PENCARIAN */
+    .bs-top-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 20px;
+      margin-bottom: 22px;
+      align-items: stretch;
+    }
+
+    .bs-panel-card {
+      background: var(--bs-card-bg);
+      border: 1px solid var(--bs-border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    .bs-panel-title {
+      margin: 0 0 16px;
+      font-size: 17px;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bs-step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bs-step-item {
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 15px;
+      background: #f8fafc;
+      border: 1px solid #eef2f6;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      color: #334155;
+      line-height: 1.4;
     }
-    .bs-main-logo {
-      height: 48px;
-      width: auto;
-      object-fit: contain;
+
+    .bs-step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
-    .bs-title {
-      margin: 0;
-      color: #0288d1;
-      font-size: 22px;
+
+    .bs-field-label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 8px;
+    }
+
+    .bs-search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
     }
 
     .bs-search-input {
       width: 100%;
-      padding: 12px;
+      padding: 13px 16px;
       font-size: 15px;
-      border: 2px solid #ddd;
-      border-radius: 6px;
-      box-sizing: border-box;
-      margin-bottom: 15px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      transition: all 0.2s ease;
     }
+
+    .bs-search-input::placeholder {
+      color: #94a3b8;
+    }
+
     .bs-search-input:focus {
-      border-color: #03a9f4;
+      border-color: var(--bs-accent);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
       outline: none;
     }
-    .bs-status-msg {
-      padding: 15px;
-      font-weight: bold;
-      color: #666;
-      text-align: center;
+
+    .bs-helper-text {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--bs-text-muted);
+      line-height: 1.45;
     }
+
+    /* KARTU DATA / TABEL */
+    .bs-data-card {
+      background: var(--bs-card-bg);
+      border: 1px solid var(--bs-border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    .bs-status-msg {
+      padding: 16px;
+      font-weight: 600;
+      color: #475569;
+      text-align: center;
+      font-size: 14px;
+    }
+
     .bs-table-wrapper {
       overflow-x: auto;
+      border-radius: 10px;
     }
+
     .bs-table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 10px;
       font-size: 14px;
     }
+
     .bs-table th, .bs-table td {
-      padding: 10px 12px;
-      border: 1px solid #e0e0e0;
+      padding: 11px 13px;
+      border: 1px solid #e2e8f0;
       text-align: left;
       vertical-align: middle;
     }
-    .bs-table th {
-      background-color: #03a9f4;
-      color: #ffffff;
-      font-weight: bold;
-      text-transform: capitalize;
-    }
-    .bs-table tr:nth-child(even) {
-      background-color: #f9f9f9;
-    }
-    .bs-table tr:hover {
-      background-color: #f1f1f1;
-    }
-    
-    /* Style khusus untuk nama yang bisa diklik */
-    .bs-clickable-name {
-      color: #0288d1;
-      font-weight: bold;
-      cursor: pointer;
-      text-decoration: underline;
-      display: inline-block;
-    }
-    .bs-clickable-name:hover {
-      color: #01579b;
-    }
 
-    /* Style Tombol Aksi Rincian */
-    .bs-btn-detail {
-      background-color: #03a9f4;
+    .bs-table th {
+      background: linear-gradient(180deg, #1d70b8 0%, #155a96 100%);
       color: #ffffff;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 4px;
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: bold;
-      transition: background-color 0.2s;
+      font-weight: 600;
+      text-transform: capitalize;
       white-space: nowrap;
     }
-    .bs-btn-detail:hover {
-      background-color: #0288d1;
+
+    .bs-table tr:nth-child(even) {
+      background-color: #f8fafc;
     }
+
+    .bs-table tr:hover {
+      background-color: #eff6ff;
+    }
+
+    /* NAMA BISA DIKLIK */
+    .bs-clickable-name {
+      color: #0f4c81;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      display: inline-block;
+    }
+
+    .bs-clickable-name:hover {
+      color: #2563eb;
+    }
+
+    /* TOMBOL AKSI RINCIAN */
+    .bs-btn-detail {
+      background-color: #1d70b8;
+      color: #ffffff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background-color 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+
+    .bs-btn-detail:hover {
+      background-color: #0f4c81;
+    }
+
+    .bs-btn-detail:active {
+      transform: scale(0.98);
+    }
+
     .bs-no-data {
       text-align: center;
-      color: #999;
-      padding: 15px;
+      color: #64748b;
+      padding: 18px;
       font-style: italic;
     }
 
@@ -134,108 +348,122 @@
       top: 0;
       width: 100%;
       height: 100%;
-      background-color: rgba(15, 23, 42, 0.65);
+      background-color: rgba(15, 23, 42, 0.58);
       backdrop-filter: blur(3px);
       overflow-y: auto;
       padding: 20px 10px;
-      box-sizing: border-box;
     }
+
     .bs-modal-content {
       background-color: #ffffff;
-      margin: 30px auto;
-      border-radius: 12px;
-      max-width: 650px;
+      margin: 28px auto;
+      border-radius: 16px;
+      max-width: 660px;
       width: 100%;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.28);
+      border: 1px solid #e2e8f0;
       position: relative;
-      animation: bsFadeIn 0.25s ease-out;
+      animation: bsFadeIn 0.22s ease-out;
       overflow: hidden;
     }
+
     @keyframes bsFadeIn {
-      from { opacity: 0; transform: translateY(-15px) scale(0.98); }
+      from { opacity: 0; transform: translateY(-12px) scale(0.985); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
+
     .bs-modal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: linear-gradient(135deg, #0288d1, #03a9f4);
+      background: linear-gradient(135deg, #0f4c81, #1d70b8);
       color: #ffffff;
       padding: 14px 20px;
     }
+
     .bs-modal-header-left {
       display: flex;
       align-items: center;
       gap: 10px;
     }
+
     .bs-modal-logo {
-      height: 32px;
+      height: 30px;
       width: auto;
       object-fit: contain;
+      background: #ffffff;
+      padding: 2px 5px;
+      border-radius: 6px;
     }
+
     .bs-modal-title {
       margin: 0;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 600;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
     }
+
     .bs-close-btn {
       color: #ffffff;
-      font-size: 24px;
+      font-size: 26px;
       font-weight: bold;
       cursor: pointer;
       line-height: 1;
-      opacity: 0.8;
+      opacity: 0.85;
       transition: opacity 0.2s;
+      padding: 0 4px;
     }
+
     .bs-close-btn:hover {
       opacity: 1;
     }
-    
-    /* Layout Isi Modal */
+
     .bs-modal-body-container {
       padding: 20px 24px;
       max-height: 75vh;
       overflow-y: auto;
     }
 
-    /* Kartu Informasi Utama (Profil/Nama Utama) */
     .bs-main-card {
-      background-color: #e1f5fe;
-      border-left: 4px solid #0288d1;
-      padding: 12px 16px;
-      border-radius: 6px;
-      margin-bottom: 20px;
-    }
-    .bs-main-card .bs-detail-label {
-      color: #0288d1;
-    }
-    .bs-main-card .bs-detail-value {
-      font-size: 18px;
-      font-weight: bold;
-      color: #01579b;
+      background: linear-gradient(90deg, #eff6ff 0%, #f8fafc 100%);
+      border-left: 4px solid #1d70b8;
+      border-top: 1px solid #dbeafe;
+      border-right: 1px solid #dbeafe;
+      border-bottom: 1px solid #dbeafe;
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin-bottom: 18px;
     }
 
-    /* Grid Rincian 2 Kolom */
+    .bs-main-card .bs-detail-label {
+      color: #1d70b8;
+    }
+
+    .bs-main-card .bs-detail-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0b3c6d;
+    }
+
     .bs-detail-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px 16px;
     }
 
-    /* Item Rincian Individu */
     .bs-detail-item {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 10px 14px;
-      transition: border-color 0.2s;
-    }
-    .bs-detail-item:hover {
-      border-color: #cbd5e1;
+      transition: border-color 0.2s, background-color 0.2s;
     }
 
-    /* Khusus untuk teks panjang agar mengambil 2 kolom penuh */
+    .bs-detail-item:hover {
+      border-color: #cbd5e1;
+      background: #ffffff;
+    }
+
     .bs-detail-item.full-width {
       grid-column: span 2;
     }
@@ -249,7 +477,6 @@
       margin-bottom: 4px;
     }
 
-    /* Wrapper untuk Nilai & Tombol Salin */
     .bs-value-wrapper {
       display: flex;
       align-items: center;
@@ -264,33 +491,46 @@
       word-break: break-word;
     }
 
-    /* Style Tombol Copy / Salin Teks */
     .bs-copy-btn {
       background: #ffffff;
       border: 1px solid #cbd5e1;
-      border-radius: 5px;
-      color: #0288d1;
+      border-radius: 6px;
+      color: #1d70b8;
       cursor: pointer;
-      padding: 3px 7px;
+      padding: 4px 8px;
       font-size: 12px;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       transition: all 0.2s ease;
       flex-shrink: 0;
     }
+
     .bs-copy-btn:hover {
-      background: #e0f2fe;
-      border-color: #0288d1;
-      color: #01579b;
+      background: #eff6ff;
+      border-color: #1d70b8;
+      color: #0f4c81;
     }
+
     .bs-copy-btn.copied {
       background: #dcfce7;
       border-color: #22c55e;
       color: #15803d;
     }
 
-    /* Responsif untuk Layar HP */
+    @media (max-width: 768px) {
+      .bs-top-grid {
+        grid-template-columns: 1fr;
+      }
+      .bs-title {
+        font-size: 21px;
+      }
+      .bs-banner-img {
+        max-height: 200px;
+      }
+    }
+
     @media (max-width: 500px) {
       .bs-detail-grid {
         grid-template-columns: 1fr;
@@ -298,313 +538,364 @@
       .bs-detail-item.full-width {
         grid-column: span 1;
       }
+      .bs-modal-body-container {
+        padding: 16px;
+      }
     }
   </style>
+
   <!-- Library PapaParse untuk konversi CSV ke JavaScript Object -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
 </head>
 <body>
 
-<div class="bs-search-container">
-  <!-- HEADER & LOGO -->
-  <div class="bs-header-wrapper">
-    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEggGbqNiUbZmqKIaxT_qPDDMbBes9Hsy-XX88Cr7Ql-DBbrxNMX5RDrLlK2J8gk7_4KybGYVYiK09F7eo2MTHGszfppclIU_ZvW8iaQKhwq2sM_s61fSM2l0SD03me9okqbnUaZikaPXw4LnOUsXZBNHmoCv-FKjSiTMDWPP3nHhTmeOp_6WyQQZqKUMMlO/s120/logo%20donggala-fix-2025.png" alt="Logo Donggala" class="bs-main-logo">
-    <h2 class="bs-title">Pencarian Data & Rincian Lengkap</h2>
-  </div>
-
-  <input type="text" id="bsSearchInput" class="bs-search-input" placeholder="Ketik kata kunci untuk mencari (Nama, NIK, Tempat Lahir, dll)..." onkeyup="bsFilterData()"/>
-  
-  <div id="bsStatus" class="bs-status-msg">Memuat data dari Google Sheets...</div>
-
-  <div class="bs-table-wrapper">
-    <table id="bsDataTable" class="bs-table" style="display: none;">
-      <thead id="bsTableHeader"></thead>
-      <tbody id="bsTableBody"></tbody>
-    </table>
-  </div>
-</div>
-
-<!-- MODAL / POPUP RINCIAN LENGKAP -->
-<div id="bsDetailModal" class="bs-modal-overlay" onclick="bsCloseModalOnOverlay(event)">
-  <div class="bs-modal-content">
-    <div class="bs-modal-header">
-      <div class="bs-modal-header-left">
-        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEggGbqNiUbZmqKIaxT_qPDDMbBes9Hsy-XX88Cr7Ql-DBbrxNMX5RDrLlK2J8gk7_4KybGYVYiK09F7eo2MTHGszfppclIU_ZvW8iaQKhwq2sM_s61fSM2l0SD03me9okqbnUaZikaPXw4LnOUsXZBNHmoCv-FKjSiTMDWPP3nHhTmeOp_6WyQQZqKUMMlO/s120/logo%20donggala-fix-2025.png" alt="Logo Modal" class="bs-modal-logo">
-        <h3 class="bs-modal-title">Rincian Lengkap Data</h3>
-      </div>
-      <span class="bs-close-btn" onclick="bsCloseModal()">&times;</span>
-    </div>
-    <div class="bs-modal-body-container" id="bsModalBody">
-      <!-- Data rincian akan diisi secara dinamis -->
-    </div>
-  </div>
-</div>
-
-<script>
-  // Link CSV Google Sheets Anda
-  var bsCsvUrl = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vToaXv1XacJz-lCe-jyfv5mkxNg0qDWduyLJdGw1FcRbE-tiq0SLrdsRHRkT3TOOtXyEAkHtvwhJnxW/pub?output=csv';
-  
-  var bsAllData = [];
-  var bsDisplayedData = []; // Menampung data yang sedang aktif (setelah pencarian)
-  var bsHeaders = [];
-
-  // Fungsi pengaman agar karakter khusus tidak memutus tag HTML
-  function bsEscapeHtml(str) {
-    if (str === null || str === undefined || str === '') return '-';
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#039;");
-  }
-
-  // Mengambil data dari Google Sheets
-  function bsFetchData() {
-    Papa.parse(bsCsvUrl, {
-      download: true,
-      header: true,
-      skipEmptyLines: true,
-      complete: function(results) {
-        if (results.data && results.data.length > 0) {
-          bsAllData = results.data;
-          bsDisplayedData = results.data;
-          bsHeaders = results.meta.fields;
-          
-          bsRenderHeader(bsHeaders);
-          bsRenderData(bsDisplayedData);
-
-          document.getElementById('bsStatus').style.display = 'none';
-          document.getElementById('bsDataTable').style.display = 'table';
-        } else {
-          document.getElementById('bsStatus').innerHTML = 'Data kosong atau tidak ditemukan.';
-        }
-      },
-      error: function(err) {
-        document.getElementById('bsStatus').innerHTML = 'Gagal memuat data dari Google Sheets.';
-      }
-    });
-  }
-
-  // Menampilkan Header Tabel
-  function bsRenderHeader(headData) {
-    var thead = document.getElementById('bsTableHeader');
-    var html = '<tr>';
-    for (var i = 0; i < headData.length; i++) {
-      html += '<th>' + bsEscapeHtml(headData[i]) + '</th>';
-    }
-    // Tambahkan kolom Aksi khusus rincian
-    html += '<th style="text-align: center;">Aksi</th>';
-    html += '</tr>';
-    thead.innerHTML = html;
-  }
-
-  // Menampilkan Isi Tabel
-  function bsRenderData(data) {
-    var tbody = document.getElementById('bsTableBody');
-    tbody.innerHTML = '';
-
-    if (!data || data.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="' + ((bsHeaders.length || 1) + 1) + '" class="bs-no-data">Data tidak ditemukan.</td></tr>';
-      return;
-    }
-
-    // Mencari indeks kolom bernama "nama" secara fleksibel
-    var nameColumnIndex = 0; 
-    for (var k = 0; k < bsHeaders.length; k++) {
-      if (bsHeaders[k].toLowerCase().trim() === 'nama') {
-        nameColumnIndex = k;
-        break;
-      }
-    }
-
-    var html = '';
-    for (var i = 0; i < data.length; i++) {
-      html += '<tr>';
-      for (var j = 0; j < bsHeaders.length; j++) {
-        var key = bsHeaders[j];
-        var val = data[i][key] ? data[i][key] : '-';
-        var safeVal = bsEscapeHtml(val);
-        
-        // Kolom Nama dibuat clickable (warna biru & bergaris bawah)
-        if (j === nameColumnIndex) {
-          html += '<td><span class="bs-clickable-name" data-bs-index="' + i + '">' + safeVal + '</span></td>';
-        } else {
-          html += '<td>' + safeVal + '</td>';
-        }
-      }
-      
-      // Tombol Opsi Lihat Rincian
-      html += '<td style="text-align: center;"><button class="bs-btn-detail" data-bs-index="' + i + '">🔍 Lihat Rincian</button></td>';
-      html += '</tr>';
-    }
-    tbody.innerHTML = html;
-  }
-
-  // Event Listener terpusat untuk klik pada Nama / Tombol Rincian
-  document.getElementById('bsTableBody').addEventListener('click', function(e) {
-    var target = e.target;
-    if (target && (target.classList.contains('bs-clickable-name') || target.classList.contains('bs-btn-detail'))) {
-      var index = target.getAttribute('data-bs-index');
-      if (index !== null) {
-        bsShowDetail(parseInt(index, 10));
-      }
-    }
-  });
-
-  // Fungsi Filter Pencarian (Live Search)
-  function bsFilterData() {
-    var keyword = document.getElementById('bsSearchInput').value.toLowerCase().trim();
-    
-    bsDisplayedData = bsAllData.filter(function(row) {
-      for (var i = 0; i < bsHeaders.length; i++) {
-        var key = bsHeaders[i];
-        var val = row[key] ? row[key].toString().toLowerCase() : '';
-        if (val.indexOf(keyword) !== -1) {
-          return true;
-        }
-      }
-      return false;
-    });
-
-    bsRenderData(bsDisplayedData);
-  }
-
-  // Fungsi Menampilkan Modal Rincian
-  function bsShowDetail(index) {
-    var rowData = bsDisplayedData[index];
-    if (!rowData) return;
-
-    var modalBody = document.getElementById('bsModalBody');
-    var mainCardHtml = '';
-    var gridItemsHtml = '';
-
-    for (var i = 0; i < bsHeaders.length; i++) {
-      var key = bsHeaders[i];
-      var rawVal = rowData[key];
-      var val = bsEscapeHtml(rawVal);
-      var cleanKey = key.toLowerCase().trim();
-
-      // Jika header bernama "Nama" atau sejenisnya, buatkan Main Highlight Card di atas
-      if (i === 0 || cleanKey === 'nama') {
-        if (!mainCardHtml) {
-          mainCardHtml = `
-            <div class="bs-main-card">
-              <div class="bs-detail-label">${bsEscapeHtml(key)}</div>
-              <div class="bs-detail-value">${val}</div>
-            </div>
-          `;
-          continue; // Lanjutkan agar tidak ditulis 2x di grid
-        }
-      }
-      
-      // Deteksi apakah kolom ini NIK, KK, No. KK, No. KTP, dll.
-      var isCopyable = cleanKey.includes('nik') || 
-                       cleanKey.includes('kk') || 
-                       cleanKey.includes('ktp') || 
-                       cleanKey.includes('kartu keluarga');
-
-      // Nilai mentah untuk disalin (abaikan karakter khusus jika bernilai '-')
-      var textToCopy = (rawVal && rawVal !== '-') ? rawVal.toString().trim() : '';
-
-      // Tampilan nilai dengan atau tanpa tombol copy
-      var valueContentHtml = '';
-      if (isCopyable && textToCopy !== '') {
-        valueContentHtml = `
-          <div class="bs-value-wrapper">
-            <span class="bs-detail-value">${val}</span>
-            <button class="bs-copy-btn" onclick="bsCopyText(this, '${bsEscapeHtml(textToCopy)}')" title="Salin ${bsEscapeHtml(key)}">
-              📋 Salin
-            </button>
-          </div>
-        `;
-      } else {
-        valueContentHtml = `<div class="bs-detail-value">${val}</div>`;
-      }
-
-      // Jika teks nilai terlalu panjang (misal: Alamat/Catatan), buat spanned full width
-      var isLongText = rawVal && rawVal.toString().length > 40;
-      var fullWidthClass = isLongText ? ' full-width' : '';
-
-      gridItemsHtml += `
-        <div class="bs-detail-item${fullWidthClass}">
-          <div class="bs-detail-label">${bsEscapeHtml(key)}</div>
-          ${valueContentHtml}
+  <!-- TOP BAR -->
+  <header class="bs-topbar">
+    <div class="bs-topbar-inner">
+      <div class="bs-brand-box">
+        <img
+          src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEggGbqNiUbZmqKIaxT_qPDDMbBes9Hsy-XX88Cr7Ql-DBbrxNMX5RDrLlK2J8gk7_4KybGYVYiK09F7eo2MTHGszfppclIU_ZvW8iaQKhwq2sM_s61fSM2l0SD03me9okqbnUaZikaPXw4LnOUsXZBNHmoCv-FKjSiTMDWPP3nHhTmeOp_6WyQQZqKUMMlO/s120/logo%20donggala-fix-2025.png"
+          alt="Logo Donggala"
+          class="bs-main-logo"
+        >
+        <div class="bs-brand-text">
+          <span class="bs-brand-code">PEMDES WANI LUMBUMPETIGO</span>
+          <span class="bs-brand-sub">Kecamatan Tanantovea • Kabupaten Donggala</span>
         </div>
-      `;
+      </div>
+      <div class="bs-topbar-badge">Layanan Mandiri Kependudukan</div>
+    </div>
+  </header>
+
+  <main class="bs-search-container">
+    <!-- KARTU BANNER UTAMA -->
+    <div class="bs-hero-card">
+      <img
+        src="https://res.cloudinary.com/di8stbg60/image/upload/v1796383003/Sistem_Pencarian_Data_Penduduk_Desa_Wani_Lumbumpetigo_2026_pnme98.png"
+        alt="Sistem Pencarian Data Penduduk Desa Wani Lumbumpetigo"
+        class="bs-banner-img"
+        onerror="this.parentElement.style.display='none'"
+      >
+    </div>
+
+    <!-- JUDUL HALAMAN -->
+    <div class="bs-hero-heading">
+      <h1 class="bs-title">Layanan Pengecekan Mandiri Data Kependudukan Desa Wani Lumbumpetigo</h1>
+      <p class="bs-subtitle">Cari dan tinjau rincian data kependudukan secara cepat dan terstruktur</p>
+    </div>
+
+    <!-- 2 PANEL ATAS: PETUNJUK PENCARIAN & FORM PENCARIAN -->
+    <div class="bs-top-grid">
+      <section class="bs-panel-card" aria-label="Petunjuk Pencarian">
+        <h2 class="bs-panel-title">☰ Petunjuk Pencarian</h2>
+        <div class="bs-step-list">
+          <div class="bs-step-item">
+            <span class="bs-step-num">1</span>
+            <span>Ketik <strong>Nama</strong>, <strong>NIK</strong>, atau kata kunci lain pada kolom pencarian di samping.</span>
+          </div>
+          <div class="bs-step-item">
+            <span class="bs-step-num">2</span>
+            <span>Hasil tabel akan tersaring otomatis sesuai kata kunci yang Anda masukkan.</span>
+          </div>
+          <div class="bs-step-item">
+            <span class="bs-step-num">3</span>
+            <span>Klik <strong>Nama</strong> atau tombol <strong>🔍 Lihat Rincian</strong> untuk membuka detail lengkap dan menyalin nomor penting.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="bs-panel-card" aria-label="Kolom Pencarian Data">
+        <label for="bsSearchInput" class="bs-field-label">Kata Kunci Pencarian (Nama / NIK / Alamat / Lainnya)</label>
+        <div class="bs-search-input-wrap">
+          <input
+            type="text"
+            id="bsSearchInput"
+            class="bs-search-input"
+            placeholder="Masukkan nama, NIK, atau kata kunci..."
+            onkeyup="bsFilterData()"
+          />
+        </div>
+        <p class="bs-helper-text">
+          Pastikan penulisan nama atau nomor identitas sesuai dengan data kependudukan yang tercatat.
+        </p>
+      </section>
+    </div>
+
+    <!-- PANEL DATA TABEL -->
+    <section class="bs-data-card" aria-label="Hasil Data Kependudukan">
+      <div id="bsStatus" class="bs-status-msg">Memuat data dari Google Sheets...</div>
+
+      <div class="bs-table-wrapper">
+        <table id="bsDataTable" class="bs-table" style="display: none;">
+          <thead id="bsTableHeader"></thead>
+          <tbody id="bsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL / POPUP RINCIAN LENGKAP -->
+  <div id="bsDetailModal" class="bs-modal-overlay" onclick="bsCloseModalOnOverlay(event)">
+    <div class="bs-modal-content">
+      <div class="bs-modal-header">
+        <div class="bs-modal-header-left">
+          <img
+            src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEggGbqNiUbZmqKIaxT_qPDDMbBes9Hsy-XX88Cr7Ql-DBbrxNMX5RDrLlK2J8gk7_4KybGYVYiK09F7eo2MTHGszfppclIU_ZvW8iaQKhwq2sM_s61fSM2l0SD03me9okqbnUaZikaPXw4LnOUsXZBNHmoCv-FKjSiTMDWPP3nHhTmeOp_6WyQQZqKUMMlO/s120/logo%20donggala-fix-2025.png"
+            alt="Logo Modal"
+            class="bs-modal-logo"
+          >
+          <h3 class="bs-modal-title">Rincian Lengkap Data</h3>
+        </div>
+        <span class="bs-close-btn" onclick="bsCloseModal()">&times;</span>
+      </div>
+      <div class="bs-modal-body-container" id="bsModalBody">
+        <!-- Data rincian akan diisi secara dinamis -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Link CSV Google Sheets Anda
+    var bsCsvUrl = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vToaXv1XacJz-lCe-jyfv5mkxNg0qDWduyLJdGw1FcRbE-tiq0SLrdsRHRkT3TOOtXyEAkHtvwhJnxW/pub?output=csv';
+
+    var bsAllData = [];
+    var bsDisplayedData = [];
+    var bsHeaders = [];
+
+    function bsEscapeHtml(str) {
+      if (str === null || str === undefined || str === '') return '-';
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
     }
 
-    modalBody.innerHTML = mainCardHtml + '<div class="bs-detail-grid">' + gridItemsHtml + '</div>';
-    document.getElementById('bsDetailModal').style.display = 'block';
-  }
+    function bsFetchData() {
+      Papa.parse(bsCsvUrl, {
+        download: true,
+        header: true,
+        skipEmptyLines: true,
+        complete: function(results) {
+          if (results.data && results.data.length > 0) {
+            bsAllData = results.data;
+            bsDisplayedData = results.data;
+            bsHeaders = results.meta.fields;
 
-  // Fungsi Salin Teks ke Clipboard dengan Indikator Visual
-  function bsCopyText(btnElement, text) {
-    if (!text || text === '-') return;
+            bsRenderHeader(bsHeaders);
+            bsRenderData(bsDisplayedData);
 
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(showSuccess).catch(fallbackCopy);
-    } else {
-      fallbackCopy();
-    }
-
-    function fallbackCopy() {
-      var tempInput = document.createElement('input');
-      tempInput.value = text;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      try {
-        document.execCommand('copy');
-        showSuccess();
-      } catch (err) {
-        alert('Gagal menyalin teks.');
-      }
-      document.body.removeChild(tempInput);
-    }
-
-    function showSuccess() {
-      btnElement.classList.add('copied');
-      btnElement.innerHTML = '✓ Tersalin!';
-      setTimeout(function() {
-        btnElement.classList.remove('copied');
-        btnElement.innerHTML = '📋 Salin';
-      }, 1800);
-    }
-  }
-
-  // Fungsi Menutup Modal
-  function bsCloseModal() {
-    document.getElementById('bsDetailModal').style.display = 'none';
-  }
-
-  // Tutup Modal jika area di luar kotak popup diklik
-  function bsCloseModalOnOverlay(event) {
-    if (event.target.id === 'bsDetailModal') {
-      bsCloseModal();
-    }
-  }
-
-  // Jalankan perintah fetch saat halaman pertama kali dimuat
-  bsFetchData();
-</script>
-<script>
-  // 1. Inisialisasi audio dengan URL audio Anda
-  const clickSound = new Audio('https://syams.online/syam-audio.mp3');
-  clickSound.preload = 'auto'; // Mengunduh audio di awal agar tidak ada delay saat diklik
-
-  // 2. Event listener global untuk mendeteksi klik di seluruh halaman
-  document.addEventListener('click', function(event) {
-    // Menentukan target elemen interaktif: tombol, link/menu, input button, dll.
-    const target = event.target.closest('button, a, input[type="submit"], input[type="button"], [role="button"], .menu-item');
-
-    if (target) {
-      clickSound.currentTime = 0; // Reset ke detik ke-0 agar responsif saat diklik cepat
-      clickSound.play().catch(error => {
-        // Menangani pemblokiran otomatis oleh browser jika user belum berinteraksi
-        console.log("Audio diblokir oleh browser:", error);
+            document.getElementById('bsStatus').style.display = 'none';
+            document.getElementById('bsDataTable').style.display = 'table';
+          } else {
+            document.getElementById('bsStatus').innerHTML = 'Data kosong atau tidak ditemukan.';
+          }
+        },
+        error: function(err) {
+          document.getElementById('bsStatus').innerHTML = 'Gagal memuat data dari Google Sheets.';
+        }
       });
     }
-  });
-</script>
+
+    function bsRenderHeader(headData) {
+      var thead = document.getElementById('bsTableHeader');
+      var html = '<tr>';
+      for (var i = 0; i < headData.length; i++) {
+        html += '<th>' + bsEscapeHtml(headData[i]) + '</th>';
+      }
+      html += '<th style="text-align: center;">Aksi</th>';
+      html += '</tr>';
+      thead.innerHTML = html;
+    }
+
+    function bsRenderData(data) {
+      var tbody = document.getElementById('bsTableBody');
+      tbody.innerHTML = '';
+
+      if (!data || data.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="' + ((bsHeaders.length || 1) + 1) + '" class="bs-no-data">Data tidak ditemukan.</td></tr>';
+        return;
+      }
+
+      var nameColumnIndex = 0;
+      for (var k = 0; k < bsHeaders.length; k++) {
+        if (bsHeaders[k].toLowerCase().trim() === 'nama') {
+          nameColumnIndex = k;
+          break;
+        }
+      }
+
+      var html = '';
+      for (var i = 0; i < data.length; i++) {
+        html += '<tr>';
+        for (var j = 0; j < bsHeaders.length; j++) {
+          var key = bsHeaders[j];
+          var val = data[i][key] ? data[i][key] : '-';
+          var safeVal = bsEscapeHtml(val);
+
+          if (j === nameColumnIndex) {
+            html += '<td><span class="bs-clickable-name" data-bs-index="' + i + '">' + safeVal + '</span></td>';
+          } else {
+            html += '<td>' + safeVal + '</td>';
+          }
+        }
+
+        html += '<td style="text-align: center;"><button class="bs-btn-detail" data-bs-index="' + i + '">🔍 Lihat Rincian</button></td>';
+        html += '</tr>';
+      }
+      tbody.innerHTML = html;
+    }
+
+    document.getElementById('bsTableBody').addEventListener('click', function(e) {
+      var target = e.target;
+      if (target && (target.classList.contains('bs-clickable-name') || target.classList.contains('bs-btn-detail'))) {
+        var index = target.getAttribute('data-bs-index');
+        if (index !== null) {
+          bsShowDetail(parseInt(index, 10));
+        }
+      }
+    });
+
+    function bsFilterData() {
+      var keyword = document.getElementById('bsSearchInput').value.toLowerCase().trim();
+
+      bsDisplayedData = bsAllData.filter(function(row) {
+        for (var i = 0; i < bsHeaders.length; i++) {
+          var key = bsHeaders[i];
+          var val = row[key] ? row[key].toString().toLowerCase() : '';
+          if (val.indexOf(keyword) !== -1) {
+            return true;
+          }
+        }
+        return false;
+      });
+
+      bsRenderData(bsDisplayedData);
+    }
+
+    function bsShowDetail(index) {
+      var rowData = bsDisplayedData[index];
+      if (!rowData) return;
+
+      var modalBody = document.getElementById('bsModalBody');
+      var mainCardHtml = '';
+      var gridItemsHtml = '';
+
+      for (var i = 0; i < bsHeaders.length; i++) {
+        var key = bsHeaders[i];
+        var rawVal = rowData[key];
+        var val = bsEscapeHtml(rawVal);
+        var cleanKey = key.toLowerCase().trim();
+
+        if (i === 0 || cleanKey === 'nama') {
+          if (!mainCardHtml) {
+            mainCardHtml = `
+              <div class="bs-main-card">
+                <div class="bs-detail-label">${bsEscapeHtml(key)}</div>
+                <div class="bs-detail-value">${val}</div>
+              </div>
+            `;
+            continue;
+          }
+        }
+
+        var isCopyable = cleanKey.includes('nik') ||
+                         cleanKey.includes('kk') ||
+                         cleanKey.includes('ktp') ||
+                         cleanKey.includes('kartu keluarga');
+
+        var textToCopy = (rawVal && rawVal !== '-') ? rawVal.toString().trim() : '';
+
+        var valueContentHtml = '';
+        if (isCopyable && textToCopy !== '') {
+          valueContentHtml = `
+            <div class="bs-value-wrapper">
+              <span class="bs-detail-value">${val}</span>
+              <button class="bs-copy-btn" onclick="bsCopyText(this, '${bsEscapeHtml(textToCopy)}')" title="Salin ${bsEscapeHtml(key)}">
+                📋 Salin
+              </button>
+            </div>
+          `;
+        } else {
+          valueContentHtml = `<div class="bs-detail-value">${val}</div>`;
+        }
+
+        var isLongText = rawVal && rawVal.toString().length > 40;
+        var fullWidthClass = isLongText ? ' full-width' : '';
+
+        gridItemsHtml += `
+          <div class="bs-detail-item${fullWidthClass}">
+            <div class="bs-detail-label">${bsEscapeHtml(key)}</div>
+            ${valueContentHtml}
+          </div>
+        `;
+      }
+
+      modalBody.innerHTML = mainCardHtml + '<div class="bs-detail-grid">' + gridItemsHtml + '</div>';
+      document.getElementById('bsDetailModal').style.display = 'block';
+    }
+
+    function bsCopyText(btnElement, text) {
+      if (!text || text === '-') return;
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(showSuccess).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+
+      function fallbackCopy() {
+        var tempInput = document.createElement('input');
+        tempInput.value = text;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showSuccess();
+        } catch (err) {
+          alert('Gagal menyalin teks.');
+        }
+        document.body.removeChild(tempInput);
+      }
+
+      function showSuccess() {
+        btnElement.classList.add('copied');
+        btnElement.innerHTML = '✓ Tersalin!';
+        setTimeout(function() {
+          btnElement.classList.remove('copied');
+          btnElement.innerHTML = '📋 Salin';
+        }, 1800);
+      }
+    }
+
+    function bsCloseModal() {
+      document.getElementById('bsDetailModal').style.display = 'none';
+    }
+
+    function bsCloseModalOnOverlay(event) {
+      if (event.target.id === 'bsDetailModal') {
+        bsCloseModal();
+      }
+    }
+
+    bsFetchData();
+  </script>
+
+  <script>
+    const clickSound = new Audio('https://syams.online/syam-audio.mp3');
+    clickSound.preload = 'auto';
+
+    document.addEventListener('click', function(event) {
+      const target = event.target.closest('button, a, input[type="submit"], input[type="button"], [role="button"], .menu-item');
+
+      if (target) {
+        clickSound.currentTime = 0;
+        clickSound.play().catch(error => {
+          console.log("Audio diblokir oleh browser:", error);
+        });
+      }
+    });
+  </script>
 </body>
 </html>
