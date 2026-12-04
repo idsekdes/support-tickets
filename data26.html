@@ -225,6 +225,42 @@
       background-color: #eff6ff;
     }
 
+    /* SENSOR PRIVASI NIK & KK DI HALAMAN DEPAN */
+    .bs-masked-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      letter-spacing: 0.4px;
+      color: #475569;
+      background-color: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      padding: 2px 7px;
+      border-radius: 6px;
+      display: inline-block;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    /* FOTO / POSTER DI TABEL ATAU MODAL */
+    .bs-table-thumb {
+      width: 64px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      display: block;
+    }
+
+    .bs-poster-preview {
+      width: 100%;
+      max-height: 280px;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      display: block;
+      margin-top: 6px;
+    }
+
     /* NAMA BISA DIKLIK */
     .bs-clickable-name {
       color: #0f4c81;
@@ -496,8 +532,8 @@
     <!-- KARTU BANNER UTAMA -->
     <div class="bs-hero-card">
       <img
-        src="https://res.cloudinary.com/di8stbg60/image/upload/v1796383003/Sistem_Pencarian_Data_Penduduk_Desa_Wani_Lumbumpetigo_2026_pnme98.png"
-        alt="Sistem Pencarian Data Penduduk Desa Wani Lumbumpetigo"
+        src="https://res.cloudinary.com/dpr2vc3b0/image/upload/v1794846724/Poster_Identitas_Resmi_Syamsuddin_krstfh.png"
+        alt="Poster Identitas Resmi Syamsuddin"
         class="bs-banner-img"
         onerror="this.parentElement.style.display='none'"
       >
@@ -516,7 +552,7 @@
         />
       </div>
       <p class="bs-helper-text">
-        Klik pada <strong>Nama</strong> atau tombol <strong>🔍 Lihat Rincian</strong> untuk melihat detail lengkap dan menyalin nomor penting.
+        NIK dan Nomor KK di tabel depan disensor demi privasi. Klik <strong>Nama</strong> atau tombol <strong>🔍 Lihat Rincian</strong> untuk membuka rincian lengkap.
       </p>
     </section>
 
@@ -557,9 +593,28 @@
     // Link CSV Google Sheets Anda
     var bsCsvUrl = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vToaXv1XacJz-lCe-jyfv5mkxNg0qDWduyLJdGw1FcRbE-tiq0SLrdsRHRkT3TOOtXyEAkHtvwhJnxW/pub?output=csv';
 
+    // Mapping URL foto lama ke URL foto baru
+    var BS_OLD_PHOTO_URL = 'https://res.cloudinary.com/di8stbg60/image/upload/v1795729583/Syamsuddin_dengan_Latar_Garuda_Hijau_Kuning_clfehp.png';
+    var BS_NEW_PHOTO_URL = 'https://res.cloudinary.com/dpr2vc3b0/image/upload/v1794846724/Poster_Identitas_Resmi_Syamsuddin_krstfh.png';
+
     var bsAllData = [];
     var bsDisplayedData = [];
     var bsHeaders = [];
+
+    function bsReplacePhotoUrl(val) {
+      if (val === null || val === undefined) return '';
+      var str = String(val).trim();
+      if (str === BS_OLD_PHOTO_URL) {
+        return BS_NEW_PHOTO_URL;
+      }
+      return str.split(BS_OLD_PHOTO_URL).join(BS_NEW_PHOTO_URL);
+    }
+
+    function bsIsImageUrl(val) {
+      if (!val) return false;
+      var s = String(val).trim();
+      return /^https?:\/\/.+/i.test(s) && /\.(png|jpe?g|webp|gif)(\?.*)?$/i.test(s);
+    }
 
     function bsEscapeHtml(str) {
       if (str === null || str === undefined || str === '') return '-';
@@ -571,6 +626,40 @@
         .replace(/'/g, "&#039;");
     }
 
+    // Deteksi kolom sensitif (NIK & Nomor KK) untuk disensor pada halaman depan
+    function bsIsSensitiveColumn(headerName) {
+      if (!headerName) return false;
+      var normalized = String(headerName).toLowerCase().trim().replace(/[^a-z0-9]/g, '');
+      return (
+        normalized === 'nik' ||
+        normalized.includes('nik') ||
+        normalized === 'kk' ||
+        normalized.includes('nokk') ||
+        normalized.includes('nomorkk') ||
+        normalized.includes('kartukeluarga')
+      );
+    }
+
+    // Format sensor privasi: menampilkan 4 digit awal & 4 digit akhir jika panjang >= 10, atau '••••••'
+    function bsMaskPrivacyValue(rawVal) {
+      if (rawVal === null || rawVal === undefined) return '-';
+      var clean = String(rawVal).trim();
+      if (!clean || clean === '-') return '-';
+
+      if (clean.length >= 10) {
+        var firstPart = clean.slice(0, 4);
+        var lastPart = clean.slice(-4);
+        var dots = '•'.repeat(Math.min(6, clean.length - 8));
+        return firstPart + dots + lastPart;
+      }
+
+      if (clean.length > 4) {
+        return clean.slice(0, 2) + '••••' + clean.slice(-2);
+      }
+
+      return '••••••';
+    }
+
     function bsFetchData() {
       Papa.parse(bsCsvUrl, {
         download: true,
@@ -578,8 +667,14 @@
         skipEmptyLines: true,
         complete: function(results) {
           if (results.data && results.data.length > 0) {
-            bsAllData = results.data;
-            bsDisplayedData = results.data;
+            bsAllData = results.data.map(function(row) {
+              var updatedRow = {};
+              Object.keys(row).forEach(function(k) {
+                updatedRow[k] = bsReplacePhotoUrl(row[k]);
+              });
+              return updatedRow;
+            });
+            bsDisplayedData = bsAllData;
             bsHeaders = results.meta.fields;
 
             bsRenderHeader(bsHeaders);
@@ -635,6 +730,11 @@
 
           if (j === nameColumnIndex) {
             html += '<td><span class="bs-clickable-name" data-bs-index="' + i + '">' + safeVal + '</span></td>';
+          } else if (bsIsSensitiveColumn(key) && val !== '-') {
+            var maskedText = bsEscapeHtml(bsMaskPrivacyValue(val));
+            html += '<td><span class="bs-masked-value" title="Disensor demi privasi">' + maskedText + '</span></td>';
+          } else if (bsIsImageUrl(val)) {
+            html += '<td><img src="' + safeVal + '" alt="' + bsEscapeHtml(key) + '" class="bs-table-thumb" loading="lazy"></td>';
           } else {
             html += '<td>' + safeVal + '</td>';
           }
@@ -683,7 +783,7 @@
 
       for (var i = 0; i < bsHeaders.length; i++) {
         var key = bsHeaders[i];
-        var rawVal = rowData[key];
+        var rawVal = bsReplacePhotoUrl(rowData[key]);
         var val = bsEscapeHtml(rawVal);
         var cleanKey = key.toLowerCase().trim();
 
@@ -707,7 +807,9 @@
         var textToCopy = (rawVal && rawVal !== '-') ? rawVal.toString().trim() : '';
 
         var valueContentHtml = '';
-        if (isCopyable && textToCopy !== '') {
+        if (bsIsImageUrl(rawVal)) {
+          valueContentHtml = `<img src="${val}" alt="${bsEscapeHtml(key)}" class="bs-poster-preview">`;
+        } else if (isCopyable && textToCopy !== '') {
           valueContentHtml = `
             <div class="bs-value-wrapper">
               <span class="bs-detail-value">${val}</span>
@@ -720,7 +822,7 @@
           valueContentHtml = `<div class="bs-detail-value">${val}</div>`;
         }
 
-        var isLongText = rawVal && rawVal.toString().length > 40;
+        var isLongText = bsIsImageUrl(rawVal) || (rawVal && rawVal.toString().length > 40);
         var fullWidthClass = isLongText ? ' full-width' : '';
 
         gridItemsHtml += `
