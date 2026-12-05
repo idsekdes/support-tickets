@@ -85,6 +85,13 @@
       line-height: 1.25;
     }
 
+    .bs-topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .bs-topbar-badge {
       background: rgba(255, 255, 255, 0.16);
       border: 1px solid rgba(255, 255, 255, 0.28);
@@ -93,6 +100,33 @@
       font-size: 12px;
       font-weight: 600;
       white-space: nowrap;
+    }
+
+    .bs-btn-back-web {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      color: #0f4c81;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(15, 76, 129, 0.16);
+      transition: all 0.2s ease;
+    }
+
+    .bs-btn-back-web:hover {
+      background: #eff6ff;
+      color: #1d70b8;
+      transform: translateY(-1px);
+    }
+
+    .bs-btn-back-web:active {
+      transform: translateY(0);
     }
 
     /* KONTAINER UTAMA */
@@ -547,6 +581,14 @@
     }
 
     @media (max-width: 500px) {
+      .bs-topbar {
+        padding: 10px 12px;
+      }
+      .bs-topbar-badge,
+      .bs-btn-back-web {
+        font-size: 11px;
+        padding: 5px 10px;
+      }
       .bs-detail-grid {
         grid-template-columns: 1fr;
       }
@@ -578,7 +620,12 @@
           <span class="bs-brand-sub">Kecamatan Tanantovea • Kabupaten Donggala</span>
         </div>
       </div>
-      <div class="bs-topbar-badge">Layanan Mandiri Kependudukan</div>
+      <div class="bs-topbar-actions">
+        <div class="bs-topbar-badge">Layanan Mandiri Kependudukan</div>
+        <a href="https://wanilumbumpetigo.desa.id/" class="bs-btn-back-web" aria-label="Kembali ke Website Desa">
+          <span>&larr; Kembali ke Website Desa</span>
+        </a>
+      </div>
     </div>
   </header>
 
