@@ -104,9 +104,12 @@
     let s=t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
     s=s.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\*([^*]+)\*/g,"<strong>$1</strong>");
     s=s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">🔗 $1</a>');
-    s=s.replace(/(^|[^"'>])(https?:\/\/[^\s<)]+)/g,'$1<a href="$2" target="_blank" rel="noopener">🔗 Baca Artikel Sumber</a>');
-    return s.replace(/\n/g,"<br>");
-  }
+          // Abaikan tanda titik, koma, atau tanda baca di paling akhir URL
+      s = s.replace(
+        /(^|[^"'>])(https?:\/\/[^\s<)]*[^\s<).,;!?])/g,
+        '$1<a href="$2" target="_blank" rel="noopener">🔗 Buka Layanan / Sumber</a>'
+      );
+
 
   function add(t,w){
     const d=document.createElement("div");
