@@ -1,4 +1,4 @@
-<!-- Halaman PPID Desa Wani Lumbumpetigo - Kabupaten Donggala (Anti-Tumpang Tindih & Logo Resmi) -->
+<!-- Halaman PPID Desa Wani Lumbumpetigo - Kabupaten Donggala (Standar SPPID Aktif Penuh) -->
 <div id="ppid-wl-root" class="ppid-wl-wrap">
   <style>
     #ppid-wl-root.ppid-wl-wrap {
@@ -25,6 +25,13 @@
     #ppid-wl-root *::before,
     #ppid-wl-root *::after {
       box-sizing: border-box;
+    }
+
+    .admindig-wlt-top-banner img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      display: block;
     }
 
     /* Navbar Hijau Tua */
@@ -123,7 +130,7 @@
       grid-template-columns: minmax(300px, 1.05fr) minmax(320px, 1.2fr);
       gap: 36px;
       align-items: center;
-      margin-bottom: 40px;
+      margin-bottom: 36px;
     }
 
     .ppid-wl-heading {
@@ -139,7 +146,7 @@
       margin: 0 0 18px;
       font-size: 0.95rem;
       color: #334155;
-      max-width: 52ch;
+      max-width: 54ch;
     }
 
     .ppid-wl-btn-row {
@@ -214,7 +221,8 @@
     .ppid-wl-cat-card.is-selected {
       transform: translateY(-2px);
       box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
-      border-color: #bbf7d0;
+      border-color: #16a34a;
+      background: #f0fdf4;
     }
 
     .ppid-wl-cat-art {
@@ -254,7 +262,7 @@
     /* Seksi Informasi Publik Terbaru */
     .ppid-wl-latest {
       margin-top: 8px;
-      margin-bottom: 44px;
+      margin-bottom: 36px;
     }
 
     .ppid-wl-latest-head {
@@ -262,7 +270,7 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 16px;
     }
 
@@ -275,13 +283,29 @@
       text-transform: uppercase;
     }
 
+    .ppid-wl-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .ppid-wl-search-input {
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      min-width: 210px;
+      background: #ffffff;
+    }
+
     .ppid-wl-empty-box {
       background: #f8fafc;
-      border: 1px solid #f1f5f9;
+      border: 1px solid #e2e8f0;
       border-radius: 10px;
       padding: 28px 20px;
       text-align: center;
-      color: #94a3b8;
+      color: #64748b;
       font-size: 0.95rem;
       display: flex;
       align-items: center;
@@ -291,8 +315,8 @@
 
     .ppid-wl-doc-list {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
       margin-top: 14px;
     }
 
@@ -300,8 +324,36 @@
       background: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 10px;
-      padding: 14px 16px;
+      padding: 16px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .ppid-wl-doc-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--pp-green-dark);
+      background: #dcfce7;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .ppid-wl-doc-meta {
+      font-size: 0.76rem;
+      color: #64748b;
+      margin-top: 6px;
+    }
+
+    .ppid-wl-doc-actions {
+      display: flex;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
     }
 
     /* Seksi Standar Layanan & Formulir PPID Desa */
@@ -401,6 +453,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 14px;
+      margin-bottom: 14px;
     }
 
     .ppid-wl-std-card {
@@ -418,6 +471,26 @@
       color: var(--pp-green-dark);
     }
 
+    .ppid-wl-reg-list {
+      margin-top: 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .ppid-wl-reg-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid var(--pp-green);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
     .ppid-wl-status {
       margin-top: 10px;
       font-size: 0.86rem;
@@ -426,7 +499,35 @@
       min-height: 1.2em;
     }
 
-    /* Widget Pojok Kiri Bawah: Diberi jarak bottom aman agar tidak tumpang tindih */
+    /* Modal Pratinjau & Publikasi */
+    .ppid-wl-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .ppid-wl-modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .ppid-wl-modal-box {
+      background: #ffffff;
+      border-radius: 12px;
+      max-width: 640px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Widget Pojok Kiri Bawah */
     .ppid-wl-visit-widget {
       position: fixed;
       left: 16px;
@@ -465,7 +566,7 @@
       display: none;
     }
 
-    /* Tombol Pojok Kanan Bawah: Aksesibilitas, Scroll-to-Top & Pengaduan */
+    /* Tombol Pojok Kanan Bawah */
     .ppid-wl-fab-right {
       position: fixed;
       right: 16px;
@@ -489,21 +590,10 @@
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
     }
 
-    .ppid-wl-fab-top {
-      background: #0f4c5c;
-    }
-
-    .ppid-wl-fab-top:hover {
-      background: #0a3642;
-    }
-
-    .ppid-wl-fab-a11y {
-      background: #2563eb;
-    }
-
-    .ppid-wl-fab-a11y:hover {
-      background: #1d4ed8;
-    }
+    .ppid-wl-fab-top { background: #0f4c5c; }
+    .ppid-wl-fab-top:hover { background: #0a3642; }
+    .ppid-wl-fab-a11y { background: #2563eb; }
+    .ppid-wl-fab-a11y:hover { background: #1d4ed8; }
 
     .ppid-wl-fab-complaint {
       display: inline-flex;
@@ -520,58 +610,44 @@
       box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
     }
 
-    .ppid-wl-fab-complaint:hover {
-      background: #ef4444;
-    }
+    .ppid-wl-fab-complaint:hover { background: #ef4444; }
 
-    /* Mode Kontras Tinggi (Aksesibilitas) */
     #ppid-wl-root.is-high-contrast .ppid-wl-main,
     #ppid-wl-root.is-high-contrast .ppid-wl-cat-card,
     #ppid-wl-root.is-high-contrast .ppid-wl-empty-box,
-    #ppid-wl-root.is-high-contrast .ppid-wl-panel {
+    #ppid-wl-root.is-high-contrast .ppid-wl-panel,
+    #ppid-wl-root.is-high-contrast .ppid-wl-doc-card,
+    #ppid-wl-root.is-high-contrast .ppid-wl-std-card {
       background: #f1f5f9;
       color: #0f172a;
-      border-color: #94a3b8;
+      border-color: #64748b;
     }
 
     @media (max-width: 820px) {
-      .ppid-wl-top-grid {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
-      .ppid-wl-menu {
-        gap: 12px;
-      }
+      .ppid-wl-top-grid { grid-template-columns: 1fr; gap: 24px; }
+      .ppid-wl-menu { gap: 12px; }
     }
 
     @media (max-width: 640px) {
-      .ppid-wl-visit-widget {
-        left: 12px;
-        bottom: 64px;
-        width: 132px;
-      }
-      .ppid-wl-fab-right {
-        right: 12px;
-        bottom: 12px;
-        gap: 6px;
-      }
-      .ppid-wl-fab-icon {
-        width: 34px;
-        height: 34px;
-      }
-      .ppid-wl-fab-complaint {
-        height: 34px;
-        padding: 0 11px;
-        font-size: 0.78rem;
-      }
+      .ppid-wl-visit-widget { left: 12px; bottom: 64px; width: 132px; }
+      .ppid-wl-fab-right { right: 12px; bottom: 12px; gap: 6px; }
+      .ppid-wl-fab-icon { width: 34px; height: 34px; }
+      .ppid-wl-fab-complaint { height: 34px; padding: 0 11px; font-size: 0.78rem; }
     }
 
     @media (max-width: 540px) {
-      .ppid-wl-cat-grid {
-        grid-template-columns: 1fr;
-      }
+      .ppid-wl-cat-grid { grid-template-columns: 1fr; }
     }
   </style>
+
+  <!-- Foto di Bagian Paling Atas -->
+  <div class="admindig-wlt-top-banner">
+    <img
+      src="https://wanilumbumpetigo.desa.id/desa/upload/media/Infografis_PPID_Desa_Wani_Lumbumpetigo26.png"
+      alt="Pelayanan Administrasi Digital Desa Wani Lumbumpetigo"
+      loading="lazy"
+    />
+  </div>
 
   <!-- Navbar -->
   <nav class="ppid-wl-nav" aria-label="Navigasi Utama Desa">
@@ -609,11 +685,11 @@
     <div class="ppid-wl-top-grid">
       <!-- Kiri: Judul, Deskripsi, Tombol Dasar Hukum & Ajukan Permohonan -->
       <div>
-        <h1 class="ppid-wl-heading">PPID</h1>
+        <h1 class="ppid-wl-heading">PPID DESA WANI LUMBUMPETIGO</h1>
         <p class="ppid-wl-desc">
-          Pejabat Pengelola Informasi dan Dokumentasi (PPID) adalah pejabat yang bertanggung
-          jawab di bidang penyimpanan, pendokumentasian, penyediaan, dan/atau pelayanan
-          informasi di badan publik.
+          Sistem Pelayanan Informasi dan Dokumentasi (SPPID) Desa Wani Lumbumpetigo, Kec. Tanantovea,
+          Kab. Donggala — mengelola penyimpanan, pendokumentasian, penyediaan, dan pelayanan
+          informasi publik secara terbuka, cepat, dan akuntabel.
         </p>
         <div class="ppid-wl-btn-row">
           <button type="button" id="ppid-wl-law-btn" class="ppid-wl-btn-outline">
@@ -622,6 +698,9 @@
           <a href="#ppid-wl-layanan-panel" id="ppid-wl-jump-form" class="ppid-wl-btn-primary">
             Ajukan Permohonan Informasi
           </a>
+          <button type="button" id="ppid-wl-open-publish" class="ppid-wl-btn-outline">
+            + Publikasi / Upload Dokumen
+          </button>
         </div>
       </div>
 
@@ -679,28 +758,28 @@
     <!-- Seksi Informasi Publik Terbaru -->
     <section class="ppid-wl-latest" aria-labelledby="ppid-wl-latest-heading">
       <div class="ppid-wl-latest-head">
-        <h2 id="ppid-wl-latest-heading" class="ppid-wl-latest-title">INFORMASI PUBLIK TERBARU</h2>
-        <button type="button" id="ppid-wl-reset-filter" class="ppid-wl-btn-outline" style="display:none;padding:5px 12px;font-size:0.78rem;">
-          Tampilkan Semua
-        </button>
+        <h2 id="ppid-wl-latest-heading" class="ppid-wl-latest-title">DAFTAR INFORMASI PUBLIK (DIP)</h2>
+        <div class="ppid-wl-filter-bar">
+          <input type="search" id="ppid-wl-doc-search" class="ppid-wl-search-input" placeholder="Cari dokumen atau ringkasan..." />
+          <button type="button" id="ppid-wl-reset-filter" class="ppid-wl-btn-outline" style="display:none;padding:6px 12px;font-size:0.8rem;">
+            Tampilkan Semua
+          </button>
+        </div>
       </div>
 
       <div id="ppid-wl-empty-state" class="ppid-wl-empty-box">
-        <span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border:1.5px solid #cbd5e1;border-radius:4px;font-size:0.72rem;color:#94a3b8;">
-          &times;
-        </span>
-        <span id="ppid-wl-empty-text">Belum ada informasi PPID yang dipublikasikan</span>
+        <span id="ppid-wl-empty-text">Belum ada informasi PPID yang sesuai filter.</span>
       </div>
 
       <div id="ppid-wl-doc-list" class="ppid-wl-doc-list" style="display:none;"></div>
     </section>
 
-    <!-- Seksi Standar PPID Desa: Formulir Permohonan, Keberatan & Standar Layanan -->
+    <!-- Seksi Standar SPPID Desa: Formulir Permohonan, Keberatan, Riwayat & Standar Layanan -->
     <section class="ppid-wl-panel" id="ppid-wl-layanan-panel" aria-label="Layanan & Standar PPID Desa">
-      <h2 class="ppid-wl-panel-title">LAYANAN &amp; STANDAR PPID DESA</h2>
+      <h2 class="ppid-wl-panel-title">LAYANAN &amp; STANDAR SPPID DESA</h2>
       <p class="ppid-wl-panel-sub">
         Ajukan permohonan informasi publik desa, sampaikan keberatan atas layanan informasi,
-        atau pelajari standar pelayanan dan informasi yang dikecualikan sesuai ketentuan PPID Desa.
+        pantau nomor registrasi, atau pelajari standar pelayanan dan informasi yang dikecualikan.
       </p>
 
       <div class="ppid-wl-tabs" role="tablist">
@@ -709,6 +788,9 @@
         </button>
         <button type="button" class="ppid-wl-tab-btn" data-tab="tab-keberatan" role="tab">
           Pengajuan Keberatan
+        </button>
+        <button type="button" class="ppid-wl-tab-btn" data-tab="tab-riwayat" role="tab">
+          Buku Register (<span id="ppid-reg-count">0</span>)
         </button>
         <button type="button" class="ppid-wl-tab-btn" data-tab="tab-standar" role="tab">
           Standar Layanan &amp; Pengecualian
@@ -752,11 +834,11 @@
 
           <div class="ppid-wl-field" style="margin-top:10px;">
             <label for="ppid-pm-tujuan">Tujuan Penggunaan Informasi</label>
-            <input type="text" id="ppid-pm-tujuan" class="ppid-wl-input" placeholder="Contoh: Keperluan informasi warga / akademik / transparansi publik" required />
+            <input type="text" id="ppid-pm-tujuan" class="ppid-wl-input" placeholder="Contoh: Keperluan informasi warga / transparansi publik" required />
           </div>
 
           <div class="ppid-wl-btn-row" style="margin-top:14px;">
-            <button type="submit" class="ppid-wl-btn-primary">Kirim Permohonan via WhatsApp</button>
+            <button type="submit" class="ppid-wl-btn-primary">Catat &amp; Kirim via WhatsApp</button>
             <button type="button" id="ppid-pm-copy" class="ppid-wl-btn-outline">Salin Draf Permohonan</button>
             <button type="reset" class="ppid-wl-btn-outline">Reset</button>
           </div>
@@ -793,7 +875,7 @@
           </div>
 
           <div class="ppid-wl-btn-row" style="margin-top:14px;">
-            <button type="submit" class="ppid-wl-btn-primary">Kirim Keberatan via WhatsApp</button>
+            <button type="submit" class="ppid-wl-btn-primary">Catat &amp; Kirim Keberatan via WA</button>
             <button type="button" id="ppid-kb-copy" class="ppid-wl-btn-outline">Salin Draf Keberatan</button>
             <button type="reset" class="ppid-wl-btn-outline">Reset</button>
           </div>
@@ -801,7 +883,15 @@
         </form>
       </div>
 
-      <!-- Tab 3: Standar Layanan, Waktu Pelayanan & Informasi Dikecualikan -->
+      <!-- Tab 3: Buku Register Permohonan & Keberatan -->
+      <div id="tab-riwayat" class="ppid-wl-tab-content" role="tabpanel">
+        <p class="ppid-wl-panel-sub" style="margin-bottom:10px;">
+          Catatan registrasi permohonan dan keberatan informasi publik yang diajukan pada perangkat ini.
+        </p>
+        <div id="ppid-wl-reg-container" class="ppid-wl-reg-list"></div>
+      </div>
+
+      <!-- Tab 4: Standar Layanan, Waktu Pelayanan & Informasi Dikecualikan -->
       <div id="tab-standar" class="ppid-wl-tab-content" role="tabpanel">
         <div class="ppid-wl-std-grid">
           <div class="ppid-wl-std-card">
@@ -815,7 +905,7 @@
           <div class="ppid-wl-std-card">
             <h3>Biaya Pelayanan Informasi</h3>
             <p style="margin:0;">
-              Penyediaan dan pelayanan informasi publik desa pada prinsipnya tidak dipungut biaya.
+              Penyediaan dan pelayanan informasi publik desa pada prinsipnya tidak dipungut biaya (Rp 0).
               Apabila memerlukan penggandaan/salinan fisik atau media kirim khusus, biaya penggandaan
               disesuaikan secara wajar sesuai ketentuan yang berlaku.
             </p>
@@ -833,7 +923,67 @@
     </section>
   </main>
 
-  <!-- Widget Pojok Kiri Bawah: Diberi jarak bottom aman agar tidak tumpang tindih -->
+  <!-- Modal Pratinjau Dokumen -->
+  <div id="ppid-wl-preview-modal" class="ppid-wl-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ppid-prev-title">
+    <div class="ppid-wl-modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:start;gap:12px;border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:14px;">
+        <div>
+          <span id="ppid-prev-cat" class="ppid-wl-doc-badge"></span>
+          <h3 id="ppid-prev-title" style="margin:0;font-size:1.05rem;color:#0f172a;"></h3>
+        </div>
+        <button type="button" id="ppid-prev-close" class="ppid-wl-btn-outline" style="padding:4px 10px;">&times;</button>
+      </div>
+      <p id="ppid-prev-meta" style="font-size:0.8rem;color:#64748b;margin:0 0 12px;"></p>
+      <div id="ppid-prev-body" style="font-size:0.9rem;color:#334155;background:#f8fafc;padding:14px;border-radius:8px;border:1px solid #e2e8f0;"></div>
+      <div class="ppid-wl-btn-row" style="margin-top:16px;justify-content:flex-end;">
+        <button type="button" id="ppid-prev-download" class="ppid-wl-btn-primary">Unduh Dokumen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Upload / Publikasi Dokumen Baru -->
+  <div id="ppid-wl-publish-modal" class="ppid-wl-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ppid-pub-title">
+    <div class="ppid-wl-modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:14px;">
+        <h3 id="ppid-pub-title" style="margin:0;font-size:1.05rem;color:#0f5c43;">Publikasi / Upload Dokumen DIP</h3>
+        <button type="button" id="ppid-pub-close" class="ppid-wl-btn-outline" style="padding:4px 10px;">&times;</button>
+      </div>
+      <form id="ppid-wl-form-publish">
+        <div class="ppid-wl-field" style="margin-bottom:10px;">
+          <label for="ppid-pub-file">Pilih Berkas Dokumen (Opsional jika memakai tautan/ringkasan)</label>
+          <input type="file" id="ppid-pub-file" class="ppid-wl-input" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt" />
+        </div>
+        <div class="ppid-wl-field" style="margin-bottom:10px;">
+          <label for="ppid-pub-judul">Judul Dokumen Publik *</label>
+          <input type="text" id="ppid-pub-judul" class="ppid-wl-input" placeholder="Contoh: Laporan Realisasi APBDesa 2026" required />
+        </div>
+        <div class="ppid-wl-form-grid">
+          <div class="ppid-wl-field">
+            <label for="ppid-pub-kat">Klasifikasi SPPID *</label>
+            <select id="ppid-pub-kat" class="ppid-wl-select">
+              <option value="BERKALA">Informasi Secara Berkala</option>
+              <option value="SERTA_MERTA">Informasi Serta Merta</option>
+              <option value="SETIAP_SAAT">Informasi Setiap Saat</option>
+            </select>
+          </div>
+          <div class="ppid-wl-field">
+            <label for="ppid-pub-url">Tautan Berkas Asli (Opsional)</label>
+            <input type="url" id="ppid-pub-url" class="ppid-wl-input" placeholder="https://..." />
+          </div>
+        </div>
+        <div class="ppid-wl-field">
+          <label for="ppid-pub-ringkasan">Ringkasan Informasi *</label>
+          <textarea id="ppid-pub-ringkasan" rows="3" class="ppid-wl-textarea" placeholder="Ringkasan singkat isi dokumen publik..." required></textarea>
+        </div>
+        <div class="ppid-wl-btn-row" style="margin-top:14px;justify-content:flex-end;">
+          <button type="button" id="ppid-pub-cancel" class="ppid-wl-btn-outline">Batal</button>
+          <button type="submit" class="ppid-wl-btn-primary">Publikasikan Dokumen</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Widget Pojok Kiri Bawah -->
   <aside class="ppid-wl-visit-widget" aria-label="Statistik Kunjungan Hari Ini">
     <div id="ppid-wl-visit-toggle" class="ppid-wl-visit-top">
       <span>Kunjungan</span>
@@ -841,13 +991,13 @@
     </div>
     <div id="ppid-wl-visit-body" class="ppid-wl-visit-body">
       <div style="display:flex;align-items:center;gap:8px;">
-        <span id="ppid-wl-visit-count" style="font-size:1.05rem;">2</span>
+        <span id="ppid-wl-visit-count" style="font-size:1.05rem;">1</span>
         <span>Hari Ini</span>
       </div>
     </div>
   </aside>
 
-  <!-- Tombol Pojok Kanan Bawah: Scroll ke Atas, Aksesibilitas & Pengaduan -->
+  <!-- Tombol Pojok Kanan Bawah -->
   <div class="ppid-wl-fab-right">
     <button type="button" id="ppid-wl-top-btn" class="ppid-wl-fab-icon ppid-wl-fab-top" title="Kembali ke Atas" aria-label="Kembali ke Atas">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -877,18 +1027,55 @@
   <script>
     (function () {
       const NAV_LINKS = [
-        { label: "Home", url: "#home", active: false },
+        { label: "Home", url: "#ppid-beranda", active: false },
         { label: "Profil Desa", url: "https://lumbumpetigo.blogspot.com/p/profil-desa-wani-lumbumpetigo.html", active: false },
         { label: "Infografis", url: "https://lumbumpetigo.blogspot.com/p/transparansi-informasi-publik-apbdesa.html", active: false },
         { label: "Aparatur", url: "https://lumbumpetigo.blogspot.com/p/profil-perangkat-desa-wani-lumbumpetigo.html", active: false },
         { label: "IDM", url: "https://lumbumpetigo.blogspot.com/p/status-idm.html", active: false },
-        { label: "Berita", url: "#berita", active: false },
+        { label: "Berita", url: "https://wanilumbumpetigo.desa.id", active: false },
         { label: "Belanja", url: "https://lumbumpetigo.blogspot.com/p/lapak-umkm-desa.html", active: false },
         { label: "PPID", url: "#ppid-beranda", active: true }
       ];
 
-      const DOKUMEN_PPID = [];
+      const DEFAULT_DOCS = [
+        {
+          id: "DIP-2026-01",
+          kode: "DIP-BERKALA-01",
+          judul: "Ringkasan APBDesa & Program Pembangunan Desa Wani Lumbumpetigo 2026",
+          kategori: "BERKALA",
+          kategoriLabel: "Informasi Secara Berkala",
+          tanggal: "2026-02-10",
+          format: "PDF / Ringkasan Resmi",
+          url: "",
+          ringkasan: "Informasi berkala mengenai rencana kerja, prioritas pembangunan desa, serta transparansi anggaran desa yang diperbarui secara rutin."
+        },
+        {
+          id: "DIP-2026-02",
+          kode: "DIP-SERTAMERTA-01",
+          judul: "Prosedur Siaga & Imbauan Kebencanaan / Ketertiban Umum Wilayah Desa",
+          kategori: "SERTA_MERTA",
+          kategoriLabel: "Informasi Serta Merta",
+          tanggal: "2026-03-04",
+          format: "PDF / Pengumuman Darurat",
+          url: "",
+          ringkasan: "Panduan komunikasi cepat dan langkah kewaspadaan masyarakat apabila terjadi kondisi darurat atau ancaman ketertiban umum."
+        },
+        {
+          id: "DIP-2026-03",
+          kode: "DIP-SETIAPSAAT-01",
+          judul: "Daftar Informasi Publik, SOP Layanan & Regulasi Desa Wani Lumbumpetigo",
+          kategori: "SETIAP_SAAT",
+          kategoriLabel: "Informasi Setiap Saat",
+          tanggal: "2026-01-20",
+          format: "PDF / Dokumen PPID",
+          url: "",
+          ringkasan: "Kumpulan regulasi desa, standar operasional layanan administrasi, serta daftar informasi yang tersedia setiap saat sesuai ketentuan UU KIP."
+        }
+      ];
+
       const WHATSAPP_PPID = "6281234567890";
+      const STORAGE_DOCS_KEY = "ppid_wl_docs_v1";
+      const STORAGE_REG_KEY = "ppid_wl_registers_v1";
 
       const INFO_KATEGORI = {
         LAW: {
@@ -909,12 +1096,40 @@
         }
       };
 
+      function loadStoredArray(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return fallback.slice();
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : fallback.slice();
+        } catch (e) {
+          return fallback.slice();
+        }
+      }
+
+      function saveStoredArray(key, arr) {
+        try {
+          localStorage.setItem(key, JSON.stringify(arr));
+        } catch (e) {
+          // Abaikan jika kuota penyimpanan browser penuh
+        }
+      }
+
+      let dokumenPPID = loadStoredArray(STORAGE_DOCS_KEY, DEFAULT_DOCS);
+      let registerList = loadStoredArray(STORAGE_REG_KEY, []);
+      let activeCategory = "ALL";
+      let searchQuery = "";
+      let selectedDocForPreview = null;
+      let pendingUploadedFile = null;
+
       const root = document.getElementById("ppid-wl-root");
       const navMenu = document.getElementById("ppid-wl-nav-menu");
       const lawBtn = document.getElementById("ppid-wl-law-btn");
       const jumpFormBtn = document.getElementById("ppid-wl-jump-form");
+      const openPublishBtn = document.getElementById("ppid-wl-open-publish");
       const drawer = document.getElementById("ppid-wl-drawer");
       const catCards = document.querySelectorAll(".ppid-wl-cat-card");
+      const docSearchInput = document.getElementById("ppid-wl-doc-search");
       const emptyBox = document.getElementById("ppid-wl-empty-state");
       const emptyText = document.getElementById("ppid-wl-empty-text");
       const docList = document.getElementById("ppid-wl-doc-list");
@@ -922,6 +1137,8 @@
 
       const tabBtns = document.querySelectorAll(".ppid-wl-tab-btn");
       const tabContents = document.querySelectorAll(".ppid-wl-tab-content");
+      const regCountEl = document.getElementById("ppid-reg-count");
+      const regContainer = document.getElementById("ppid-wl-reg-container");
 
       const formPermohonan = document.getElementById("ppid-wl-form-permohonan");
       const copyPermohonanBtn = document.getElementById("ppid-pm-copy");
@@ -931,14 +1148,22 @@
       const copyKeberatanBtn = document.getElementById("ppid-kb-copy");
       const statusKeberatan = document.getElementById("ppid-kb-status");
 
+      const previewModal = document.getElementById("ppid-wl-preview-modal");
+      const previewCloseBtn = document.getElementById("ppid-prev-close");
+      const previewDownloadBtn = document.getElementById("ppid-prev-download");
+
+      const publishModal = document.getElementById("ppid-wl-publish-modal");
+      const publishCloseBtn = document.getElementById("ppid-pub-close");
+      const publishCancelBtn = document.getElementById("ppid-pub-cancel");
+      const publishForm = document.getElementById("ppid-wl-form-publish");
+      const pubFileInput = document.getElementById("ppid-pub-file");
+
       const visitToggle = document.getElementById("ppid-wl-visit-toggle");
       const visitBody = document.getElementById("ppid-wl-visit-body");
       const visitCount = document.getElementById("ppid-wl-visit-count");
       const topBtn = document.getElementById("ppid-wl-top-btn");
       const a11yBtn = document.getElementById("ppid-wl-a11y-btn");
       const complaintLink = document.getElementById("ppid-wl-complaint-link");
-
-      let activeCategory = "ALL";
 
       function renderNavMenu() {
         if (!navMenu) return;
@@ -955,21 +1180,34 @@
         drawer.classList.add("is-open");
       }
 
-      function renderDocuments() {
-        const filtered =
-          activeCategory === "ALL"
-            ? DOKUMEN_PPID
-            : DOKUMEN_PPID.filter((d) => d.kategori === activeCategory);
+      function getKategoriLabel(cat) {
+        if (cat === "BERKALA") return "Informasi Secara Berkala";
+        if (cat === "SERTA_MERTA") return "Informasi Serta Merta";
+        if (cat === "SETIAP_SAAT") return "Informasi Setiap Saat";
+        return cat;
+      }
 
-        resetFilterBtn.style.display = activeCategory === "ALL" ? "none" : "inline-flex";
+      function renderDocuments() {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = dokumenPPID.filter((d) => {
+          const matchCat = activeCategory === "ALL" || d.kategori === activeCategory;
+          const matchSearch =
+            !q ||
+            (d.judul || "").toLowerCase().includes(q) ||
+            (d.ringkasan || "").toLowerCase().includes(q) ||
+            (d.kode || "").toLowerCase().includes(q);
+          return matchCat && matchSearch;
+        });
+
+        resetFilterBtn.style.display = activeCategory === "ALL" && !q ? "none" : "inline-flex";
 
         if (!filtered.length) {
           emptyBox.style.display = "flex";
           docList.style.display = "none";
           emptyText.textContent =
             activeCategory === "ALL"
-              ? "Belum ada informasi PPID yang dipublikasikan"
-              : "Belum ada informasi PPID yang dipublikasikan untuk kategori ini";
+              ? "Belum ada informasi PPID yang sesuai dengan pencarian."
+              : "Belum ada informasi PPID yang dipublikasikan untuk kategori ini.";
           return;
         }
 
@@ -979,13 +1217,120 @@
           .map(
             (doc) => `
               <article class="ppid-wl-doc-card">
-                <div style="font-size:0.74rem;font-weight:700;color:#0f5c43;margin-bottom:4px;">${doc.kategoriLabel || doc.kategori}</div>
-                <h3 style="margin:0 0 6px;font-size:0.98rem;color:#0f172a;">${doc.judul}</h3>
-                <p style="margin:0;font-size:0.86rem;color:#475569;">${doc.ringkasan || ""}</p>
+                <div>
+                  <span class="ppid-wl-doc-badge">${doc.kategoriLabel || getKategoriLabel(doc.kategori)}</span>
+                  <h3 style="margin:0 0 6px;font-size:0.98rem;color:#0f172a;line-height:1.35;">${doc.judul}</h3>
+                  <p style="margin:0;font-size:0.86rem;color:#475569;">${doc.ringkasan || ""}</p>
+                  <div class="ppid-wl-doc-meta">
+                    Kode: <strong>${doc.kode || doc.id}</strong> &bull; Tanggal: ${doc.tanggal || "-"} &bull; ${doc.format || "Dokumen Publik"}
+                  </div>
+                </div>
+                <div class="ppid-wl-doc-actions">
+                  <button type="button" class="ppid-wl-btn-outline" style="flex:1;padding:6px 10px;font-size:0.8rem;" data-action="preview" data-id="${doc.id}">
+                    Pratinjau
+                  </button>
+                  <button type="button" class="ppid-wl-btn-primary" style="flex:1;padding:6px 10px;font-size:0.8rem;" data-action="download" data-id="${doc.id}">
+                    Unduh
+                  </button>
+                </div>
               </article>
             `
           )
           .join("");
+      }
+
+      function openPreviewModal(doc) {
+        if (!doc || !previewModal) return;
+        selectedDocForPreview = doc;
+        document.getElementById("ppid-prev-cat").textContent = doc.kategoriLabel || getKategoriLabel(doc.kategori);
+        document.getElementById("ppid-prev-title").textContent = doc.judul;
+        document.getElementById("ppid-prev-meta").textContent =
+          `Kode Arsip: ${doc.kode || doc.id} | Tanggal Terbit: ${doc.tanggal || "-"} | Format: ${doc.format || "Dokumen Publik"}`;
+        document.getElementById("ppid-prev-body").innerHTML = `
+          <p style="margin:0 0 8px;"><strong>Ringkasan Informasi:</strong></p>
+          <p style="margin:0 0 10px;">${doc.ringkasan || "Ringkasan belum tersedia."}</p>
+          <p style="margin:0;font-size:0.82rem;color:#475569;">
+            <strong>Badan Publik:</strong> Pemerintah Desa Wani Lumbumpetigo, Kec. Tanantovea, Kab. Donggala
+          </p>
+        `;
+        previewModal.classList.add("is-open");
+      }
+
+      function downloadDocument(doc) {
+        if (!doc) return;
+        if (doc.fileDataUrl) {
+          const link = document.createElement("a");
+          link.href = doc.fileDataUrl;
+          link.download = doc.fileName || `${doc.judul}.pdf`;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          return;
+        }
+        if (doc.url) {
+          window.open(doc.url, "_blank", "noopener,noreferrer");
+          return;
+        }
+        const ringkasanTeks = [
+          "PEMERINTAH DESA WANI LUMBUMPETIGO - KEC. TANANTOVEA, KAB. DONGGALA",
+          "SISTEM PELAYANAN INFORMASI DAN DOKUMENTASI (SPPID)",
+          "=====================================================================",
+          `Kode Dokumen : ${doc.kode || doc.id}`,
+          `Judul        : ${doc.judul}`,
+          `Klasifikasi  : ${doc.kategoriLabel || getKategoriLabel(doc.kategori)}`,
+          `Tanggal      : ${doc.tanggal || "-"}`,
+          `Format       : ${doc.format || "Dokumen Publik"}`,
+          "---------------------------------------------------------------------",
+          "Ringkasan Informasi:",
+          doc.ringkasan || "-"
+        ].join("\n");
+
+        const blob = new Blob([ringkasanTeks], { type: "text/plain;charset=utf-8" });
+        const blobUrl = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = blobUrl;
+        link.download = `${(doc.kode || "DIP-PPID").toLowerCase()}-ringkasan.txt`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+      }
+
+      function renderRegisters() {
+        if (regCountEl) regCountEl.textContent = String(registerList.length);
+        if (!regContainer) return;
+
+        if (!registerList.length) {
+          regContainer.innerHTML = `
+            <div class="ppid-wl-empty-box" style="padding:20px;">
+              Belum ada permohonan atau keberatan yang tercatat pada sesi ini.
+            </div>
+          `;
+          return;
+        }
+
+        regContainer.innerHTML = registerList
+          .map(
+            (r) => `
+              <div class="ppid-wl-reg-item">
+                <div>
+                  <div><strong>${r.noReg}</strong> &bull; <span style="color:#0f5c43;font-weight:700;">${r.tipe}</span></div>
+                  <div style="color:#1e293b;margin-top:2px;">Pemohon: <strong>${r.nama}</strong> (${r.kontak}) &bull; ${r.tanggal}</div>
+                  <div style="color:#475569;margin-top:2px;">${r.ringkasan}</div>
+                </div>
+                <div style="text-align:right;">
+                  <span class="ppid-wl-doc-badge" style="margin-bottom:4px;">${r.status}</span>
+                </div>
+              </div>
+            `
+          )
+          .join("");
+      }
+
+      function addRegisterEntry(entry) {
+        registerList.unshift(entry);
+        saveStoredArray(STORAGE_REG_KEY, registerList);
+        renderRegisters();
       }
 
       function activateTab(tabId) {
@@ -1003,10 +1348,13 @@
 
         return {
           valid: Boolean(nama && kontak && rincian && tujuan),
+          nama,
+          kontak,
+          rincian,
           text: [
-            "*PERMOHONAN INFORMASI PUBLIK — PPID DESA*",
-            "Desa Wani Lumbumpetigo, Kab. Donggala",
-            "----------------------------------------",
+            "*PERMOHONAN INFORMASI PUBLIK — SPPID DESA*",
+            "Desa Wani Lumbumpetigo, Kec. Tanantovea, Kab. Donggala",
+            "----------------------------------------------------",
             `*Nama Pemohon:* ${nama || "-"}`,
             `*Kontak:* ${kontak || "-"}`,
             `*Klasifikasi:* ${jenis}`,
@@ -1025,10 +1373,14 @@
 
         return {
           valid: Boolean(nama && kontak && uraian),
+          nama,
+          kontak,
+          alasan,
+          uraian,
           text: [
-            "*PENGAJUAN KEBERATAN INFORMASI — PPID DESA*",
-            "Desa Wani Lumbumpetigo, Kab. Donggala",
-            "----------------------------------------",
+            "*PENGAJUAN KEBERATAN INFORMASI — SPPID DESA*",
+            "Desa Wani Lumbumpetigo, Kec. Tanantovea, Kab. Donggala",
+            "----------------------------------------------------",
             `*Nama/Kuasa:* ${nama || "-"}`,
             `*Kontak Balasan:* ${kontak || "-"}`,
             `*Alasan Keberatan:* ${alasan}`,
@@ -1084,12 +1436,126 @@
         });
       });
 
+      if (docSearchInput) {
+        docSearchInput.addEventListener("input", function (e) {
+          searchQuery = e.target.value || "";
+          renderDocuments();
+        });
+      }
+
       resetFilterBtn.addEventListener("click", function () {
         activeCategory = "ALL";
+        searchQuery = "";
+        if (docSearchInput) docSearchInput.value = "";
         catCards.forEach((c) => c.classList.remove("is-selected"));
         drawer.classList.remove("is-open");
         renderDocuments();
       });
+
+      docList.addEventListener("click", function (e) {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const id = btn.getAttribute("data-id");
+        const doc = dokumenPPID.find((item) => String(item.id) === String(id));
+        if (!doc) return;
+        if (btn.getAttribute("data-action") === "preview") {
+          openPreviewModal(doc);
+        } else if (btn.getAttribute("data-action") === "download") {
+          downloadDocument(doc);
+        }
+      });
+
+      if (previewCloseBtn) {
+        previewCloseBtn.addEventListener("click", function () {
+          previewModal.classList.remove("is-open");
+        });
+      }
+
+      if (previewDownloadBtn) {
+        previewDownloadBtn.addEventListener("click", function () {
+          downloadDocument(selectedDocForPreview);
+        });
+      }
+
+      if (previewModal) {
+        previewModal.addEventListener("click", function (e) {
+          if (e.target === previewModal) previewModal.classList.remove("is-open");
+        });
+      }
+
+      if (openPublishBtn && publishModal) {
+        openPublishBtn.addEventListener("click", function () {
+          publishModal.classList.add("is-open");
+        });
+      }
+
+      function closePublishModal() {
+        if (publishModal) publishModal.classList.remove("is-open");
+        pendingUploadedFile = null;
+        if (publishForm) publishForm.reset();
+      }
+
+      if (publishCloseBtn) publishCloseBtn.addEventListener("click", closePublishModal);
+      if (publishCancelBtn) publishCancelBtn.addEventListener("click", closePublishModal);
+      if (publishModal) {
+        publishModal.addEventListener("click", function (e) {
+          if (e.target === publishModal) closePublishModal();
+        });
+      }
+
+      if (pubFileInput) {
+        pubFileInput.addEventListener("change", function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) {
+            pendingUploadedFile = null;
+            return;
+          }
+          const judulInput = document.getElementById("ppid-pub-judul");
+          if (judulInput && !judulInput.value.trim()) {
+            judulInput.value = file.name.replace(/\.[^/.]+$/, "");
+          }
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            pendingUploadedFile = {
+              fileName: file.name,
+              fileDataUrl: ev.target.result,
+              format: file.name.split(".").pop().toUpperCase() || "FILE"
+            };
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      if (publishForm) {
+        publishForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const judul = (document.getElementById("ppid-pub-judul").value || "").trim();
+          const kat = document.getElementById("ppid-pub-kat").value;
+          const urlVal = (document.getElementById("ppid-pub-url").value || "").trim();
+          const ringkasan = (document.getElementById("ppid-pub-ringkasan").value || "").trim();
+          if (!judul || !ringkasan) return;
+
+          const todayStr = new Date().toISOString().slice(0, 10);
+          const newDoc = {
+            id: "DIP-" + Date.now(),
+            kode: `DIP-${kat}-${String(dokumenPPID.length + 1).padStart(2, "0")}`,
+            judul,
+            kategori: kat,
+            kategoriLabel: getKategoriLabel(kat),
+            tanggal: todayStr,
+            format: pendingUploadedFile ? pendingUploadedFile.format : (urlVal ? "Tautan Dokumen" : "Dokumen Publik"),
+            url: urlVal,
+            fileName: pendingUploadedFile ? pendingUploadedFile.fileName : "",
+            fileDataUrl: pendingUploadedFile ? pendingUploadedFile.fileDataUrl : "",
+            ringkasan
+          };
+
+          dokumenPPID.unshift(newDoc);
+          saveStoredArray(STORAGE_DOCS_KEY, dokumenPPID);
+          renderDocuments();
+          closePublishModal();
+        });
+      }
 
       tabBtns.forEach((btn) => {
         btn.addEventListener("click", function () {
@@ -1104,9 +1570,19 @@
           statusPermohonan.textContent = "Mohon lengkapi nama, kontak, rincian informasi, dan tujuan penggunaan.";
           return;
         }
-        statusPermohonan.textContent = "Membuka WhatsApp PPID Desa...";
+        const noReg = "REG-PM-" + String(Date.now()).slice(-5);
+        addRegisterEntry({
+          noReg,
+          tipe: "Permohonan Informasi",
+          nama: built.nama,
+          kontak: built.kontak,
+          tanggal: new Date().toISOString().slice(0, 10),
+          ringkasan: built.rincian,
+          status: "Tercatat"
+        });
+        statusPermohonan.textContent = `Tercatat (${noReg}). Membuka WhatsApp PPID Desa...`;
         window.open(
-          `https://wa.me/${WHATSAPP_PPID}?text=${encodeURIComponent(built.text)}`,
+          `https://wa.me/${WHATSAPP_PPID}?text=${encodeURIComponent(`No. Reg: ${noReg}\n` + built.text)}`,
           "_blank",
           "noopener,noreferrer"
         );
@@ -1128,9 +1604,19 @@
           statusKeberatan.textContent = "Mohon lengkapi nama, kontak balasan, dan uraian keberatan.";
           return;
         }
-        statusKeberatan.textContent = "Membuka WhatsApp PPID Desa untuk pengajuan keberatan...";
+        const noReg = "REG-KB-" + String(Date.now()).slice(-5);
+        addRegisterEntry({
+          noReg,
+          tipe: "Pengajuan Keberatan",
+          nama: built.nama,
+          kontak: built.kontak,
+          tanggal: new Date().toISOString().slice(0, 10),
+          ringkasan: `${built.alasan} — ${built.uraian}`,
+          status: "Diproses"
+        });
+        statusKeberatan.textContent = `Keberatan tercatat (${noReg}). Membuka WhatsApp PPID Desa...`;
         window.open(
-          `https://wa.me/${WHATSAPP_PPID}?text=${encodeURIComponent(built.text)}`,
+          `https://wa.me/${WHATSAPP_PPID}?text=${encodeURIComponent(`No. Reg: ${noReg}\n` + built.text)}`,
           "_blank",
           "noopener,noreferrer"
         );
@@ -1154,10 +1640,16 @@
       if (visitCount) {
         try {
           const todayKey = "ppid_wl_visit_" + new Date().toISOString().slice(0, 10);
-          const current = Number(localStorage.getItem(todayKey) || "2");
+          const sessionKey = todayKey + "_counted";
+          let current = Number(localStorage.getItem(todayKey) || "1");
+          if (!sessionStorage.getItem(sessionKey)) {
+            current += 1;
+            localStorage.setItem(todayKey, String(current));
+            sessionStorage.setItem(sessionKey, "1");
+          }
           visitCount.textContent = String(current);
         } catch (err) {
-          visitCount.textContent = "2";
+          visitCount.textContent = "1";
         }
       }
 
@@ -1185,6 +1677,7 @@
 
       renderNavMenu();
       renderDocuments();
+      renderRegisters();
     })();
   </script>
 </div>
