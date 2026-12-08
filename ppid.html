@@ -40,7 +40,7 @@
         }
 
         .card-modern:hover {
-            transform: translateY(-3px);
+            transform: translateY(-2px);
             box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.08);
             border-color: #cbd5e1;
         }
@@ -73,6 +73,13 @@
             border-radius: 3px 3px 0 0;
         }
 
+        .folder-active {
+            background-color: #eff6ff !important;
+            color: #1d4ed8 !important;
+            font-weight: 700 !important;
+            border: 1px solid #bfdbfe;
+        }
+
         .animate-fade-in {
             animation: fadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
         }
@@ -99,7 +106,6 @@
             border-left: 3px solid #2563eb;
         }
 
-        /* Custom scrollbar untuk tabel & navigasi mobile */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #f1f5f9; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
@@ -124,7 +130,6 @@
     <header class="gov-hero-bg text-white border-b border-blue-900/50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
             <div class="flex items-center justify-between gap-4">
-                <!-- Brand Identity -->
                 <div class="flex items-center gap-4">
                     <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md flex items-center justify-center shadow-inner flex-shrink-0">
                         <i class="fas fa-shield-alt text-sky-300 text-2xl"></i>
@@ -145,19 +150,18 @@
                 <div class="flex items-center gap-3">
                     <div onclick="toggleProfileMenu()" class="hidden md:flex items-center gap-3 bg-white/10 hover:bg-white/15 border border-white/15 rounded-2xl px-3.5 py-2 backdrop-blur-md cursor-pointer transition-all">
                         <div class="relative">
-                            <img src="https://res.cloudinary.com/di8stbg60/image/upload/v1751214851/SYAM-DIGITAL_qp3cfw.png" 
+                            <img id="headerAvatar" src="https://res.cloudinary.com/di8stbg60/image/upload/v1751214851/SYAM-DIGITAL_qp3cfw.png" 
                                  alt="Syamdigital Profile" 
                                  class="w-9 h-9 rounded-xl border border-white/40 object-cover">
                             <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-400 border-2 border-slate-900 rounded-full"></span>
                         </div>
                         <div class="text-left">
-                            <p class="text-white font-semibold text-sm leading-tight">Syamdigital</p>
-                            <p class="text-sky-200 text-[11px]">Administrator PPID</p>
+                            <p id="headerUserName" class="text-white font-semibold text-sm leading-tight">Syamdigital</p>
+                            <p id="headerUserRole" class="text-sky-200 text-[11px]">Administrator PPID</p>
                         </div>
                         <i class="fas fa-chevron-down text-xs text-slate-300 ml-1"></i>
                     </div>
 
-                    <!-- Mobile Profile Button & Dropdown -->
                     <div class="relative">
                         <button onclick="toggleProfileMenu()" class="md:hidden bg-white/10 hover:bg-white/20 border border-white/15 p-2.5 rounded-xl transition-all text-white" aria-label="Menu Profil">
                             <i class="fas fa-user-circle text-lg"></i>
@@ -243,7 +247,7 @@
                     <div class="flex items-start justify-between">
                         <div>
                             <p class="text-slate-500 text-xs font-semibold uppercase tracking-wider">Total Permohonan</p>
-                            <p class="text-3xl font-extrabold text-slate-900 mt-2">247</p>
+                            <p id="statTotalPermohonan" class="text-3xl font-extrabold text-slate-900 mt-2">6</p>
                         </div>
                         <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
                             <i class="fas fa-file-signature text-lg"></i>
@@ -251,9 +255,9 @@
                     </div>
                     <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
                         <span class="inline-flex items-center gap-1 font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">
-                            <i class="fas fa-arrow-up text-[10px]"></i> +12%
+                            <i class="fas fa-check text-[10px]"></i> Terdaftar
                         </span>
-                        <span class="text-slate-400">dari bulan lalu</span>
+                        <span class="text-slate-400">Buku Register</span>
                     </div>
                 </div>
 
@@ -262,7 +266,7 @@
                     <div class="flex items-start justify-between">
                         <div>
                             <p class="text-slate-500 text-xs font-semibold uppercase tracking-wider">Sedang Diproses</p>
-                            <p class="text-3xl font-extrabold text-slate-900 mt-2">89</p>
+                            <p id="statDiproses" class="text-3xl font-extrabold text-slate-900 mt-2">1</p>
                         </div>
                         <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
                             <i class="fas fa-hourglass-half text-lg"></i>
@@ -279,15 +283,15 @@
                     <div class="flex items-start justify-between">
                         <div>
                             <p class="text-slate-500 text-xs font-semibold uppercase tracking-wider">Permohonan Selesai</p>
-                            <p class="text-3xl font-extrabold text-slate-900 mt-2">158</p>
+                            <p id="statSelesai" class="text-3xl font-extrabold text-slate-900 mt-2">2</p>
                         </div>
                         <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
                             <i class="fas fa-check-circle text-lg"></i>
                         </div>
                     </div>
                     <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                        <span class="font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">64% Tingkat Selesai</span>
-                        <span class="text-slate-400">Terpenuhi</span>
+                        <span class="font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">Terpenuhi</span>
+                        <span class="text-slate-400">Arsip Selesai</span>
                     </div>
                 </div>
 
@@ -295,8 +299,8 @@
                     <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-violet-500 to-purple-600"></div>
                     <div class="flex items-start justify-between">
                         <div>
-                            <p class="text-slate-500 text-xs font-semibold uppercase tracking-wider">Arsip Dokumen</p>
-                            <p class="text-3xl font-extrabold text-slate-900 mt-2">1,234</p>
+                            <p class="text-slate-500 text-xs font-semibold uppercase tracking-wider">Arsip Dokumen DIP</p>
+                            <p id="statDokumen" class="text-3xl font-extrabold text-slate-900 mt-2">6</p>
                         </div>
                         <div class="w-11 h-11 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center">
                             <i class="fas fa-archive text-lg"></i>
@@ -311,26 +315,25 @@
 
             <!-- Two Column Activity & Pending -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <!-- Recent Activities -->
                 <div class="card-modern rounded-2xl p-6">
                     <div class="flex items-center justify-between mb-5">
                         <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
                             <i class="fas fa-stream text-blue-600 text-sm"></i>
-                            <span>Aktivitas Terbaru</span>
+                            <span>Log Aktivitas Sistem</span>
                         </h3>
-                        <span class="text-xs font-medium text-slate-400">Log Sistem</span>
+                        <span class="text-xs font-medium text-slate-400">Real-Time</span>
                     </div>
-                    <div class="space-y-3">
-                        <div class="flex items-center gap-4 p-3.5 bg-slate-50/80 hover:bg-slate-100/80 rounded-xl border border-slate-100 transition-colors">
+                    <div id="activityLogList" class="space-y-3">
+                        <div class="flex items-center gap-4 p-3.5 bg-slate-50/80 rounded-xl border border-slate-100">
                             <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center flex-shrink-0">
                                 <i class="fas fa-file-medical"></i>
                             </div>
                             <div class="flex-1 min-w-0">
                                 <p class="font-semibold text-sm text-slate-800 truncate">Permohonan baru dari Ahmad Rizki</p>
-                                <p class="text-xs text-slate-500 mt-0.5">Kategori: Data Kependudukan • 2 menit lalu</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Kategori: Data Kependudukan • Baru saja</p>
                             </div>
                         </div>
-                        <div class="flex items-center gap-4 p-3.5 bg-slate-50/80 hover:bg-slate-100/80 rounded-xl border border-slate-100 transition-colors">
+                        <div class="flex items-center gap-4 p-3.5 bg-slate-50/80 rounded-xl border border-slate-100">
                             <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0">
                                 <i class="fas fa-check-double"></i>
                             </div>
@@ -339,19 +342,10 @@
                                 <p class="text-xs text-slate-500 mt-0.5">Kategori: Anggaran Daerah • 15 menit lalu</p>
                             </div>
                         </div>
-                        <div class="flex items-center gap-4 p-3.5 bg-slate-50/80 hover:bg-slate-100/80 rounded-xl border border-slate-100 transition-colors">
-                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center flex-shrink-0">
-                                <i class="fas fa-sync-alt"></i>
-                            </div>
-                            <div class="flex-1 min-w-0">
-                                <p class="font-semibold text-sm text-slate-800 truncate">Pembaruan status permohonan #PPID-2024-003</p>
-                                <p class="text-xs text-slate-500 mt-0.5">Diperbarui oleh Admin PPID • 1 jam lalu</p>
-                            </div>
-                        </div>
                     </div>
                 </div>
 
-                <!-- Pending Requests -->
+                <!-- Pending Requests Dynamic -->
                 <div class="card-modern rounded-2xl p-6">
                     <div class="flex items-center justify-between mb-5">
                         <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
@@ -360,43 +354,7 @@
                         </h3>
                         <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-amber-100 text-amber-800">Prioritas</span>
                     </div>
-                    <div id="dashboardPendingList" class="space-y-4">
-                        <div class="p-4 rounded-xl border border-slate-200/80 bg-gradient-to-r from-amber-50/50 to-white hover:border-amber-300 transition-all">
-                            <div class="flex items-start justify-between gap-3">
-                                <div>
-                                    <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-2 py-0.5 rounded">#PPID-2024-003</span>
-                                    <h4 class="font-bold text-slate-900 mt-1.5">Permohonan Data Kependudukan</h4>
-                                    <p class="text-xs text-slate-500 mt-0.5">Pemohon: <strong class="text-slate-700">Budi Santoso</strong> • Masuk 3 hari lalu</p>
-                                </div>
-                            </div>
-                            <div class="mt-3.5 flex flex-wrap gap-2">
-                                <button onclick="prosesPermohonanDashboard('PPID-2024-003')" class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white px-3.5 py-2 rounded-lg text-xs font-semibold transition-all shadow-sm">
-                                    <i class="fas fa-play text-[10px]"></i><span>Proses Sekarang</span>
-                                </button>
-                                <button onclick="viewPermohonanDashboard('PPID-2024-003')" class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all">
-                                    <i class="fas fa-eye text-[10px]"></i><span>Lihat Detail</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="p-4 rounded-xl border border-slate-200/80 bg-gradient-to-r from-amber-50/50 to-white hover:border-amber-300 transition-all">
-                            <div class="flex items-start justify-between gap-3">
-                                <div>
-                                    <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-2 py-0.5 rounded">#PPID-2024-004</span>
-                                    <h4 class="font-bold text-slate-900 mt-1.5">Informasi Anggaran Daerah</h4>
-                                    <p class="text-xs text-slate-500 mt-0.5">Pemohon: <strong class="text-slate-700">Lisa Permata</strong> • Masuk 1 hari lalu</p>
-                                </div>
-                            </div>
-                            <div class="mt-3.5 flex flex-wrap gap-2">
-                                <button onclick="prosesPermohonanDashboard('PPID-2024-004')" class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white px-3.5 py-2 rounded-lg text-xs font-semibold transition-all shadow-sm">
-                                    <i class="fas fa-play text-[10px]"></i><span>Proses Sekarang</span>
-                                </button>
-                                <button onclick="viewPermohonanDashboard('PPID-2024-004')" class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all">
-                                    <i class="fas fa-eye text-[10px]"></i><span>Lihat Detail</span>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
+                    <div id="dashboardPendingList" class="space-y-4"></div>
                 </div>
             </div>
         </div>
@@ -409,7 +367,7 @@
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-0.5">Daftar Permohonan Informasi</h2>
                     <p class="text-slate-500 text-sm mt-1">Kelola, verifikasi, dan tindak lanjuti seluruh permohonan warga.</p>
                 </div>
-                <button id="tambahPermohonanBtn" onclick="showModal('tambahPermohonan')" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition-all">
+                <button onclick="showModal('tambahPermohonan')" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition-all">
                     <i class="fas fa-plus"></i><span>Tambah Permohonan</span>
                 </button>
             </div>
@@ -421,26 +379,25 @@
                         <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Cari Pemohon / ID</label>
                         <div class="relative">
                             <i class="fas fa-search absolute left-3.5 top-3 text-slate-400 text-sm"></i>
-                            <input type="text" placeholder="Nama pemohon atau nomor..." class="w-full pl-10 pr-4 py-2 text-sm border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+                            <input type="text" id="searchPermohonanInput" onkeyup="searchPermohonan()" placeholder="Nama pemohon atau nomor..." class="w-full pl-10 pr-4 py-2 text-sm border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
                         </div>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Status Permohonan</label>
-                        <select class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none bg-white">
-                            <option>Semua Status</option>
-                            <option>Menunggu</option>
-                            <option>Diproses</option>
-                            <option>Selesai</option>
-                            <option>Ditolak</option>
+                        <select id="filterStatusSelect" onchange="searchPermohonan()" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none bg-white">
+                            <option value="Semua Status">Semua Status</option>
+                            <option value="Menunggu">Menunggu</option>
+                            <option value="Diproses">Diproses</option>
+                            <option value="Selesai">Selesai</option>
                         </select>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Tanggal Masuk</label>
-                        <input type="date" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+                        <input type="date" id="filterTanggalInput" onchange="searchPermohonan()" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
                     </div>
                     <div class="flex items-end">
-                        <button onclick="searchPermohonan()" class="w-full bg-slate-900 hover:bg-blue-700 text-white px-4 py-2 rounded-xl text-sm font-semibold transition-colors">
-                            <i class="fas fa-filter mr-2"></i>Terapkan Filter
+                        <button onclick="resetFilterPermohonan()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-sm font-semibold transition-colors">
+                            <i class="fas fa-undo mr-2"></i>Reset Filter
                         </button>
                     </div>
                 </div>
@@ -475,28 +432,25 @@
                             <div class="flex items-center gap-2">
                                 <label class="text-xs font-medium text-slate-600 whitespace-nowrap">Tampilkan:</label>
                                 <select id="itemsPerPageSelect" onchange="changeItemsPerPage(this.value)" class="px-2.5 py-1.5 border border-slate-200 rounded-lg text-xs font-semibold bg-white focus:ring-2 focus:ring-blue-500 outline-none">
-                                    <option value="3">3</option>
                                     <option value="5">5</option>
                                     <option value="10">10</option>
                                     <option value="20">20</option>
-                                    <option value="30">30</option>
-                                    <option value="50">50</option>
                                 </select>
                                 <span class="text-xs text-slate-600 whitespace-nowrap">baris</span>
                             </div>
-                            <p id="pagination-info" class="text-xs font-medium text-slate-500 text-center sm:text-left">Menampilkan 1-3 dari 12 permohonan</p>
+                            <p id="pagination-info" class="text-xs font-medium text-slate-500">Menampilkan 1-5 permohonan</p>
                         </div>
                         
                         <div class="flex flex-wrap justify-center gap-1.5">
-                            <button onclick="changePage('prev')" id="prev-btn" class="px-3 py-1.5 border border-slate-200 bg-white rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Sebelumnya</button>
-                            <button onclick="changePage('next')" id="next-btn" class="px-3 py-1.5 border border-slate-200 bg-white rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Selanjutnya</button>
+                            <button onclick="changePage('prev')" id="prev-btn" class="px-3 py-1.5 border border-slate-200 bg-white rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed">Sebelumnya</button>
+                            <button onclick="changePage('next')" id="next-btn" class="px-3 py-1.5 border border-slate-200 bg-white rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed">Selanjutnya</button>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- ==================== DOKUMEN PAGE ==================== -->
+        <!-- ==================== DOKUMEN PAGE (INTERAKTIF PENUH) ==================== -->
         <div id="dokumen" class="page hidden animate-fade-in">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
                 <div>
@@ -510,37 +464,26 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
-                <!-- Folder Sidebar -->
+                <!-- Interactive Folder Sidebar -->
                 <div class="card-modern rounded-2xl p-5 h-fit">
                     <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 px-2">Klasifikasi Folder</h3>
-                    <div class="space-y-1.5">
-                        <div class="folder-item flex items-center justify-between px-3 py-2.5 rounded-xl bg-blue-50 text-blue-700 font-semibold text-sm cursor-pointer">
-                            <span class="flex items-center gap-2.5"><i class="fas fa-folder text-amber-500"></i>Kependudukan</span>
-                            <span class="text-xs bg-white px-2 py-0.5 rounded-full text-blue-700 shadow-sm">45</span>
-                        </div>
-                        <div class="folder-item flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-50 text-slate-700 font-medium text-sm cursor-pointer transition-colors">
-                            <span class="flex items-center gap-2.5"><i class="fas fa-folder text-amber-500"></i>Keuangan &amp; APBDes</span>
-                            <span class="text-xs bg-slate-100 px-2 py-0.5 rounded-full text-slate-600">32</span>
-                        </div>
-                        <div class="folder-item flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-50 text-slate-700 font-medium text-sm cursor-pointer transition-colors">
-                            <span class="flex items-center gap-2.5"><i class="fas fa-folder text-amber-500"></i>Perizinan &amp; Regulasi</span>
-                            <span class="text-xs bg-slate-100 px-2 py-0.5 rounded-full text-slate-600">28</span>
-                        </div>
-                        <div class="folder-item flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-50 text-slate-700 font-medium text-sm cursor-pointer transition-colors">
-                            <span class="flex items-center gap-2.5"><i class="fas fa-folder text-amber-500"></i>Pembangunan Desa</span>
-                            <span class="text-xs bg-slate-100 px-2 py-0.5 rounded-full text-slate-600">19</span>
-                        </div>
-                    </div>
+                    <div id="folderSidebarList" class="space-y-1.5"></div>
                 </div>
 
-                <!-- Document Grid -->
+                <!-- Document Grid & Search -->
                 <div class="lg:col-span-3 card-modern rounded-2xl overflow-hidden">
-                    <div class="px-6 py-4 bg-slate-50/70 border-b border-slate-200/80 flex justify-between items-center">
-                        <h3 class="text-base font-bold text-slate-800">Arsip Dokumen Terpublikasi</h3>
-                        <span class="text-xs font-medium text-slate-500">Format PDF, XLSX, DOCX</span>
+                    <div class="px-6 py-4 bg-slate-50/70 border-b border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h3 id="activeFolderTitle" class="text-base font-bold text-slate-800">Semua Arsip Dokumen Terpublikasi</h3>
+                            <p id="activeFolderSubtitle" class="text-xs text-slate-500">Menampilkan seluruh dokumen Daftar Informasi Publik (DIP)</p>
+                        </div>
+                        <div class="relative w-full sm:w-64">
+                            <i class="fas fa-search absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+                            <input type="text" id="searchDokumenInput" onkeyup="loadDokumenData()" placeholder="Cari judul dokumen..." class="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
                     </div>
                     <div class="p-6">
-                        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+                        <div id="dokumenGridContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
                     </div>
                 </div>
             </div>
@@ -561,20 +504,20 @@
                     </h3>
                     <div class="space-y-2.5">
                         <div class="flex justify-between items-center p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50/60 transition-colors">
-                            <span class="text-slate-700 font-medium text-sm">Januari 2026</span>
-                            <button onclick="downloadLaporan('bulanan', 'Januari 2026')" class="text-blue-600 hover:bg-blue-100 w-8 h-8 rounded-lg flex items-center justify-center transition-colors">
+                            <span class="text-slate-700 font-medium text-sm">Desember 2026</span>
+                            <button onclick="downloadLaporan('Bulanan', 'Desember 2026')" class="text-blue-600 hover:bg-blue-100 w-8 h-8 rounded-lg flex items-center justify-center transition-colors" title="Unduh Laporan">
                                 <i class="fas fa-download text-xs"></i>
                             </button>
                         </div>
                         <div class="flex justify-between items-center p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50/60 transition-colors">
-                            <span class="text-slate-700 font-medium text-sm">Desember 2025</span>
-                            <button onclick="downloadLaporan('bulanan', 'Desember 2025')" class="text-blue-600 hover:bg-blue-100 w-8 h-8 rounded-lg flex items-center justify-center transition-colors">
+                            <span class="text-slate-700 font-medium text-sm">November 2026</span>
+                            <button onclick="downloadLaporan('Bulanan', 'November 2026')" class="text-blue-600 hover:bg-blue-100 w-8 h-8 rounded-lg flex items-center justify-center transition-colors" title="Unduh Laporan">
                                 <i class="fas fa-download text-xs"></i>
                             </button>
                         </div>
                         <div class="flex justify-between items-center p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50/60 transition-colors">
-                            <span class="text-slate-700 font-medium text-sm">November 2025</span>
-                            <button onclick="downloadLaporan('bulanan', 'November 2025')" class="text-blue-600 hover:bg-blue-100 w-8 h-8 rounded-lg flex items-center justify-center transition-colors">
+                            <span class="text-slate-700 font-medium text-sm">Oktober 2026</span>
+                            <button onclick="downloadLaporan('Bulanan', 'Oktober 2026')" class="text-blue-600 hover:bg-blue-100 w-8 h-8 rounded-lg flex items-center justify-center transition-colors" title="Unduh Laporan">
                                 <i class="fas fa-download text-xs"></i>
                             </button>
                         </div>
@@ -587,20 +530,20 @@
                     </h3>
                     <div class="space-y-2.5">
                         <div class="flex justify-between items-center p-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50/60 transition-colors">
+                            <span class="text-slate-700 font-medium text-sm">Tahun Anggaran 2026</span>
+                            <button onclick="downloadLaporan('Tahunan', 'Tahun 2026')" class="text-emerald-600 hover:bg-emerald-100 w-8 h-8 rounded-lg flex items-center justify-center transition-colors" title="Unduh Laporan">
+                                <i class="fas fa-download text-xs"></i>
+                            </button>
+                        </div>
+                        <div class="flex justify-between items-center p-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50/60 transition-colors">
                             <span class="text-slate-700 font-medium text-sm">Tahun Anggaran 2025</span>
-                            <button onclick="downloadLaporan('tahunan', 'Tahun 2025')" class="text-emerald-600 hover:bg-emerald-100 w-8 h-8 rounded-lg flex items-center justify-center transition-colors">
+                            <button onclick="downloadLaporan('Tahunan', 'Tahun 2025')" class="text-emerald-600 hover:bg-emerald-100 w-8 h-8 rounded-lg flex items-center justify-center transition-colors" title="Unduh Laporan">
                                 <i class="fas fa-download text-xs"></i>
                             </button>
                         </div>
                         <div class="flex justify-between items-center p-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50/60 transition-colors">
                             <span class="text-slate-700 font-medium text-sm">Tahun Anggaran 2024</span>
-                            <button onclick="downloadLaporan('tahunan', 'Tahun 2024')" class="text-emerald-600 hover:bg-emerald-100 w-8 h-8 rounded-lg flex items-center justify-center transition-colors">
-                                <i class="fas fa-download text-xs"></i>
-                            </button>
-                        </div>
-                        <div class="flex justify-between items-center p-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50/60 transition-colors">
-                            <span class="text-slate-700 font-medium text-sm">Tahun Anggaran 2023</span>
-                            <button onclick="downloadLaporan('tahunan', 'Tahun 2023')" class="text-emerald-600 hover:bg-emerald-100 w-8 h-8 rounded-lg flex items-center justify-center transition-colors">
+                            <button onclick="downloadLaporan('Tahunan', 'Tahun 2024')" class="text-emerald-600 hover:bg-emerald-100 w-8 h-8 rounded-lg flex items-center justify-center transition-colors" title="Unduh Laporan">
                                 <i class="fas fa-download text-xs"></i>
                             </button>
                         </div>
@@ -612,21 +555,19 @@
                         <i class="fas fa-magic text-indigo-600"></i><span>Cetak Laporan Kustom</span>
                     </h3>
                     <div class="space-y-3">
-                        <select class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none">
-                            <option>Pilih Periode</option>
-                            <option>Minggu Ini</option>
-                            <option>Bulan Ini</option>
-                            <option>3 Bulan Terakhir</option>
-                            <option>Tahun Ini</option>
+                        <select id="customPeriodeSelect" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+                            <option value="Bulan Ini">Bulan Ini</option>
+                            <option value="3 Bulan Terakhir">3 Bulan Terakhir</option>
+                            <option value="Semester II 2026">Semester II 2026</option>
+                            <option value="Tahun 2026">Tahun 2026</option>
                         </select>
-                        <select class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none">
-                            <option>Pilih Jenis Laporan</option>
-                            <option>Laporan Permohonan</option>
-                            <option>Laporan Dokumen</option>
-                            <option>Laporan Aktivitas</option>
+                        <select id="customJenisSelect" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+                            <option value="Rekapitulasi Permohonan Informasi">Rekapitulasi Permohonan Informasi</option>
+                            <option value="Daftar Informasi Publik (DIP)">Daftar Informasi Publik (DIP)</option>
+                            <option value="Indeks Kepuasan Layanan">Indeks Kepuasan Layanan</option>
                         </select>
                         <button onclick="generateLaporan()" class="w-full bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-all shadow-sm">
-                            <i class="fas fa-file-export mr-2"></i>Generate Laporan
+                            <i class="fas fa-file-export mr-2"></i>Unduh Laporan Kustom
                         </button>
                     </div>
                 </div>
@@ -645,32 +586,32 @@
                     <div class="flex flex-col items-center group">
                         <span class="text-xs font-bold text-slate-700 mb-1.5">45</span>
                         <div class="bg-gradient-to-t from-blue-600 to-sky-400 w-10 sm:w-14 rounded-t-xl transition-all group-hover:opacity-90" style="height: 110px;"></div>
-                        <span class="text-xs font-medium text-slate-500 mt-2.5">Agu</span>
+                        <span class="text-xs font-medium text-slate-500 mt-2.5">Jul</span>
                     </div>
                     <div class="flex flex-col items-center group">
                         <span class="text-xs font-bold text-slate-700 mb-1.5">62</span>
                         <div class="bg-gradient-to-t from-blue-600 to-sky-400 w-10 sm:w-14 rounded-t-xl transition-all group-hover:opacity-90" style="height: 150px;"></div>
-                        <span class="text-xs font-medium text-slate-500 mt-2.5">Sep</span>
+                        <span class="text-xs font-medium text-slate-500 mt-2.5">Agu</span>
                     </div>
                     <div class="flex flex-col items-center group">
                         <span class="text-xs font-bold text-slate-700 mb-1.5">38</span>
                         <div class="bg-gradient-to-t from-blue-600 to-sky-400 w-10 sm:w-14 rounded-t-xl transition-all group-hover:opacity-90" style="height: 95px;"></div>
-                        <span class="text-xs font-medium text-slate-500 mt-2.5">Okt</span>
+                        <span class="text-xs font-medium text-slate-500 mt-2.5">Sep</span>
                     </div>
                     <div class="flex flex-col items-center group">
                         <span class="text-xs font-bold text-slate-700 mb-1.5">71</span>
                         <div class="bg-gradient-to-t from-blue-600 to-sky-400 w-10 sm:w-14 rounded-t-xl transition-all group-hover:opacity-90" style="height: 172px;"></div>
-                        <span class="text-xs font-medium text-slate-500 mt-2.5">Nov</span>
+                        <span class="text-xs font-medium text-slate-500 mt-2.5">Okt</span>
                     </div>
                     <div class="flex flex-col items-center group">
                         <span class="text-xs font-bold text-slate-700 mb-1.5">54</span>
                         <div class="bg-gradient-to-t from-blue-600 to-sky-400 w-10 sm:w-14 rounded-t-xl transition-all group-hover:opacity-90" style="height: 132px;"></div>
-                        <span class="text-xs font-medium text-slate-500 mt-2.5">Des</span>
+                        <span class="text-xs font-medium text-slate-500 mt-2.5">Nov</span>
                     </div>
                     <div class="flex flex-col items-center group">
                         <span class="text-xs font-bold text-blue-700 mb-1.5">82</span>
                         <div class="bg-gradient-to-t from-indigo-700 to-blue-500 w-10 sm:w-14 rounded-t-xl shadow-md transition-all" style="height: 196px;"></div>
-                        <span class="text-xs font-bold text-blue-700 mt-2.5">Jan</span>
+                        <span class="text-xs font-bold text-blue-700 mt-2.5">Des</span>
                     </div>
                 </div>
             </div>
@@ -710,7 +651,6 @@
                     <div id="profil-settings" class="settings-content">
                         <h3 class="text-lg font-bold text-slate-900 mb-6 pb-3 border-b border-slate-100">Profil Resmi Instansi</h3>
                         <form onsubmit="updateProfilInstansi(event)" class="space-y-6">
-                            <!-- Logo Instansi -->
                             <div class="bg-slate-50 border border-slate-200/70 rounded-2xl p-4">
                                 <h4 class="text-sm font-bold text-slate-800 mb-3">Logo Resmi Instansi</h4>
                                 <div class="flex flex-col sm:flex-row items-center gap-5">
@@ -733,54 +673,35 @@
                                 </div>
                             </div>
 
-                            <!-- Informasi Dasar -->
                             <div class="bg-blue-50/60 border border-blue-100 rounded-2xl p-4 space-y-4">
                                 <h4 class="text-sm font-bold text-blue-900">Informasi Dasar Instansi</h4>
                                 <div>
                                     <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Instansi *</label>
-                                    <input type="text" id="namaInstansi" value="Pemdes Wani Lumbumpetigo" required class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+                                    <input type="text" id="namaInstansi" value="Pemerintah Desa Wani Lumbumpetigo" required class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 outline-none">
                                 </div>
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div>
                                         <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Singkat</label>
-                                        <input type="text" id="namaSingkat" value="WANI LUMBUMPETIGO" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+                                        <input type="text" id="namaSingkat" value="PEMDES WANI LUMBUMPETIGO" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 outline-none">
                                     </div>
                                     <div>
                                         <label class="block text-xs font-semibold text-slate-700 mb-1.5">Tingkat Pemerintahan</label>
                                         <select id="jenisInstansi" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 outline-none">
-                                            <option value="kelurahan" selected>Pemerintah Desa</option>
+                                            <option value="desa" selected>Pemerintah Desa</option>
                                             <option value="kecamatan">Kecamatan</option>
-                                            <option value="dinas">Dinas</option>
-                                            <option value="badan">Badan</option>
+                                            <option value="kabupaten">Kabupaten</option>
                                         </select>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- Alamat & Kontak -->
                             <div class="bg-emerald-50/50 border border-emerald-100 rounded-2xl p-4 space-y-4">
                                 <h4 class="text-sm font-bold text-emerald-900">Alamat dan Kontak Resmi</h4>
                                 <div>
                                     <label class="block text-xs font-semibold text-slate-700 mb-1.5">Alamat Lengkap Kantor Desa *</label>
-                                    <textarea id="alamatInstansi" rows="2" required class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 outline-none">Jl. Kayuriva Dusun II No. 123, Wani Lumbumpetigo 94342</textarea>
+                                    <textarea id="alamatInstansi" rows="2" required class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 outline-none">Jl. Kayuriva Dusun II, Desa Wani Lumbumpetigo, Kec. Tanantovea, Kab. Donggala 94342</textarea>
                                 </div>
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    <div>
-                                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Kode Pos</label>
-                                        <input type="text" id="kodePos" value="94342" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 outline-none">
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Kabupaten</label>
-                                        <input type="text" id="kota" value="Donggala" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 outline-none">
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Telepon *</label>
-                                        <input type="tel" id="teleponInstansi" value="021-12345678" required class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 outline-none">
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Fax</label>
-                                        <input type="tel" id="faxInstansi" value="021-12345679" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 outline-none">
-                                    </div>
                                     <div>
                                         <label class="block text-xs font-semibold text-slate-700 mb-1.5">Email Resmi *</label>
                                         <input type="email" id="emailInstansi" value="wani.lumbumpetigo10@gmail.com" required class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 outline-none">
@@ -792,118 +713,66 @@
                                 </div>
                             </div>
 
-                            <!-- Pimpinan & PPID -->
                             <div class="bg-violet-50/50 border border-violet-100 rounded-2xl p-4 space-y-4">
                                 <h4 class="text-sm font-bold text-violet-900">Struktur Pimpinan &amp; Pejabat PPID</h4>
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div>
-                                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Kepala Desa</label>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Atasan PPID (Kepala Desa)</label>
                                         <input type="text" id="namaKepala" value="Amir Ramang" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 outline-none">
                                     </div>
                                     <div>
-                                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">NIP / NIAP Kepala Desa</label>
-                                        <input type="text" id="nipKepala" value="-" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 outline-none">
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Ketua / Pejabat PPID Desa</label>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Ketua / Pejabat PPID Desa (Sekretaris Desa)</label>
                                         <input type="text" id="namaPPID" value="Syamsuddin" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 outline-none">
                                     </div>
-                                    <div>
-                                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">NIP / NIAP PPID</label>
-                                        <input type="text" id="nipPPID" value="-" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 outline-none">
-                                    </div>
                                 </div>
                             </div>
 
-                            <!-- Jam Operasional -->
-                            <div class="bg-amber-50/50 border border-amber-100 rounded-2xl p-4 space-y-4">
-                                <h4 class="text-sm font-bold text-amber-900">Jam Operasional Pelayanan</h4>
-                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    <div>
-                                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Hari Kerja</label>
-                                        <input type="text" id="hariKerja" value="Senin - Jumat" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 outline-none">
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Jam Kerja Kantor</label>
-                                        <input type="text" id="jamKerja" value="08:00 - 16:00 WITA" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 outline-none">
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Jam Istirahat</label>
-                                        <input type="text" id="jamIstirahat" value="12:00 - 13:00 WITA" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 outline-none">
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Loket Layanan PPID</label>
-                                        <input type="text" id="jamPPID" value="08:00 - 15:00 WITA" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 outline-none">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Visi Misi -->
-                            <div class="bg-slate-50 border border-slate-200/70 rounded-2xl p-4 space-y-4">
-                                <h4 class="text-sm font-bold text-slate-800">Visi, Misi &amp; Tugas Fungsi</h4>
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Visi Desa</label>
-                                    <textarea id="visiInstansi" rows="2" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 outline-none">Mewujudkan Desa Wani Lumbumpetigo yang Digital, Mandiri, dan Berdaya Saing Berlandaskan Gotong Royong.</textarea>
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Misi Desa</label>
-                                    <textarea id="misiInstansi" rows="4" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 outline-none">1. Digitalisasi Pelayanan: Menyelenggarakan tata kelola pemerintahan desa berbasis teknologi yang transparan, akuntabel, dan bebas pungli.
-2. Kemandirian Ekonomi: Mengoptimalkan potensi SDA dan BUMDes untuk menciptakan lapangan kerja lokal serta meningkatkan ekonomi kerakyatan.</textarea>
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Tugas dan Fungsi PPID Desa</label>
-                                    <textarea id="tugasFungsi" rows="3" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 outline-none">Melaksanakan pengelolaan, pendokumentasian, penyediaan, dan pelayanan informasi publik desa secara cepat, tepat, dan transparan sesuai amanat UU Keterbukaan Informasi Publik.</textarea>
-                                </div>
-                            </div>
-
-                            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 pt-4 border-t border-slate-100">
-                                <span class="text-xs text-slate-400 flex items-center gap-1.5">
-                                    <i class="fas fa-info-circle text-blue-500"></i>Kolom bertanda (*) wajib diisi
-                                </span>
-                                <div class="flex gap-3 w-full sm:w-auto">
-                                    <button type="button" onclick="resetProfilInstansi()" class="flex-1 sm:flex-initial px-5 py-2.5 border border-slate-200 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50 transition-colors">
-                                        Reset
-                                    </button>
-                                    <button type="submit" class="flex-1 sm:flex-initial px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-semibold shadow-sm transition-colors">
-                                        <i class="fas fa-save mr-2"></i>Simpan Perubahan
-                                    </button>
-                                </div>
+                            <div class="flex justify-end gap-3 pt-4 border-t border-slate-100">
+                                <button type="button" onclick="resetProfilInstansi()" class="px-5 py-2.5 border border-slate-200 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50 transition-colors">
+                                    Reset
+                                </button>
+                                <button type="submit" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-semibold shadow-sm transition-colors">
+                                    <i class="fas fa-save mr-2"></i>Simpan Perubahan
+                                </button>
                             </div>
                         </form>
                     </div>
 
-                    <!-- User Management Settings -->
+                    <!-- User Management Settings (INTERAKTIF) -->
                     <div id="pengguna-settings" class="settings-content hidden">
                         <div class="flex justify-between items-center mb-6 pb-3 border-b border-slate-100">
-                            <h3 class="text-lg font-bold text-slate-900">Manajemen Pengguna</h3>
-                            <button class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-xs font-semibold">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900">Manajemen Operator PPID</h3>
+                                <p class="text-xs text-slate-500">Kelola hak akses petugas pengelola informasi desa</p>
+                            </div>
+                            <button onclick="showModal('tambahOperatorModal')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-xs font-semibold transition-colors">
                                 <i class="fas fa-plus mr-1.5"></i>Tambah Operator
                             </button>
                         </div>
-                        <div class="space-y-3"></div>
+                        <div id="penggunaListContainer" class="space-y-3"></div>
                     </div>
 
                     <!-- Notification Settings -->
                     <div id="notifikasi-settings" class="settings-content hidden">
                         <h3 class="text-lg font-bold text-slate-900 mb-6 pb-3 border-b border-slate-100">Pengaturan Notifikasi</h3>
-                        <div class="space-y-5">
-                            <div class="flex items-center justify-between p-4 bg-slate-50 rounded-xl">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 bg-slate-50 rounded-xl border border-slate-100">
                                 <div>
                                     <p class="font-semibold text-sm text-slate-800">Email Notifikasi Resmi</p>
                                     <p class="text-xs text-slate-500">Kirim pemberitahuan otomatis ke email administrator</p>
                                 </div>
                                 <label class="relative inline-flex items-center cursor-pointer">
-                                    <input type="checkbox" checked class="sr-only peer">
+                                    <input type="checkbox" checked onchange="showNotification('Preferensi email notifikasi diperbarui', 'success')" class="sr-only peer">
                                     <div class="w-11 h-6 bg-slate-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
                                 </label>
                             </div>
-                            <div class="flex items-center justify-between p-4 bg-slate-50 rounded-xl">
+                            <div class="flex items-center justify-between p-4 bg-slate-50 rounded-xl border border-slate-100">
                                 <div>
                                     <p class="font-semibold text-sm text-slate-800">Peringatan Permohonan Baru</p>
                                     <p class="text-xs text-slate-500">Notifikasi langsung ketika warga mengajukan permohonan</p>
                                 </div>
                                 <label class="relative inline-flex items-center cursor-pointer">
-                                    <input type="checkbox" checked class="sr-only peer">
+                                    <input type="checkbox" checked onchange="showNotification('Preferensi peringatan permohonan diperbarui', 'success')" class="sr-only peer">
                                     <div class="w-11 h-6 bg-slate-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
                                 </label>
                             </div>
@@ -913,14 +782,12 @@
                     <!-- Backup Settings -->
                     <div id="backup-settings" class="settings-content hidden">
                         <h3 class="text-lg font-bold text-slate-900 mb-6 pb-3 border-b border-slate-100">Backup &amp; Pemulihan Data</h3>
-                        <div class="space-y-4">
-                            <div class="border border-slate-200 rounded-2xl p-4">
-                                <h4 class="font-bold text-sm text-slate-800 mb-1">Cadangan Manual (JSON)</h4>
-                                <p class="text-xs text-slate-500 mb-3">Unduh salinan lengkap basis data permohonan dan dokumen PPID</p>
-                                <button onclick="exportProfilInstansi()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl text-xs font-semibold">
-                                    <i class="fas fa-download mr-1.5"></i>Unduh Backup Sekarang
-                                </button>
-                            </div>
+                        <div class="border border-slate-200 rounded-2xl p-5 bg-slate-50/60">
+                            <h4 class="font-bold text-sm text-slate-800 mb-1">Cadangan Database Lengkap (JSON)</h4>
+                            <p class="text-xs text-slate-500 mb-4">Unduh salinan lengkap seluruh daftar permohonan informasi, arsip DIP, dan konfigurasi PPID Desa Wani Lumbumpetigo.</p>
+                            <button onclick="exportFullBackup()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl text-xs font-semibold transition-colors shadow-sm">
+                                <i class="fas fa-download mr-1.5"></i>Unduh Backup JSON Sekarang
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -937,6 +804,64 @@
     </footer>
 
     <!-- ==================== MODALS ==================== -->
+
+    <!-- Modal Pratinjau Dokumen Profesional (BARU) -->
+    <div id="previewDokumenModal" class="modal fixed inset-0 bg-slate-900/70 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] flex flex-col border border-slate-200 overflow-hidden animate-fade-in">
+            <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div id="previewDocIcon" class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-file-alt text-lg"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h3 id="previewDocTitle" class="text-base font-bold text-slate-900 truncate">Judul Dokumen</h3>
+                        <p id="previewDocMeta" class="text-xs text-slate-500">Kategori • Ukuran • Tanggal</p>
+                    </div>
+                </div>
+                <button onclick="hideModal('previewDokumenModal')" class="w-8 h-8 rounded-lg hover:bg-slate-200 text-slate-500 flex items-center justify-center">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <!-- Isi Dokumen Preview -->
+            <div class="p-6 overflow-y-auto flex-1 bg-slate-100/70">
+                <div class="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 shadow-sm max-w-2xl mx-auto">
+                    <div class="border-b-2 border-slate-800 pb-4 mb-5 text-center">
+                        <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Pemerintah Kabupaten Donggala • Kecamatan Tanantovea</p>
+                        <h4 class="text-lg font-extrabold text-slate-900 mt-0.5">PEMERINTAH DESA WANI LUMBUMPETIGO</h4>
+                        <p class="text-[11px] text-slate-500">Pejabat Pengelola Informasi dan Dokumentasi (PPID) Desa</p>
+                    </div>
+                    
+                    <div class="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs bg-blue-50/70 border border-blue-100 px-3.5 py-2.5 rounded-lg">
+                        <span><strong>Nomor Klasifikasi DIP:</strong> <span id="previewDocNomor">DIP-2026/WLPTG</span></span>
+                        <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">Informasi Wajib Berkala</span>
+                    </div>
+
+                    <div id="previewDocContent" class="text-sm text-slate-700 leading-relaxed space-y-3"></div>
+
+                    <div class="mt-8 pt-4 border-t border-slate-200 flex justify-between items-end text-xs text-slate-500">
+                        <div>
+                            <p>Dokumen terverifikasi secara digital</p>
+                            <p class="font-mono text-[11px] text-slate-400 mt-0.5">SHA256-PPID-WLPTG-2026</p>
+                        </div>
+                        <div class="text-right">
+                            <p>Pejabat PPID Desa,</p>
+                            <p class="font-bold text-slate-800 mt-6">Syamsuddin</p>
+                            <p class="text-[11px]">Sekretaris Desa</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-6 py-4 bg-white border-t border-slate-200 flex justify-end gap-3">
+                <button onclick="hideModal('previewDokumenModal')" class="px-4 py-2 border border-slate-200 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-50">Tutup Pratinjau</button>
+                <button id="previewDownloadBtn" class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold shadow-sm flex items-center gap-2">
+                    <i class="fas fa-download"></i><span>Unduh Dokumen</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Add Request Modal -->
     <div id="tambahPermohonan" class="modal fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
         <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-slate-200">
@@ -947,7 +872,7 @@
                 </button>
             </div>
             <div class="p-6">
-                <form class="space-y-4">
+                <form id="formTambahPermohonan" class="space-y-4">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Lengkap Pemohon</label>
@@ -981,45 +906,100 @@
         </div>
     </div>
 
+    <!-- Upload Document Modal -->
+    <div id="uploadDokumen" class="modal fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full border border-slate-200">
+            <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
+                <h3 class="text-lg font-bold text-slate-900">Publikasi Dokumen Baru</h3>
+                <button onclick="hideModal('uploadDokumen')" class="text-slate-400 hover:text-slate-600"><i class="fas fa-times text-lg"></i></button>
+            </div>
+            <div class="p-6">
+                <form id="formUploadDokumen" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Judul Dokumen *</label>
+                        <input type="text" id="uploadDocTitle" required placeholder="Contoh: Laporan Realisasi APBDesa Semester I 2026.pdf" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Kategori DIP *</label>
+                            <select id="uploadDocKategori" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white">
+                                <option value="Kependudukan">Kependudukan</option>
+                                <option value="Keuangan & APBDes">Keuangan &amp; APBDes</option>
+                                <option value="Perizinan & Regulasi">Perizinan &amp; Regulasi</option>
+                                <option value="Pembangunan Desa">Pembangunan Desa</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Format Berkas</label>
+                            <select id="uploadDocTipe" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white">
+                                <option value="pdf">PDF Document (.pdf)</option>
+                                <option value="excel">Excel Spreadsheet (.xlsx)</option>
+                                <option value="word">Word Document (.docx)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Ringkasan Isi Dokumen *</label>
+                        <textarea id="uploadDocRingkasan" rows="3" required placeholder="Tuliskan ringkasan singkat isi dokumen untuk pratinjau publik..." class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl"></textarea>
+                    </div>
+                    <div class="flex justify-end gap-3 pt-4 border-t border-slate-100">
+                        <button type="button" onclick="hideModal('uploadDokumen')" class="px-4 py-2 border border-slate-200 rounded-xl text-sm font-semibold text-slate-600">Batal</button>
+                        <button type="submit" class="px-5 py-2 bg-blue-600 text-white rounded-xl text-sm font-semibold hover:bg-blue-700">Publikasikan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tambah Operator Modal (BARU) -->
+    <div id="tambahOperatorModal" class="modal fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full border border-slate-200 p-6">
+            <div class="flex justify-between items-center pb-3 border-b border-slate-100 mb-4">
+                <h3 class="text-lg font-bold text-slate-900">Tambah Operator PPID</h3>
+                <button onclick="hideModal('tambahOperatorModal')" class="text-slate-400 hover:text-slate-600"><i class="fas fa-times"></i></button>
+            </div>
+            <form onsubmit="tambahOperatorBaru(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Lengkap Perangkat Desa</label>
+                    <input type="text" id="opNama" required placeholder="Contoh: Fitria (Kaur TU & Umum)" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Email Dinas</label>
+                    <input type="email" id="opEmail" required placeholder="nama@wanilumbumpetigo.desa.id" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Peran Akses</label>
+                    <select id="opRole" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white">
+                        <option value="Operator Layanan">Operator Layanan</option>
+                        <option value="Verifikator Dokumen">Verifikator Dokumen</option>
+                        <option value="Administrator">Administrator</option>
+                    </select>
+                </div>
+                <div class="flex justify-end gap-3 pt-3 border-t border-slate-100">
+                    <button type="button" onclick="hideModal('tambahOperatorModal')" class="px-4 py-2 border border-slate-200 rounded-xl text-xs font-semibold text-slate-600">Batal</button>
+                    <button type="submit" class="px-5 py-2 bg-emerald-600 text-white rounded-xl text-xs font-semibold hover:bg-emerald-700">Simpan Operator</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- Edit Profile Modal -->
     <div id="editProfile" class="modal fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-slate-200">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full border border-slate-200">
             <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
                 <h3 class="text-lg font-bold text-slate-900">Edit Profil Administrator</h3>
                 <button onclick="hideModal('editProfile')" class="text-slate-400 hover:text-slate-600"><i class="fas fa-times text-lg"></i></button>
             </div>
             <div class="p-6">
-                <form onsubmit="updateProfile(event)" class="space-y-5">
-                    <div class="flex items-center gap-5">
-                        <div class="relative">
-                            <img id="profilePreview" src="https://res.cloudinary.com/di8stbg60/image/upload/v1751214851/SYAM-DIGITAL_qp3cfw.png" alt="Profile Photo" class="w-20 h-20 rounded-2xl border-2 border-slate-200 object-cover">
-                            <button type="button" onclick="changeProfilePhoto()" class="absolute -bottom-2 -right-2 bg-blue-600 text-white w-8 h-8 rounded-full hover:bg-blue-700 flex items-center justify-center">
-                                <i class="fas fa-camera text-xs"></i>
-                            </button>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-sm text-slate-800">Foto Akun Operator</h4>
-                            <p class="text-xs text-slate-500 mb-2">JPG atau PNG maksimal 2MB</p>
-                            <input type="file" id="photoInput" accept="image/*" class="hidden" onchange="previewPhoto(event)">
-                            <button type="button" onclick="document.getElementById('photoInput').click()" class="text-blue-600 text-xs font-bold bg-blue-50 px-3 py-1.5 rounded-lg">Ganti Foto</button>
-                        </div>
-                    </div>
+                <form onsubmit="updateProfile(event)" class="space-y-4">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Lengkap</label>
-                            <input type="text" id="fullName" value="Syamdigital Administrator" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Username</label>
-                            <input type="text" id="username" value="syamdigital" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Email</label>
-                            <input type="email" id="email" value="wani.lumbumpetigo10@gmail.com" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Tampilan</label>
+                            <input type="text" id="fullName" value="Syamdigital" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1.5">Jabatan</label>
-                            <input type="text" id="position" value="Administrator PPID Desa" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl">
+                            <input type="text" id="position" value="Administrator PPID" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl">
                         </div>
                     </div>
                     <div class="flex justify-end gap-3 pt-4 border-t border-slate-100">
@@ -1033,15 +1013,15 @@
 
     <!-- Profile Settings Modal -->
     <div id="profileSettings" class="modal fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full border border-slate-200 p-6">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full border border-slate-200 p-6">
             <div class="flex justify-between items-center pb-3 border-b border-slate-100 mb-4">
                 <h3 class="text-lg font-bold text-slate-900">Preferensi Akun</h3>
                 <button onclick="hideModal('profileSettings')" class="text-slate-400 hover:text-slate-600"><i class="fas fa-times"></i></button>
             </div>
-            <p class="text-sm text-slate-600 mb-6">Pengaturan sesi dan ekspor profil administrator PPID Desa Wani Lumbumpetigo.</p>
+            <p class="text-sm text-slate-600 mb-6">Ekspor konfigurasi akun administrator PPID Desa Wani Lumbumpetigo dalam format JSON.</p>
             <div class="flex justify-end gap-3">
-                <button onclick="exportProfileData()" class="px-4 py-2 border border-blue-600 text-blue-600 rounded-xl text-sm font-semibold hover:bg-blue-50">Export JSON</button>
-                <button onclick="hideModal('profileSettings')" class="px-5 py-2 bg-blue-600 text-white rounded-xl text-sm font-semibold hover:bg-blue-700">Tutup</button>
+                <button onclick="exportFullBackup()" class="px-4 py-2 border border-blue-600 text-blue-600 rounded-xl text-xs font-semibold hover:bg-blue-50">Export JSON</button>
+                <button onclick="hideModal('profileSettings')" class="px-5 py-2 bg-blue-600 text-white rounded-xl text-xs font-semibold hover:bg-blue-700">Tutup</button>
             </div>
         </div>
     </div>
@@ -1061,68 +1041,93 @@
         </div>
     </div>
 
-    <!-- Upload Document Modal -->
-    <div id="uploadDokumen" class="modal fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full border border-slate-200">
-            <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
-                <h3 class="text-lg font-bold text-slate-900">Publikasi Dokumen Baru</h3>
-                <button onclick="hideModal('uploadDokumen')" class="text-slate-400 hover:text-slate-600"><i class="fas fa-times text-lg"></i></button>
-            </div>
-            <div class="p-6">
-                <form class="space-y-4">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Judul Dokumen</label>
-                        <input type="text" required class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Kategori DIP</label>
-                        <select class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white">
-                            <option>Kependudukan</option>
-                            <option>Keuangan</option>
-                            <option>Perizinan</option>
-                            <option>Pembangunan</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Berkas Dokumen</label>
-                        <input type="file" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl">
-                    </div>
-                    <div class="flex justify-end gap-3 pt-4 border-t border-slate-100">
-                        <button type="button" onclick="hideModal('uploadDokumen')" class="px-4 py-2 border border-slate-200 rounded-xl text-sm font-semibold text-slate-600">Batal</button>
-                        <button type="submit" class="px-5 py-2 bg-blue-600 text-white rounded-xl text-sm font-semibold hover:bg-blue-700">Unggah Dokumen</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
     <!-- ==================== JAVASCRIPT LOGIC ==================== -->
     <script>
         let currentPage = 1;
-        let itemsPerPage = 3;
+        let itemsPerPage = 5;
         let totalPages = 1;
+        let activeFolder = 'Semua';
+
+        const folderCategories = [
+            { key: 'Semua', label: 'Semua Dokumen' },
+            { key: 'Kependudukan', label: 'Kependudukan' },
+            { key: 'Keuangan & APBDes', label: 'Keuangan & APBDes' },
+            { key: 'Perizinan & Regulasi', label: 'Perizinan & Regulasi' },
+            { key: 'Pembangunan Desa', label: 'Pembangunan Desa' }
+        ];
         
         let ppidData = {
             permohonan: [
-                { id: 'PPID-2024-001', nama: 'Ahmad Rizki', email: 'ahmad.rizki@email.com', jenis: 'Data Kependudukan', detail: 'Permohonan data statistik penduduk Desa Wani Lumbumpetigo per dusun.', tanggal: '2026-01-15', status: 'Menunggu', dokumen: [] },
-                { id: 'PPID-2024-002', nama: 'Sari Indah', email: 'sari.indah@email.com', jenis: 'Anggaran Daerah', detail: 'Informasi realisasi APBDesa bidang pembangunan infrastruktur desa.', tanggal: '2026-01-14', status: 'Selesai', dokumen: ['apbdes_2026.pdf'] },
-                { id: 'PPID-2024-003', nama: 'Budi Santoso', email: 'budi.santoso@email.com', jenis: 'Data Kependudukan', detail: 'Rekapitulasi data wajib pilih dan mutasi penduduk terkini.', tanggal: '2026-01-13', status: 'Menunggu', dokumen: [] },
-                { id: 'PPID-2024-004', nama: 'Lisa Permata', email: 'lisa.permata@email.com', jenis: 'Anggaran Daerah', detail: 'Rincian alokasi Dana Desa dan Bantuan Langsung Tunai (BLT).', tanggal: '2026-01-12', status: 'Menunggu', dokumen: [] },
-                { id: 'PPID-2024-005', nama: 'Andi Wijaya', email: 'andi.wijaya@email.com', jenis: 'Perizinan Usaha', detail: 'Prosedur penerbitan Surat Keterangan Usaha (SKU) secara mandiri.', tanggal: '2026-01-11', status: 'Diproses', dokumen: [] },
-                { id: 'PPID-2024-006', nama: 'Maya Sari', email: 'maya.sari@email.com', jenis: 'Pembangunan', detail: 'Dokumentasi progres pembangunan jalan usaha tani dusun.', tanggal: '2026-01-10', status: 'Selesai', dokumen: ['laporan_fisik.pdf'] }
+                { id: 'PPID-2026-001', nama: 'Ahmad Rizki', email: 'ahmad.rizki@email.com', jenis: 'Data Kependudukan', detail: 'Permohonan data statistik penduduk Desa Wani Lumbumpetigo per dusun.', tanggal: '2026-12-07', status: 'Menunggu' },
+                { id: 'PPID-2026-002', nama: 'Sari Indah', email: 'sari.indah@email.com', jenis: 'Anggaran Daerah', detail: 'Informasi realisasi APBDesa bidang pembangunan infrastruktur desa.', tanggal: '2026-12-06', status: 'Selesai' },
+                { id: 'PPID-2026-003', nama: 'Budi Santoso', email: 'budi.santoso@email.com', jenis: 'Data Kependudukan', detail: 'Rekapitulasi data wajib pilih dan mutasi penduduk terkini.', tanggal: '2026-12-05', status: 'Menunggu' },
+                { id: 'PPID-2026-004', nama: 'Lisa Permata', email: 'lisa.permata@email.com', jenis: 'Anggaran Daerah', detail: 'Rincian alokasi Dana Desa dan Bantuan Langsung Tunai (BLT).', tanggal: '2026-12-04', status: 'Diproses' },
+                { id: 'PPID-2026-005', nama: 'Andi Wijaya', email: 'andi.wijaya@email.com', jenis: 'Perizinan Usaha', detail: 'Prosedur penerbitan Surat Keterangan Usaha (SKU) secara mandiri.', tanggal: '2026-12-02', status: 'Selesai' }
             ],
             dokumen: [
-                { id: 1, nama: 'Data Penduduk 2026.pdf', kategori: 'Kependudukan', ukuran: '2.5 MB', tanggal: '2026-01-15', tipe: 'pdf' },
-                { id: 2, nama: 'Statistik Wilayah Dusun.xlsx', kategori: 'Kependudukan', ukuran: '1.8 MB', tanggal: '2026-01-14', tipe: 'excel' },
-                { id: 3, nama: 'SOP Layanan Mandiri.docx', kategori: 'Kependudukan', ukuran: '856 KB', tanggal: '2026-01-13', tipe: 'word' },
-                { id: 4, nama: 'Transparansi APBDesa 2026.pdf', kategori: 'Keuangan', ukuran: '4.2 MB', tanggal: '2026-01-12', tipe: 'pdf' }
+                {
+                    id: 1,
+                    nama: 'Data Penduduk 2026.pdf',
+                    kategori: 'Kependudukan',
+                    ukuran: '2.5 MB',
+                    tanggal: '2026-01-15',
+                    tipe: 'pdf',
+                    ringkasan: 'Rekapitulasi agregat jumlah penduduk Desa Wani Lumbumpetigo Tahun 2026 yang meliputi Dusun I Petigo, Dusun II Lumbum, dan Dusun III Kavatua berdasarkan kelompok umur, jenis kelamin, serta tingkat pendidikan tanpa memuat data pribadi sensitif (NIK/KK).'
+                },
+                {
+                    id: 2,
+                    nama: 'Statistik Wilayah Dusun.xlsx',
+                    kategori: 'Kependudukan',
+                    ukuran: '1.8 MB',
+                    tanggal: '2026-01-14',
+                    tipe: 'excel',
+                    ringkasan: 'Data spasial dan demografis pembagian wilayah administrasi 3 dusun dan 6 RT di Desa Wani Lumbumpetigo beserta sarana prasarana publik yang tersedia.'
+                },
+                {
+                    id: 3,
+                    nama: 'SOP Layanan Mandiri.docx',
+                    kategori: 'Perizinan & Regulasi',
+                    ukuran: '856 KB',
+                    tanggal: '2026-01-13',
+                    tipe: 'word',
+                    ringkasan: 'Standar Operasional Prosedur (SOP) pengurusan surat keterangan administrasi kependudukan, surat keterangan usaha (SKU), dan pelayanan informasi publik PPID Desa.'
+                },
+                {
+                    id: 4,
+                    nama: 'Transparansi APBDesa 2026.pdf',
+                    kategori: 'Keuangan & APBDes',
+                    ukuran: '4.2 MB',
+                    tanggal: '2026-01-12',
+                    tipe: 'pdf',
+                    ringkasan: 'Infografis dan rincian Anggaran Pendapatan dan Belanja Desa (APBDesa) Wani Lumbumpetigo Tahun Anggaran 2026 yang mencakup Pendapatan Asli Desa, Dana Desa (DD), Alokasi Dana Desa (ADD), serta rincian belanja bidang pemerintahan, pembangunan, pembinaan, dan pemberdayaan.'
+                },
+                {
+                    id: 5,
+                    nama: 'Perdes RKPDes Tahun 2026.pdf',
+                    kategori: 'Pembangunan Desa',
+                    ukuran: '3.1 MB',
+                    tanggal: '2026-01-10',
+                    tipe: 'pdf',
+                    ringkasan: 'Peraturan Desa Wani Lumbumpetigo tentang Rencana Kerja Pemerintah Desa (RKPDes) Tahun 2026 hasil Musyawarah Desa yang memuat daftar prioritas pembangunan fisik dan non-fisik.'
+                },
+                {
+                    id: 6,
+                    nama: 'SK Pembentukan PPID Desa 2026.pdf',
+                    kategori: 'Perizinan & Regulasi',
+                    ukuran: '1.1 MB',
+                    tanggal: '2026-01-05',
+                    tipe: 'pdf',
+                    ringkasan: 'Keputusan Kepala Desa Wani Lumbumpetigo tentang Penunjukan dan Penetapan Struktur Pejabat Pengelola Informasi dan Dokumentasi (PPID) Desa Tahun 2026.'
+                }
             ],
             pengguna: [
-                { id: 1, nama: 'Syamsuddin (Admin PPID)', email: 'wani.lumbumpetigo10@gmail.com', role: 'Administrator', status: 'Aktif', lastLogin: 'Hari ini, 09:30 WITA' },
-                { id: 2, nama: 'Operator Layanan Desa', email: 'operator@wanilumbumpetigo.desa.id', role: 'Staff', status: 'Aktif', lastLogin: 'Kemarin, 15:10 WITA' }
+                { id: 1, nama: 'Syamsuddin (Sekretaris Desa)', email: 'wani.lumbumpetigo10@gmail.com', role: 'Administrator', status: 'Aktif' },
+                { id: 2, nama: 'Fitria (Kaur TU & Umum)', email: 'tu.umum@wanilumbumpetigo.desa.id', role: 'Operator Layanan', status: 'Aktif' },
+                { id: 3, nama: 'Al-Zahrin Lahase (Kaur Perencanaan)', email: 'perencanaan@wanilumbumpetigo.desa.id', role: 'Verifikator Dokumen', status: 'Aktif' }
             ]
         };
 
+        /* ==================== NAVIGASI UTAMA ==================== */
         function showPage(pageId, triggerEl) {
             document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
             document.getElementById(pageId).classList.remove('hidden');
@@ -1131,18 +1136,219 @@
             if (triggerEl) triggerEl.classList.add('active-page');
 
             if (pageId === 'permohonan') loadPermohonanData();
-            if (pageId === 'dokumen') loadDokumenData();
+            if (pageId === 'dokumen') { renderFolderSidebar(); loadDokumenData(); }
             if (pageId === 'pengaturan') loadPenggunaData();
         }
 
+        /* ==================== FOLDER & DOKUMEN INTERAKTIF ==================== */
+        function renderFolderSidebar() {
+            const container = document.getElementById('folderSidebarList');
+            if (!container) return;
+            container.innerHTML = '';
+
+            folderCategories.forEach(cat => {
+                const count = cat.key === 'Semua'
+                    ? ppidData.dokumen.length
+                    : ppidData.dokumen.filter(d => d.kategori === cat.key).length;
+                const isActive = activeFolder === cat.key;
+
+                container.innerHTML += `
+                    <button type="button" onclick="selectFolder('${cat.key}')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm transition-all ${isActive ? 'folder-active' : 'hover:bg-slate-50 text-slate-700 font-medium border border-transparent'}">
+                        <span class="flex items-center gap-2.5 truncate">
+                            <i class="fas ${cat.key === 'Semua' ? 'fa-layer-group text-blue-600' : 'fa-folder text-amber-500'}"></i>
+                            <span class="truncate">${cat.label}</span>
+                        </span>
+                        <span class="text-xs px-2 py-0.5 rounded-full ${isActive ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'}">${count}</span>
+                    </button>
+                `;
+            });
+        }
+
+        function selectFolder(folderKey) {
+            activeFolder = folderKey;
+            const titleEl = document.getElementById('activeFolderTitle');
+            const subEl = document.getElementById('activeFolderSubtitle');
+            if (titleEl) {
+                titleEl.textContent = folderKey === 'Semua'
+                    ? 'Semua Arsip Dokumen Terpublikasi'
+                    : `Kategori: ${folderKey}`;
+            }
+            if (subEl) {
+                subEl.textContent = folderKey === 'Semua'
+                    ? 'Menampilkan seluruh dokumen Daftar Informasi Publik (DIP)'
+                    : `Dokumen resmi PPID pada klasifikasi ${folderKey}`;
+            }
+            renderFolderSidebar();
+            loadDokumenData();
+        }
+
+        function loadDokumenData() {
+            const container = document.getElementById('dokumenGridContainer');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const keyword = (document.getElementById('searchDokumenInput')?.value || '').toLowerCase();
+            let filteredDocs = ppidData.dokumen;
+
+            if (activeFolder !== 'Semua') {
+                filteredDocs = filteredDocs.filter(d => d.kategori === activeFolder);
+            }
+            if (keyword) {
+                filteredDocs = filteredDocs.filter(d => d.nama.toLowerCase().includes(keyword) || d.kategori.toLowerCase().includes(keyword));
+            }
+
+            if (filteredDocs.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full py-12 text-center">
+                        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                            <i class="fas fa-folder-open text-xl"></i>
+                        </div>
+                        <p class="text-sm font-semibold text-slate-700">Tidak ada dokumen ditemukan</p>
+                        <p class="text-xs text-slate-400 mt-1">Coba pilih kategori folder lain atau ubah kata kunci pencarian.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const iconMap = {
+                'pdf': { icon: 'fa-file-pdf', color: 'text-rose-500 bg-rose-50' },
+                'excel': { icon: 'fa-file-excel', color: 'text-emerald-600 bg-emerald-50' },
+                'word': { icon: 'fa-file-word', color: 'text-blue-600 bg-blue-50' }
+            };
+
+            filteredDocs.forEach(doc => {
+                const meta = iconMap[doc.tipe] || { icon: 'fa-file-alt', color: 'text-slate-600 bg-slate-100' };
+                container.innerHTML += `
+                    <div class="border border-slate-200/90 rounded-2xl p-4 hover:shadow-md hover:border-blue-300 transition-all bg-white flex flex-col justify-between">
+                        <div class="flex items-start gap-3.5 mb-4">
+                            <div class="w-11 h-11 rounded-xl ${meta.color} flex items-center justify-center flex-shrink-0">
+                                <i class="fas ${meta.icon} text-xl"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <h4 class="font-bold text-slate-800 text-sm truncate" title="${doc.nama}">${doc.nama}</h4>
+                                <p class="text-slate-400 text-xs mt-0.5">${doc.ukuran} • ${formatDate(doc.tanggal)}</p>
+                                <span class="inline-block mt-1.5 text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">${doc.kategori}</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-2 pt-3 border-t border-slate-100">
+                            <button onclick="viewDokumen(${doc.id})" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 py-2 rounded-lg text-xs font-semibold transition-colors">
+                                <i class="fas fa-eye mr-1"></i>Pratinjau
+                            </button>
+                            <button onclick="downloadDokumen(${doc.id})" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg text-xs font-semibold transition-colors shadow-sm">
+                                <i class="fas fa-download mr-1"></i>Unduh
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function viewDokumen(id) {
+            const doc = ppidData.dokumen.find(d => d.id === id);
+            if (!doc) return;
+
+            document.getElementById('previewDocTitle').textContent = doc.nama;
+            document.getElementById('previewDocMeta').textContent = `${doc.kategori} • ${doc.ukuran} • Dipublikasikan ${formatDate(doc.tanggal)}`;
+            document.getElementById('previewDocNomor').textContent = `DIP-2026/WLPTG/00${doc.id}`;
+            document.getElementById('previewDocContent').innerHTML = `
+                <p class="font-bold text-slate-900">Ringkasan Eksekutif Dokumen:</p>
+                <p>${doc.ringkasan}</p>
+                <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200/80 text-xs space-y-1.5 mt-4">
+                    <p><strong>Status Keterbukaan:</strong> Informasi Publik Terbuka (UU No. 14 Tahun 2008)</p>
+                    <p><strong>Unit Pengelola:</strong> Sekretariat Desa / PPID Desa Wani Lumbumpetigo</p>
+                    <p><strong>Masa Berlaku Arsip:</strong> Tahun Anggaran 2026</p>
+                </div>
+            `;
+
+            const dlBtn = document.getElementById('previewDownloadBtn');
+            dlBtn.onclick = () => downloadDokumen(doc.id);
+
+            showModal('previewDokumenModal');
+        }
+
+        function downloadDokumen(id) {
+            const doc = ppidData.dokumen.find(d => d.id === id);
+            if (!doc) return;
+
+            const isiBerkas = `====================================================================
+PEMERINTAH DESA WANI LUMBUMPETIGO
+KECAMATAN TANANTOVEA - KABUPATEN DONGGALA
+PEJABAT PENGELOLA INFORMASI DAN DOKUMENTASI (PPID) DESA
+====================================================================
+
+Judul Dokumen   : ${doc.nama}
+Nomor DIP       : DIP-2026/WLPTG/00${doc.id}
+Kategori        : ${doc.kategori}
+Tanggal Rilis   : ${formatDate(doc.tanggal)}
+Ukuran Arsip    : ${doc.ukuran}
+
+RINGKASAN ISI DOKUMEN:
+${doc.ringkasan}
+
+--------------------------------------------------------------------
+Dokumen ini diunduh secara resmi melalui Portal Layanan PPID Desa
+Wani Lumbumpetigo (https://wanilumbumpetigo.desa.id).
+Pejabat PPID Desa: Syamsuddin (Sekretaris Desa)
+====================================================================`;
+
+            const blob = new Blob([isiBerkas], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = doc.nama.replace(/\.[^/.]+$/, '') + '_PPID_WLPTG.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showNotification(`Berhasil mengunduh arsip: ${doc.nama}`, 'success');
+        }
+
+        /* ==================== PERMOHONAN & DASHBOARD ==================== */
         function getStatusBadge(status) {
             const map = {
                 'Menunggu': 'bg-amber-50 text-amber-700 border border-amber-200',
                 'Diproses': 'bg-blue-50 text-blue-700 border border-blue-200',
-                'Selesai': 'bg-emerald-50 text-emerald-700 border border-emerald-200',
-                'Ditolak': 'bg-rose-50 text-rose-700 border border-rose-200'
+                'Selesai': 'bg-emerald-50 text-emerald-700 border border-emerald-200'
             };
             return map[status] || 'bg-slate-100 text-slate-700';
+        }
+
+        function renderDashboardPending() {
+            const list = document.getElementById('dashboardPendingList');
+            if (!list) return;
+            const pending = ppidData.permohonan.filter(p => p.status !== 'Selesai').slice(0, 3);
+            list.innerHTML = '';
+
+            if (pending.length === 0) {
+                list.innerHTML = `<p class="text-sm text-slate-500 text-center py-6">Seluruh permohonan informasi telah selesai ditindaklanjuti.</p>`;
+                return;
+            }
+
+            pending.forEach(item => {
+                list.innerHTML += `
+                    <div class="p-4 rounded-xl border border-slate-200/80 bg-gradient-to-r from-amber-50/40 to-white hover:border-amber-300 transition-all">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-2 py-0.5 rounded">#${item.id}</span>
+                                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${getStatusBadge(item.status)}">${item.status}</span>
+                                </div>
+                                <h4 class="font-bold text-slate-900 mt-1.5">${item.jenis}</h4>
+                                <p class="text-xs text-slate-500 mt-0.5">Pemohon: <strong class="text-slate-700">${item.nama}</strong> • ${formatDate(item.tanggal)}</p>
+                            </div>
+                        </div>
+                        <div class="mt-3.5 flex flex-wrap gap-2">
+                            <button onclick="prosesPermohonan('${item.id}')" class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white px-3.5 py-2 rounded-lg text-xs font-semibold transition-all shadow-sm">
+                                <i class="fas fa-play text-[10px]"></i><span>${item.status === 'Menunggu' ? 'Proses Sekarang' : 'Tandai Selesai'}</span>
+                            </button>
+                            <button onclick="viewPermohonan('${item.id}')" class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all">
+                                <i class="fas fa-eye text-[10px]"></i><span>Lihat Detail</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
         }
 
         function loadPermohonanData(filteredData = null) {
@@ -1185,66 +1391,6 @@
             updatePaginationButtons();
         }
 
-        function loadDokumenData() {
-            const container = document.querySelector('#dokumen .grid.grid-cols-1.md\\:grid-cols-2');
-            if (!container) return;
-            container.innerHTML = '';
-            
-            const iconMap = {
-                'pdf': { icon: 'fa-file-pdf', color: 'text-rose-500 bg-rose-50' },
-                'excel': { icon: 'fa-file-excel', color: 'text-emerald-600 bg-emerald-50' },
-                'word': { icon: 'fa-file-word', color: 'text-blue-600 bg-blue-50' }
-            };
-
-            ppidData.dokumen.forEach(doc => {
-                const meta = iconMap[doc.tipe] || { icon: 'fa-file-alt', color: 'text-slate-600 bg-slate-100' };
-                container.innerHTML += `
-                    <div class="border border-slate-200/90 rounded-2xl p-4 hover:shadow-md hover:border-blue-200 transition-all bg-white flex flex-col justify-between">
-                        <div class="flex items-start gap-3.5 mb-4">
-                            <div class="w-11 h-11 rounded-xl ${meta.color} flex items-center justify-center flex-shrink-0">
-                                <i class="fas ${meta.icon} text-xl"></i>
-                            </div>
-                            <div class="min-w-0 flex-1">
-                                <h4 class="font-bold text-slate-800 text-sm truncate" title="${doc.nama}">${doc.nama}</h4>
-                                <p class="text-slate-400 text-xs mt-0.5">${doc.ukuran} • ${formatDate(doc.tanggal)}</p>
-                                <span class="inline-block mt-1.5 text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">${doc.kategori}</span>
-                            </div>
-                        </div>
-                        <div class="flex gap-2 pt-3 border-t border-slate-100">
-                            <button onclick="viewDokumen(${doc.id})" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 py-1.5 rounded-lg text-xs font-semibold transition-colors">
-                                <i class="fas fa-eye mr-1"></i>Pratinjau
-                            </button>
-                            <button onclick="downloadDokumen(${doc.id})" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-1.5 rounded-lg text-xs font-semibold transition-colors">
-                                <i class="fas fa-download mr-1"></i>Unduh
-                            </button>
-                        </div>
-                    </div>
-                `;
-            });
-        }
-
-        function loadPenggunaData() {
-            const container = document.querySelector('#pengguna-settings .space-y-3');
-            if (!container) return;
-            container.innerHTML = '';
-            ppidData.pengguna.forEach(user => {
-                container.innerHTML += `
-                    <div class="flex items-center justify-between p-4 border border-slate-200 rounded-xl bg-slate-50/50">
-                        <div class="flex items-center gap-3.5">
-                            <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center">
-                                <i class="fas fa-user-shield"></i>
-                            </div>
-                            <div>
-                                <p class="font-bold text-sm text-slate-800">${user.nama}</p>
-                                <p class="text-xs text-slate-500">${user.email} • ${user.lastLogin}</p>
-                            </div>
-                        </div>
-                        <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-emerald-100 text-emerald-700">${user.status}</span>
-                    </div>
-                `;
-            });
-        }
-
         function viewPermohonan(id) {
             const item = ppidData.permohonan.find(p => p.id === id);
             if (!item) return;
@@ -1278,9 +1424,6 @@
             document.body.appendChild(modal);
         }
 
-        function prosesPermohonanDashboard(id) { prosesPermohonan(id); }
-        function viewPermohonanDashboard(id) { viewPermohonan(id); }
-
         function prosesPermohonan(id) {
             const p = ppidData.permohonan.find(x => x.id === id);
             if (!p) return;
@@ -1295,6 +1438,7 @@
                 return;
             }
             loadPermohonanData();
+            renderDashboardPending();
             updateStatistik();
         }
 
@@ -1303,21 +1447,61 @@
             if (idx > -1 && confirm('Hapus data permohonan ini dari daftar?')) {
                 ppidData.permohonan.splice(idx, 1);
                 loadPermohonanData();
+                renderDashboardPending();
                 updateStatistik();
                 showNotification('Data permohonan dihapus', 'success');
             }
         }
 
-        function viewDokumen(id) {
-            const doc = ppidData.dokumen.find(d => d.id === id);
-            if (doc) showNotification(`Membuka pratinjau: ${doc.nama}`, 'info');
+        /* ==================== MANAJEMEN PENGGUNA INTERAKTIF ==================== */
+        function loadPenggunaData() {
+            const container = document.getElementById('penggunaListContainer');
+            if (!container) return;
+            container.innerHTML = '';
+            ppidData.pengguna.forEach(user => {
+                const isAktif = user.status === 'Aktif';
+                container.innerHTML += `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 border border-slate-200 rounded-xl bg-slate-50/50">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-sm text-slate-800">${user.nama}</p>
+                                <p class="text-xs text-slate-500">${user.email} • <span class="font-semibold text-blue-700">${user.role}</span></p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 self-end sm:self-center">
+                            <button onclick="toggleStatusPengguna(${user.id})" class="px-3 py-1 text-xs font-semibold rounded-full transition-colors ${isAktif ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200' : 'bg-slate-200 text-slate-600 hover:bg-slate-300'}">
+                                ${user.status}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
         }
 
-        function downloadDokumen(id) {
-            const doc = ppidData.dokumen.find(d => d.id === id);
-            if (doc) showNotification(`Mengunduh dokumen ${doc.nama}...`, 'success');
+        function toggleStatusPengguna(id) {
+            const u = ppidData.pengguna.find(x => x.id === id);
+            if (!u) return;
+            u.status = u.status === 'Aktif' ? 'Nonaktif' : 'Aktif';
+            loadPenggunaData();
+            showNotification(`Status ${u.nama} diubah menjadi ${u.status}`, 'info');
         }
 
+        function tambahOperatorBaru(e) {
+            e.preventDefault();
+            const nama = document.getElementById('opNama').value;
+            const email = document.getElementById('opEmail').value;
+            const role = document.getElementById('opRole').value;
+            ppidData.pengguna.push({ id: Date.now(), nama, email, role, status: 'Aktif' });
+            loadPenggunaData();
+            hideModal('tambahOperatorModal');
+            e.target.reset();
+            showNotification('Operator PPID baru berhasil ditambahkan', 'success');
+        }
+
+        /* ==================== UTILITAS & EKSPOR ==================== */
         function showSettings(settingId, triggerEl) {
             document.querySelectorAll('.settings-content').forEach(c => c.classList.add('hidden'));
             document.getElementById(settingId + '-settings').classList.remove('hidden');
@@ -1362,44 +1546,63 @@
         }
 
         function searchPermohonan() {
-            const q = document.querySelector('#permohonan input[type="text"]').value.toLowerCase();
-            const st = document.querySelector('#permohonan select').value;
+            const q = document.getElementById('searchPermohonanInput').value.toLowerCase();
+            const st = document.getElementById('filterStatusSelect').value;
+            const tgl = document.getElementById('filterTanggalInput').value;
             let res = ppidData.permohonan;
             if (q) res = res.filter(p => p.nama.toLowerCase().includes(q) || p.id.toLowerCase().includes(q));
             if (st && st !== 'Semua Status') res = res.filter(p => p.status === st);
+            if (tgl) res = res.filter(p => p.tanggal === tgl);
             currentPage = 1;
             loadPermohonanData(res);
-            showNotification(`Ditemukan ${res.length} hasil pencarian`, 'info');
+        }
+
+        function resetFilterPermohonan() {
+            document.getElementById('searchPermohonanInput').value = '';
+            document.getElementById('filterStatusSelect').value = 'Semua Status';
+            document.getElementById('filterTanggalInput').value = '';
+            currentPage = 1;
+            loadPermohonanData();
         }
 
         function generateLaporan() {
-            showNotification('Laporan PDF berhasil dibuat dan siap diunduh', 'success');
+            const periode = document.getElementById('customPeriodeSelect').value;
+            const jenis = document.getElementById('customJenisSelect').value;
+            downloadLaporan(jenis, periode);
         }
 
-        function downloadLaporan(tipe, periode) {
-            showNotification(`Mengunduh Laporan ${tipe} (${periode})...`, 'success');
+        function downloadLaporan(jenis, periode) {
+            const teks = `LAPORAN RESMI PPID DESA WANI LUMBUMPETIGO\nJenis Laporan: ${jenis}\nPeriode: ${periode}\nTotal Permohonan Terdaftar: ${ppidData.permohonan.length}\nTotal Arsip DIP: ${ppidData.dokumen.length}\nDicetak pada: ${new Date().toLocaleString('id-ID')}`;
+            const blob = new Blob([teks], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Laporan_PPID_${periode.replace(/\s+/g, '_')}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showNotification(`Laporan ${jenis} (${periode}) berhasil diunduh`, 'success');
+        }
+
+        function exportFullBackup() {
+            const blob = new Blob([JSON.stringify(ppidData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Backup_PPID_Wani_Lumbumpetigo_${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showNotification('Backup database JSON berhasil diunduh', 'success');
         }
 
         function updateStatistik() {
-            const diproses = ppidData.permohonan.filter(p => p.status === 'Diproses').length;
-            const selesai = ppidData.permohonan.filter(p => p.status === 'Selesai').length;
-            const total = ppidData.permohonan.length;
-            const cards = document.querySelectorAll('#dashboard .text-3xl.font-extrabold');
-            if (cards.length >= 4) {
-                cards[0].textContent = total;
-                cards[1].textContent = diproses;
-                cards[2].textContent = selesai;
-                cards[3].textContent = ppidData.dokumen.length;
-            }
+            document.getElementById('statTotalPermohonan').textContent = ppidData.permohonan.length;
+            document.getElementById('statDiproses').textContent = ppidData.permohonan.filter(p => p.status === 'Diproses').length;
+            document.getElementById('statSelesai').textContent = ppidData.permohonan.filter(p => p.status === 'Selesai').length;
+            document.getElementById('statDokumen').textContent = ppidData.dokumen.length;
         }
 
         function showNotification(message, type = 'info') {
-            const colors = {
-                success: 'bg-emerald-600',
-                error: 'bg-rose-600',
-                warning: 'bg-amber-600',
-                info: 'bg-slate-900'
-            };
+            const colors = { success: 'bg-emerald-600', error: 'bg-rose-600', warning: 'bg-amber-600', info: 'bg-slate-900' };
             const el = document.createElement('div');
             el.className = `fixed bottom-5 right-5 ${colors[type]} text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl z-50 animate-fade-in`;
             el.textContent = message;
@@ -1430,16 +1633,12 @@
             r.readAsDataURL(f);
         }
 
-        function exportProfilInstansi() { showNotification('Mengekspor data profil ke format JSON...', 'success'); }
-        function exportProfileData() { showNotification('Data profil administrator berhasil diekspor', 'success'); }
-        function updateProfile(e) { e.preventDefault(); hideModal('editProfile'); showNotification('Profil administrator diperbarui', 'success'); }
-        function changeProfilePhoto() { document.getElementById('photoInput').click(); }
-        function previewPhoto(e) {
-            const f = e.target.files[0];
-            if (!f) return;
-            const r = new FileReader();
-            r.onload = ev => { document.getElementById('profilePreview').src = ev.target.result; showNotification('Foto profil diperbarui', 'success'); };
-            r.readAsDataURL(f);
+        function updateProfile(e) {
+            e.preventDefault();
+            document.getElementById('headerUserName').textContent = document.getElementById('fullName').value;
+            document.getElementById('headerUserRole').textContent = document.getElementById('position').value;
+            hideModal('editProfile');
+            showNotification('Profil administrator diperbarui', 'success');
         }
 
         function performLogout() {
@@ -1453,7 +1652,7 @@
         }
 
         document.addEventListener('DOMContentLoaded', function() {
-            const addForm = document.querySelector('#tambahPermohonan form');
+            const addForm = document.getElementById('formTambahPermohonan');
             if (addForm) {
                 addForm.addEventListener('submit', function(e) {
                     e.preventDefault();
@@ -1465,10 +1664,10 @@
                         jenis: inputs[2].value,
                         detail: inputs[3].value,
                         tanggal: new Date().toISOString().split('T')[0],
-                        status: 'Menunggu',
-                        dokumen: []
+                        status: 'Menunggu'
                     });
                     loadPermohonanData();
+                    renderDashboardPending();
                     updateStatistik();
                     hideModal('tambahPermohonan');
                     addForm.reset();
@@ -1476,28 +1675,37 @@
                 });
             }
 
-            const upForm = document.querySelector('#uploadDokumen form');
+            const upForm = document.getElementById('formUploadDokumen');
             if (upForm) {
                 upForm.addEventListener('submit', function(e) {
                     e.preventDefault();
-                    const inputs = upForm.querySelectorAll('input, select');
+                    const title = document.getElementById('uploadDocTitle').value;
+                    const kategori = document.getElementById('uploadDocKategori').value;
+                    const tipe = document.getElementById('uploadDocTipe').value;
+                    const ringkasan = document.getElementById('uploadDocRingkasan').value;
+
                     ppidData.dokumen.unshift({
-                        id: ppidData.dokumen.length + 1,
-                        nama: inputs[0].value || 'Dokumen_Desa.pdf',
-                        kategori: inputs[1].value,
-                        ukuran: '1.4 MB',
+                        id: Date.now(),
+                        nama: title,
+                        kategori: kategori,
+                        ukuran: '1.5 MB',
                         tanggal: new Date().toISOString().split('T')[0],
-                        tipe: 'pdf'
+                        tipe: tipe,
+                        ringkasan: ringkasan
                     });
+
+                    renderFolderSidebar();
                     loadDokumenData();
                     updateStatistik();
                     hideModal('uploadDokumen');
                     upForm.reset();
-                    showNotification('Dokumen baru berhasil dipublikasikan', 'success');
+                    showNotification('Dokumen baru berhasil dipublikasikan ke DIP', 'success');
                 });
             }
 
             loadPermohonanData();
+            renderDashboardPending();
+            renderFolderSidebar();
             loadDokumenData();
             updateStatistik();
         });
