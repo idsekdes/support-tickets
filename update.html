@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>UPDATE PERSENTASE PERLINSOS</title>
     <!-- Library PapaParse untuk memproses CSV dari Google Sheets secara akurat -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
@@ -23,13 +23,14 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
             background-color: var(--bg-body);
             color: var(--text-main);
-            padding: 20px;
+            padding: 16px;
         }
 
         .container {
@@ -38,62 +39,55 @@
             background: var(--bg-card);
             border-radius: 12px;
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-            padding: 24px;
+            padding: 20px;
         }
 
         .header {
-            margin-bottom: 24px;
+            margin-bottom: 18px;
             border-bottom: 2px solid var(--border-color);
-            padding-bottom: 16px;
+            padding-bottom: 14px;
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
         }
 
         .header h1 {
-            font-size: 1.5rem;
+            font-size: 1.35rem;
             color: var(--primary);
             letter-spacing: 0.02em;
+            line-height: 1.3;
         }
 
         .badge-info {
             background: var(--primary-light);
             color: var(--primary);
-            padding: 6px 14px;
+            padding: 6px 12px;
             border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 600;
+            font-size: 0.82rem;
+            font-weight: 700;
         }
 
         /* Kontrol Pencarian & Filter */
         .controls {
             display: grid;
             grid-template-columns: 2fr 1fr auto;
-            gap: 12px;
-            margin-bottom: 16px;
+            gap: 10px;
+            margin-bottom: 14px;
         }
 
-        @media (max-width: 768px) {
-            .controls {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .input-group {
-            position: relative;
-        }
-
+        /* Ukuran font 16px mencegah auto-zoom menyebalkan pada browser HP Android/iOS */
         input[type="text"], select {
             width: 100%;
-            padding: 12px 16px;
+            padding: 12px 14px;
             border: 1.5px solid var(--border-color);
-            border-radius: 8px;
-            font-size: 0.95rem;
+            border-radius: 10px;
+            font-size: 16px;
             outline: none;
             transition: border-color 0.2s;
             background: #fff;
+            min-height: 46px;
         }
 
         input[type="text"]:focus, select:focus {
@@ -101,27 +95,33 @@
         }
 
         .btn-reset {
-            padding: 12px 20px;
+            padding: 12px 18px;
             background-color: #64748b;
             color: white;
             border: none;
-            border-radius: 8px;
+            border-radius: 10px;
             cursor: pointer;
             font-weight: 600;
+            font-size: 0.95rem;
+            min-height: 46px;
             transition: background 0.2s;
         }
 
-        .btn-reset:hover {
+        .btn-reset:active, .btn-reset:hover {
             background-color: #475569;
         }
 
         .helper-hint {
-            font-size: 0.82rem;
+            font-size: 0.84rem;
             color: var(--text-muted);
-            margin-bottom: 12px;
+            background: #f8fafc;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border-left: 3px solid var(--primary);
+            margin-bottom: 14px;
         }
 
-        /* Tabel Responsif */
+        /* ================= TAMPILAN DESKTOP (TABEL) ================= */
         .table-wrapper {
             overflow-x: auto;
             border: 1px solid var(--border-color);
@@ -159,10 +159,9 @@
             background-color: var(--row-hover);
         }
 
-        /* Link Klik Nama Desa */
         .desa-link {
             color: var(--primary);
-            font-weight: 600;
+            font-weight: 700;
             text-decoration: none;
             cursor: pointer;
             display: inline-flex;
@@ -170,25 +169,146 @@
             gap: 6px;
             padding: 4px 8px;
             border-radius: 6px;
-            transition: background 0.2s, color 0.2s;
+            transition: background 0.2s;
         }
 
         .desa-link:hover {
             background-color: var(--primary-light);
-            color: var(--primary-hover);
             text-decoration: underline;
         }
 
-        /* Rata kanan untuk kolom angka */
         td.num, th.num {
             text-align: right;
         }
 
+        /* ================= TAMPILAN HP ANDROID (CARD LIST) ================= */
+        .mobile-list {
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .mobile-card {
+            background: #ffffff;
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+            cursor: pointer;
+            transition: transform 0.12s, border-color 0.2s, background 0.2s;
+        }
+
+        .mobile-card:active {
+            transform: scale(0.985);
+            background-color: var(--row-hover);
+            border-color: var(--primary);
+        }
+
+        .m-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .m-desa-name {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.3;
+        }
+
+        .m-desa-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        .m-cakupan-badge {
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 6px 10px;
+            border-radius: 8px;
+            white-space: nowrap;
+            text-align: center;
+        }
+
+        .m-cakupan-badge span {
+            display: block;
+            font-size: 0.65rem;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        .m-card-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            background: #f8fafc;
+            padding: 8px 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .m-stat-box small {
+            display: block;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .m-stat-box strong {
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        .m-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            border-top: 1px dashed var(--border-color);
+            padding-top: 8px;
+        }
+
+        .m-tap-detail {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Breakpoint khusus Layar HP Android */
+        @media (max-width: 768px) {
+            body {
+                padding: 8px;
+            }
+            .container {
+                padding: 14px;
+                border-radius: 10px;
+            }
+            .header h1 {
+                font-size: 1.15rem;
+            }
+            .controls {
+                grid-template-columns: 1fr;
+            }
+            /* Sembunyikan tabel lebar di HP, tampilkan Kartu Mobile */
+            .table-wrapper {
+                display: none;
+            }
+            .mobile-list {
+                display: flex;
+            }
+        }
+
         .status-msg {
             text-align: center;
-            padding: 40px 20px;
+            padding: 36px 16px;
             color: var(--text-muted);
-            font-size: 1rem;
+            font-size: 0.95rem;
         }
 
         .spinner {
@@ -213,51 +333,57 @@
             border-radius: 2px;
         }
 
-        /* ================= MODAL RINCIAN LENGKAP ================= */
+        /* ================= MODAL RINCIAN LENGKAP (BOTTOM SHEET DI HP) ================= */
         .modal-overlay {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(15, 23, 42, 0.6);
+            background: rgba(15, 23, 42, 0.65);
             backdrop-filter: blur(2px);
             z-index: 1000;
             justify-content: center;
             align-items: center;
             padding: 16px;
-            animation: fadeIn 0.2s ease-out;
         }
 
         .modal-overlay.active {
             display: flex;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
         .modal-card {
             background: #ffffff;
             width: 100%;
             max-width: 650px;
-            max-height: 90vh;
-            border-radius: 14px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+            max-height: 88vh;
+            border-radius: 16px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
             display: flex;
             flex-direction: column;
             overflow: hidden;
             animation: slideUp 0.25s ease-out;
         }
 
+        @media (max-width: 768px) {
+            .modal-overlay {
+                padding: 0;
+                align-items: flex-end; /* Muncul dari bawah seperti aplikasi Android */
+            }
+            .modal-card {
+                max-width: 100%;
+                max-height: 86vh;
+                border-radius: 20px 20px 0 0;
+            }
+        }
+
         @keyframes slideUp {
-            from { transform: translateY(20px); opacity: 0; }
+            from { transform: translateY(30px); opacity: 0; }
             to { transform: translateY(0); opacity: 1; }
         }
 
         .modal-header {
             background: var(--primary);
             color: white;
-            padding: 18px 24px;
+            padding: 16px 20px;
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
@@ -265,47 +391,44 @@
         }
 
         .modal-header h2 {
-            font-size: 1.25rem;
+            font-size: 1.15rem;
             margin-bottom: 4px;
         }
 
         .modal-header p {
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             color: #ccfbf1;
         }
 
         .modal-close {
-            background: rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.2);
             border: none;
             color: white;
-            font-size: 1.4rem;
+            font-size: 1.5rem;
             line-height: 1;
-            width: 34px;
-            height: 34px;
-            border-radius: 8px;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: background 0.2s;
-        }
-
-        .modal-close:hover {
-            background: rgba(255, 255, 255, 0.3);
+            flex-shrink: 0;
         }
 
         .modal-body {
-            padding: 20px 24px;
+            padding: 16px 20px;
             overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         .detail-section-title {
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             text-transform: uppercase;
             letter-spacing: 0.06em;
             color: var(--primary);
             font-weight: 700;
-            margin: 16px 0 8px 0;
+            margin: 14px 0 8px 0;
             padding-bottom: 4px;
             border-bottom: 1px solid var(--border-color);
         }
@@ -317,20 +440,14 @@
         .detail-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-        }
-
-        @media (max-width: 500px) {
-            .detail-grid {
-                grid-template-columns: 1fr;
-            }
+            gap: 8px;
         }
 
         .detail-item {
             background: #f8fafc;
             border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 10px 14px;
+            border-radius: 10px;
+            padding: 10px 12px;
         }
 
         .detail-item.highlight {
@@ -339,43 +456,39 @@
         }
 
         .detail-label {
-            font-size: 0.78rem;
+            font-size: 0.75rem;
             color: var(--text-muted);
-            margin-bottom: 4px;
+            margin-bottom: 3px;
         }
 
         .detail-value {
-            font-size: 1.05rem;
+            font-size: 1rem;
             font-weight: 700;
             color: var(--text-main);
+            word-break: break-word;
         }
 
         .detail-item.highlight .detail-value {
             color: var(--primary);
-            font-size: 1.2rem;
+            font-size: 1.15rem;
         }
 
         .modal-footer {
-            padding: 14px 24px;
+            padding: 12px 20px;
             background: #f8fafc;
             border-top: 1px solid var(--border-color);
-            display: flex;
-            justify-content: flex-end;
         }
 
         .btn-close-modal {
-            padding: 10px 20px;
+            width: 100%;
+            padding: 12px 20px;
             background: var(--primary);
             color: white;
             border: none;
-            border-radius: 8px;
+            border-radius: 10px;
             font-weight: 600;
+            font-size: 0.95rem;
             cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        .btn-close-modal:hover {
-            background: var(--primary-hover);
         }
     </style>
 </head>
@@ -388,21 +501,18 @@
     </div>
 
     <div class="controls">
-        <div class="input-group">
-            <input type="text" id="searchInput" placeholder="Cari Kode Desa, Nama Desa/Kelurahan, Pelapor, dll..." disabled>
-        </div>
-        <div class="input-group">
-            <select id="kecamatanFilter" disabled>
-                <option value="">-- Semua Kecamatan --</option>
-            </select>
-        </div>
-        <button class="btn-reset" id="resetBtn" onclick="resetFilter()">Reset</button>
+        <input type="text" id="searchInput" placeholder="Cari Desa, Kode Desa, atau Pelapor..." disabled>
+        <select id="kecamatanFilter" disabled>
+            <option value="">-- Semua Kecamatan --</option>
+        </select>
+        <button class="btn-reset" id="resetBtn" onclick="resetFilter()">Reset Pencarian</button>
     </div>
 
     <div class="helper-hint">
-        💡 <strong>Tips:</strong> Klik pada <strong>Nama Desa/Kelurahan</strong> di tabel untuk melihat modal rincian data lengkap.
+        💡 <strong>Tips:</strong> Ketuk/klik pada <strong>Nama Desa</strong> untuk melihat modal rincian lengkap.
     </div>
 
+    <!-- TAMPILAN DESKTOP (TABEL) -->
     <div class="table-wrapper">
         <table id="dataTable">
             <thead>
@@ -426,11 +536,19 @@
                 <tr>
                     <td colspan="13" class="status-msg">
                         <div class="spinner"></div>
-                        Sedang mengambil data terbaru dari Google Sheets...
+                        Sedang mengambil data dari Google Sheets...
                     </td>
                 </tr>
             </tbody>
         </table>
+    </div>
+
+    <!-- TAMPILAN HP ANDROID (KARTU RESPONSIF) -->
+    <div class="mobile-list" id="mobileList">
+        <div class="status-msg">
+            <div class="spinner"></div>
+            Sedang mengambil data dari Google Sheets...
+        </div>
     </div>
 </div>
 
@@ -444,9 +562,7 @@
             </div>
             <button class="modal-close" onclick="closeModal()" title="Tutup">&times;</button>
         </div>
-        <div class="modal-body" id="modalBodyContent">
-            <!-- Isi rincian akan diisi secara dinamis oleh JavaScript -->
-        </div>
+        <div class="modal-body" id="modalBodyContent"></div>
         <div class="modal-footer">
             <button class="btn-close-modal" onclick="closeModal()">Tutup Rincian</button>
         </div>
@@ -454,15 +570,14 @@
 </div>
 
 <script>
-    // URL Google Sheets yang telah dikonversi dari pubhtml ke output=csv agar akurat
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTXsLFY0ypnuQnFVaR8tmaYPiVuxbMlkpsXMRIJJaPYszKOAJ1DpC-kgTtGp7Ay3sApG5pXqlOppY1q/pub?gid=1452599627&single=true&output=csv";
 
     let allData = [];
-    let currentFilteredData = [];
 
     const searchInput = document.getElementById("searchInput");
     const kecamatanFilter = document.getElementById("kecamatanFilter");
     const tableBody = document.getElementById("tableBody");
+    const mobileList = document.getElementById("mobileList");
     const resultCount = document.getElementById("resultCount");
     const detailModal = document.getElementById("detailModal");
 
@@ -481,38 +596,30 @@
                     return cleanRow;
                 }).filter(row => row["Kode Desa"] || row["Desa/Kelurahan"]);
 
-                currentFilteredData = allData;
                 populateKecamatanDropdown(allData);
-                renderTable(allData);
+                renderData(allData);
 
                 searchInput.disabled = false;
                 kecamatanFilter.disabled = false;
             },
             error: function(err) {
                 console.error("Gagal memuat data:", err);
-                tableBody.innerHTML = `
-                    <tr>
-                        <td colspan="13" class="status-msg" style="color: #dc2626;">
-                            ❌ Gagal mengambil data dari Google Sheets. Pastikan koneksi internet aktif dan sheet berstatus "Publish to web".
-                        </td>
-                    </tr>
-                `;
+                const errMsg = `❌ Gagal mengambil data. Periksa koneksi internet Anda.`;
+                tableBody.innerHTML = `<tr><td colspan="13" class="status-msg" style="color:#dc2626;">${errMsg}</td></tr>`;
+                mobileList.innerHTML = `<div class="status-msg" style="color:#dc2626;">${errMsg}</div>`;
                 resultCount.textContent = "Error";
             }
         });
     }
 
-    // 2. Isi opsi dropdown Kecamatan secara otomatis
+    // 2. Isi opsi dropdown Kecamatan otomatis
     function populateKecamatanDropdown(data) {
         const kecamatanSet = new Set();
         data.forEach(row => {
-            if (row["Kecamatan"]) {
-                kecamatanSet.add(row["Kecamatan"]);
-            }
+            if (row["Kecamatan"]) kecamatanSet.add(row["Kecamatan"]);
         });
 
-        const sortedKecamatan = Array.from(kecamatanSet).sort();
-        sortedKecamatan.forEach(kec => {
+        Array.from(kecamatanSet).sort().forEach(kec => {
             const option = document.createElement("option");
             option.value = kec;
             option.textContent = kec;
@@ -520,7 +627,7 @@
         });
     }
 
-    // 3. Fungsi Highlight Teks Pencarian
+    // 3. Highlight Teks Pencarian
     function highlightText(text, keyword) {
         if (!keyword || !text) return text || "-";
         const escapedKeyword = keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -528,27 +635,23 @@
         return text.replace(regex, '<mark>$1</mark>');
     }
 
-    // 4. Render Baris Tabel
-    function renderTable(data, keyword = "") {
-        currentFilteredData = data;
-        resultCount.textContent = `Menampilkan ${data.length} dari ${allData.length} data`;
+    // 4. Render Tabel Desktop & Kartu HP Android sekaligus
+    function renderData(data, keyword = "") {
+        resultCount.textContent = `${data.length} dari ${allData.length} Desa`;
 
         if (data.length === 0) {
-            tableBody.innerHTML = `
-                <tr>
-                    <td colspan="13" class="status-msg">
-                        🔍 Data tidak ditemukan untuk kata kunci tersebut.
-                    </td>
-                </tr>
-            `;
+            const emptyMsg = `🔍 Data tidak ditemukan untuk pencarian tersebut.`;
+            tableBody.innerHTML = `<tr><td colspan="13" class="status-msg">${emptyMsg}</td></tr>`;
+            mobileList.innerHTML = `<div class="status-msg">${emptyMsg}</div>`;
             return;
         }
 
-        const rowsHTML = data.map(row => `
+        // Render Desktop Table
+        tableBody.innerHTML = data.map(row => `
             <tr>
                 <td><strong>${highlightText(row["Kode Desa"], keyword)}</strong></td>
                 <td>
-                    <span class="desa-link" onclick="openModal(${row._id})" title="Klik untuk melihat rincian lengkap">
+                    <span class="desa-link" onclick="openModal(${row._id})">
                         🔍 ${highlightText(row["Desa/Kelurahan"], keyword)}
                     </span>
                 </td>
@@ -566,7 +669,39 @@
             </tr>
         `).join("");
 
-        tableBody.innerHTML = rowsHTML;
+        // Render Mobile Cards (Untuk Layar HP Android)
+        mobileList.innerHTML = data.map(row => `
+            <div class="mobile-card" onclick="openModal(${row._id})">
+                <div class="m-card-top">
+                    <div>
+                        <div class="m-desa-name">${highlightText(row["Desa/Kelurahan"], keyword)}</div>
+                        <div class="m-desa-meta">Kec. ${highlightText(row["Kecamatan"], keyword)} • Kode: ${highlightText(row["Kode Desa"], keyword)}</div>
+                    </div>
+                    <div class="m-cakupan-badge">
+                        <span>Cakupan</span>
+                        ${row["Cakupan (%)"] || "0%"}
+                    </div>
+                </div>
+                <div class="m-card-stats">
+                    <div class="m-stat-box">
+                        <small>KK Terdaftar</small>
+                        <strong>${row["KK Terdaftar"] || "0"}</strong>
+                    </div>
+                    <div class="m-stat-box">
+                        <small>Basis KK Aktif</small>
+                        <strong>${row["Basis KK Aktif"] || "0"}</strong>
+                    </div>
+                    <div class="m-stat-box">
+                        <small>Input Aparat</small>
+                        <strong>${row["KK Input Aparat"] || "0"}</strong>
+                    </div>
+                </div>
+                <div class="m-card-footer">
+                    <span>Pelapor: <strong>${highlightText(row["Pelapor"] || "-", keyword)}</strong></span>
+                    <span class="m-tap-detail">Rincian Lengkap &rsaquo;</span>
+                </div>
+            </div>
+        `).join("");
     }
 
     // 5. Buka Modal Rincian Lengkap
@@ -575,7 +710,7 @@
         if (!row) return;
 
         document.getElementById("modalDesaTitle").textContent = row["Desa/Kelurahan"] || "Detail Desa";
-        document.getElementById("modalSubTitle").textContent = `Kode Desa: ${row["Kode Desa"] || "-"}  •  Kecamatan: ${row["Kecamatan"] || "-"}`;
+        document.getElementById("modalSubTitle").textContent = `Kode: ${row["Kode Desa"] || "-"}  •  Kec. ${row["Kecamatan"] || "-"}`;
 
         document.getElementById("modalBodyContent").innerHTML = `
             <div class="detail-section-title">Capaian & Persentase Perlinsos</div>
@@ -626,34 +761,31 @@
             <div class="detail-grid">
                 <div class="detail-item">
                     <div class="detail-label">Nama Pelapor</div>
-                    <div class="detail-value" style="font-size: 0.95rem;">${row["Pelapor"] || "-"}</div>
+                    <div class="detail-value" style="font-size: 0.92rem;">${row["Pelapor"] || "-"}</div>
                 </div>
                 <div class="detail-item">
                     <div class="detail-label">Jabatan Pelapor</div>
-                    <div class="detail-value" style="font-size: 0.95rem;">${row["Jabatan Pelapor"] || "-"}</div>
+                    <div class="detail-value" style="font-size: 0.92rem;">${row["Jabatan Pelapor"] || "-"}</div>
                 </div>
             </div>
         `;
 
         detailModal.classList.add("active");
+        document.body.style.overflow = "hidden"; // Kunci scroll halaman belakang saat modal terbuka
     }
 
     // 6. Tutup Modal
     function closeModal() {
         detailModal.classList.remove("active");
+        document.body.style.overflow = "";
     }
 
     function closeModalOnOverlay(event) {
-        if (event.target === detailModal) {
-            closeModal();
-        }
+        if (event.target === detailModal) closeModal();
     }
 
-    // Tutup modal jika tombol ESC ditekan
     document.addEventListener("keydown", function(event) {
-        if (event.key === "Escape" && detailModal.classList.contains("active")) {
-            closeModal();
-        }
+        if (event.key === "Escape" && detailModal.classList.contains("active")) closeModal();
     });
 
     // 7. Logika Filter Akurat
@@ -663,7 +795,6 @@
 
         const filtered = allData.filter(row => {
             const matchKec = selectedKec === "" || row["Kecamatan"] === selectedKec;
-            
             if (!matchKec) return false;
             if (keyword === "") return true;
 
@@ -676,21 +807,19 @@
             );
         });
 
-        renderTable(filtered, searchInput.value.trim());
+        renderData(filtered, searchInput.value.trim());
     }
 
     // 8. Reset Pencarian
     function resetFilter() {
         searchInput.value = "";
         kecamatanFilter.value = "";
-        renderTable(allData);
+        renderData(allData);
     }
 
-    // Event Listeners
     searchInput.addEventListener("input", filterData);
     kecamatanFilter.addEventListener("change", filterData);
 
-    // Jalankan saat halaman dibuka
     fetchSheetData();
 </script>
 
