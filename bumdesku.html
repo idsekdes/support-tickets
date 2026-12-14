@@ -2858,6 +2858,388 @@
       refreshAllViews();
       showToast('Seluruh database lokal berhasil dikembalikan ke data simulasi awal.', 'success');
     }
+
+    // 3. PERSISTENSI STATE & SINKRONISASI UNIT
+    function syncUnitsDictionary() {
+      (appState.units || []).forEach(u => {
+        UNITS[u.id] = u.name;
+      });
+
+      const selectIds = ['unit-filter', 'j-unit', 'gl-unit-select', 'rep-unit-select'];
+      selectIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const prevVal = el.value || appState.selectedUnit || 'ALL';
+        const includeAll = id !== 'j-unit';
+        const optionsHtml = (includeAll ? `<option value="ALL">Semua Unit (Konsolidasi)</option>` : '') +
+          (appState.units || []).map(u => `<option value="${u.id}">${u.name}</option>`).join('');
+        el.innerHTML = optionsHtml;
+        if (Array.from(el.options).some(o => o.value === prevVal)) {
+          el.value = prevVal;
+        }
+      });
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        console.warn('Gagal menyimpan state ke localStorage:', err);
+      }
+    }
+
+    function loadState() {
+      let parsed = null;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) parsed = JSON.parse(raw);
+      } catch (err) {
+        console.warn('Gagal memuat data dari localStorage:', err);
+      }
+
+      const defaultUsers = Object.values(DEMO_ACCOUNTS).map((acc, idx) => ({
+        id: 'USR-' + String(idx + 1).padStart(3, '0'),
+        ...acc,
+        status: 'Aktif'
+      }));
+
+      appState = {
+        coa: Array.isArray(parsed?.coa) && parsed.coa.length ? parsed.coa : JSON.parse(JSON.stringify(INITIAL_COA)),
+        journals: Array.isArray(parsed?.journals) && parsed.journals.length ? parsed.journals : JSON.parse(JSON.stringify(INITIAL_JOURNALS)),
+        units: Array.isArray(parsed?.units) && parsed.units.length ? parsed.units : JSON.parse(JSON.stringify(INITIAL_UNITS)),
+        cashAccounts: Array.isArray(parsed?.cashAccounts) && parsed.cashAccounts.length ? parsed.cashAccounts : JSON.parse(JSON.stringify(INITIAL_CASH_ACCOUNTS)),
+        periods: Array.isArray(parsed?.periods) && parsed.periods.length ? parsed.periods : JSON.parse(JSON.stringify(INITIAL_PERIODS)),
+        periodLogs: Array.isArray(parsed?.periodLogs) ? parsed.periodLogs : [],
+        approvalLogs: Array.isArray(parsed?.approvalLogs) ? parsed.approvalLogs : [],
+        systemUsers: Array.isArray(parsed?.systemUsers) && parsed.systemUsers.length ? parsed.systemUsers : defaultUsers,
+        auditLogs: Array.isArray(parsed?.auditLogs) ? parsed.auditLogs : [],
+        receivables: Array.isArray(parsed?.receivables) ? parsed.receivables : JSON.parse(JSON.stringify(INITIAL_RECEIVABLES)),
+        payables: Array.isArray(parsed?.payables) ? parsed.payables : JSON.parse(JSON.stringify(INITIAL_PAYABLES)),
+        inventoryItems: Array.isArray(parsed?.inventoryItems) ? parsed.inventoryItems : JSON.parse(JSON.stringify(INITIAL_INVENTORY_ITEMS)),
+        stockMutations: Array.isArray(parsed?.stockMutations) ? parsed.stockMutations : JSON.parse(JSON.stringify(INITIAL_STOCK_MUTATIONS)),
+        fixedAssets: Array.isArray(parsed?.fixedAssets) ? parsed.fixedAssets : JSON.parse(JSON.stringify(INITIAL_FIXED_ASSETS)),
+        taxRecords: Array.isArray(parsed?.taxRecords) ? parsed.taxRecords : JSON.parse(JSON.stringify(INITIAL_TAX_RECORDS)),
+        reconciledRefs: parsed?.reconciledRefs && typeof parsed.reconciledRefs === 'object' ? parsed.reconciledRefs : {},
+        profile: { ...DEFAULT_PROFILE, ...(parsed?.profile || {}) },
+        selectedUnit: parsed?.selectedUnit || 'ALL',
+        currentRole: parsed?.currentRole || 'DIREKTUR',
+        currentUser: appState.currentUser || null,
+        activeTab: 'dashboard',
+        activeReport: 1,
+        ledgerSubtab: 'gl',
+        tbMode: 'AFTER',
+        coaCategoryFilter: 'ALL',
+        journalCategoryFilter: 'ALL'
+      };
+
+      syncUnitsDictionary();
+    }
+
+    // 4. AUTENTIKASI RBAC, ROLE SWITCHER & PROFIL BUMDES
+    function fillDemoAccount(username) {
+      const acc = DEMO_ACCOUNTS[username];
+      if (!acc) return;
+      const uEl = document.getElementById('login-username');
+      const pEl = document.getElementById('login-password');
+      const errBox = document.getElementById('login-error-box');
+      if (uEl) uEl.value = acc.username;
+      if (pEl) pEl.value = acc.password;
+      if (errBox) errBox.classList.add('hidden');
+    }
+
+    function togglePasswordVisibility() {
+      const inp = document.getElementById('login-password');
+      const icon = document.getElementById('pwd-eye-icon');
+      if (!inp) return;
+      const isPwd = inp.type === 'password';
+      inp.type = isPwd ? 'text' : 'password';
+      if (icon) {
+        icon.setAttribute('data-lucide', isPwd ? 'eye-off' : 'eye');
+        lucide.createIcons();
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const username = (document.getElementById('login-username')?.value || '').trim().toLowerCase();
+      const password = (document.getElementById('login-password')?.value || '').trim();
+      const errBox = document.getElementById('login-error-box');
+      const errText = document.getElementById('login-error-text');
+
+      const matchedUser = (appState.systemUsers || []).find(u => u.username.toLowerCase() === username) || DEMO_ACCOUNTS[username];
+      if (!matchedUser || matchedUser.password !== password) {
+        if (errText) errText.textContent = 'Username atau password tidak sesuai. Gunakan akun simulasi demo (password: 123456).';
+        if (errBox) errBox.classList.remove('hidden');
+        return;
+      }
+
+      if (matchedUser.status === 'Nonaktif') {
+        if (errText) errText.textContent = 'Akun pengguna ini sedang berstatus Nonaktif.';
+        if (errBox) errBox.classList.remove('hidden');
+        return;
+      }
+
+      if (errBox) errBox.classList.add('hidden');
+      appState.currentUser = matchedUser;
+      try {
+        sessionStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(matchedUser));
+      } catch (err) {
+        console.warn('Gagal menyimpan sesi login:', err);
+      }
+
+      activateAuthenticatedSession(matchedUser);
+      showToast(`Selamat datang, ${matchedUser.fullName}!`, 'success');
+    }
+
+    function activateAuthenticatedSession(userObj) {
+      const loginSec = document.getElementById('login-screen');
+      const shellEl = document.getElementById('main-app-shell');
+      if (loginSec) loginSec.classList.add('hidden');
+      if (shellEl) {
+        shellEl.classList.remove('hidden');
+        shellEl.classList.add('flex');
+      }
+
+      appState.currentRole = userObj.roleKey || 'DIREKTUR';
+      appState.selectedUnit = userObj.unitLock && userObj.unitLock !== 'ALL' ? userObj.unitLock : 'ALL';
+
+      const roleSel = document.getElementById('role-switcher');
+      if (roleSel) roleSel.value = appState.currentRole;
+
+      const unitSel = document.getElementById('unit-filter');
+      if (unitSel) unitSel.value = appState.selectedUnit;
+
+      const labelEl = document.getElementById('logged-user-label');
+      if (labelEl) labelEl.textContent = userObj.fullName || 'Pengelola BUMDes';
+
+      const avatarEl = document.getElementById('user-avatar-initial');
+      if (avatarEl) {
+        const firstChar = (userObj.fullName || 'B').trim().charAt(0).toUpperCase();
+        avatarEl.textContent = firstChar || 'B';
+      }
+
+      logSystemAudit('Autentikasi', `Masuk ke sistem sebagai ${userObj.fullName}`);
+      saveState();
+      switchTab('dashboard');
+      refreshAllViews();
+    }
+
+    function handleRoleChange(newRole) {
+      appState.currentRole = newRole;
+      const roleInfo = ROLES[newRole];
+      const labelEl = document.getElementById('logged-user-label');
+      if (labelEl && roleInfo) {
+        labelEl.textContent = roleInfo.title.replace('Otoritas: ', '');
+      }
+      saveState();
+      refreshAllViews();
+      showToast(`Peran aktif dialihkan ke: ${roleInfo?.title.replace('Otoritas: ', '') || newRole}`, 'info');
+    }
+
+    function handleLogout() {
+      try {
+        sessionStorage.removeItem(AUTH_SESSION_KEY);
+      } catch (err) {
+        console.warn('Gagal menghapus sesi login:', err);
+      }
+      appState.currentUser = null;
+      const shellEl = document.getElementById('main-app-shell');
+      const loginSec = document.getElementById('login-screen');
+      if (shellEl) {
+        shellEl.classList.add('hidden');
+        shellEl.classList.remove('flex');
+      }
+      if (loginSec) loginSec.classList.remove('hidden');
+      const pwdEl = document.getElementById('login-password');
+      if (pwdEl) pwdEl.value = '';
+      lucide.createIcons();
+      showToast('Anda telah keluar dari sesi sistem keuangan.', 'info');
+    }
+
+    function showPortalInfo() {
+      const p = appState.profile || DEFAULT_PROFILE;
+      openModal(
+        'Portal Ekosistem BEBUMDES',
+        `
+          <div class="space-y-2.5 text-xs sm:text-sm text-slate-600">
+            <p>Aplikasi <strong>KEUANGAN BUMDES</strong> merupakan modul akuntansi &amp; tata kelola keuangan terintegrasi untuk <strong>${p.namaBumdes}</strong>.</p>
+            <p>Lokasi: <strong>${p.desa}, ${p.kecamatan}, ${p.kabupaten}</strong></p>
+            <p>Dasar Regulasi: PP No. 11 Tahun 2021, Permendesa PDTT No. 3 Tahun 2021, dan SAK Entitas Privat (SAK EP).</p>
+          </div>
+        `,
+        `<button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-[#15803d] text-white text-xs font-bold">Tutup</button>`
+      );
+    }
+
+    function showManualUserModal() {
+      openModal(
+        'Panduan Singkat Penggunaan (Manual User)',
+        `
+          <div class="space-y-2.5 text-xs text-slate-600 leading-relaxed">
+            <p><strong>1. Pencatatan Pemasukan &amp; Pengeluaran:</strong> Gunakan menu <em>Transaksi Pemasukan</em> atau <em>Transaksi Pengeluaran</em>. Setiap transaksi otomatis membentuk jurnal double-entry.</p>
+            <p><strong>2. Persetujuan Berjenjang:</strong> Transaksi berstatus <em>Menunggu Pemeriksaan</em> diperiksa oleh Bendahara lalu disetujui oleh Direktur pada menu <em>Persetujuan</em>.</p>
+            <p><strong>3. Buku Besar &amp; Neraca Saldo:</strong> Pantau mutasi akun per tanggal dan per unit usaha serta pastikan Neraca Saldo seimbang (Debit = Kredit).</p>
+            <p><strong>4. Laporan Keuangan &amp; LPJ Tahunan:</strong> Akses 16 jenis laporan standar desa dan cetak/ekspor LPJ Tahunan untuk Musdes.</p>
+          </div>
+        `,
+        `<button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-[#15803d] text-white text-xs font-bold">Mengerti</button>`
+      );
+    }
+
+    function promptInstallApp() {
+      openModal(
+        'Pasang Aplikasi KEUANGAN BUMDES',
+        `
+          <div class="space-y-2 text-xs sm:text-sm text-slate-600">
+            <p>Anda dapat mengakses aplikasi ini secara cepat dari layar utama perangkat:</p>
+            <ul class="list-disc pl-5 space-y-1 text-xs">
+              <li><strong>Chrome / Edge (Desktop):</strong> Klik ikon instal pada bilah alamat atau menu <em>Install App</em>.</li>
+              <li><strong>Android / iOS (Mobile):</strong> Buka menu peramban lalu pilih <em>Tambahkan ke Layar Utama (Add to Home Screen)</em>.</li>
+            </ul>
+          </div>
+        `,
+        `<button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-[#15803d] text-white text-xs font-bold">Selesai</button>`
+      );
+    }
+
+    function renderProfileForm() {
+      const p = appState.profile || DEFAULT_PROFILE;
+      const headerNameEl = document.getElementById('header-bumdes-name');
+      if (headerNameEl) headerNameEl.textContent = p.namaBumdes;
+
+      const mapIds = {
+        'prof-nama-bumdes': p.namaBumdes,
+        'prof-tahun-berdiri': p.tahunBerdiri,
+        'prof-no-ahu': p.noAhu,
+        'prof-npwp': p.npwp,
+        'prof-desa': p.desa,
+        'prof-kecamatan': p.kecamatan,
+        'prof-kabupaten': p.kabupaten,
+        'prof-provinsi': p.provinsi,
+        'prof-alamat': p.alamat,
+        'prof-penasihat': p.penasihat,
+        'prof-direktur': p.direktur,
+        'prof-bendahara': p.bendahara,
+        'prof-sekretaris': p.sekretaris,
+        'prof-pengawas': p.pengawas,
+        'prof-metode-persediaan': p.metodePersediaan,
+        'prof-metode-penyusutan': p.metodePenyusutan,
+        'prof-pct-pades': p.pctPades,
+        'prof-pct-modal': p.pctModal,
+        'prof-pct-sosial': p.pctSosial,
+        'prof-bank-nama': p.bankNama,
+        'prof-bank-norek': p.bankNorek,
+        'prof-bank-an': p.bankAn
+      };
+
+      Object.entries(mapIds).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el && val !== undefined && val !== null) el.value = val;
+      });
+    }
+
+    function saveBumdesProfile(e) {
+      e.preventDefault();
+      appState.profile = {
+        ...DEFAULT_PROFILE,
+        namaBumdes: document.getElementById('prof-nama-bumdes').value.trim(),
+        tahunBerdiri: document.getElementById('prof-tahun-berdiri').value.trim(),
+        noAhu: document.getElementById('prof-no-ahu').value.trim(),
+        npwp: document.getElementById('prof-npwp').value.trim(),
+        desa: document.getElementById('prof-desa').value.trim(),
+        kecamatan: document.getElementById('prof-kecamatan').value.trim(),
+        kabupaten: document.getElementById('prof-kabupaten').value.trim(),
+        provinsi: document.getElementById('prof-provinsi').value.trim(),
+        alamat: document.getElementById('prof-alamat').value.trim(),
+        penasihat: document.getElementById('prof-penasihat').value.trim(),
+        direktur: document.getElementById('prof-direktur').value.trim(),
+        bendahara: document.getElementById('prof-bendahara').value.trim(),
+        sekretaris: document.getElementById('prof-sekretaris').value.trim(),
+        pengawas: document.getElementById('prof-pengawas').value.trim(),
+        metodePersediaan: document.getElementById('prof-metode-persediaan').value,
+        metodePenyusutan: document.getElementById('prof-metode-penyusutan').value,
+        pctPades: Number(document.getElementById('prof-pct-pades').value) || 0,
+        pctModal: Number(document.getElementById('prof-pct-modal').value) || 0,
+        pctSosial: Number(document.getElementById('prof-pct-sosial').value) || 0
+      };
+
+      logSystemAudit('Profil BUMDes', `Memperbarui identitas & kebijakan akuntansi ${appState.profile.namaBumdes}`);
+      saveState();
+      refreshAllViews();
+      showToast('Profil BUMDes & kebijakan akuntansi berhasil disimpan.', 'success');
+    }
+
+    // 5. MESIN PERHITUNGAN AKUNTANSI & KEUANGAN
+    function getFilteredPostedJournals(unitFilter = 'ALL') {
+      return (appState.journals || []).filter(j => {
+        if (j.status !== 'POSTED') return false;
+        if (unitFilter && unitFilter !== 'ALL' && j.unit !== unitFilter) return false;
+        return true;
+      });
+    }
+
+    function calculateAccountBalances(unitFilter = 'ALL') {
+      const balances = {};
+      (appState.coa || []).forEach(acc => {
+        const initBal = unitFilter === 'ALL' ? (Number(acc.openingBalance) || 0) : 0;
+        balances[acc.code] = {
+          ...acc,
+          debitTotal: acc.normal === 'DEBET' ? initBal : 0,
+          creditTotal: acc.normal === 'KREDIT' ? initBal : 0,
+          endingBalance: initBal
+        };
+      });
+
+      getFilteredPostedJournals(unitFilter).forEach(j => {
+        j.lines.forEach(line => {
+          if (!balances[line.code]) {
+            const info = getAccountInfo(line.code);
+            balances[line.code] = { ...info, debitTotal: 0, creditTotal: 0, endingBalance: 0 };
+          }
+          balances[line.code].debitTotal += Number(line.debit) || 0;
+          balances[line.code].creditTotal += Number(line.credit) || 0;
+        });
+      });
+
+      Object.values(balances).forEach(b => {
+        b.endingBalance = b.normal === 'DEBET'
+          ? (b.debitTotal - b.creditTotal)
+          : (b.creditTotal - b.debitTotal);
+      });
+
+      return balances;
+    }
+
+    function computeFinancialMetrics(unitFilter = 'ALL') {
+      const balances = calculateAccountBalances(unitFilter);
+      let totalAsetLancar = 0;
+      let totalAsetTetap = 0;
+      let totalKasBank = 0;
+      let totalKewajiban = 0;
+      let totalEkuitasAwal = 0;
+      let totalPendapatan = 0;
+      let totalBeban = 0;
+
+      Object.values(balances).forEach(b => {
+        const val = Number(b.endingBalance) || 0;
+        if (b.category === '1') {
+          if (b.subcat === 'Aset Lancar') {
+            totalAsetLancar += val;
+            if (b.code === '1101' || b.code === '1102') totalKasBank += val;
+          } else {
+            totalAsetTetap += (b.normal === 'KREDIT' ? -val : val);
+          }
+        } else if (b.category === '2') {
+          totalKewajiban += val;
+        } else if (b.category === '3') {
+          totalEkuitasAwal += val;
+        } else if (b.category === '4') {
+          totalPendapatan += val;
+        } else if (['5', '6', '7'].includes(b.category)) {
+          totalBeban += (b.normal === 'KREDIT' ? -val : val);
+        }
+      });
+
       const labaBersih = totalPendapatan - totalBeban;
       const totalAset = totalAsetLancar + totalAsetTetap;
       const totalEkuitas = totalEkuitasAwal + labaBersih;
