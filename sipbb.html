@@ -15,13 +15,11 @@
       --primary-hover: #166534;
       --accent-blue: #2563eb;
       --danger: #e11d48;
-      --amber: #f59e0b;
       --text-dark: #0f172a;
       --text-muted: #64748b;
       --border: #e2e8f0;
       --radius: 12px;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-      --transition: all 0.2s ease;
     }
 
     body.dark-mode {
@@ -30,7 +28,6 @@
       --text-dark: #f1f5f9;
       --text-muted: #94a3b8;
       --border: #1e293b;
-      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif; }
@@ -46,11 +43,11 @@
       justify-content: space-between;
       position: fixed;
       top: 0; bottom: 0; left: 0;
-      z-index: 200;
-      transition: var(--transition);
+      z-index: 100;
+      transition: transform 0.2s ease;
     }
     .sidebar-brand {
-      padding: 18px 18px;
+      padding: 18px;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -62,16 +59,15 @@
       display: flex; align-items: center; justify-content: center;
       color: #fff; font-weight: 800; font-size: 1rem; flex-shrink: 0;
     }
-    .brand-title { font-size: 0.98rem; font-weight: 700; color: #fff; line-height: 1.2; }
+    .brand-title { font-size: 0.98rem; font-weight: 700; color: #fff; }
     .brand-sub { font-size: 0.72rem; color: #94a3b8; margin-top: 2px; }
 
     .nav-menu { padding: 14px 12px; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; flex: 1; }
     .nav-item {
       display: flex; align-items: center; gap: 11px;
       padding: 10px 14px; border-radius: 9px;
-      color: #cbd5e1; text-decoration: none; font-size: 0.86rem; font-weight: 500;
+      color: #cbd5e1; font-size: 0.86rem; font-weight: 500;
       cursor: pointer; border: none; background: transparent; width: 100%; text-align: left;
-      transition: var(--transition);
     }
     .nav-item:hover { background: var(--sidebar-hover); color: #fff; }
     .nav-item.active { background: var(--sidebar-active); color: #fff; font-weight: 600; }
@@ -85,16 +81,9 @@
     }
     .btn-web-sidebar:hover { background: rgba(255,255,255,0.15); color: #fff; }
 
-    /* Main Wrapper */
-    .main-wrapper {
-      flex: 1;
-      margin-left: 248px;
-      padding: 20px 26px 48px;
-      min-width: 0;
-      transition: var(--transition);
-    }
+    /* Main Content */
+    .main-wrapper { flex: 1; margin-left: 248px; padding: 20px 26px 48px; min-width: 0; position: relative; z-index: 1; }
 
-    /* Topbar */
     .topbar {
       display: flex; justify-content: space-between; align-items: center;
       gap: 14px; margin-bottom: 22px; flex-wrap: wrap;
@@ -105,7 +94,7 @@
       color: var(--text-dark); width: 38px; height: 38px; border-radius: 9px;
       font-size: 1.1rem; cursor: pointer; align-items: center; justify-content: center;
     }
-    .page-heading { font-size: 1.45rem; font-weight: 700; color: var(--text-dark); letter-spacing: -0.02em; }
+    .page-heading { font-size: 1.45rem; font-weight: 700; color: var(--text-dark); }
     .page-meta { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
     .page-meta strong { color: var(--accent-blue); }
 
@@ -115,12 +104,11 @@
       padding: 7px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
       cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: var(--shadow);
     }
-    .pill-btn:hover { border-color: var(--accent-blue); }
     .icon-circle-btn {
       width: 36px; height: 36px; border-radius: 50%;
       background: var(--card-bg); border: 1px solid var(--border); color: var(--text-dark);
       display: inline-flex; align-items: center; justify-content: center;
-      cursor: pointer; font-size: 0.9rem; box-shadow: var(--shadow); position: relative;
+      cursor: pointer; font-size: 0.9rem; box-shadow: var(--shadow);
     }
     .role-chip {
       font-size: 0.75rem; font-weight: 700; padding: 5px 11px; border-radius: 999px;
@@ -128,26 +116,14 @@
     }
     .role-chip.admin { background: #dcfce7; color: #15803d; }
 
-    /* KPI Grid (3 kolom x 2 baris seperti desain referensi) */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-bottom: 20px;
-    }
+    /* KPI Grid */
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
     .kpi-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px 20px; box-shadow: var(--shadow); display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
     }
-    .kpi-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
-    .kpi-value { font-size: 1.55rem; font-weight: 800; margin: 6px 0 4px; color: var(--text-dark); letter-spacing: -0.02em; }
+    .kpi-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); }
+    .kpi-value { font-size: 1.55rem; font-weight: 800; margin: 6px 0 4px; color: var(--text-dark); }
     .kpi-value.green { color: #059669; }
     .kpi-value.red { color: #e11d48; }
     .kpi-value.blue { color: #2563eb; }
@@ -156,8 +132,7 @@
 
     .kpi-icon {
       width: 40px; height: 40px; border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.1rem; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;
     }
     .icon-slate { background: #f1f5f9; color: #475569; }
     .icon-mint { background: #d1fae5; color: #059669; }
@@ -165,83 +140,43 @@
     .icon-rose { background: #ffe4e6; color: #e11d48; }
     .icon-sky { background: #e0f2fe; color: #0284c7; }
 
-    /* Middle Grid: Grafik Bulanan & Capaian Per Dusun */
-    .analytics-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 16px;
-      margin-bottom: 20px;
-    }
+    /* Analytics */
+    .analytics-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; margin-bottom: 20px; }
     .panel-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
     }
-    .panel-header {
-      display: flex; justify-content: space-between; align-items: flex-start;
-      gap: 10px; margin-bottom: 18px;
-    }
-    .panel-title { font-size: 1rem; font-weight: 700; color: var(--text-dark); }
+    .panel-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 16px; }
+    .panel-title { font-size: 1rem; font-weight: 700; }
     .panel-desc { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
-    .badge-realtime {
-      background: #eff6ff; color: #2563eb; font-size: 0.72rem; font-weight: 600;
-      padding: 4px 10px; border-radius: 999px; white-space: nowrap;
-    }
-    .link-action {
-      color: #2563eb; font-size: 0.8rem; font-weight: 600; background: none; border: none; cursor: pointer;
-    }
-    .link-action:hover { text-decoration: underline; }
+    .badge-realtime { background: #eff6ff; color: #2563eb; font-size: 0.72rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+    .link-action { color: #2563eb; font-size: 0.8rem; font-weight: 600; background: none; border: none; cursor: pointer; }
 
-    /* Chart Bulanan */
     .chart-container {
-      height: 185px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 16px 4px 6px;
-      border-bottom: 1px solid var(--border);
+      height: 185px; display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 8px; padding: 16px 4px 6px; border-bottom: 1px solid var(--border);
     }
-    .bar-col {
-      flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end;
-      position: relative; cursor: pointer;
-    }
-    .bar-fill {
-      width: 100%; max-width: 24px; border-radius: 6px 6px 2px 2px;
-      background: #e2e8f0; transition: height 0.4s ease, transform 0.15s ease;
-      min-height: 4px;
-    }
-    .bar-fill.active-bar {
-      background: linear-gradient(180deg, #0d9488 0%, #2563eb 100%);
-    }
-    .bar-col:hover .bar-fill { transform: scaleY(1.03); opacity: 0.9; }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; position: relative; }
+    .bar-fill { width: 100%; max-width: 24px; border-radius: 6px 6px 2px 2px; background: #e2e8f0; min-height: 4px; }
+    .bar-fill.active-bar { background: linear-gradient(180deg, #0d9488 0%, #2563eb 100%); }
     .bar-tooltip {
       display: none; position: absolute; top: -28px; background: #0f172a; color: #fff;
       font-size: 0.68rem; padding: 3px 7px; border-radius: 5px; white-space: nowrap; z-index: 10;
     }
     .bar-col:hover .bar-tooltip { display: block; }
-    .month-labels {
-      display: flex; justify-content: space-between; gap: 8px; padding: 8px 4px 0;
-    }
+    .month-labels { display: flex; justify-content: space-between; gap: 8px; padding: 8px 4px 0; }
     .month-lbl { flex: 1; text-align: center; font-size: 0.72rem; color: var(--text-muted); }
 
-    /* Progress Dusun */
     .dusun-progress-list { display: flex; flex-direction: column; gap: 16px; }
-    .dusun-row-top {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 0.82rem; margin-bottom: 7px; gap: 8px; flex-wrap: wrap;
-    }
-    .dusun-name-bold { font-weight: 700; color: var(--text-dark); }
+    .dusun-row-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; margin-bottom: 7px; gap: 8px; flex-wrap: wrap; }
+    .dusun-name-bold { font-weight: 700; }
     .dusun-nominal-info { font-size: 0.76rem; color: var(--text-muted); }
-    .dusun-nominal-info strong { color: var(--text-dark); }
     .track { width: 100%; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
-    .track-fill-amber { height: 100%; background: #f59e0b; border-radius: 999px; transition: width 0.4s ease; }
-    .track-fill-blue { height: 100%; background: #2563eb; border-radius: 999px; transition: width 0.4s ease; }
-    .track-fill-green { height: 100%; background: #10b981; border-radius: 999px; transition: width 0.4s ease; }
+    .track-fill-amber { height: 100%; background: #f59e0b; border-radius: 999px; }
+    .track-fill-blue { height: 100%; background: #2563eb; border-radius: 999px; }
+    .track-fill-green { height: 100%; background: #10b981; border-radius: 999px; }
 
-    /* Tabel Transaksi & Data */
+    /* Buttons & Tables */
     .btn-green {
       background: var(--primary); color: #fff; border: none; padding: 9px 15px;
       border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
@@ -253,8 +188,6 @@
       padding: 7px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
       display: inline-flex; align-items: center; gap: 6px;
     }
-    .btn-outline-sm:hover { background: #f8fafc; }
-
     .table-card {
       background: var(--card-bg); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
@@ -263,46 +196,38 @@
     table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
     th {
       text-align: left; padding: 10px 12px; font-size: 0.7rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted);
-      border-bottom: 1px solid var(--border); white-space: nowrap;
+      text-transform: uppercase; color: var(--text-muted); border-bottom: 1px solid var(--border); white-space: nowrap;
     }
-    td { padding: 12px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-    tr:last-child td { border-bottom: none; }
-    .mono { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 0.8rem; color: var(--text-muted); }
-    .badge-metode {
-      background: #eff6ff; color: #2563eb; font-size: 0.72rem; font-weight: 600;
-      padding: 3px 9px; border-radius: 999px; display: inline-block;
-    }
+    td { padding: 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    .mono { font-family: 'Courier New', monospace; font-size: 0.8rem; color: var(--text-muted); }
+    .badge-metode { background: #eff6ff; color: #2563eb; font-size: 0.72rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
     .badge-lunas { background: #dcfce7; color: #15803d; font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
     .badge-belum { background: #ffe4e6; color: #be123c; font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
     .nominal-green { color: #059669; font-weight: 700; text-align: right; white-space: nowrap; }
 
-    /* Filter Bar */
-    .filter-row {
-      display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 10px; margin-bottom: 14px;
-    }
+    .filter-row { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 10px; margin-bottom: 14px; }
     .input-field {
       width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px;
       background: var(--card-bg); color: var(--text-dark); font-size: 0.85rem; outline: none;
     }
-    .input-field:focus { border-color: var(--accent-blue); }
 
     /* Modal */
     .modal-overlay {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 999;
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 9999;
     }
     .modal-overlay.open { display: flex; }
     .modal-box {
       background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px;
-      width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+      width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25); position: relative; z-index: 10000;
     }
     .modal-head {
       padding: 16px 20px; border-bottom: 1px solid var(--border);
       display: flex; justify-content: space-between; align-items: center;
     }
     .modal-head h3 { font-size: 1.05rem; font-weight: 700; }
-    .btn-close { background: none; border: none; font-size: 1.4rem; color: var(--text-muted); cursor: pointer; }
+    .btn-close { background: none; border: none; font-size: 1.5rem; color: var(--text-muted); cursor: pointer; line-height: 1; }
     .modal-body { padding: 18px 20px; }
     .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
     .form-group { margin-bottom: 12px; }
@@ -312,7 +237,6 @@
       display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap;
     }
 
-    /* Print Area */
     #printArea { display: none; }
     @media print {
       body > *:not(#printArea) { display: none !important; }
@@ -328,14 +252,12 @@
       .sidebar.open { transform: translateX(0); }
       .main-wrapper { margin-left: 0; padding: 16px 14px 40px; }
       .mobile-toggle { display: inline-flex; }
-      .kpi-grid { grid-template-columns: 1fr; }
-      .filter-row, .form-grid-2 { grid-template-columns: 1fr; }
+      .kpi-grid, .filter-row, .form-grid-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Sidebar -->
   <aside class="sidebar" id="sidebar">
     <div>
       <div class="sidebar-brand">
@@ -347,29 +269,27 @@
       </div>
 
       <nav class="nav-menu">
-        <button class="nav-item active" data-page="dashboard" onclick="switchPage('dashboard', this)">📊 Dashboard</button>
-        <button class="nav-item" data-page="wajib-pajak" onclick="switchPage('wajib-pajak', this)">👥 Data Wajib Pajak</button>
-        <button class="nav-item" data-page="pembayaran" onclick="switchPage('pembayaran', this)">💳 Pembayaran PBB</button>
-        <button class="nav-item" data-page="laporan" onclick="switchPage('laporan', this)">📄 Laporan</button>
-        <button class="nav-item" data-page="grafik" onclick="switchPage('grafik', this)">📈 Grafik</button>
-        <button class="nav-item" data-page="pengguna" onclick="switchPage('pengguna', this)">🛡️ Pengguna</button>
-        <button class="nav-item" data-page="pengaturan" onclick="switchPage('pengaturan', this)">⚙️ Pengaturan</button>
+        <button type="button" class="nav-item active" data-page="dashboard" onclick="switchPage('dashboard', this)">📊 Dashboard</button>
+        <button type="button" class="nav-item" data-page="wajib-pajak" onclick="switchPage('wajib-pajak', this)">👥 Data Wajib Pajak</button>
+        <button type="button" class="nav-item" data-page="pembayaran" onclick="switchPage('pembayaran', this)">💳 Pembayaran PBB</button>
+        <button type="button" class="nav-item" data-page="laporan" onclick="switchPage('laporan', this)">📄 Laporan</button>
+        <button type="button" class="nav-item" data-page="grafik" onclick="switchPage('grafik', this)">📈 Grafik</button>
+        <button type="button" class="nav-item" data-page="pengguna" onclick="switchPage('pengguna', this)">🛡️ Pengguna</button>
+        <button type="button" class="nav-item" data-page="pengaturan" onclick="switchPage('pengaturan', this)">⚙️ Pengaturan</button>
         <div class="nav-divider"></div>
-        <button class="nav-item" onclick="toggleRoleLogin()">🚪 Keluar / Masuk Petugas</button>
+        <button type="button" class="nav-item" onclick="toggleRoleLogin()">🚪 Keluar / Masuk Petugas</button>
       </nav>
     </div>
 
     <div class="sidebar-footer">
-      <button class="btn-web-sidebar" onclick="kembaliKeWebsite()">🌐 Kembali ke Website</button>
+      <button type="button" class="btn-web-sidebar" onclick="kembaliKeWebsite()">🌐 Kembali ke Website</button>
     </div>
   </aside>
 
-  <!-- Main Content -->
   <div class="main-wrapper">
-    <!-- Topbar -->
     <header class="topbar">
       <div class="topbar-left">
-        <button class="mobile-toggle" onclick="toggleSidebar()">☰</button>
+        <button type="button" class="mobile-toggle" onclick="toggleSidebar()">☰</button>
         <div>
           <h1 class="page-heading" id="pageTitle">Dashboard SIPBB</h1>
           <div class="page-meta">
@@ -381,15 +301,13 @@
 
       <div class="topbar-right">
         <span class="role-chip" id="roleChip">Mode Publik</span>
-        <button class="pill-btn" onclick="kembaliKeWebsite()">🌐 Kembali ke Website</button>
-        <button class="icon-circle-btn" title="Mode Gelap/Terang" onclick="toggleDarkMode()">🌙</button>
-        <button class="icon-circle-btn" title="Sinkronkan Data Sheets" onclick="syncFromSheets()">🔔</button>
+        <button type="button" class="pill-btn" onclick="kembaliKeWebsite()">🌐 Kembali ke Website</button>
+        <button type="button" class="icon-circle-btn" title="Mode Gelap/Terang" onclick="toggleDarkMode()">🌙</button>
+        <button type="button" class="icon-circle-btn" title="Sinkronkan Data Sheets" onclick="syncFromSheets()">🔔</button>
       </div>
     </header>
 
-    <!-- HALAMAN 1: DASHBOARD -->
     <section id="page-dashboard" class="page-view">
-      <!-- 6 Kartu KPI -->
       <div class="kpi-grid">
         <div class="kpi-card">
           <div>
@@ -446,7 +364,6 @@
         </div>
       </div>
 
-      <!-- Grafik Bulanan & Capaian Per Dusun -->
       <div class="analytics-grid">
         <div class="panel-card">
           <div class="panel-header">
@@ -466,20 +383,19 @@
               <div class="panel-title">Capaian Pelunasan per Dusun</div>
               <div class="panel-desc">Persentase nilai PBB lunas di wilayah Desa Wani Lumbumpetigo</div>
             </div>
-            <button class="link-action" onclick="switchPageByName('laporan')">Lihat detail →</button>
+            <button type="button" class="link-action" onclick="switchPageByName('laporan')">Lihat detail →</button>
           </div>
           <div class="dusun-progress-list" id="dusunProgressList"></div>
         </div>
       </div>
 
-      <!-- Transaksi Pembayaran Terbaru -->
       <div class="table-card">
         <div class="panel-header" style="margin-bottom: 6px;">
           <div>
             <div class="panel-title">Transaksi Pembayaran Terbaru</div>
             <div class="panel-desc">Catatan pembayaran PBB yang baru saja diproses</div>
           </div>
-          <button class="btn-green" onclick="openInputPaymentModal()">＋ Input Pembayaran</button>
+          <button type="button" class="btn-green" id="btnInputBayarUtama" onclick="openInputPaymentModal()">＋ Input Pembayaran</button>
         </div>
 
         <div class="table-responsive">
@@ -500,22 +416,21 @@
       </div>
     </section>
 
-    <!-- HALAMAN 2: DATA WAJIB PAJAK -->
     <section id="page-wajib-pajak" class="page-view" style="display:none;">
       <div class="table-card">
         <div class="panel-header">
           <div>
             <div class="panel-title">Daftar Wajib Pajak & SPPT Desa Wani Lumbumpetigo</div>
-            <div class="panel-desc">Pencarian berdasarkan NOP, Nama WP, atau Dusun dengan perlindungan privasi publik</div>
+            <div class="panel-desc">Pencarian berdasarkan NOP, Nama WP, atau Dusun</div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn-outline-sm" onclick="exportCSV()">📥 Export CSV</button>
-            <button class="btn-green" onclick="openAddSpptModal()">＋ Tambah SPPT</button>
+            <button type="button" class="btn-outline-sm" onclick="exportCSV()">📥 Export CSV</button>
+            <button type="button" class="btn-green" onclick="openAddSpptModal()">＋ Tambah SPPT</button>
           </div>
         </div>
 
         <div class="filter-row">
-          <input type="text" class="input-field" id="wpSearch" placeholder="Cari NOP, Nama Wajib Pajak, atau Letak Objek..." oninput="renderWpTable()" />
+          <input type="text" class="input-field" id="wpSearch" placeholder="Cari NOP, Nama Wajib Pajak, atau Dusun..." oninput="renderWpTable()" />
           <select class="input-field" id="wpFilterDusun" onchange="renderWpTable()">
             <option value="">Semua Dusun</option>
             <option value="Dusun 1 (Petigo)">Dusun 1 (Petigo)</option>
@@ -527,7 +442,7 @@
             <option value="LUNAS">Lunas</option>
             <option value="BELUM LUNAS">Belum Lunas</option>
           </select>
-          <button class="btn-outline-sm" onclick="resetWpFilter()">Reset</button>
+          <button type="button" class="btn-outline-sm" onclick="resetWpFilter()">Reset</button>
         </div>
 
         <div class="table-responsive">
@@ -549,15 +464,14 @@
       </div>
     </section>
 
-    <!-- HALAMAN 3: PEMBAYARAN PBB -->
     <section id="page-pembayaran" class="page-view" style="display:none;">
       <div class="table-card">
         <div class="panel-header">
           <div>
             <div class="panel-title">Riwayat & Proses Pembayaran PBB-P2</div>
-            <div class="panel-desc">Kelola setoran kolektif desa, cetak bukti tanda terima, dan kirim notifikasi WhatsApp</div>
+            <div class="panel-desc">Kelola setoran kolektif desa, cetak bukti tanda terima, dan kirim WhatsApp</div>
           </div>
-          <button class="btn-green" onclick="openInputPaymentModal()">＋ Input Pembayaran</button>
+          <button type="button" class="btn-green" onclick="openInputPaymentModal()">＋ Input Pembayaran</button>
         </div>
         <div class="table-responsive">
           <table>
@@ -578,17 +492,16 @@
       </div>
     </section>
 
-    <!-- HALAMAN 4: LAPORAN -->
     <section id="page-laporan" class="page-view" style="display:none;">
       <div class="table-card">
         <div class="panel-header">
           <div>
-            <div class="panel-title">Laporan Realisasi PBB-P2 Per Dusun & Rekapitulasi</div>
-            <div class="panel-desc">Rekapitulasi ketetapan, realisasi pembayaran, tunggakan, dan persentase per dusun</div>
+            <div class="panel-title">Laporan Realisasi PBB-P2 Per Dusun</div>
+            <div class="panel-desc">Rekapitulasi ketetapan, realisasi, tunggakan, dan persentase per dusun</div>
           </div>
           <div style="display:flex; gap:8px;">
-            <button class="btn-outline-sm" onclick="exportCSV()">📥 Unduh CSV</button>
-            <button class="btn-green" onclick="printLaporanDusun()">🖨️ Cetak Laporan</button>
+            <button type="button" class="btn-outline-sm" onclick="exportCSV()">📥 Unduh CSV</button>
+            <button type="button" class="btn-green" onclick="printLaporanDusun()">🖨️ Cetak Laporan</button>
           </div>
         </div>
         <div class="table-responsive">
@@ -610,7 +523,6 @@
       </div>
     </section>
 
-    <!-- HALAMAN 5: GRAFIK -->
     <section id="page-grafik" class="page-view" style="display:none;">
       <div class="analytics-grid">
         <div class="panel-card">
@@ -635,7 +547,6 @@
       </div>
     </section>
 
-    <!-- HALAMAN 6: PENGGUNA -->
     <section id="page-pengguna" class="page-view" style="display:none;">
       <div class="table-card">
         <div class="panel-header">
@@ -643,7 +554,7 @@
             <div class="panel-title">Petugas Pemungut & Pengelola SIPBB Desa</div>
             <div class="panel-desc">Pemerintah Desa Wani Lumbumpetigo, Kec. Tanantovea, Kab. Donggala</div>
           </div>
-          <button class="btn-green" onclick="toggleRoleLogin()">🔐 Login / Keluar Petugas</button>
+          <button type="button" class="btn-green" onclick="toggleRoleLogin()">🔐 Login / Keluar Petugas</button>
         </div>
         <div class="table-responsive">
           <table>
@@ -668,19 +579,12 @@
                 <td>Administrasi & Sinkronisasi Data DHKP</td>
                 <td><span class="badge-lunas">Admin Sistem</span></td>
               </tr>
-              <tr>
-                <td><strong>Kepala Dusun I, II, III</strong></td>
-                <td>Petugas Penagihan Lapangan Dusun</td>
-                <td>Dusun 1 (Petigo), Dusun 2 (Lumbum), Dusun 3 (Kavatua)</td>
-                <td><span class="badge-metode">Koordinator Dusun</span></td>
-              </tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- HALAMAN 7: PENGATURAN -->
     <section id="page-pengaturan" class="page-view" style="display:none;">
       <div class="table-card" style="max-width: 720px;">
         <div class="panel-header">
@@ -692,7 +596,7 @@
 
         <div class="form-group">
           <label>URL Web App Google Apps Script (`.../exec`)</label>
-          <input type="text" class="input-field" id="cfgAppsScriptUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+          <input type="text" class="input-field" id="cfgAppsScriptUrl" placeholder="https://script.google.com/macros/s/AKfycbzt96P7P8hmHSmvLKGjoMt17X7YJVMwOYaEFtKOD_cR43OdyjBtK03n2bgmK_y7/exec" />
         </div>
 
         <div class="form-grid-2">
@@ -701,8 +605,8 @@
             <input type="text" class="input-field" id="cfgTahunPajak" value="2026" />
           </div>
           <div class="form-group">
-            <label>Target Manual PBB Desa (Rp) — Kosongkan jika ingin dihitung otomatis dari total SPPT</label>
-            <input type="number" class="input-field" id="cfgTargetManual" placeholder="Contoh: 7036736" />
+            <label>Target Manual PBB Desa (Rp)</label>
+            <input type="number" class="input-field" id="cfgTargetManual" placeholder="7036736" />
           </div>
         </div>
 
@@ -712,38 +616,33 @@
             <input type="text" class="input-field" id="cfgPinPetugas" value="720312" />
           </div>
           <div class="form-group">
-            <label>URL Website Utama Desa (Tombol Kembali ke Website)</label>
+            <label>URL Website Utama Desa</label>
             <input type="text" class="input-field" id="cfgWebsiteUrl" value="https://wanilumbumpetigo.desa.id" />
           </div>
         </div>
 
         <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:8px;">
-          <button class="btn-outline-sm" onclick="syncFromSheets()">🔄 Uji & Sinkronkan Sekarang</button>
-          <button class="btn-green" onclick="saveSettings()">💾 Simpan Pengaturan</button>
+          <button type="button" class="btn-outline-sm" onclick="syncFromSheets()">🔄 Uji & Sinkronkan</button>
+          <button type="button" class="btn-green" onclick="saveSettings()">💾 Simpan Pengaturan</button>
         </div>
       </div>
     </section>
   </div>
 
-  <!-- MODAL INPUT PEMBAYARAN / DETAIL -->
-  <div class="modal-overlay" id="modalBox">
+  <div class="modal-overlay" id="modalBox" onclick="if(event.target === this) closeModal()">
     <div class="modal-box">
       <div class="modal-head">
         <h3 id="modalTitle">Input Pembayaran PBB</h3>
-        <button class="btn-close" onclick="closeModal()">&times;</button>
+        <button type="button" class="btn-close" onclick="closeModal()">&times;</button>
       </div>
       <div class="modal-body" id="modalBody"></div>
       <div class="modal-foot" id="modalFoot"></div>
     </div>
   </div>
 
-  <!-- AREA CETAK -->
   <div id="printArea"></div>
 
   <script>
-    /**
-     * KONFIGURASI DEFAULT (Bisa juga diubah langsung di menu Pengaturan)
-     */
     const DEFAULT_SETTINGS = {
       appsScriptUrl: "",
       tahunPajak: "2026",
@@ -752,20 +651,23 @@
       websiteUrl: "https://wanilumbumpetigo.desa.id"
     };
 
-    let settings = { ...DEFAULT_SETTINGS, ...(JSON.parse(localStorage.getItem("sipbb_pro_settings") || "{}")) };
+    let settings = { ...DEFAULT_SETTINGS };
+    try {
+      const savedCfg = JSON.parse(localStorage.getItem("sipbb_pro_settings") || "{}");
+      settings = { ...DEFAULT_SETTINGS, ...savedCfg };
+    } catch (e) {}
+
     let isPetugas = false;
     let records = [];
 
-    // Data awal contoh dengan format tanggal ISO & nominal Rupiah valid
     const sampleData = [
-      { id: "1", nop: "72.05.070.012.002.0223.0", nama: "DJAELOLO", dusun: "Dusun 2 (Lumbum)", luasBumi: 240, luasBng: 60, pokokPajak: 20000, status: "LUNAS", tglBayar: "2026-12-13T16:00:00.000Z", metodeBayar: "Tunai", noRef: "BKT-2026-001", noHp: "6282290001001" },
-      { id: "2", nop: "72.05.070.012.003.0074.0", nama: "DJAELOID L", dusun: "Dusun 2 (Lumbum)", luasBumi: 310, luasBng: 0, pokokPajak: 20000, status: "LUNAS", tglBayar: "2026-12-13T16:00:00.000Z", metodeBayar: "Tunai", noRef: "BKT-2026-002", noHp: "6282290001002" },
-      { id: "3", nop: "72.05.070.012.003.0029.0", nama: "TAKWIN ALI", dusun: "Dusun 2 (Lumbum)", luasBumi: 180, luasBng: 45, pokokPajak: 20000, status: "LUNAS", tglBayar: "2026-12-13T16:00:00.000Z", metodeBayar: "Tunai", noRef: "BKT-2026-003", noHp: "6282290001003" },
-      { id: "4", nop: "72.05.070.012.002.0132.0", nama: "TJAHYADI", dusun: "Dusun 3 (Kavatua)", luasBumi: 520, luasBng: 80, pokokPajak: 65000, status: "LUNAS", tglBayar: "2026-11-22T08:30:00.000Z", metodeBayar: "QRIS", noRef: "BKT-2026-004", noHp: "6282290001004" },
+      { id: "1", nop: "72.05.070.012.002.0223.0", nama: "DJAELOLO", dusun: "Dusun 2 (Lumbum)", luasBumi: 240, luasBng: 60, pokokPajak: 20000, status: "LUNAS", tglBayar: "2026-12-13T16:00:00.000Z", metodeBayar: "Tunai", noRef: "BKT-WLP-D2-TN-20261213-001", noHp: "6282290001001" },
+      { id: "2", nop: "72.05.070.012.003.0074.0", nama: "DJAELOID L", dusun: "Dusun 2 (Lumbum)", luasBumi: 310, luasBng: 0, pokokPajak: 20000, status: "LUNAS", tglBayar: "2026-12-13T16:00:00.000Z", metodeBayar: "Tunai", noRef: "BKT-WLP-D2-TN-20261213-002", noHp: "6282290001002" },
+      { id: "3", nop: "72.05.070.012.003.0029.0", nama: "TAKWIN ALI", dusun: "Dusun 2 (Lumbum)", luasBumi: 180, luasBng: 45, pokokPajak: 20000, status: "LUNAS", tglBayar: "2026-12-13T16:00:00.000Z", metodeBayar: "Tunai", noRef: "BKT-WLP-D2-TN-20261213-003", noHp: "6282290001003" },
+      { id: "4", nop: "72.05.070.012.002.0132.0", nama: "TJAHYADI", dusun: "Dusun 3 (Kavatua)", luasBumi: 520, luasBng: 80, pokokPajak: 65000, status: "LUNAS", tglBayar: "2026-11-22T08:30:00.000Z", metodeBayar: "QRIS", noRef: "BKT-WLP-D3-QR-20261122-004", noHp: "6282290001004" },
       { id: "5", nop: "72.05.070.012.001.0018.0", nama: "AMIR RAMANG", dusun: "Dusun 1 (Petigo)", luasBumi: 450, luasBng: 90, pokokPajak: 85000, status: "BELUM LUNAS", tglBayar: "", metodeBayar: "", noRef: "", noHp: "6282290001005" }
     ];
 
-    // Parser angka yang kebal terhadap format "Rp 20.000", "20.000", atau angka mentah
     function parseNominal(val) {
       if (typeof val === "number") return isNaN(val) ? 0 : Math.round(val);
       if (val === null || val === undefined) return 0;
@@ -779,7 +681,6 @@
       return isNaN(n) ? 0 : n;
     }
 
-    // Pencari field otomatis (mendukung berbagai variasi nama kolom di Google Sheets)
     function pickField(obj, keys, fallback = "") {
       if (!obj) return fallback;
       const map = {};
@@ -794,7 +695,6 @@
       return fallback;
     }
 
-    // Normalisasi 1 baris data agar konsisten di seluruh aplikasi
     function normalizeRecord(raw, index = 0) {
       const nop = String(pickField(raw, ["nop", "nomor_objek_pajak", "no_nop"], "")).trim();
       const nama = String(pickField(raw, ["nama", "nama_wp", "nama_wajib_pajak", "wajib_pajak"], "WAJIB PAJAK")).trim().toUpperCase();
@@ -836,36 +736,36 @@
       return nama.split(" ").map(w => w.length <= 2 ? w : w.slice(0, 2) + "*".repeat(w.length - 2)).join(" ");
     }
 
-    // Sinkronisasi dari Google Apps Script
     async function syncFromSheets() {
       const ind = document.getElementById("syncIndicator");
       if (!settings.appsScriptUrl) {
-        const cached = JSON.parse(localStorage.getItem("sipbb_pro_data") || "null");
-        records = (cached && cached.length ? cached : sampleData).map((r, i) => normalizeRecord(r, i));
-        ind.textContent = "Mode Lokal / Contoh (Atur URL di Pengaturan)";
+        let cached = null;
+        try { cached = JSON.parse(localStorage.getItem("sipbb_pro_data") || "null"); } catch (e) {}
+        records = (cached && Array.isArray(cached) && cached.length ? cached : sampleData).map((r, i) => normalizeRecord(r, i));
+        ind.textContent = "Mode Lokal / Contoh";
         renderAll();
         return;
       }
 
-      ind.textContent = "⏳ Menyinkronkan Google Sheets...";
+      ind.textContent = "⏳ Menyinkronkan...";
       try {
         const res = await fetch(settings.appsScriptUrl);
         const json = await res.json();
         const arr = Array.isArray(json) ? json : (json.data || []);
         records = arr.map((r, i) => normalizeRecord(r, i));
         localStorage.setItem("sipbb_pro_data", JSON.stringify(records));
-        ind.textContent = `✅ Terhubung Google Sheets (${records.length} SPPT)`;
+        ind.textContent = `✅ Terhubung Sheets (${records.length} SPPT)`;
       } catch (e) {
-        console.error(e);
-        const cached = JSON.parse(localStorage.getItem("sipbb_pro_data") || "null");
-        records = (cached && cached.length ? cached : sampleData).map((r, i) => normalizeRecord(r, i));
-        ind.textContent = "⚠️ Offline / Cache Lokal";
+        let cached = null;
+        try { cached = JSON.parse(localStorage.getItem("sipbb_pro_data") || "null"); } catch (err) {}
+        records = (cached && Array.isArray(cached) && cached.length ? cached : sampleData).map((r, i) => normalizeRecord(r, i));
+        ind.textContent = "⚠️ Mode Lokal";
       }
       renderAll();
     }
 
     async function pushToSheets(item) {
-      localStorage.setItem("sipbb_pro_data", JSON.stringify(records));
+      try { localStorage.setItem("sipbb_pro_data", JSON.stringify(records)); } catch (e) {}
       if (!settings.appsScriptUrl) return;
       try {
         await fetch(settings.appsScriptUrl, {
@@ -874,33 +774,25 @@
           body: JSON.stringify(item)
         });
       } catch (e) {
-        console.error("Gagal kirim ke Apps Script:", e);
+        console.error(e);
       }
     }
 
-    // Perhitungan KPI & Dusun
     function computeMetrics() {
       const totalSppt = records.length;
-      const totalWp = totalSppt; // Bisa disesuaikan jika ada kolom unik KK/WP
+      const totalWp = totalSppt;
       const sumPokokAll = records.reduce((acc, r) => acc + r.pokokPajak, 0);
       const targetPbb = settings.targetManual > 0 ? Number(settings.targetManual) : sumPokokAll;
 
-      let totalBayar = 0;
-      let countLunas = 0;
-      let countBelum = 0;
-
+      let totalBayar = 0, countLunas = 0, countBelum = 0;
       const dusunKeys = ["Dusun 1 (Petigo)", "Dusun 2 (Lumbum)", "Dusun 3 (Kavatua)"];
       const dusunStats = {};
-      dusunKeys.forEach(d => {
-        dusunStats[d] = { sppt: 0, lunasCount: 0, realisasi: 0, pagu: 0 };
-      });
+      dusunKeys.forEach(d => dusunStats[d] = { sppt: 0, lunasCount: 0, realisasi: 0, pagu: 0 });
 
-      // Pagu per dusun: proporsional dari target PBB atau dari total pokok di dusun tersebut
       records.forEach(r => {
         const d = dusunStats[r.dusun] ? r.dusun : "Dusun 1 (Petigo)";
         dusunStats[d].sppt += 1;
         dusunStats[d].pagu += r.pokokPajak;
-
         if (r.status === "LUNAS") {
           totalBayar += r.pokokPajak;
           countLunas += 1;
@@ -911,12 +803,9 @@
         }
       });
 
-      // Jika target manual diisi dan berbeda dari jumlah pokok SPPT, sesuaikan pagu per dusun secara proporsional
       if (settings.targetManual > 0 && sumPokokAll > 0) {
         const ratio = targetPbb / sumPokokAll;
-        dusunKeys.forEach(d => {
-          dusunStats[d].pagu = Math.round(dusunStats[d].pagu * ratio);
-        });
+        dusunKeys.forEach(d => dusunStats[d].pagu = Math.round(dusunStats[d].pagu * ratio));
       }
 
       const totalTunggakan = Math.max(targetPbb - totalBayar, 0);
@@ -941,38 +830,25 @@
     function renderMonthlyChart() {
       const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
       const totals = Array(12).fill(0);
-
       records.forEach(r => {
         if (r.status === "LUNAS" && r.tglBayar) {
           const d = new Date(r.tglBayar);
-          if (!isNaN(d.getTime())) {
-            totals[d.getMonth()] += r.pokokPajak;
-          }
+          if (!isNaN(d.getTime())) totals[d.getMonth()] += r.pokokPajak;
         }
       });
-
       const maxVal = Math.max(...totals, 1);
       const barHtml = totals.map((val, idx) => {
         const heightPct = val > 0 ? Math.max(Math.round((val / maxVal) * 100), 12) : 4;
-        const activeClass = val > 0 ? "active-bar" : "";
         return `
           <div class="bar-col">
             <span class="bar-tooltip">${months[idx]}: ${formatRp(val)}</span>
-            <div class="bar-fill ${activeClass}" style="height:${heightPct}%"></div>
+            <div class="bar-fill ${val > 0 ? 'active-bar' : ''}" style="height:${heightPct}%"></div>
           </div>
         `;
       }).join("");
-
       const lblHtml = months.map(m => `<div class="month-lbl">${m}</div>`).join("");
-
-      ["monthlyChart", "monthlyChartFull"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.innerHTML = barHtml;
-      });
-      ["monthlyLabels", "monthlyLabelsFull"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.innerHTML = lblHtml;
-      });
+      ["monthlyChart", "monthlyChartFull"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = barHtml; });
+      ["monthlyLabels", "monthlyLabelsFull"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = lblHtml; });
     }
 
     function renderDusunProgress(m) {
@@ -985,21 +861,13 @@
           <div>
             <div class="dusun-row-top">
               <span class="dusun-name-bold">${d}</span>
-              <span class="dusun-nominal-info">
-                <strong>${formatRp(s.realisasi)}</strong> / Pagu ${formatRp(s.pagu)} <strong>(${pct}%)</strong>
-              </span>
+              <span class="dusun-nominal-info"><strong>${formatRp(s.realisasi)}</strong> / Pagu ${formatRp(s.pagu)} <strong>(${pct}%)</strong></span>
             </div>
-            <div class="track">
-              <div class="${fillClass}" style="width:${pct}%"></div>
-            </div>
+            <div class="track"><div class="${fillClass}" style="width:${pct}%"></div></div>
           </div>
         `;
       }).join("");
-
-      ["dusunProgressList", "dusunProgressListFull"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.innerHTML = html;
-      });
+      ["dusunProgressList", "dusunProgressListFull"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = html; });
     }
 
     function renderRecentTransactions() {
@@ -1007,13 +875,11 @@
         .filter(r => r.status === "LUNAS")
         .sort((a, b) => new Date(b.tglBayar || 0) - new Date(a.tglBayar || 0))
         .slice(0, 6);
-
       const tbody = document.getElementById("recentTxBody");
       if (!paid.length) {
         tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:20px;">Belum ada transaksi pembayaran lunas.</td></tr>`;
         return;
       }
-
       tbody.innerHTML = paid.map(r => `
         <tr>
           <td class="mono">${r.tglBayar ? r.tglBayar : "-"}</td>
@@ -1030,16 +896,11 @@
       const q = (document.getElementById("wpSearch")?.value || "").toLowerCase().trim();
       const fDusun = document.getElementById("wpFilterDusun")?.value || "";
       const fStatus = document.getElementById("wpFilterStatus")?.value || "";
-
       const filtered = records.filter(r => {
         const matchQ = !q || r.nop.toLowerCase().includes(q) || r.nama.toLowerCase().includes(q) || r.dusun.toLowerCase().includes(q);
-        const matchD = !fDusun || r.dusun === fDusun;
-        const matchS = !fStatus || r.status === fStatus;
-        return matchQ && matchD && matchS;
+        return matchQ && (!fDusun || r.dusun === fDusun) && (!fStatus || r.status === fStatus);
       });
-
-      const tbody = document.getElementById("wpTableBody");
-      tbody.innerHTML = filtered.map((r, i) => `
+      document.getElementById("wpTableBody").innerHTML = filtered.map((r, i) => `
         <tr>
           <td>${i + 1}</td>
           <td class="mono">${r.nop}</td>
@@ -1047,9 +908,7 @@
           <td>${r.dusun}</td>
           <td><strong>${formatRp(r.pokokPajak)}</strong></td>
           <td><span class="${r.status === 'LUNAS' ? 'badge-lunas' : 'badge-belum'}">${r.status}</span></td>
-          <td>
-            <button class="btn-outline-sm" onclick="openDetailModal('${r.id}')">Rincian / Bayar</button>
-          </td>
+          <td><button type="button" class="btn-outline-sm" onclick="openDetailModal('${r.id}')">Rincian / Bayar</button></td>
         </tr>
       `).join("");
     }
@@ -1077,16 +936,15 @@
           <td><span class="badge-metode">${r.metodeBayar || "Tunai"}</span></td>
           <td class="nominal-green">${formatRp(r.pokokPajak)}</td>
           <td>
-            <button class="btn-outline-sm" onclick="printReceipt('${r.id}')">🖨️ Bukti</button>
-            <button class="btn-outline-sm" onclick="shareWhatsApp('${r.id}')">📲 WA</button>
+            <button type="button" class="btn-outline-sm" onclick="printReceipt('${r.id}')">🖨️ Bukti</button>
+            <button type="button" class="btn-outline-sm" onclick="shareWhatsApp('${r.id}')">📲 WA</button>
           </td>
         </tr>
       `).join("");
     }
 
     function renderLaporanDusun(m) {
-      const tbody = document.getElementById("laporanDusunBody");
-      tbody.innerHTML = m.dusunKeys.map(d => {
+      document.getElementById("laporanDusunBody").innerHTML = m.dusunKeys.map(d => {
         const s = m.dusunStats[d];
         const tunggakan = Math.max(s.pagu - s.realisasi, 0);
         const pct = s.pagu > 0 ? ((s.realisasi / s.pagu) * 100).toFixed(1) : "0.0";
@@ -1115,19 +973,16 @@
       renderLaporanDusun(m);
     }
 
-    // Navigasi Halaman
     function switchPage(pageName, btnEl) {
       document.querySelectorAll(".page-view").forEach(p => p.style.display = "none");
       const target = document.getElementById("page-" + pageName);
       if (target) target.style.display = "block";
-
       document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
       if (btnEl) btnEl.classList.add("active");
       else {
         const matched = document.querySelector(`.nav-item[data-page="${pageName}"]`);
         if (matched) matched.classList.add("active");
       }
-
       const titles = {
         "dashboard": "Dashboard SIPBB",
         "wajib-pajak": "Data Wajib Pajak",
@@ -1141,21 +996,10 @@
       if (window.innerWidth <= 768) document.getElementById("sidebar").classList.remove("open");
     }
 
-    function switchPageByName(name) {
-      switchPage(name, null);
-    }
-
-    function toggleSidebar() {
-      document.getElementById("sidebar").classList.toggle("open");
-    }
-
-    function toggleDarkMode() {
-      document.body.classList.toggle("dark-mode");
-    }
-
-    function kembaliKeWebsite() {
-      window.open(settings.websiteUrl || "https://wanilumbumpetigo.desa.id", "_blank");
-    }
+    function switchPageByName(name) { switchPage(name, null); }
+    function toggleSidebar() { document.getElementById("sidebar").classList.toggle("open"); }
+    function toggleDarkMode() { document.body.classList.toggle("dark-mode"); }
+    function kembaliKeWebsite() { window.open(settings.websiteUrl || "https://wanilumbumpetigo.desa.id", "_blank"); }
 
     function toggleRoleLogin() {
       if (isPetugas) {
@@ -1181,9 +1025,9 @@
       chip.className = "role-chip" + (isPetugas ? " admin" : "");
     }
 
-   // Generator Nomor Bukti / Referensi Otomatis (unik & anti-duplikat)
+    // Generator Nomor Bukti / Referensi Otomatis
     function generateNoRef(item, tglStr = "", metodeStr = "") {
-      const tahun = (typeof settings !== "undefined" && settings.tahunPajak) ? settings.tahunPajak : new Date().getFullYear();
+      const tahun = settings.tahunPajak || new Date().getFullYear();
       const baseDate = tglStr ? new Date(tglStr) : new Date();
       const y = !isNaN(baseDate.getTime()) ? baseDate.getFullYear() : tahun;
       const m = !isNaN(baseDate.getTime()) ? String(baseDate.getMonth() + 1).padStart(2, "0") : "01";
@@ -1223,7 +1067,6 @@
       refInput.value = generateNoRef(item, tgl, metode);
     }
 
-    // Modal Input Pembayaran Cepat
     function openInputPaymentModal(preselectId = "") {
       if (!records.length) {
         alert("Belum ada data SPPT yang tersedia.");
@@ -1265,8 +1108,8 @@
         </div>
       `;
       document.getElementById("modalFoot").innerHTML = `
-        <button class="btn-outline-sm" onclick="closeModal()">Batal</button>
-        <button class="btn-green" id="btnSubmitPay" onclick="submitPayment()">💾 Simpan Pembayaran</button>
+        <button type="button" class="btn-outline-sm" onclick="closeModal()">Batal</button>
+        <button type="button" class="btn-green" id="btnSubmitPay" onclick="submitPayment()">💾 Simpan Pembayaran</button>
       `;
       document.getElementById("modalBox").classList.add("open");
       isiOtomatisNoRef(false);
@@ -1314,10 +1157,10 @@
         </div>
       `;
       document.getElementById("modalFoot").innerHTML = `
-        <button class="btn-outline-sm" onclick="closeModal()">Tutup</button>
-        <button class="btn-outline-sm" onclick="shareWhatsApp('${r.id}')">📲 Kirim WA</button>
-        ${r.status === "LUNAS" ? `<button class="btn-outline-sm" onclick="printReceipt('${r.id}')">🖨️ Cetak Bukti</button>` : ""}
-        <button class="btn-green" onclick="closeModal(); openInputPaymentModal('${r.id}')">💳 Catat / Update Bayar</button>
+        <button type="button" class="btn-outline-sm" onclick="closeModal()">Tutup</button>
+        <button type="button" class="btn-outline-sm" onclick="shareWhatsApp('${r.id}')">📲 Kirim WA</button>
+        ${r.status === "LUNAS" ? `<button type="button" class="btn-outline-sm" onclick="printReceipt('${r.id}')">🖨️ Cetak Bukti</button>` : ""}
+        <button type="button" class="btn-green" onclick="closeModal(); openInputPaymentModal('${r.id}')">💳 Catat / Update Bayar</button>
       `;
       document.getElementById("modalBox").classList.add("open");
     }
@@ -1342,8 +1185,8 @@
         </div>
       `;
       document.getElementById("modalFoot").innerHTML = `
-        <button class="btn-outline-sm" onclick="closeModal()">Batal</button>
-        <button class="btn-green" id="btnSaveSppt" onclick="saveNewSppt()">➕ Simpan SPPT</button>
+        <button type="button" class="btn-outline-sm" onclick="closeModal()">Batal</button>
+        <button type="button" class="btn-green" id="btnSaveSppt" onclick="saveNewSppt()">➕ Simpan SPPT</button>
       `;
       document.getElementById("modalBox").classList.add("open");
     }
@@ -1357,15 +1200,11 @@
         alert("Lengkapi NOP, Nama WP, dan Nominal PBB!");
         return;
       }
-
       const btn = document.getElementById("btnSaveSppt");
       if (btn) { btn.disabled = true; btn.textContent = "⏳ Menyimpan..."; }
 
       const uniqueId = `${Date.now()}-${Math.floor(Math.random() * 1000)}`;
-      const item = normalizeRecord({
-        id: uniqueId,
-        nop, nama, dusun, pokokPajak, status: "BELUM LUNAS"
-      });
+      const item = normalizeRecord({ id: uniqueId, nop, nama, dusun, pokokPajak, status: "BELUM LUNAS" });
       records.unshift(item);
       await pushToSheets(item);
       renderAll();
@@ -1459,15 +1298,16 @@
       settings.targetManual = parseNominal(document.getElementById("cfgTargetManual").value);
       settings.pinPetugas = document.getElementById("cfgPinPetugas").value.trim() || "720312";
       settings.websiteUrl = document.getElementById("cfgWebsiteUrl").value.trim() || "https://wanilumbumpetigo.desa.id";
-
-      localStorage.setItem("sipbb_pro_settings", JSON.stringify(settings));
+      try { localStorage.setItem("sipbb_pro_settings", JSON.stringify(settings)); } catch (e) {}
       alert("Pengaturan berhasil disimpan!");
       syncFromSheets();
     }
 
-    // Inisialisasi
-    loadSettingsToForm();
-    updateRoleChip();
-    syncFromSheets();
+    document.addEventListener("DOMContentLoaded", () => {
+      loadSettingsToForm();
+      updateRoleChip();
+      syncFromSheets();
+    });
+  </script>
 </body>
 </html>
