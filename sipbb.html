@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard SIPBB - Desa Wani Lumbumpetigo</title>
+  <style>
+    :root {
+      --sidebar-bg: #0f355e;
+      --sidebar-hover: #18477a;
+      --sidebar-active: #27588c;
+      --bg-main: #f4f7fb;
+      --card-bg: #ffffff;
+      --primary: #15803d;
+      --primary-hover: #166534;
+      --accent-blue: #2563eb;
+      --danger: #e11d48;
+      --amber: #f59e0b;
+      --text-dark: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --transition: all 0.2s ease;
+    }
+
+    body.dark-mode {
+      --bg-main: #0b1120;
+      --card-bg: #111827;
+      --text-dark: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif; }
+    body { background: var(--bg-main); color: var(--text-dark); display: flex; min-height: 100vh; overflow-x: hidden; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 248px;
+      background: var(--sidebar-bg);
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: fixed;
+      top: 0; bottom: 0; left: 0;
+      z-index: 200;
+      transition: var(--transition);
+    }
+    .sidebar-brand {
+      padding: 18px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: rgba(255,255,255,0.12);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 800; font-size: 1rem; flex-shrink: 0;
+    }
+    .brand-title { font-size: 0.98rem; font-weight: 700; color: #fff; line-height: 1.2; }
+    .brand-sub { font-size: 0.72rem; color: #94a3b8; margin-top: 2px; }
+
+    .nav-menu { padding: 14px 12px; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; flex: 1; }
+    .nav-item {
+      display: flex; align-items: center; gap: 11px;
+      padding: 10px 14px; border-radius: 9px;
+      color: #cbd5e1; text-decoration: none; font-size: 0.86rem; font-weight: 500;
+      cursor: pointer; border: none; background: transparent; width: 100%; text-align: left;
+      transition: var(--transition);
+    }
+    .nav-item:hover { background: var(--sidebar-hover); color: #fff; }
+    .nav-item.active { background: var(--sidebar-active); color: #fff; font-weight: 600; }
+    .nav-divider { height: 1px; background: rgba(255,255,255,0.08); margin: 8px 4px; }
+
+    .sidebar-footer { padding: 12px; border-top: 1px solid rgba(255,255,255,0.08); }
+    .btn-web-sidebar {
+      width: 100%; padding: 10px 14px; border-radius: 9px;
+      background: rgba(255,255,255,0.08); color: #e2e8f0; border: none;
+      display: flex; align-items: center; gap: 10px; font-size: 0.85rem; font-weight: 500; cursor: pointer;
+    }
+    .btn-web-sidebar:hover { background: rgba(255,255,255,0.15); color: #fff; }
+
+    /* Main Wrapper */
+    .main-wrapper {
+      flex: 1;
+      margin-left: 248px;
+      padding: 20px 26px 48px;
+      min-width: 0;
+      transition: var(--transition);
+    }
+
+    /* Topbar */
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 14px; margin-bottom: 22px; flex-wrap: wrap;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .mobile-toggle {
+      display: none; background: var(--card-bg); border: 1px solid var(--border);
+      color: var(--text-dark); width: 38px; height: 38px; border-radius: 9px;
+      font-size: 1.1rem; cursor: pointer; align-items: center; justify-content: center;
+    }
+    .page-heading { font-size: 1.45rem; font-weight: 700; color: var(--text-dark); letter-spacing: -0.02em; }
+    .page-meta { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+    .page-meta strong { color: var(--accent-blue); }
+
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill-btn {
+      background: var(--card-bg); border: 1px solid var(--border); color: var(--text-dark);
+      padding: 7px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: var(--shadow);
+    }
+    .pill-btn:hover { border-color: var(--accent-blue); }
+    .icon-circle-btn {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--card-bg); border: 1px solid var(--border); color: var(--text-dark);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 0.9rem; box-shadow: var(--shadow); position: relative;
+    }
+    .role-chip {
+      font-size: 0.75rem; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+      background: #e0f2fe; color: #0369a1;
+    }
+    .role-chip.admin { background: #dcfce7; color: #15803d; }
+
+    /* KPI Grid (3 kolom x 2 baris seperti desain referensi) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .kpi-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+    .kpi-value { font-size: 1.55rem; font-weight: 800; margin: 6px 0 4px; color: var(--text-dark); letter-spacing: -0.02em; }
+    .kpi-value.green { color: #059669; }
+    .kpi-value.red { color: #e11d48; }
+    .kpi-value.blue { color: #2563eb; }
+    .kpi-sub { font-size: 0.78rem; color: var(--text-muted); }
+    .kpi-sub .emerald { color: #059669; font-weight: 600; }
+
+    .kpi-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .icon-slate { background: #f1f5f9; color: #475569; }
+    .icon-mint { background: #d1fae5; color: #059669; }
+    .icon-indigo { background: #e0e7ff; color: #4f46e5; }
+    .icon-rose { background: #ffe4e6; color: #e11d48; }
+    .icon-sky { background: #e0f2fe; color: #0284c7; }
+
+    /* Middle Grid: Grafik Bulanan & Capaian Per Dusun */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .panel-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .panel-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 10px; margin-bottom: 18px;
+    }
+    .panel-title { font-size: 1rem; font-weight: 700; color: var(--text-dark); }
+    .panel-desc { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+    .badge-realtime {
+      background: #eff6ff; color: #2563eb; font-size: 0.72rem; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .link-action {
+      color: #2563eb; font-size: 0.8rem; font-weight: 600; background: none; border: none; cursor: pointer;
+    }
+    .link-action:hover { text-decoration: underline; }
+
+    /* Chart Bulanan */
+    .chart-container {
+      height: 185px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 16px 4px 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .bar-col {
+      flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end;
+      position: relative; cursor: pointer;
+    }
+    .bar-fill {
+      width: 100%; max-width: 24px; border-radius: 6px 6px 2px 2px;
+      background: #e2e8f0; transition: height 0.4s ease, transform 0.15s ease;
+      min-height: 4px;
+    }
+    .bar-fill.active-bar {
+      background: linear-gradient(180deg, #0d9488 0%, #2563eb 100%);
+    }
+    .bar-col:hover .bar-fill { transform: scaleY(1.03); opacity: 0.9; }
+    .bar-tooltip {
+      display: none; position: absolute; top: -28px; background: #0f172a; color: #fff;
+      font-size: 0.68rem; padding: 3px 7px; border-radius: 5px; white-space: nowrap; z-index: 10;
+    }
+    .bar-col:hover .bar-tooltip { display: block; }
+    .month-labels {
+      display: flex; justify-content: space-between; gap: 8px; padding: 8px 4px 0;
+    }
+    .month-lbl { flex: 1; text-align: center; font-size: 0.72rem; color: var(--text-muted); }
+
+    /* Progress Dusun */
+    .dusun-progress-list { display: flex; flex-direction: column; gap: 16px; }
+    .dusun-row-top {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.82rem; margin-bottom: 7px; gap: 8px; flex-wrap: wrap;
+    }
+    .dusun-name-bold { font-weight: 700; color: var(--text-dark); }
+    .dusun-nominal-info { font-size: 0.76rem; color: var(--text-muted); }
+    .dusun-nominal-info strong { color: var(--text-dark); }
+    .track { width: 100%; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .track-fill-amber { height: 100%; background: #f59e0b; border-radius: 999px; transition: width 0.4s ease; }
+    .track-fill-blue { height: 100%; background: #2563eb; border-radius: 999px; transition: width 0.4s ease; }
+    .track-fill-green { height: 100%; background: #10b981; border-radius: 999px; transition: width 0.4s ease; }
+
+    /* Tabel Transaksi & Data */
+    .btn-green {
+      background: var(--primary); color: #fff; border: none; padding: 9px 15px;
+      border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-green:hover { background: var(--primary-hover); }
+    .btn-outline-sm {
+      background: var(--card-bg); border: 1px solid var(--border); color: var(--text-dark);
+      padding: 7px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-outline-sm:hover { background: #f8fafc; }
+
+    .table-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+    }
+    .table-responsive { overflow-x: auto; margin-top: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th {
+      text-align: left; padding: 10px 12px; font-size: 0.7rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted);
+      border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    td { padding: 12px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    .mono { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 0.8rem; color: var(--text-muted); }
+    .badge-metode {
+      background: #eff6ff; color: #2563eb; font-size: 0.72rem; font-weight: 600;
+      padding: 3px 9px; border-radius: 999px; display: inline-block;
+    }
+    .badge-lunas { background: #dcfce7; color: #15803d; font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .badge-belum { background: #ffe4e6; color: #be123c; font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .nominal-green { color: #059669; font-weight: 700; text-align: right; white-space: nowrap; }
+
+    /* Filter Bar */
+    .filter-row {
+      display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 10px; margin-bottom: 14px;
+    }
+    .input-field {
+      width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px;
+      background: var(--card-bg); color: var(--text-dark); font-size: 0.85rem; outline: none;
+    }
+    .input-field:focus { border-color: var(--accent-blue); }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 999;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px;
+      width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+    .modal-head {
+      padding: 16px 20px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .modal-head h3 { font-size: 1.05rem; font-weight: 700; }
+    .btn-close { background: none; border: none; font-size: 1.4rem; color: var(--text-muted); cursor: pointer; }
+    .modal-body { padding: 18px 20px; }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.78rem; font-weight: 600; margin-bottom: 5px; color: var(--text-muted); }
+    .modal-foot {
+      padding: 14px 20px; border-top: 1px solid var(--border);
+      display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap;
+    }
+
+    /* Print Area */
+    #printArea { display: none; }
+    @media print {
+      body > *:not(#printArea) { display: none !important; }
+      #printArea { display: block !important; padding: 24px; color: #000; background: #fff; font-family: 'Times New Roman', serif; }
+    }
+
+    @media (max-width: 1024px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .analytics-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main-wrapper { margin-left: 0; padding: 16px 14px 40px; }
+      .mobile-toggle { display: inline-flex; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .filter-row, .form-grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div>
+      <div class="sidebar-brand">
+        <div class="brand-logo">🏛️</div>
+        <div>
+          <div class="brand-title">SIPBB</div>
+          <div class="brand-sub">Desa Wani Lumbumpetigo</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-page="dashboard" onclick="switchPage('dashboard', this)">📊 Dashboard</button>
+        <button class="nav-item" data-page="wajib-pajak" onclick="switchPage('wajib-pajak', this)">👥 Data Wajib Pajak</button>
+        <button class="nav-item" data-page="pembayaran" onclick="switchPage('pembayaran', this)">💳 Pembayaran PBB</button>
+        <button class="nav-item" data-page="laporan" onclick="switchPage('laporan', this)">📄 Laporan</button>
+        <button class="nav-item" data-page="grafik" onclick="switchPage('grafik', this)">📈 Grafik</button>
+        <button class="nav-item" data-page="pengguna" onclick="switchPage('pengguna', this)">🛡️ Pengguna</button>
+        <button class="nav-item" data-page="pengaturan" onclick="switchPage('pengaturan', this)">⚙️ Pengaturan</button>
+        <div class="nav-divider"></div>
+        <button class="nav-item" onclick="toggleRoleLogin()">🚪 Keluar / Masuk Petugas</button>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer">
+      <button class="btn-web-sidebar" onclick="kembaliKeWebsite()">🌐 Kembali ke Website</button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-wrapper">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-toggle" onclick="toggleSidebar()">☰</button>
+        <div>
+          <h1 class="page-heading" id="pageTitle">Dashboard SIPBB</h1>
+          <div class="page-meta">
+            Desa Wani Lumbumpetigo • Tahun Pajak <strong id="lblTahun">2026</strong> •
+            <span id="syncIndicator">Menghubungkan...</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <span class="role-chip" id="roleChip">Mode Publik</span>
+        <button class="pill-btn" onclick="kembaliKeWebsite()">🌐 Kembali ke Website</button>
+        <button class="icon-circle-btn" title="Mode Gelap/Terang" onclick="toggleDarkMode()">🌙</button>
+        <button class="icon-circle-btn" title="Sinkronkan Data Sheets" onclick="syncFromSheets()">🔔</button>
+      </div>
+    </header>
+
+    <!-- HALAMAN 1: DASHBOARD -->
+    <section id="page-dashboard" class="page-view">
+      <!-- 6 Kartu KPI -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label">TOTAL WAJIB PAJAK</div>
+            <div class="kpi-value" id="kpiTotalWp">0</div>
+            <div class="kpi-sub">Wajib pajak terdaftar</div>
+          </div>
+          <div class="kpi-icon icon-slate">👥</div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label">TOTAL SPPT</div>
+            <div class="kpi-value" id="kpiTotalSppt">0</div>
+            <div class="kpi-sub"><span class="emerald">SPPT aktif terbit</span></div>
+          </div>
+          <div class="kpi-icon icon-mint">📄</div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label">TARGET PBB</div>
+            <div class="kpi-value" id="kpiTargetPbb">Rp 0</div>
+            <div class="kpi-sub" id="kpiTargetNote">Target manual (Pengaturan Desa)</div>
+          </div>
+          <div class="kpi-icon icon-indigo">🎯</div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label">TOTAL PEMBAYARAN</div>
+            <div class="kpi-value green" id="kpiTotalBayar">Rp 0</div>
+            <div class="kpi-sub" id="kpiSubLunas">0 SPPT berstatus Lunas</div>
+          </div>
+          <div class="kpi-icon icon-mint">💵</div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label">TOTAL TUNGGAKAN</div>
+            <div class="kpi-value red" id="kpiTotalTunggakan">Rp 0</div>
+            <div class="kpi-sub" id="kpiSubBelum">0 SPPT belum lunas</div>
+          </div>
+          <div class="kpi-icon icon-rose">⚠️</div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label">PERSENTASE PELUNASAN</div>
+            <div class="kpi-value blue" id="kpiPersen">0,0%</div>
+            <div class="kpi-sub">Rasio realisasi terhadap target</div>
+          </div>
+          <div class="kpi-icon icon-sky">%</div>
+        </div>
+      </div>
+
+      <!-- Grafik Bulanan & Capaian Per Dusun -->
+      <div class="analytics-grid">
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Pembayaran per Bulan</div>
+              <div class="panel-desc">Distribusi transaksi pembayaran PBB (Jan – Des)</div>
+            </div>
+            <span class="badge-realtime">Real-time</span>
+          </div>
+          <div class="chart-container" id="monthlyChart"></div>
+          <div class="month-labels" id="monthlyLabels"></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Capaian Pelunasan per Dusun</div>
+              <div class="panel-desc">Persentase nilai PBB lunas di wilayah Desa Wani Lumbumpetigo</div>
+            </div>
+            <button class="link-action" onclick="switchPageByName('laporan')">Lihat detail →</button>
+          </div>
+          <div class="dusun-progress-list" id="dusunProgressList"></div>
+        </div>
+      </div>
+
+      <!-- Transaksi Pembayaran Terbaru -->
+      <div class="table-card">
+        <div class="panel-header" style="margin-bottom: 6px;">
+          <div>
+            <div class="panel-title">Transaksi Pembayaran Terbaru</div>
+            <div class="panel-desc">Catatan pembayaran PBB yang baru saja diproses</div>
+          </div>
+          <button class="btn-green" onclick="openInputPaymentModal()">＋ Input Pembayaran</button>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>TANGGAL</th>
+                <th>NOP</th>
+                <th>NAMA WP</th>
+                <th>DUSUN</th>
+                <th>METODE</th>
+                <th style="text-align:right;">NOMINAL</th>
+              </tr>
+            </thead>
+            <tbody id="recentTxBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 2: DATA WAJIB PAJAK -->
+    <section id="page-wajib-pajak" class="page-view" style="display:none;">
+      <div class="table-card">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">Daftar Wajib Pajak & SPPT Desa Wani Lumbumpetigo</div>
+            <div class="panel-desc">Pencarian berdasarkan NOP, Nama WP, atau Dusun dengan perlindungan privasi publik</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-outline-sm" onclick="exportCSV()">📥 Export CSV</button>
+            <button class="btn-green" onclick="openAddSpptModal()">＋ Tambah SPPT</button>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <input type="text" class="input-field" id="wpSearch" placeholder="Cari NOP, Nama Wajib Pajak, atau Letak Objek..." oninput="renderWpTable()" />
+          <select class="input-field" id="wpFilterDusun" onchange="renderWpTable()">
+            <option value="">Semua Dusun</option>
+            <option value="Dusun 1 (Petigo)">Dusun 1 (Petigo)</option>
+            <option value="Dusun 2 (Lumbum)">Dusun 2 (Lumbum)</option>
+            <option value="Dusun 3 (Kavatua)">Dusun 3 (Kavatua)</option>
+          </select>
+          <select class="input-field" id="wpFilterStatus" onchange="renderWpTable()">
+            <option value="">Semua Status</option>
+            <option value="LUNAS">Lunas</option>
+            <option value="BELUM LUNAS">Belum Lunas</option>
+          </select>
+          <button class="btn-outline-sm" onclick="resetWpFilter()">Reset</button>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>NO</th>
+                <th>NOP</th>
+                <th>NAMA WAJIB PAJAK</th>
+                <th>DUSUN</th>
+                <th>PBB TERUTANG</th>
+                <th>STATUS</th>
+                <th>AKSI</th>
+              </tr>
+            </thead>
+            <tbody id="wpTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 3: PEMBAYARAN PBB -->
+    <section id="page-pembayaran" class="page-view" style="display:none;">
+      <div class="table-card">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">Riwayat & Proses Pembayaran PBB-P2</div>
+            <div class="panel-desc">Kelola setoran kolektif desa, cetak bukti tanda terima, dan kirim notifikasi WhatsApp</div>
+          </div>
+          <button class="btn-green" onclick="openInputPaymentModal()">＋ Input Pembayaran</button>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>TANGGAL BAYAR</th>
+                <th>NO. BUKTI</th>
+                <th>NOP</th>
+                <th>NAMA WP</th>
+                <th>METODE</th>
+                <th style="text-align:right;">NOMINAL</th>
+                <th>AKSI</th>
+              </tr>
+            </thead>
+            <tbody id="paymentHistoryBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 4: LAPORAN -->
+    <section id="page-laporan" class="page-view" style="display:none;">
+      <div class="table-card">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">Laporan Realisasi PBB-P2 Per Dusun & Rekapitulasi</div>
+            <div class="panel-desc">Rekapitulasi ketetapan, realisasi pembayaran, tunggakan, dan persentase per dusun</div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-outline-sm" onclick="exportCSV()">📥 Unduh CSV</button>
+            <button class="btn-green" onclick="printLaporanDusun()">🖨️ Cetak Laporan</button>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>WILAYAH DUSUN</th>
+                <th>JUMLAH SPPT</th>
+                <th>SPPT LUNAS</th>
+                <th style="text-align:right;">TARGET / PAGU</th>
+                <th style="text-align:right;">REALISASI</th>
+                <th style="text-align:right;">TUNGGAKAN</th>
+                <th>CAPAIAN</th>
+              </tr>
+            </thead>
+            <tbody id="laporanDusunBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 5: GRAFIK -->
+    <section id="page-grafik" class="page-view" style="display:none;">
+      <div class="analytics-grid">
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Tren Penerimaan Bulanan (Jan – Des)</div>
+              <div class="panel-desc">Akumulasi pembayaran berdasarkan tanggal bayar</div>
+            </div>
+          </div>
+          <div class="chart-container" id="monthlyChartFull"></div>
+          <div class="month-labels" id="monthlyLabelsFull"></div>
+        </div>
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Perbandingan Pelunasan Per Dusun</div>
+              <div class="panel-desc">Realisasi nominal terhadap target masing-masing dusun</div>
+            </div>
+          </div>
+          <div class="dusun-progress-list" id="dusunProgressListFull"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 6: PENGGUNA -->
+    <section id="page-pengguna" class="page-view" style="display:none;">
+      <div class="table-card">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">Petugas Pemungut & Pengelola SIPBB Desa</div>
+            <div class="panel-desc">Pemerintah Desa Wani Lumbumpetigo, Kec. Tanantovea, Kab. Donggala</div>
+          </div>
+          <button class="btn-green" onclick="toggleRoleLogin()">🔐 Login / Keluar Petugas</button>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>NAMA PETUGAS</th>
+                <th>JABATAN / PERAN</th>
+                <th>WILAYAH TUGAS</th>
+                <th>STATUS AKSES</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Sairman</strong></td>
+                <td>Kasi Pemerintahan & Koordinator Kolektor PBB</td>
+                <td>Seluruh Wilayah Desa (Dusun 1, 2, 3)</td>
+                <td><span class="badge-lunas">Aktif</span></td>
+              </tr>
+              <tr>
+                <td><strong>Syamsu Saputra</strong></td>
+                <td>Sekretaris Desa & Administrator SIPBB</td>
+                <td>Administrasi & Sinkronisasi Data DHKP</td>
+                <td><span class="badge-lunas">Admin Sistem</span></td>
+              </tr>
+              <tr>
+                <td><strong>Kepala Dusun I, II, III</strong></td>
+                <td>Petugas Penagihan Lapangan Dusun</td>
+                <td>Dusun 1 (Petigo), Dusun 2 (Lumbum), Dusun 3 (Kavatua)</td>
+                <td><span class="badge-metode">Koordinator Dusun</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 7: PENGATURAN -->
+    <section id="page-pengaturan" class="page-view" style="display:none;">
+      <div class="table-card" style="max-width: 720px;">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">Pengaturan Sistem SIPBB Desa</div>
+            <div class="panel-desc">Konfigurasi koneksi Google Apps Script, target PBB manual, dan PIN petugas</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>URL Web App Google Apps Script (`.../exec`)</label>
+          <input type="text" class="input-field" id="cfgAppsScriptUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Tahun Pajak</label>
+            <input type="text" class="input-field" id="cfgTahunPajak" value="2026" />
+          </div>
+          <div class="form-group">
+            <label>Target Manual PBB Desa (Rp) — Kosongkan jika ingin dihitung otomatis dari total SPPT</label>
+            <input type="number" class="input-field" id="cfgTargetManual" placeholder="Contoh: 7036736" />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>PIN Akses Petugas Kolektor</label>
+            <input type="text" class="input-field" id="cfgPinPetugas" value="720312" />
+          </div>
+          <div class="form-group">
+            <label>URL Website Utama Desa (Tombol Kembali ke Website)</label>
+            <input type="text" class="input-field" id="cfgWebsiteUrl" value="https://wanilumbumpetigo.desa.id" />
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:8px;">
+          <button class="btn-outline-sm" onclick="syncFromSheets()">🔄 Uji & Sinkronkan Sekarang</button>
+          <button class="btn-green" onclick="saveSettings()">💾 Simpan Pengaturan</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL INPUT PEMBAYARAN / DETAIL -->
+  <div class="modal-overlay" id="modalBox">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalTitle">Input Pembayaran PBB</h3>
+        <button class="btn-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <!-- AREA CETAK -->
+  <div id="printArea"></div>
+
+  <script>
+    /**
+     * KONFIGURASI DEFAULT (Bisa juga diubah langsung di menu Pengaturan)
+     */
+    const DEFAULT_SETTINGS = {
+      appsScriptUrl: "",
+      tahunPajak: "2026",
+      targetManual: 7036736,
+      pinPetugas: "720312",
+      websiteUrl: "https://wanilumbumpetigo.desa.id"
+    };
+
+    let settings = { ...DEFAULT_SETTINGS, ...(JSON.parse(localStorage.getItem("sipbb_pro_settings") || "{}")) };
+    let isPetugas = false;
+    let records = [];
+
+    // Data awal contoh dengan format tanggal ISO & nominal Rupiah valid
+    const sampleData = [
+      { id: "1", nop: "72.05.070.012.002.0223.0", nama: "DJAELOLO", dusun: "Dusun 2 (Lumbum)", luasBumi: 240, luasBng: 60, pokokPajak: 20000, status: "LUNAS", tglBayar: "2026-12-13T16:00:00.000Z", metodeBayar: "Tunai", noRef: "BKT-2026-001", noHp: "6282290001001" },
+      { id: "2", nop: "72.05.070.012.003.0074.0", nama: "DJAELOID L", dusun: "Dusun 2 (Lumbum)", luasBumi: 310, luasBng: 0, pokokPajak: 20000, status: "LUNAS", tglBayar: "2026-12-13T16:00:00.000Z", metodeBayar: "Tunai", noRef: "BKT-2026-002", noHp: "6282290001002" },
+      { id: "3", nop: "72.05.070.012.003.0029.0", nama: "TAKWIN ALI", dusun: "Dusun 2 (Lumbum)", luasBumi: 180, luasBng: 45, pokokPajak: 20000, status: "LUNAS", tglBayar: "2026-12-13T16:00:00.000Z", metodeBayar: "Tunai", noRef: "BKT-2026-003", noHp: "6282290001003" },
+      { id: "4", nop: "72.05.070.012.002.0132.0", nama: "TJAHYADI", dusun: "Dusun 3 (Kavatua)", luasBumi: 520, luasBng: 80, pokokPajak: 65000, status: "LUNAS", tglBayar: "2026-11-22T08:30:00.000Z", metodeBayar: "QRIS", noRef: "BKT-2026-004", noHp: "6282290001004" },
+      { id: "5", nop: "72.05.070.012.001.0018.0", nama: "AMIR RAMANG", dusun: "Dusun 1 (Petigo)", luasBumi: 450, luasBng: 90, pokokPajak: 85000, status: "BELUM LUNAS", tglBayar: "", metodeBayar: "", noRef: "", noHp: "6282290001005" }
+    ];
+
+    // Parser angka yang kebal terhadap format "Rp 20.000", "20.000", atau angka mentah
+    function parseNominal(val) {
+      if (typeof val === "number") return isNaN(val) ? 0 : Math.round(val);
+      if (val === null || val === undefined) return 0;
+      let s = String(val).replace(/rp/gi, "").replace(/\s+/g, "").trim();
+      if (!s) return 0;
+      if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");
+      else if (/^\d{1,3}(,\d{3})+$/.test(s)) s = s.replace(/,/g, "");
+      else if (/^\d+,\d+$/.test(s)) s = s.split(",")[0].replace(/\./g, "");
+      else s = s.replace(/[^0-9]/g, "");
+      const n = Number(s);
+      return isNaN(n) ? 0 : n;
+    }
+
+    // Pencari field otomatis (mendukung berbagai variasi nama kolom di Google Sheets)
+    function pickField(obj, keys, fallback = "") {
+      if (!obj) return fallback;
+      const map = {};
+      Object.keys(obj).forEach(k => {
+        map[k.trim().toLowerCase().replace(/[\s_-]+/g, "")] = obj[k];
+      });
+      for (const k of keys) {
+        if (obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== "") return obj[k];
+        const norm = k.trim().toLowerCase().replace(/[\s_-]+/g, "");
+        if (map[norm] !== undefined && map[norm] !== null && String(map[norm]).trim() !== "") return map[norm];
+      }
+      return fallback;
+    }
+
+    // Normalisasi 1 baris data agar konsisten di seluruh aplikasi
+    function normalizeRecord(raw, index = 0) {
+      const nop = String(pickField(raw, ["nop", "nomor_objek_pajak", "no_nop"], "")).trim();
+      const nama = String(pickField(raw, ["nama", "nama_wp", "nama_wajib_pajak", "wajib_pajak"], "WAJIB PAJAK")).trim().toUpperCase();
+      let dusun = String(pickField(raw, ["dusun", "wilayah", "wilayah_dusun"], "Dusun 1 (Petigo)")).trim();
+      if (dusun.toLowerCase().includes("1") || dusun.toLowerCase().includes("petigo")) dusun = "Dusun 1 (Petigo)";
+      else if (dusun.toLowerCase().includes("2") || dusun.toLowerCase().includes("lumbum")) dusun = "Dusun 2 (Lumbum)";
+      else if (dusun.toLowerCase().includes("3") || dusun.toLowerCase().includes("kavatua")) dusun = "Dusun 3 (Kavatua)";
+
+      const pokokPajak = parseNominal(pickField(raw, ["pokokPajak", "pokok_pajak", "pbbTerutang", "pbb_terutang", "pbb", "nominal", "ketetapan", "tagihan"], 0));
+      const luasBumi = parseNominal(pickField(raw, ["luasBumi", "luas_bumi", "bumi"], 0));
+      const luasBng = parseNominal(pickField(raw, ["luasBng", "luas_bng", "luas_bangunan", "bng", "bgn"], 0));
+
+      let status = String(pickField(raw, ["status", "status_bayar", "keterangan"], "BELUM LUNAS")).trim().toUpperCase();
+      if (status.includes("LUNAS") && !status.includes("BELUM")) status = "LUNAS";
+      else status = "BELUM LUNAS";
+
+      const tglBayar = String(pickField(raw, ["tglBayar", "tgl_bayar", "tanggal", "tanggal_bayar"], "")).trim();
+      const metodeBayar = String(pickField(raw, ["metodeBayar", "metode_bayar", "metode"], status === "LUNAS" ? "Tunai" : "")).trim();
+      const noRef = String(pickField(raw, ["noRef", "no_ref", "referensi", "no_bukti"], "")).trim();
+      const noHp = String(pickField(raw, ["noHp", "no_hp", "wa", "whatsapp"], "")).trim();
+      const id = String(pickField(raw, ["id"], String(index + 1))).trim();
+
+      return { id, nop, nama, dusun, luasBumi, luasBng, pokokPajak, status, tglBayar, metodeBayar, noRef, noHp };
+    }
+
+    function formatRp(n) {
+      return "Rp " + Number(n || 0).toLocaleString("id-ID");
+    }
+
+    function formatTanggalSingkat(isoOrDate) {
+      if (!isoOrDate) return "-";
+      const d = new Date(isoOrDate);
+      if (isNaN(d.getTime())) return String(isoOrDate).slice(0, 10);
+      return d.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
+    }
+
+    function maskNama(nama) {
+      if (isPetugas) return nama;
+      return nama.split(" ").map(w => w.length <= 2 ? w : w.slice(0, 2) + "*".repeat(w.length - 2)).join(" ");
+    }
+
+    // Sinkronisasi dari Google Apps Script
+    async function syncFromSheets() {
+      const ind = document.getElementById("syncIndicator");
+      if (!settings.appsScriptUrl) {
+        const cached = JSON.parse(localStorage.getItem("sipbb_pro_data") || "null");
+        records = (cached && cached.length ? cached : sampleData).map((r, i) => normalizeRecord(r, i));
+        ind.textContent = "Mode Lokal / Contoh (Atur URL di Pengaturan)";
+        renderAll();
+        return;
+      }
+
+      ind.textContent = "⏳ Menyinkronkan Google Sheets...";
+      try {
+        const res = await fetch(settings.appsScriptUrl);
+        const json = await res.json();
+        const arr = Array.isArray(json) ? json : (json.data || []);
+        records = arr.map((r, i) => normalizeRecord(r, i));
+        localStorage.setItem("sipbb_pro_data", JSON.stringify(records));
+        ind.textContent = `✅ Terhubung Google Sheets (${records.length} SPPT)`;
+      } catch (e) {
+        console.error(e);
+        const cached = JSON.parse(localStorage.getItem("sipbb_pro_data") || "null");
+        records = (cached && cached.length ? cached : sampleData).map((r, i) => normalizeRecord(r, i));
+        ind.textContent = "⚠️ Offline / Cache Lokal";
+      }
+      renderAll();
+    }
+
+    async function pushToSheets(item) {
+      localStorage.setItem("sipbb_pro_data", JSON.stringify(records));
+      if (!settings.appsScriptUrl) return;
+      try {
+        await fetch(settings.appsScriptUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(item)
+        });
+      } catch (e) {
+        console.error("Gagal kirim ke Apps Script:", e);
+      }
+    }
+
+    // Perhitungan KPI & Dusun
+    function computeMetrics() {
+      const totalSppt = records.length;
+      const totalWp = totalSppt; // Bisa disesuaikan jika ada kolom unik KK/WP
+      const sumPokokAll = records.reduce((acc, r) => acc + r.pokokPajak, 0);
+      const targetPbb = settings.targetManual > 0 ? Number(settings.targetManual) : sumPokokAll;
+
+      let totalBayar = 0;
+      let countLunas = 0;
+      let countBelum = 0;
+
+      const dusunKeys = ["Dusun 1 (Petigo)", "Dusun 2 (Lumbum)", "Dusun 3 (Kavatua)"];
+      const dusunStats = {};
+      dusunKeys.forEach(d => {
+        dusunStats[d] = { sppt: 0, lunasCount: 0, realisasi: 0, pagu: 0 };
+      });
+
+      // Pagu per dusun: proporsional dari target PBB atau dari total pokok di dusun tersebut
+      records.forEach(r => {
+        const d = dusunStats[r.dusun] ? r.dusun : "Dusun 1 (Petigo)";
+        dusunStats[d].sppt += 1;
+        dusunStats[d].pagu += r.pokokPajak;
+
+        if (r.status === "LUNAS") {
+          totalBayar += r.pokokPajak;
+          countLunas += 1;
+          dusunStats[d].lunasCount += 1;
+          dusunStats[d].realisasi += r.pokokPajak;
+        } else {
+          countBelum += 1;
+        }
+      });
+
+      // Jika target manual diisi dan berbeda dari jumlah pokok SPPT, sesuaikan pagu per dusun secara proporsional
+      if (settings.targetManual > 0 && sumPokokAll > 0) {
+        const ratio = targetPbb / sumPokokAll;
+        dusunKeys.forEach(d => {
+          dusunStats[d].pagu = Math.round(dusunStats[d].pagu * ratio);
+        });
+      }
+
+      const totalTunggakan = Math.max(targetPbb - totalBayar, 0);
+      const persen = targetPbb > 0 ? ((totalBayar / targetPbb) * 100) : 0;
+
+      return { totalWp, totalSppt, targetPbb, totalBayar, totalTunggakan, persen, countLunas, countBelum, dusunStats, dusunKeys };
+    }
+
+    function renderKPIs(m) {
+      document.getElementById("lblTahun").textContent = settings.tahunPajak || "2026";
+      document.getElementById("kpiTotalWp").textContent = m.totalWp.toLocaleString("id-ID");
+      document.getElementById("kpiTotalSppt").textContent = m.totalSppt.toLocaleString("id-ID");
+      document.getElementById("kpiTargetPbb").textContent = formatRp(m.targetPbb);
+      document.getElementById("kpiTargetNote").textContent = settings.targetManual > 0 ? "Target manual (Pengaturan Desa)" : "Akumulasi ketetapan SPPT";
+      document.getElementById("kpiTotalBayar").textContent = formatRp(m.totalBayar);
+      document.getElementById("kpiSubLunas").textContent = `${m.countLunas} SPPT berstatus Lunas`;
+      document.getElementById("kpiTotalTunggakan").textContent = formatRp(m.totalTunggakan);
+      document.getElementById("kpiSubBelum").textContent = `${m.countBelum} SPPT belum lunas`;
+      document.getElementById("kpiPersen").textContent = m.persen.toFixed(1).replace(".", ",") + "%";
+    }
+
+    function renderMonthlyChart() {
+      const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+      const totals = Array(12).fill(0);
+
+      records.forEach(r => {
+        if (r.status === "LUNAS" && r.tglBayar) {
+          const d = new Date(r.tglBayar);
+          if (!isNaN(d.getTime())) {
+            totals[d.getMonth()] += r.pokokPajak;
+          }
+        }
+      });
+
+      const maxVal = Math.max(...totals, 1);
+      const barHtml = totals.map((val, idx) => {
+        const heightPct = val > 0 ? Math.max(Math.round((val / maxVal) * 100), 12) : 4;
+        const activeClass = val > 0 ? "active-bar" : "";
+        return `
+          <div class="bar-col">
+            <span class="bar-tooltip">${months[idx]}: ${formatRp(val)}</span>
+            <div class="bar-fill ${activeClass}" style="height:${heightPct}%"></div>
+          </div>
+        `;
+      }).join("");
+
+      const lblHtml = months.map(m => `<div class="month-lbl">${m}</div>`).join("");
+
+      ["monthlyChart", "monthlyChartFull"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = barHtml;
+      });
+      ["monthlyLabels", "monthlyLabelsFull"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = lblHtml;
+      });
+    }
+
+    function renderDusunProgress(m) {
+      const colors = ["track-fill-amber", "track-fill-amber", "track-fill-blue"];
+      const html = m.dusunKeys.map((d, idx) => {
+        const s = m.dusunStats[d];
+        const pct = s.pagu > 0 ? Math.min(Math.round((s.realisasi / s.pagu) * 100), 100) : 0;
+        const fillClass = pct >= 80 ? "track-fill-green" : colors[idx];
+        return `
+          <div>
+            <div class="dusun-row-top">
+              <span class="dusun-name-bold">${d}</span>
+              <span class="dusun-nominal-info">
+                <strong>${formatRp(s.realisasi)}</strong> / Pagu ${formatRp(s.pagu)} <strong>(${pct}%)</strong>
+              </span>
+            </div>
+            <div class="track">
+              <div class="${fillClass}" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      ["dusunProgressList", "dusunProgressListFull"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = html;
+      });
+    }
+
+    function renderRecentTransactions() {
+      const paid = records
+        .filter(r => r.status === "LUNAS")
+        .sort((a, b) => new Date(b.tglBayar || 0) - new Date(a.tglBayar || 0))
+        .slice(0, 6);
+
+      const tbody = document.getElementById("recentTxBody");
+      if (!paid.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:20px;">Belum ada transaksi pembayaran lunas.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = paid.map(r => `
+        <tr>
+          <td class="mono">${r.tglBayar ? r.tglBayar : "-"}</td>
+          <td class="mono">${r.nop}</td>
+          <td><strong>${maskNama(r.nama)}</strong></td>
+          <td>${r.dusun}</td>
+          <td><span class="badge-metode">${r.metodeBayar || "Tunai"}</span></td>
+          <td class="nominal-green">${formatRp(r.pokokPajak)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderWpTable() {
+      const q = (document.getElementById("wpSearch")?.value || "").toLowerCase().trim();
+      const fDusun = document.getElementById("wpFilterDusun")?.value || "";
+      const fStatus = document.getElementById("wpFilterStatus")?.value || "";
+
+      const filtered = records.filter(r => {
+        const matchQ = !q || r.nop.toLowerCase().includes(q) || r.nama.toLowerCase().includes(q) || r.dusun.toLowerCase().includes(q);
+        const matchD = !fDusun || r.dusun === fDusun;
+        const matchS = !fStatus || r.status === fStatus;
+        return matchQ && matchD && matchS;
+      });
+
+      const tbody = document.getElementById("wpTableBody");
+      tbody.innerHTML = filtered.map((r, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td class="mono">${r.nop}</td>
+          <td><strong>${maskNama(r.nama)}</strong></td>
+          <td>${r.dusun}</td>
+          <td><strong>${formatRp(r.pokokPajak)}</strong></td>
+          <td><span class="${r.status === 'LUNAS' ? 'badge-lunas' : 'badge-belum'}">${r.status}</span></td>
+          <td>
+            <button class="btn-outline-sm" onclick="openDetailModal('${r.id}')">Rincian / Bayar</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function resetWpFilter() {
+      document.getElementById("wpSearch").value = "";
+      document.getElementById("wpFilterDusun").value = "";
+      document.getElementById("wpFilterStatus").value = "";
+      renderWpTable();
+    }
+
+    function renderPaymentHistory() {
+      const paid = records.filter(r => r.status === "LUNAS");
+      const tbody = document.getElementById("paymentHistoryBody");
+      if (!paid.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:20px; color:var(--text-muted);">Belum ada data pembayaran.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = paid.map(r => `
+        <tr>
+          <td class="mono">${formatTanggalSingkat(r.tglBayar)}</td>
+          <td class="mono">${r.noRef || "-"}</td>
+          <td class="mono">${r.nop}</td>
+          <td><strong>${maskNama(r.nama)}</strong></td>
+          <td><span class="badge-metode">${r.metodeBayar || "Tunai"}</span></td>
+          <td class="nominal-green">${formatRp(r.pokokPajak)}</td>
+          <td>
+            <button class="btn-outline-sm" onclick="printReceipt('${r.id}')">🖨️ Bukti</button>
+            <button class="btn-outline-sm" onclick="shareWhatsApp('${r.id}')">📲 WA</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function renderLaporanDusun(m) {
+      const tbody = document.getElementById("laporanDusunBody");
+      tbody.innerHTML = m.dusunKeys.map(d => {
+        const s = m.dusunStats[d];
+        const tunggakan = Math.max(s.pagu - s.realisasi, 0);
+        const pct = s.pagu > 0 ? ((s.realisasi / s.pagu) * 100).toFixed(1) : "0.0";
+        return `
+          <tr>
+            <td><strong>${d}</strong></td>
+            <td>${s.sppt}</td>
+            <td>${s.lunasCount}</td>
+            <td style="text-align:right;">${formatRp(s.pagu)}</td>
+            <td class="nominal-green">${formatRp(s.realisasi)}</td>
+            <td style="text-align:right; color:#e11d48; font-weight:600;">${formatRp(tunggakan)}</td>
+            <td><strong>${pct}%</strong></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderAll() {
+      const m = computeMetrics();
+      renderKPIs(m);
+      renderMonthlyChart();
+      renderDusunProgress(m);
+      renderRecentTransactions();
+      renderWpTable();
+      renderPaymentHistory();
+      renderLaporanDusun(m);
+    }
+
+    // Navigasi Halaman
+    function switchPage(pageName, btnEl) {
+      document.querySelectorAll(".page-view").forEach(p => p.style.display = "none");
+      const target = document.getElementById("page-" + pageName);
+      if (target) target.style.display = "block";
+
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      else {
+        const matched = document.querySelector(`.nav-item[data-page="${pageName}"]`);
+        if (matched) matched.classList.add("active");
+      }
+
+      const titles = {
+        "dashboard": "Dashboard SIPBB",
+        "wajib-pajak": "Data Wajib Pajak",
+        "pembayaran": "Pembayaran PBB",
+        "laporan": "Laporan Realisasi PBB",
+        "grafik": "Grafik & Analisis PBB",
+        "pengguna": "Pengguna & Petugas",
+        "pengaturan": "Pengaturan Sistem"
+      };
+      document.getElementById("pageTitle").textContent = titles[pageName] || "Dashboard SIPBB";
+      if (window.innerWidth <= 768) document.getElementById("sidebar").classList.remove("open");
+    }
+
+    function switchPageByName(name) {
+      switchPage(name, null);
+    }
+
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("open");
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+    }
+
+    function kembaliKeWebsite() {
+      window.open(settings.websiteUrl || "https://wanilumbumpetigo.desa.id", "_blank");
+    }
+
+    function toggleRoleLogin() {
+      if (isPetugas) {
+        isPetugas = false;
+        updateRoleChip();
+        renderAll();
+        return;
+      }
+      const pin = prompt("Masukkan PIN Petugas Kolektor PBB Desa Wani Lumbumpetigo:");
+      if (pin === String(settings.pinPetugas)) {
+        isPetugas = true;
+        updateRoleChip();
+        renderAll();
+        alert("Mode Petugas Kolektor aktif.");
+      } else if (pin !== null) {
+        alert("PIN salah!");
+      }
+    }
+
+    function updateRoleChip() {
+      const chip = document.getElementById("roleChip");
+      chip.textContent = isPetugas ? "Mode Petugas (Terbuka)" : "Mode Publik";
+      chip.className = "role-chip" + (isPetugas ? " admin" : "");
+    }
+
+    // Modal Input Pembayaran Cepat
+    function openInputPaymentModal(preselectId = "") {
+      const options = records.map(r =>
+        `<option value="${r.id}" ${r.id === preselectId ? "selected" : ""}>${r.nop} — ${r.nama} (${formatRp(r.pokokPajak)}) [${r.status}]</option>`
+      ).join("");
+
+      document.getElementById("modalTitle").textContent = "Input Pembayaran PBB-P2";
+      document.getElementById("modalBody").innerHTML = `
+        <div class="form-group">
+          <label>Pilih Wajib Pajak / SPPT</label>
+          <select class="input-field" id="paySelectId">${options}</select>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Tanggal Bayar</label>
+            <input type="date" class="input-field" id="payDate" value="${new Date().toISOString().slice(0, 10)}" />
+          </div>
+          <div class="form-group">
+            <label>Metode Pembayaran</label>
+            <select class="input-field" id="payMethod">
+              <option value="Tunai">Tunai (Kolektor Desa)</option>
+              <option value="QRIS">QRIS / Bank Sulteng</option>
+              <option value="Transfer">Transfer / Kanal Resmi</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Nomor Bukti / Referensi</label>
+          <input type="text" class="input-field" id="payRef" placeholder="Contoh: BKT-WLP-2026-015" />
+        </div>
+      `;
+      document.getElementById("modalFoot").innerHTML = `
+        <button class="btn-outline-sm" onclick="closeModal()">Batal</button>
+        <button class="btn-green" onclick="submitPayment()">💾 Simpan Pembayaran</button>
+      `;
+      document.getElementById("modalBox").classList.add("open");
+    }
+
+    async function submitPayment() {
+      const id = document.getElementById("paySelectId").value;
+      const idx = records.findIndex(r => r.id === id);
+      if (idx === -1) return;
+
+      const tgl = document.getElementById("payDate").value;
+      const metode = document.getElementById("payMethod").value;
+      const ref = document.getElementById("payRef").value.trim() || `BKT-${settings.tahunPajak}-${Date.now().toString().slice(-4)}`;
+
+      records[idx].status = "LUNAS";
+      records[idx].tglBayar = tgl;
+      records[idx].metodeBayar = metode;
+      records[idx].noRef = ref;
+
+      await pushToSheets(records[idx]);
+      renderAll();
+      closeModal();
+      alert("Pembayaran berhasil dicatat!");
+    }
+
+    function openDetailModal(id) {
+      const r = records.find(x => x.id === id);
+      if (!r) return;
+
+      document.getElementById("modalTitle").textContent = `Rincian SPPT • ${r.nama}`;
+      document.getElementById("modalBody").innerHTML = `
+        <div class="form-grid-2">
+          <div><small style="color:var(--text-muted)">NOP</small><div class="mono"><strong>${r.nop}</strong></div></div>
+          <div><small style="color:var(--text-muted)">Status</small><div><span class="${r.status === 'LUNAS' ? 'badge-lunas' : 'badge-belum'}">${r.status}</span></div></div>
+          <div><small style="color:var(--text-muted)">Nama Wajib Pajak</small><div><strong>${r.nama}</strong></div></div>
+          <div><small style="color:var(--text-muted)">Wilayah Dusun</small><div>${r.dusun}</div></div>
+          <div><small style="color:var(--text-muted)">Luas Bumi / Bangunan</small><div>${r.luasBumi} m² / ${r.luasBng} m²</div></div>
+          <div><small style="color:var(--text-muted)">PBB Terutang</small><div><strong style="color:#059669">${formatRp(r.pokokPajak)}</strong></div></div>
+          <div><small style="color:var(--text-muted)">Tanggal Bayar</small><div>${r.tglBayar ? formatTanggalSingkat(r.tglBayar) : "-"}</div></div>
+          <div><small style="color:var(--text-muted)">Metode & No. Bukti</small><div>${r.metodeBayar || "-"} (${r.noRef || "-"})</div></div>
+        </div>
+      `;
+      document.getElementById("modalFoot").innerHTML = `
+        <button class="btn-outline-sm" onclick="closeModal()">Tutup</button>
+        <button class="btn-outline-sm" onclick="shareWhatsApp('${r.id}')">📲 Kirim WA</button>
+        ${r.status === "LUNAS" ? `<button class="btn-outline-sm" onclick="printReceipt('${r.id}')">🖨️ Cetak Bukti</button>` : ""}
+        <button class="btn-green" onclick="closeModal(); openInputPaymentModal('${r.id}')">💳 Catat / Update Bayar</button>
+      `;
+      document.getElementById("modalBox").classList.add("open");
+    }
+
+    function openAddSpptModal() {
+      document.getElementById("modalTitle").textContent = "Tambah Data SPPT Baru";
+      document.getElementById("modalBody").innerHTML = `
+        <div class="form-grid-2">
+          <div class="form-group"><label>NOP (18 Digit)</label><input type="text" class="input-field" id="addNop" placeholder="72.05.070.012.001.0001.0" /></div>
+          <div class="form-group"><label>Nama Wajib Pajak</label><input type="text" class="input-field" id="addNama" placeholder="Nama lengkap WP" /></div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Wilayah Dusun</label>
+            <select class="input-field" id="addDusun">
+              <option value="Dusun 1 (Petigo)">Dusun 1 (Petigo)</option>
+              <option value="Dusun 2 (Lumbum)">Dusun 2 (Lumbum)</option>
+              <option value="Dusun 3 (Kavatua)">Dusun 3 (Kavatua)</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Nominal PBB Terutang (Rp)</label><input type="number" class="input-field" id="addPokok" placeholder="50000" /></div>
+        </div>
+      `;
+      document.getElementById("modalFoot").innerHTML = `
+        <button class="btn-outline-sm" onclick="closeModal()">Batal</button>
+        <button class="btn-green" onclick="saveNewSppt()">➕ Simpan SPPT</button>
+      `;
+      document.getElementById("modalBox").classList.add("open");
+    }
+
+    async function saveNewSppt() {
+      const nop = document.getElementById("addNop").value.trim();
+      const nama = document.getElementById("addNama").value.trim().toUpperCase();
+      const dusun = document.getElementById("addDusun").value;
+      const pokokPajak = parseNominal(document.getElementById("addPokok").value);
+      if (!nop || !nama || pokokPajak <= 0) {
+        alert("Lengkapi NOP, Nama WP, dan Nominal PBB!");
+        return;
+      }
+      const item = normalizeRecord({
+        id: String(Date.now()),
+        nop, nama, dusun, pokokPajak, status: "BELUM LUNAS"
+      });
+      records.unshift(item);
+      await pushToSheets(item);
+      renderAll();
+      closeModal();
+    }
+
+    function closeModal() {
+      document.getElementById("modalBox").classList.remove("open");
+    }
+
+    function shareWhatsApp(id) {
+      const r = records.find(x => x.id === id);
+      if (!r) return;
+      const msg = r.status === "LUNAS"
+        ? `*BUKTI PEMBAYARAN PBB-P2 (${settings.tahunPajak})*\n*Desa Wani Lumbumpetigo*\n\nNOP: ${r.nop}\nNama: ${r.nama}\nDusun: ${r.dusun}\nNominal: *${formatRp(r.pokokPajak)}*\nStatus: *LUNAS*\nTanggal: ${formatTanggalSingkat(r.tglBayar)}\nNo. Bukti: ${r.noRef || "-"}`
+        : `*TAGIHAN PBB-P2 (${settings.tahunPajak})*\n*Desa Wani Lumbumpetigo*\n\nNOP: ${r.nop}\nNama: ${r.nama}\nDusun: ${r.dusun}\nTagihan: *${formatRp(r.pokokPajak)}*\nStatus: *BELUM LUNAS*`;
+      window.open(`https://wa.me/${r.noHp || ""}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function printReceipt(id) {
+      const r = records.find(x => x.id === id);
+      if (!r) return;
+      document.getElementById("printArea").innerHTML = `
+        <div style="text-align:center; border-bottom:2px solid #000; padding-bottom:10px; margin-bottom:16px;">
+          <h3>PEMERINTAH KABUPATEN DONGGALA • KECAMATAN TANANTOVEA</h3>
+          <h2>PEMERINTAH DESA WANI LUMBUMPETIGO</h2>
+          <p style="font-size:10pt;">TANDA TERIMA PEMBAYARAN PBB-P2 TAHUN PAJAK ${settings.tahunPajak}</p>
+        </div>
+        <p><strong>No. Bukti:</strong> ${r.noRef || "-"}</p>
+        <p><strong>NOP:</strong> ${r.nop}</p>
+        <p><strong>Nama Wajib Pajak:</strong> ${r.nama}</p>
+        <p><strong>Wilayah Dusun:</strong> ${r.dusun}</p>
+        <p><strong>Tanggal Bayar:</strong> ${formatTanggalSingkat(r.tglBayar)} (${r.metodeBayar || "Tunai"})</p>
+        <p style="font-size:13pt; margin-top:10px;"><strong>Jumlah Dibayar: ${formatRp(r.pokokPajak)} (LUNAS)</strong></p>
+      `;
+      window.print();
+    }
+
+    function printLaporanDusun() {
+      const m = computeMetrics();
+      const rows = m.dusunKeys.map(d => {
+        const s = m.dusunStats[d];
+        return `<tr><td>${d}</td><td>${s.sppt}</td><td>${s.lunasCount}</td><td>${formatRp(s.pagu)}</td><td>${formatRp(s.realisasi)}</td></tr>`;
+      }).join("");
+      document.getElementById("printArea").innerHTML = `
+        <h2 style="text-align:center;">LAPORAN REALISASI PBB-P2 DESA WANI LUMBUMPETIGO (${settings.tahunPajak})</h2>
+        <table border="1" cellspacing="0" cellpadding="8" style="width:100%; margin-top:16px; border-collapse:collapse;">
+          <thead><tr><th>Dusun</th><th>SPPT</th><th>Lunas</th><th>Pagu</th><th>Realisasi</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+      window.print();
+    }
+
+    function exportCSV() {
+      const header = ["ID", "NOP", "Nama WP", "Dusun", "Pokok Pajak", "Status", "Tanggal Bayar", "Metode", "No Ref"];
+      const lines = records.map(r => [r.id, `"${r.nop}"`, `"${r.nama}"`, `"${r.dusun}"`, r.pokokPajak, `"${r.status}"`, `"${r.tglBayar}"`, `"${r.metodeBayar}"`, `"${r.noRef}"`].join(","));
+      const blob = new Blob([[header.join(","), ...lines].join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `SIPBB_Wani_Lumbumpetigo_${settings.tahunPajak}.csv`;
+      a.click();
+    }
+
+    function loadSettingsToForm() {
+      document.getElementById("cfgAppsScriptUrl").value = settings.appsScriptUrl || "";
+      document.getElementById("cfgTahunPajak").value = settings.tahunPajak || "2026";
+      document.getElementById("cfgTargetManual").value = settings.targetManual || "";
+      document.getElementById("cfgPinPetugas").value = settings.pinPetugas || "720312";
+      document.getElementById("cfgWebsiteUrl").value = settings.websiteUrl || "https://wanilumbumpetigo.desa.id";
+    }
+
+    function saveSettings() {
+      settings.appsScriptUrl = document.getElementById("cfgAppsScriptUrl").value.trim();
+      settings.tahunPajak = document.getElementById("cfgTahunPajak").value.trim() || "2026";
+      settings.targetManual = parseNominal(document.getElementById("cfgTargetManual").value);
+      settings.pinPetugas = document.getElementById("cfgPinPetugas").value.trim() || "720312";
+      settings.websiteUrl = document.getElementById("cfgWebsiteUrl").value.trim() || "https://wanilumbumpetigo.desa.id";
+
+      localStorage.setItem("sipbb_pro_settings", JSON.stringify(settings));
+      alert("Pengaturan berhasil disimpan!");
+      syncFromSheets();
+    }
+
+    // Inisialisasi
+    loadSettingsToForm();
+    updateRoleChip();
+    syncFromSheets();
+  </script>
+</body>
+</html>
