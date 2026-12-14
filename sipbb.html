@@ -1181,26 +1181,75 @@
       chip.className = "role-chip" + (isPetugas ? " admin" : "");
     }
 
+   // Generator Nomor Bukti / Referensi Otomatis (unik & anti-duplikat)
+    function generateNoRef(item, tglStr = "", metodeStr = "") {
+      const tahun = (typeof settings !== "undefined" && settings.tahunPajak) ? settings.tahunPajak : new Date().getFullYear();
+      const baseDate = tglStr ? new Date(tglStr) : new Date();
+      const y = !isNaN(baseDate.getTime()) ? baseDate.getFullYear() : tahun;
+      const m = !isNaN(baseDate.getTime()) ? String(baseDate.getMonth() + 1).padStart(2, "0") : "01";
+      const d = !isNaN(baseDate.getTime()) ? String(baseDate.getDate()).padStart(2, "0") : "01";
+
+      let kodeDusun = "D0";
+      const dusunText = (item && item.dusun) ? String(item.dusun).toLowerCase() : "";
+      if (dusunText.includes("1") || dusunText.includes("petigo")) kodeDusun = "D1";
+      else if (dusunText.includes("2") || dusunText.includes("lumbum")) kodeDusun = "D2";
+      else if (dusunText.includes("3") || dusunText.includes("kavatua")) kodeDusun = "D3";
+
+      let kodeKanal = "TN";
+      const met = String(metodeStr || "").toLowerCase();
+      if (met.includes("qris")) kodeKanal = "QR";
+      else if (met.includes("transfer") || met.includes("bank")) kodeKanal = "TF";
+
+      const existingRefs = records
+        .filter(r => r.status === "LUNAS" && String(r.noRef || "").trim() !== "")
+        .map(r => String(r.noRef).trim());
+      const nextUrut = String(existingRefs.length + 1).padStart(3, "0");
+
+      return `BKT-WLP-${kodeDusun}-${kodeKanal}-${y}${m}${d}-${nextUrut}`;
+    }
+
+    function isiOtomatisNoRef(forceNew = false) {
+      const id = document.getElementById("paySelectId")?.value;
+      const tgl = document.getElementById("payDate")?.value;
+      const metode = document.getElementById("payMethod")?.value;
+      const refInput = document.getElementById("payRef");
+      if (!refInput) return;
+
+      const item = records.find(r => String(r.id) === String(id));
+      if (!forceNew && item && item.noRef && item.status === "LUNAS") {
+        refInput.value = item.noRef;
+        return;
+      }
+      refInput.value = generateNoRef(item, tgl, metode);
+    }
+
     // Modal Input Pembayaran Cepat
     function openInputPaymentModal(preselectId = "") {
+      if (!records.length) {
+        alert("Belum ada data SPPT yang tersedia.");
+        return;
+      }
+      const targetId = preselectId || records[0].id;
       const options = records.map(r =>
-        `<option value="${r.id}" ${r.id === preselectId ? "selected" : ""}>${r.nop} — ${r.nama} (${formatRp(r.pokokPajak)}) [${r.status}]</option>`
+        `<option value="${r.id}" ${String(r.id) === String(targetId) ? "selected" : ""}>${r.nop} — ${r.nama} (${formatRp(r.pokokPajak)}) [${r.status}]</option>`
       ).join("");
+
+      const todayStr = new Date().toISOString().slice(0, 10);
 
       document.getElementById("modalTitle").textContent = "Input Pembayaran PBB-P2";
       document.getElementById("modalBody").innerHTML = `
         <div class="form-group">
           <label>Pilih Wajib Pajak / SPPT</label>
-          <select class="input-field" id="paySelectId">${options}</select>
+          <select class="input-field" id="paySelectId" onchange="isiOtomatisNoRef(false)">${options}</select>
         </div>
         <div class="form-grid-2">
           <div class="form-group">
             <label>Tanggal Bayar</label>
-            <input type="date" class="input-field" id="payDate" value="${new Date().toISOString().slice(0, 10)}" />
+            <input type="date" class="input-field" id="payDate" value="${todayStr}" onchange="isiOtomatisNoRef(true)" />
           </div>
           <div class="form-group">
             <label>Metode Pembayaran</label>
-            <select class="input-field" id="payMethod">
+            <select class="input-field" id="payMethod" onchange="isiOtomatisNoRef(true)">
               <option value="Tunai">Tunai (Kolektor Desa)</option>
               <option value="QRIS">QRIS / Bank Sulteng</option>
               <option value="Transfer">Transfer / Kanal Resmi</option>
@@ -1208,25 +1257,33 @@
           </div>
         </div>
         <div class="form-group">
-          <label>Nomor Bukti / Referensi</label>
-          <input type="text" class="input-field" id="payRef" placeholder="Contoh: BKT-WLP-2026-015" />
+          <label style="display:flex; justify-content:space-between; align-items:center;">
+            <span>Nomor Bukti / Referensi (Otomatis)</span>
+            <button type="button" class="link-action" style="font-size:0.75rem;" onclick="isiOtomatisNoRef(true)">↻ Buat Nomor Baru</button>
+          </label>
+          <input type="text" class="input-field mono" id="payRef" placeholder="Akan terisi otomatis..." />
         </div>
       `;
       document.getElementById("modalFoot").innerHTML = `
         <button class="btn-outline-sm" onclick="closeModal()">Batal</button>
-        <button class="btn-green" onclick="submitPayment()">💾 Simpan Pembayaran</button>
+        <button class="btn-green" id="btnSubmitPay" onclick="submitPayment()">💾 Simpan Pembayaran</button>
       `;
       document.getElementById("modalBox").classList.add("open");
+      isiOtomatisNoRef(false);
     }
 
     async function submitPayment() {
       const id = document.getElementById("paySelectId").value;
-      const idx = records.findIndex(r => r.id === id);
+      const idx = records.findIndex(r => String(r.id) === String(id));
       if (idx === -1) return;
 
-      const tgl = document.getElementById("payDate").value;
+      const btn = document.getElementById("btnSubmitPay");
+      if (btn) { btn.disabled = true; btn.textContent = "⏳ Menyimpan..."; }
+
+      const tgl = document.getElementById("payDate").value || new Date().toISOString().slice(0, 10);
       const metode = document.getElementById("payMethod").value;
-      const ref = document.getElementById("payRef").value.trim() || `BKT-${settings.tahunPajak}-${Date.now().toString().slice(-4)}`;
+      const refInputVal = document.getElementById("payRef").value.trim();
+      const ref = refInputVal || generateNoRef(records[idx], tgl, metode);
 
       records[idx].status = "LUNAS";
       records[idx].tglBayar = tgl;
@@ -1236,11 +1293,11 @@
       await pushToSheets(records[idx]);
       renderAll();
       closeModal();
-      alert("Pembayaran berhasil dicatat!");
+      alert(`Pembayaran berhasil dicatat!\nNo. Bukti: ${ref}`);
     }
 
     function openDetailModal(id) {
-      const r = records.find(x => x.id === id);
+      const r = records.find(x => String(x.id) === String(id));
       if (!r) return;
 
       document.getElementById("modalTitle").textContent = `Rincian SPPT • ${r.nama}`;
@@ -1286,7 +1343,7 @@
       `;
       document.getElementById("modalFoot").innerHTML = `
         <button class="btn-outline-sm" onclick="closeModal()">Batal</button>
-        <button class="btn-green" onclick="saveNewSppt()">➕ Simpan SPPT</button>
+        <button class="btn-green" id="btnSaveSppt" onclick="saveNewSppt()">➕ Simpan SPPT</button>
       `;
       document.getElementById("modalBox").classList.add("open");
     }
@@ -1300,8 +1357,13 @@
         alert("Lengkapi NOP, Nama WP, dan Nominal PBB!");
         return;
       }
+
+      const btn = document.getElementById("btnSaveSppt");
+      if (btn) { btn.disabled = true; btn.textContent = "⏳ Menyimpan..."; }
+
+      const uniqueId = `${Date.now()}-${Math.floor(Math.random() * 1000)}`;
       const item = normalizeRecord({
-        id: String(Date.now()),
+        id: uniqueId,
         nop, nama, dusun, pokokPajak, status: "BELUM LUNAS"
       });
       records.unshift(item);
@@ -1315,16 +1377,17 @@
     }
 
     function shareWhatsApp(id) {
-      const r = records.find(x => x.id === id);
+      const r = records.find(x => String(x.id) === String(id));
       if (!r) return;
       const msg = r.status === "LUNAS"
         ? `*BUKTI PEMBAYARAN PBB-P2 (${settings.tahunPajak})*\n*Desa Wani Lumbumpetigo*\n\nNOP: ${r.nop}\nNama: ${r.nama}\nDusun: ${r.dusun}\nNominal: *${formatRp(r.pokokPajak)}*\nStatus: *LUNAS*\nTanggal: ${formatTanggalSingkat(r.tglBayar)}\nNo. Bukti: ${r.noRef || "-"}`
         : `*TAGIHAN PBB-P2 (${settings.tahunPajak})*\n*Desa Wani Lumbumpetigo*\n\nNOP: ${r.nop}\nNama: ${r.nama}\nDusun: ${r.dusun}\nTagihan: *${formatRp(r.pokokPajak)}*\nStatus: *BELUM LUNAS*`;
-      window.open(`https://wa.me/${r.noHp || ""}?text=${encodeURIComponent(msg)}`, "_blank");
+      const cleanHp = String(r.noHp || "").replace(/[^0-9]/g, "");
+      window.open(`https://wa.me/${cleanHp}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
     function printReceipt(id) {
-      const r = records.find(x => x.id === id);
+      const r = records.find(x => String(x.id) === String(id));
       if (!r) return;
       document.getElementById("printArea").innerHTML = `
         <div style="text-align:center; border-bottom:2px solid #000; padding-bottom:10px; margin-bottom:16px;">
@@ -1360,12 +1423,26 @@
 
     function exportCSV() {
       const header = ["ID", "NOP", "Nama WP", "Dusun", "Pokok Pajak", "Status", "Tanggal Bayar", "Metode", "No Ref"];
-      const lines = records.map(r => [r.id, `"${r.nop}"`, `"${r.nama}"`, `"${r.dusun}"`, r.pokokPajak, `"${r.status}"`, `"${r.tglBayar}"`, `"${r.metodeBayar}"`, `"${r.noRef}"`].join(","));
+      const lines = records.map(r => [
+        r.id,
+        `"${String(r.nop).replace(/"/g, '""')}"`,
+        `"${String(r.nama).replace(/"/g, '""')}"`,
+        `"${String(r.dusun).replace(/"/g, '""')}"`,
+        r.pokokPajak,
+        `"${String(r.status).replace(/"/g, '""')}"`,
+        `"${String(r.tglBayar).replace(/"/g, '""')}"`,
+        `"${String(r.metodeBayar).replace(/"/g, '""')}"`,
+        `"${String(r.noRef).replace(/"/g, '""')}"`
+      ].join(","));
       const blob = new Blob([[header.join(","), ...lines].join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
+      a.href = url;
       a.download = `SIPBB_Wani_Lumbumpetigo_${settings.tahunPajak}.csv`;
+      document.body.appendChild(a);
       a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
     }
 
     function loadSettingsToForm() {
@@ -1392,6 +1469,5 @@
     loadSettingsToForm();
     updateRoleChip();
     syncFromSheets();
-  </script>
 </body>
 </html>
