@@ -114,8 +114,8 @@
               <span class="inline-block px-2 py-0.5 rounded bg-[#facc15] text-[#062c1e] text-[10px] font-extrabold tracking-wider uppercase mb-1">
                 EKOSISTEM BEBUMDES
               </span>
-              <h2 class="font-bold text-lg sm:text-xl text-white leading-tight">BUMDes Maju Sejahtera</h2>
-              <p class="text-xs text-emerald-200/80">Desa Pantoloan &bull; Kec. Tawaeli, Kota Palu</p>
+              <h2 class="font-bold text-lg sm:text-xl text-white leading-tight">BUMDes Malambora Wani</h2>
+              <p class="text-xs text-emerald-200/80">Desa Wani Dua &bull; Kec. Tanantovea, Donggala</p>
             </div>
           </div>
 
@@ -141,7 +141,7 @@
         </div>
 
         <div class="pt-8 mt-6 border-t border-emerald-700/40 flex items-center justify-between text-xs relative z-10">
-          <span class="text-emerald-200/75">&copy; 2026 BUMDes Maju Sejahtera</span>
+          <span class="text-emerald-200/75">&copy; 2026 BUMDes Malambora Wani</span>
           <span class="font-bold text-[#facc15]">v1.5.5</span>
         </div>
       </div>
@@ -223,7 +223,7 @@
 
         <div class="max-w-md w-full mx-auto pt-5 mt-5 border-t border-slate-200 flex items-center justify-between text-xs">
           <button type="button" onclick="showPortalInfo()" class="font-semibold text-[#15803d] hover:underline flex items-center gap-1 cursor-pointer">
-            <span>&larr; Website Utama BEBUMDES</span>
+            <span>&larr; Website Utama MYBUMDES</span>
           </button>
           <span class="text-slate-400 font-medium">RBAC &amp; Audit Trail Aktif</span>
         </div>
@@ -259,7 +259,7 @@
             </div>
             <div>
               <span class="font-extrabold text-white tracking-tight text-sm block leading-tight">KEUANGAN BUMDES</span>
-              <span class="text-[10px] text-[#facc15] font-bold tracking-wider uppercase block">BEBUMDES ERP</span>
+              <span class="text-[10px] text-[#facc15] font-bold tracking-wider uppercase block">MYBUMDES WANI DUA</span>
             </div>
           </div>
           <button type="button" onclick="toggleSidebar()" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white">
@@ -889,941 +889,67 @@
         <!-- TAB MASTER COA -->
         <section id="tab-coa" class="tab-content hidden space-y-5">
           <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
-            <div class="flex flex-wrap items-center gap-1.5" id="coa-category-filters">
-              <button type="button" onclick="setCoaCategoryFilter('ALL')" data-cat="ALL" class="coa-cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#15803d] text-white border border-[#15803d] transition cursor-pointer">Semua Kelompok</button>
-              <button type="button" onclick="setCoaCategoryFilter('1')" data-cat="1" class="coa-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition cursor-pointer">1 - Aset</button>
-              <button type="button" onclick="setCoaCategoryFilter('2')" data-cat="2" class="coa-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition cursor-pointer">2 - Kewajiban</button>
-              <button type="button" onclick="setCoaCategoryFilter('3')" data-cat="3" class="coa-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition cursor-pointer">3 - Ekuitas / Modal</button>
-              <button type="button" onclick="setCoaCategoryFilter('4')" data-cat="4" class="coa-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition cursor-pointer">4 - Pendapatan Usaha</button>
-              <button type="button" onclick="setCoaCategoryFilter('5')" data-cat="5" class="coa-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition cursor-pointer">5 - Harga Pokok Penjualan</button>
-              <button type="button" onclick="setCoaCategoryFilter('6')" data-cat="6" class="coa-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition cursor-pointer">6 - Beban Operasional</button>
-              <button type="button" onclick="setCoaCategoryFilter('7')" data-cat="7" class="coa-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition cursor-pointer">7 - Beban Lainnya &amp; Pajak</button>
-            </div>
-
-            <div>
-              <button type="button" onclick="openCoaModal()" class="px-4 py-2 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs transition cursor-pointer">
-                <i data-lucide="plus" class="w-4 h-4"></i>
-                <span>Tambah Akun COA</span>
-              </button>
-            </div>
-
-            <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white">
-              <div class="px-4 py-3 bg-slate-50/70 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="flex items-center gap-2">
-                  <i data-lucide="table-2" class="w-4 h-4 text-[#15803d]"></i>
-                  <span class="text-xs font-extrabold text-[#15803d]">Sheet: Chart_Of_Accounts_COA</span>
-                  <span id="coa-sheet-count-badge" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">0 baris</span>
-                </div>
-                <div class="w-full sm:w-64">
-                  <input type="text" id="coa-search" oninput="renderCoaTable()" placeholder="Cari kode / nama akun..." class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs text-slate-800 bg-white focus:ring-2 focus:ring-emerald-600 outline-none" />
-                </div>
-              </div>
-
-              <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                  <thead>
-                    <tr class="bg-slate-50 text-slate-700 text-xs font-bold border-b border-slate-200">
-                      <th class="py-2.5 px-3 text-center border-r border-slate-200 text-slate-400">#</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200">Kode Akun</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200">Nama Akun &amp; Sub Kategori</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200">Kategori</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200 text-center">Normal</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200 text-right">Saldo Awal</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200 text-center">Status</th>
-                      <th class="py-2.5 px-4 text-center">Aksi</th>
-                    </tr>
-                  </thead>
-                  <tbody id="coa-table-body" class="divide-y divide-slate-200"></tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- TAB KAS & BANK -->
-        <section id="tab-kasbank" class="tab-content hidden space-y-5">
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-5">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
               <div>
-                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Saldo Kas Tunai, Rekening Bank &amp; Mutasi</h2>
-                <p class="text-xs text-slate-500 mt-0.5">Kelola rekening kas/bank, transfer antar rekening, dan rekonsiliasi mutasi.</p>
-              </div>
-              <div class="flex flex-wrap items-center gap-2.5">
-                <button type="button" onclick="openCashBankModal()" class="px-4 py-2 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition cursor-pointer">
-                  <i data-lucide="plus" class="w-4 h-4"></i>
-                  <span>Tambah Kas / Bank</span>
-                </button>
-                <button type="button" onclick="openTransferModal()" class="px-4 py-2 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition cursor-pointer">
-                  <i data-lucide="arrow-left-right" class="w-3.5 h-3.5"></i>
-                  <span>Transfer Antar Rekening</span>
-                </button>
-              </div>
-            </div>
-
-            <div id="cashbank-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"></div>
-
-            <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white">
-              <div class="px-4 py-3 bg-slate-50/70 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="flex items-center gap-2">
-                  <i data-lucide="table-2" class="w-4 h-4 text-[#15803d]"></i>
-                  <span class="text-xs font-extrabold text-[#15803d]">Sheet: Mutasi_Kas_&amp;_Rekonsiliasi_Bank</span>
-                  <span id="kasbank-sheet-count-badge" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">0 baris</span>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-base font-extrabold text-slate-900">Integrasi Penyimpanan Cloud Google Sheets</h3>
+                  <span id="gsheet-status-badge" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold">Belum Dikonfigurasi</span>
                 </div>
-                <div class="w-full sm:w-64">
-                  <input type="text" id="kasbank-search" oninput="renderCashBankPage()" placeholder="Filter mutasi / rekening..." class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs text-slate-800 bg-white focus:ring-2 focus:ring-emerald-600 outline-none" />
-                </div>
-              </div>
-
-              <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                  <thead>
-                    <tr class="bg-slate-50 text-slate-700 text-xs font-bold border-b border-slate-200">
-                      <th class="py-2.5 px-3 text-center border-r border-slate-200 text-slate-400">#</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200">Tanggal &amp; Ref</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200">Rekening / Kas</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200">Keterangan</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200 text-right">Nominal</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200 text-right">Saldo Setelah</th>
-                      <th class="py-2.5 px-4 text-center">Rekonsiliasi</th>
-                    </tr>
-                  </thead>
-                  <tbody id="kasbank-mutations-tbody" class="divide-y divide-slate-200"></tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- TAB PERIODE -->
-        <section id="tab-periode" class="tab-content hidden space-y-5">
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-6">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div>
-                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Daftar Periode Akuntansi &amp; Status Penguncian</h2>
-                <p class="text-xs text-slate-500 mt-0.5">Penutupan transaksi bulanan, finalisasi buku, dan pembukaan kembali dengan otorisasi Direktur.</p>
-              </div>
-              <button type="button" onclick="openNewPeriodModal()" class="px-4 py-2 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs transition cursor-pointer">
-                <i data-lucide="plus" class="w-4 h-4"></i>
-                <span>Buka Periode Baru</span>
-              </button>
-            </div>
-
-            <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white">
-              <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                  <thead>
-                    <tr class="bg-slate-50/90 text-slate-500 text-[11px] uppercase tracking-wider border-b border-slate-200">
-                      <th class="py-3.5 px-6 font-bold">PERIODE</th>
-                      <th class="py-3.5 px-4 font-bold text-center">JURNAL</th>
-                      <th class="py-3.5 px-4 font-bold text-right">TOTAL MUTASI</th>
-                      <th class="py-3.5 px-4 font-bold text-center">STATUS</th>
-                      <th class="py-3.5 px-6 font-bold text-right">KONTROL TUTUP BUKU</th>
-                    </tr>
-                  </thead>
-                  <tbody id="periods-table-tbody" class="divide-y divide-slate-200"></tbody>
-                </table>
-              </div>
-            </div>
-
-            <div class="rounded-2xl border border-slate-200 overflow-hidden bg-slate-50/40">
-              <div class="px-6 py-4 bg-white border-b border-slate-200">
-                <h3 class="font-bold text-slate-800 text-sm sm:text-base">Riwayat Perubahan Status Periode Akuntansi</h3>
-              </div>
-              <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                  <thead>
-                    <tr class="bg-slate-50/90 text-slate-500 text-[11px] uppercase tracking-wider border-b border-slate-200">
-                      <th class="py-3 px-6 font-bold">WAKTU</th>
-                      <th class="py-3 px-4 font-bold">PERIODE</th>
-                      <th class="py-3 px-4 font-bold">AKSI</th>
-                      <th class="py-3 px-4 font-bold text-right">LABA BERSIH</th>
-                      <th class="py-3 px-6 font-bold">PEJABAT &amp; ALASAN</th>
-                    </tr>
-                  </thead>
-                  <tbody id="period-logs-tbody" class="divide-y divide-slate-200 bg-white"></tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- TAB PROFIL BUMDES -->
-        <section id="tab-regulasi" class="tab-content hidden space-y-5">
-          <form onsubmit="saveBumdesProfile(event)" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
-              <div>
-                <h2 class="text-lg font-extrabold text-slate-900">Identitas Badan Hukum BUMDes &amp; Kebijakan Akuntansi</h2>
-                <p class="text-xs text-slate-500 mt-0.5">Data ini digunakan secara otomatis pada kop surat resmi, laporan keuangan, dan LPJ Tahunan Musdes.</p>
-              </div>
-              <button type="submit" class="px-4 py-2 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white text-xs font-bold shadow-xs cursor-pointer">Simpan Perubahan Profil</button>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
-              <div><label class="block font-bold text-slate-700 mb-1">Nama Resmi BUM Desa *</label><input type="text" id="prof-nama-bumdes" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold" /></div>
-              <div><label class="block font-bold text-slate-700 mb-1">Tahun Pendirian *</label><input type="text" id="prof-tahun-berdiri" required class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
-              <div><label class="block font-bold text-slate-700 mb-1">Nomor Sertifikat Badan Hukum (AHU) *</label><input type="text" id="prof-no-ahu" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono" /></div>
-              <div><label class="block font-bold text-slate-700 mb-1">NPWP Badan Usaha *</label><input type="text" id="prof-npwp" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono" /></div>
-              <div><label class="block font-bold text-slate-700 mb-1">Desa / Kelurahan *</label><input type="text" id="prof-desa" required class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
-              <div><label class="block font-bold text-slate-700 mb-1">Kecamatan *</label><input type="text" id="prof-kecamatan" required class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
-              <div><label class="block font-bold text-slate-700 mb-1">Kabupaten / Kota *</label><input type="text" id="prof-kabupaten" required class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
-              <div><label class="block font-bold text-slate-700 mb-1">Provinsi *</label><input type="text" id="prof-provinsi" required class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
-              <div class="md:col-span-2 lg:col-span-4"><label class="block font-bold text-slate-700 mb-1">Alamat Kantor Pusat BUMDes *</label><input type="text" id="prof-alamat" required class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
-            </div>
-
-            <div class="border-t border-slate-200 pt-5 space-y-4">
-              <h3 class="text-sm font-extrabold text-slate-900">Struktur Pengurus &amp; Penanda Tangan Laporan</h3>
-              <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4 text-xs">
-                <div><label class="block font-bold text-slate-700 mb-1">Penasihat (Kepala Desa)</label><input type="text" id="prof-penasihat" class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
-                <div><label class="block font-bold text-slate-700 mb-1">Direktur BUMDes</label><input type="text" id="prof-direktur" class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
-                <div><label class="block font-bold text-slate-700 mb-1">Bendahara BUMDes</label><input type="text" id="prof-bendahara" class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
-                <div><label class="block font-bold text-slate-700 mb-1">Sekretaris BUMDes</label><input type="text" id="prof-sekretaris" class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
-                <div><label class="block font-bold text-slate-700 mb-1">Ketua Pengawas</label><input type="text" id="prof-pengawas" class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
-              </div>
-            </div>
-
-            <div class="border-t border-slate-200 pt-5 space-y-4">
-              <h3 class="text-sm font-extrabold text-slate-900">Kebijakan Akuntansi &amp; Pembagian Hasil Usaha (AD/ART)</h3>
-              <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4 text-xs">
-                <div class="lg:col-span-2">
-                  <label class="block font-bold text-slate-700 mb-1">Metode Penilaian Persediaan</label>
-                  <select id="prof-metode-persediaan" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
-                    <option value="Rata-Rata Tertimbang (Average)">Rata-Rata Tertimbang (Average)</option>
-                    <option value="FIFO (First-In First-Out)">FIFO (First-In First-Out)</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="block font-bold text-slate-700 mb-1">Metode Penyusutan</label>
-                  <select id="prof-metode-penyusutan" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
-                    <option value="Garis Lurus (Straight Line)">Garis Lurus (Straight Line)</option>
-                    <option value="Saldo Menurun">Saldo Menurun</option>
-                  </select>
-                </div>
-                <div><label class="block font-bold text-slate-700 mb-1">Alokasi PADes (%)</label><input type="number" id="prof-pct-pades" min="0" max="100" step="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" /></div>
-                <div><label class="block font-bold text-slate-700 mb-1">Penambahan Modal (%)</label><input type="number" id="prof-pct-modal" min="0" max="100" step="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" /></div>
-                <div><label class="block font-bold text-slate-700 mb-1">Dana Sosial &amp; Cadangan (%)</label><input type="number" id="prof-pct-sosial" min="0" max="100" step="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" /></div>
-              </div>
-            </div>
-          </form>
-        </section>
-
-        <!-- TAB UNIT USAHA -->
-        <section id="tab-unit" class="tab-content hidden space-y-5">
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <h2 class="text-lg font-extrabold text-slate-900">Daftar Unit Usaha BUM Desa</h2>
-                <p class="text-xs text-slate-500 mt-0.5">Kelola struktur unit usaha dan pantau kinerja keuangan masing-masing unit.</p>
-              </div>
-              <button type="button" onclick="openUnitModal()" class="px-4 py-2 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs cursor-pointer">
-                <i data-lucide="plus" class="w-4 h-4"></i>
-                <span>Tambah Unit Usaha</span>
-              </button>
-            </div>
-            <div class="rounded-2xl border border-slate-200 overflow-hidden">
-              <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                  <thead>
-                    <tr class="bg-slate-50 text-slate-600 text-[11px] uppercase tracking-wider border-b border-slate-200">
-                      <th class="py-3 px-5 font-bold">Kode</th>
-                      <th class="py-3 px-4 font-bold">Nama Unit Usaha &amp; Bidang</th>
-                      <th class="py-3 px-4 font-bold">Kepala Unit</th>
-                      <th class="py-3 px-4 font-bold text-right">Pendapatan</th>
-                      <th class="py-3 px-4 font-bold text-right">Beban</th>
-                      <th class="py-3 px-4 font-bold text-right">Laba Unit</th>
-                      <th class="py-3 px-5 font-bold text-center">Status &amp; Aksi</th>
-                    </tr>
-                  </thead>
-                  <tbody id="unit-management-tbody" class="divide-y divide-slate-200"></tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- TAB PEMASUKAN -->
-        <section id="tab-pemasukan" class="tab-content hidden space-y-5">
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <h2 class="text-lg font-extrabold text-slate-900">Buku Penerimaan &amp; Transaksi Pemasukan</h2>
-                <p class="text-xs text-slate-500 mt-0.5">Pencatatan penerimaan pendapatan unit usaha yang otomatis membentuk jurnal double-entry.</p>
+                <p class="text-xs text-slate-500 mt-0.5">Hubungkan aplikasi dengan Google Apps Script Web App agar data tersimpan ke spreadsheet Google Drive secara terpusat.</p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800">
-                  Total (<span id="income-total-count">0 transaksi</span>): <span id="income-total-amount">Rp 0</span>
-                </span>
-                <button type="button" onclick="openIncomeModal()" class="px-4 py-2 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs cursor-pointer">
-                  <i data-lucide="plus" class="w-4 h-4"></i>
-                  <span>Catat Pemasukan</span>
+                <button type="button" onclick="openGoogleSheetGuideModal()" class="px-3.5 py-2 rounded-xl border border-emerald-300 bg-emerald-50/70 hover:bg-emerald-100 text-emerald-800 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
+                  <i data-lucide="file-code-2" class="w-3.5 h-3.5"></i>
+                  <span>Panduan &amp; Kode Apps Script</span>
+                </button>
+                <button type="button" onclick="testGoogleSheetConnection()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
+                  <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+                  <span>Uji Koneksi</span>
                 </button>
               </div>
             </div>
 
-            <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white">
-              <div class="px-4 py-3 bg-slate-50/70 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="flex items-center gap-2">
-                  <i data-lucide="table-2" class="w-4 h-4 text-[#15803d]"></i>
-                  <span class="text-xs font-extrabold text-[#15803d]">Sheet: Transaksi_Pemasukan_BUMDes</span>
-                  <span id="income-sheet-count-badge" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">0 baris</span>
+            <form id="gsheet-config-form" onsubmit="saveGoogleSheetConfig(event)" class="space-y-3.5 text-xs">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
+                <div class="lg:col-span-8">
+                  <label for="gsheet-webapp-url" class="block font-bold text-slate-700 mb-1">URL Google Apps Script Web App *</label>
+                  <input type="url" id="gsheet-webapp-url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 font-mono text-xs text-slate-800 bg-white focus:ring-2 focus:ring-emerald-600 outline-none" />
                 </div>
-                <input type="text" id="income-search" oninput="renderIncomePage()" placeholder="Cari nomor transaksi / keterangan..." class="w-full sm:w-64 px-3 py-1.5 rounded-xl border border-slate-300 text-xs bg-white outline-none" />
-              </div>
-              <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                  <thead>
-                    <tr class="bg-slate-50 text-slate-700 text-xs font-bold border-b border-slate-200">
-                      <th class="py-2.5 px-3 text-center border-r border-slate-200 text-slate-400">#</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200">No. Bukti</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200">Tanggal</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200">Unit Usaha</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200">Uraian &amp; Tujuan Kas/Bank</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200 text-right">Nominal (Rp)</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200 text-center">Bukti</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200 text-center">Status</th>
-                      <th class="py-2.5 px-4 text-center">Aksi</th>
-                    </tr>
-                  </thead>
-                  <tbody id="income-table-tbody" class="divide-y divide-slate-200"></tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- TAB PENGELUARAN -->
-        <section id="tab-pengeluaran" class="tab-content hidden space-y-5">
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <h2 class="text-lg font-extrabold text-slate-900">Buku Belanja &amp; Transaksi Pengeluaran</h2>
-                <p class="text-xs text-slate-500 mt-0.5">Pengajuan pengeluaran biaya operasional &amp; HPP dengan persetujuan berjenjang Bendahara dan Direktur.</p>
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-800">
-                  Total (<span id="expense-total-count">0 transaksi</span>): <span id="expense-total-amount">Rp 0</span>
-                </span>
-                <button type="button" onclick="openExpenseModal()" class="px-4 py-2 rounded-xl bg-[#e11d48] hover:bg-[#be123c] text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs cursor-pointer">
-                  <i data-lucide="plus" class="w-4 h-4"></i>
-                  <span>Ajukan Pengeluaran</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white">
-              <div class="px-4 py-3 bg-slate-50/70 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="flex items-center gap-2">
-                  <i data-lucide="table-2" class="w-4 h-4 text-rose-600"></i>
-                  <span class="text-xs font-extrabold text-rose-700">Sheet: Transaksi_Pengeluaran_BUMDes</span>
-                  <span id="expense-sheet-count-badge" class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold">0 baris</span>
-                </div>
-                <input type="text" id="expense-search" oninput="renderExpensePage()" placeholder="Cari nomor transaksi / vendor / keterangan..." class="w-full sm:w-64 px-3 py-1.5 rounded-xl border border-slate-300 text-xs bg-white outline-none" />
-              </div>
-              <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                  <thead>
-                    <tr class="bg-slate-50 text-slate-700 text-xs font-bold border-b border-slate-200">
-                      <th class="py-2.5 px-3 text-center border-r border-slate-200 text-slate-400">#</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200">No. Bukti</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200">Tanggal</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200">Unit Usaha</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200">Penerima &amp; Keperluan</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200 text-right">Nominal (Rp)</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200 text-center">Nota</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200 text-center">Status</th>
-                      <th class="py-2.5 px-4 text-center">Aksi</th>
-                    </tr>
-                  </thead>
-                  <tbody id="expense-table-tbody" class="divide-y divide-slate-200"></tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- TAB PIUTANG -->
-        <section id="tab-piutang" class="tab-content hidden space-y-5">
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <h2 class="text-lg font-extrabold text-slate-900">Buku Pembantu Piutang Pelanggan &amp; Mitra</h2>
-                <p class="text-xs text-slate-500 mt-0.5">Monitoring tagihan penjualan kredit dan pencatatan pelunasan piutang usaha.</p>
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800">
-                  Sisa Piutang (<span id="receivable-total-count">0 Invoice</span>): <span id="receivable-total-remaining">Rp 0</span>
-                </span>
-                <button type="button" onclick="openReceivableModal()" class="px-4 py-2 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs cursor-pointer">
-                  <i data-lucide="plus" class="w-4 h-4"></i>
-                  <span>Catat Piutang Baru</span>
-                </button>
-                <button type="button" onclick="openReceivablePaymentModal()" class="px-4 py-2 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs cursor-pointer">
-                  <i data-lucide="banknote" class="w-4 h-4"></i>
-                  <span>Terima Pelunasan</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white">
-              <div class="px-4 py-3 bg-slate-50/70 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="flex items-center gap-2">
-                  <i data-lucide="table-2" class="w-4 h-4 text-amber-600"></i>
-                  <span class="text-xs font-extrabold text-amber-800">Sheet: Buku_Pembantu_Piutang_Usaha</span>
-                  <span id="receivable-sheet-count-badge" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">0 baris</span>
-                </div>
-                <input type="text" id="receivable-search" oninput="renderReceivablesPage()" placeholder="Cari invoice / pelanggan..." class="w-full sm:w-64 px-3 py-1.5 rounded-xl border border-slate-300 text-xs bg-white outline-none" />
-              </div>
-              <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                  <thead>
-                    <tr class="bg-slate-50 text-slate-700 text-xs font-bold border-b border-slate-200">
-                      <th class="py-2.5 px-3 text-center border-r border-slate-200 text-slate-400">#</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200">No. Invoice</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200">Pelanggan &amp; Keterangan</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200">Jatuh Tempo</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200 text-right">Total Tagihan</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200 text-right">Terbayar</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200 text-right">Sisa Piutang</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200 text-center">Status</th>
-                      <th class="py-2.5 px-4 text-center">Aksi</th>
-                    </tr>
-                  </thead>
-                  <tbody id="receivable-table-tbody" class="divide-y divide-slate-200"></tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- TAB UTANG -->
-        <section id="tab-utang" class="tab-content hidden space-y-5">
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <h2 class="text-lg font-extrabold text-slate-900">Buku Pembantu Utang Pemasok &amp; Kewajiban</h2>
-                <p class="text-xs text-slate-500 mt-0.5">Monitoring kewajiban pembayaran kepada pemasok/mitra dan jatuh tempo tagihan.</p>
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-800">
-                  Sisa Utang (<span id="payable-total-count">0 Tagihan</span>): <span id="payable-total-remaining">Rp 0</span>
-                </span>
-                <button type="button" onclick="openPayableModal()" class="px-4 py-2 rounded-xl bg-[#e11d48] hover:bg-[#be123c] text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs cursor-pointer">
-                  <i data-lucide="plus" class="w-4 h-4"></i>
-                  <span>Catat Utang Baru</span>
-                </button>
-                <button type="button" onclick="openPayablePaymentModal()" class="px-4 py-2 rounded-xl bg-[#0f172a] hover:bg-slate-800 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs cursor-pointer">
-                  <i data-lucide="credit-card" class="w-4 h-4"></i>
-                  <span>Bayar Utang</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white">
-              <div class="px-4 py-3 bg-slate-50/70 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="flex items-center gap-2">
-                  <i data-lucide="table-2" class="w-4 h-4 text-rose-600"></i>
-                  <span class="text-xs font-extrabold text-rose-700">Sheet: Buku_Pembantu_Utang_Usaha</span>
-                  <span id="payable-sheet-count-badge" class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold">0 baris</span>
-                </div>
-                <input type="text" id="payable-search" oninput="renderPayablesPage()" placeholder="Cari tagihan / pemasok..." class="w-full sm:w-64 px-3 py-1.5 rounded-xl border border-slate-300 text-xs bg-white outline-none" />
-              </div>
-              <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                  <thead>
-                    <tr class="bg-slate-50 text-slate-700 text-xs font-bold border-b border-slate-200">
-                      <th class="py-2.5 px-3 text-center border-r border-slate-200 text-slate-400">#</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200">No. Tagihan</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200">Pemasok &amp; Keterangan</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200">Jatuh Tempo</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200 text-right">Total Utang</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200 text-right">Terbayar</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200 text-right">Sisa Utang</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200 text-center">Status</th>
-                      <th class="py-2.5 px-4 text-center">Aksi</th>
-                    </tr>
-                  </thead>
-                  <tbody id="payable-table-tbody" class="divide-y divide-slate-200"></tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- TAB PERSEDIAAN -->
-        <section id="tab-persediaan" class="tab-content hidden space-y-5">
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-5">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <h2 class="text-lg font-extrabold text-slate-900">Manajemen Persediaan Barang, Kartu Stok &amp; HPP</h2>
-                <p class="text-xs text-slate-500 mt-0.5">Metode Penilaian Persediaan Aktif: <strong id="inv-valuation-method-label" class="text-[#15803d]">AVERAGE</strong></p>
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800">
-                  Total (<span id="inv-total-sku">0 SKU</span>): <span id="inv-total-value">Rp 0</span>
-                </span>
-                <button type="button" onclick="openInventoryItemModal()" class="px-4 py-2 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs cursor-pointer">
-                  <i data-lucide="plus" class="w-4 h-4"></i>
-                  <span>Tambah Barang (SKU)</span>
-                </button>
-                <button type="button" onclick="openStockMutationModal()" class="px-4 py-2 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs cursor-pointer">
-                  <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
-                  <span>Mutasi / Stok Opname</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white">
-              <div class="px-4 py-3 bg-slate-50/70 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="flex items-center gap-2">
-                  <i data-lucide="table-2" class="w-4 h-4 text-[#15803d]"></i>
-                  <span class="text-xs font-extrabold text-[#15803d]">Sheet: Master_Persediaan_Barang_SKU</span>
-                  <span id="inv-master-count-badge" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">0 baris</span>
-                </div>
-                <input type="text" id="inv-master-search" oninput="renderInventoryPage()" placeholder="Cari kode / nama barang..." class="w-full sm:w-64 px-3 py-1.5 rounded-xl border border-slate-300 text-xs bg-white outline-none" />
-              </div>
-              <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                  <thead>
-                    <tr class="bg-slate-50 text-slate-700 text-xs font-bold border-b border-slate-200">
-                      <th class="py-2.5 px-3 text-center border-r border-slate-200 text-slate-400">#</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200">Kode SKU</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200">Nama Barang Persediaan</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200">Unit Usaha</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200 text-right">Stok Akhir</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200 text-right">Harga Satuan</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200 text-right">Nilai Persediaan</th>
-                      <th class="py-2.5 px-4 text-center">Aksi</th>
-                    </tr>
-                  </thead>
-                  <tbody id="inv-master-tbody" class="divide-y divide-slate-200"></tbody>
-                </table>
-              </div>
-            </div>
-
-            <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white">
-              <div class="px-4 py-3 bg-slate-50/70 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="flex items-center gap-2">
-                  <i data-lucide="history" class="w-4 h-4 text-blue-600"></i>
-                  <span class="text-xs font-extrabold text-blue-800">Sheet: Kartu_Stok_&amp;_Mutasi_HPP</span>
-                  <span id="inv-card-count-badge" class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[11px] font-bold">0 baris</span>
-                </div>
-                <input type="text" id="inv-card-search" oninput="renderInventoryPage()" placeholder="Filter kartu stok..." class="w-full sm:w-64 px-3 py-1.5 rounded-xl border border-slate-300 text-xs bg-white outline-none" />
-              </div>
-              <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                  <thead>
-                    <tr class="bg-slate-50 text-slate-700 text-xs font-bold border-b border-slate-200">
-                      <th class="py-2.5 px-3 text-center border-r border-slate-200 text-slate-400">#</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200">Tanggal</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200">Nama Barang</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200 text-center">Jenis</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200 text-right">Kuantitas</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200 text-right">Nilai Mutasi</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200 text-right">Saldo Stok</th>
-                      <th class="py-2.5 px-4">Ref. Jurnal</th>
-                    </tr>
-                  </thead>
-                  <tbody id="inv-card-tbody" class="divide-y divide-slate-200"></tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- TAB ASET TETAP -->
-        <section id="tab-asettetap" class="tab-content hidden space-y-5">
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <h2 class="text-lg font-extrabold text-slate-900">Daftar Inventaris Aset Tetap &amp; Akumulasi Penyusutan</h2>
-                <p class="text-xs text-slate-500 mt-0.5">Perhitungan penyusutan otomatis metode garis lurus dan pembukuan jurnal penyesuaian.</p>
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-800">
-                  Total (<span id="asset-total-count">0 Unit</span>): Nilai Buku <span id="asset-total-netbook" class="text-[#15803d]">Rp 0</span>
-                </span>
-                <button type="button" onclick="openFixedAssetModal()" class="px-4 py-2 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs cursor-pointer">
-                  <i data-lucide="plus" class="w-4 h-4"></i>
-                  <span>Tambah Aset Tetap</span>
-                </button>
-                <button type="button" onclick="openAutoDepreciationModal()" class="px-4 py-2 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs cursor-pointer">
-                  <i data-lucide="calculator" class="w-4 h-4"></i>
-                  <span>Jalankan Penyusutan</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white">
-              <div class="px-4 py-3 bg-slate-50/70 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="flex items-center gap-2">
-                  <i data-lucide="table-2" class="w-4 h-4 text-[#15803d]"></i>
-                  <span class="text-xs font-extrabold text-[#15803d]">Sheet: Daftar_Inventaris_Aset_Tetap</span>
-                  <span id="asset-sheet-count-badge" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">0 baris</span>
-                </div>
-                <input type="text" id="asset-sheet-search" oninput="renderFixedAssetsPage()" placeholder="Cari kode / nama aset / lokasi..." class="w-full sm:w-64 px-3 py-1.5 rounded-xl border border-slate-300 text-xs bg-white outline-none" />
-              </div>
-              <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                  <thead>
-                    <tr class="bg-slate-50 text-slate-700 text-xs font-bold border-b border-slate-200">
-                      <th class="py-2.5 px-3 text-center border-r border-slate-200 text-slate-400">#</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200">Kode Aset</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200">Nama Aset &amp; Lokasi</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200 text-center">Umur Ekonomis</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200 text-right">Harga Perolehan</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200 text-right">Akum. Penyusutan</th>
-                      <th class="py-2.5 px-4 text-right">Nilai Buku Neto</th>
-                    </tr>
-                  </thead>
-                  <tbody id="asset-sheet-tbody" class="divide-y divide-slate-200"></tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- TAB PAJAK -->
-        <section id="tab-pajak" class="tab-content hidden space-y-5">
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <h2 class="text-lg font-extrabold text-slate-900">Administrasi Kewajiban Pajak &amp; Bukti Setor NTPN</h2>
-                <p class="text-xs text-slate-500 mt-0.5">Perhitungan PPh Final UMKM 0,5%, PPh Pasal 21/23, PPN, dan pencatatan NTPN kas negara.</p>
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800">
-                  Total (<span id="tax-total-count">0 Masa</span>): <span id="tax-total-amount">Rp 0</span>
-                </span>
-                <button type="button" onclick="openTaxCalcModal()" class="px-4 py-2 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs cursor-pointer">
-                  <i data-lucide="calculator" class="w-4 h-4"></i>
-                  <span>Hitung Kewajiban Pajak</span>
-                </button>
-                <button type="button" onclick="openTaxPaymentModal()" class="px-4 py-2 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs cursor-pointer">
-                  <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-                  <span>Catat Setoran NTPN</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white">
-              <div class="px-4 py-3 bg-slate-50/70 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="flex items-center gap-2">
-                  <i data-lucide="table-2" class="w-4 h-4 text-[#15803d]"></i>
-                  <span class="text-xs font-extrabold text-[#15803d]">Sheet: Kewajiban_&amp;_Setoran_Pajak_BUMDes</span>
-                  <span id="tax-sheet-count-badge" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">0 baris</span>
-                </div>
-                <input type="text" id="tax-sheet-search" oninput="renderTaxPage()" placeholder="Cari jenis pajak / masa / NTPN..." class="w-full sm:w-64 px-3 py-1.5 rounded-xl border border-slate-300 text-xs bg-white outline-none" />
-              </div>
-              <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                  <thead>
-                    <tr class="bg-slate-50 text-slate-700 text-xs font-bold border-b border-slate-200">
-                      <th class="py-2.5 px-3 text-center border-r border-slate-200 text-slate-400">#</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200">Jenis &amp; Masa Pajak</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200 text-right">DPP (Rp)</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200 text-right">Pajak Terutang</th>
-                      <th class="py-2.5 px-4 border-r border-slate-200">NTPN &amp; Tanggal Setor</th>
-                      <th class="py-2.5 px-4 text-center">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody id="tax-sheet-tbody" class="divide-y divide-slate-200"></tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- TAB 16 LAPORAN KEUANGAN -->
-        <section id="tab-laporan" class="tab-content hidden space-y-5">
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-4 no-print">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
-              <div>
-                <label class="block font-bold text-slate-600 mb-1">Entitas / Unit Usaha</label>
-                <select id="rep-unit-select" onchange="renderFinancialReports()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-semibold">
-                  <option value="ALL">Konsolidasi BUMDes</option>
-                </select>
-              </div>
-              <div>
-                <label class="block font-bold text-slate-600 mb-1">Jenis Periode</label>
-                <select id="rep-period-type" onchange="syncReportPeriodDates(); renderFinancialReports();" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-semibold">
-                  <option value="TAHUNAN" selected>Tahunan</option>
-                  <option value="BULANAN">Bulanan</option>
-                  <option value="TRIWULAN">Triwulanan</option>
-                  <option value="SEMESTER">Semesteran</option>
-                </select>
-              </div>
-              <div>
-                <label class="block font-bold text-slate-600 mb-1">Tahun Buku</label>
-                <select id="rep-book-year" onchange="syncReportPeriodDates(); renderFinancialReports();" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold">
-                  <option value="2026" selected>2026</option>
-                  <option value="2025">2025</option>
-                </select>
-              </div>
-              <div>
-                <label class="block font-bold text-slate-600 mb-1">Dari Tanggal</label>
-                <input type="date" id="rep-date-start" value="2026-01-01" onchange="renderFinancialReports()" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
-              </div>
-              <div>
-                <label class="block font-bold text-slate-600 mb-1">Sampai Tanggal</label>
-                <input type="date" id="rep-date-end" value="2026-12-31" onchange="renderFinancialReports()" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 pt-1">
-              <button type="button" onclick="selectFinancialReport(1)" data-rep="1" class="rep-16-btn px-3.5 py-2.5 rounded-xl text-left text-xs font-bold bg-[#15803d] text-white border border-[#15803d] shadow-xs truncate transition cursor-pointer">1. Laporan Posisi Keuangan</button>
-              <button type="button" onclick="selectFinancialReport(2)" data-rep="2" class="rep-16-btn px-3.5 py-2.5 rounded-xl text-left text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 truncate transition cursor-pointer">2. Laporan Laba Rugi</button>
-              <button type="button" onclick="selectFinancialReport(3)" data-rep="3" class="rep-16-btn px-3.5 py-2.5 rounded-xl text-left text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 truncate transition cursor-pointer">3. Perubahan Ekuitas</button>
-              <button type="button" onclick="selectFinancialReport(4)" data-rep="4" class="rep-16-btn px-3.5 py-2.5 rounded-xl text-left text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 truncate transition cursor-pointer">4. Laporan Arus Kas</button>
-              <button type="button" onclick="selectFinancialReport(5)" data-rep="5" class="rep-16-btn px-3.5 py-2.5 rounded-xl text-left text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 truncate transition cursor-pointer">5. Catatan Atas Lap. Keuangan</button>
-              <button type="button" onclick="selectFinancialReport(6)" data-rep="6" class="rep-16-btn px-3.5 py-2.5 rounded-xl text-left text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 truncate transition cursor-pointer">6. Neraca Saldo</button>
-              <button type="button" onclick="selectFinancialReport(7)" data-rep="7" class="rep-16-btn px-3.5 py-2.5 rounded-xl text-left text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 truncate transition cursor-pointer">7. Buku Besar</button>
-              <button type="button" onclick="selectFinancialReport(8)" data-rep="8" class="rep-16-btn px-3.5 py-2.5 rounded-xl text-left text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 truncate transition cursor-pointer">8. Buku Kas Umum</button>
-              <button type="button" onclick="selectFinancialReport(9)" data-rep="9" class="rep-16-btn px-3.5 py-2.5 rounded-xl text-left text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 truncate transition cursor-pointer">9. Buku Bank</button>
-              <button type="button" onclick="selectFinancialReport(10)" data-rep="10" class="rep-16-btn px-3.5 py-2.5 rounded-xl text-left text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 truncate transition cursor-pointer">10. Laporan Piutang</button>
-              <button type="button" onclick="selectFinancialReport(11)" data-rep="11" class="rep-16-btn px-3.5 py-2.5 rounded-xl text-left text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 truncate transition cursor-pointer">11. Laporan Utang</button>
-              <button type="button" onclick="selectFinancialReport(12)" data-rep="12" class="rep-16-btn px-3.5 py-2.5 rounded-xl text-left text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 truncate transition cursor-pointer">12. Laporan Persediaan</button>
-              <button type="button" onclick="selectFinancialReport(13)" data-rep="13" class="rep-16-btn px-3.5 py-2.5 rounded-xl text-left text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 truncate transition cursor-pointer">13. Laporan Aset Tetap</button>
-              <button type="button" onclick="selectFinancialReport(14)" data-rep="14" class="rep-16-btn px-3.5 py-2.5 rounded-xl text-left text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 truncate transition cursor-pointer">14. Laporan Pajak</button>
-              <button type="button" onclick="selectFinancialReport(15)" data-rep="15" class="rep-16-btn px-3.5 py-2.5 rounded-xl text-left text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 truncate transition cursor-pointer">15. Keuangan Per Unit Usaha</button>
-              <button type="button" onclick="selectFinancialReport(16)" data-rep="16" class="rep-16-btn px-3.5 py-2.5 rounded-xl text-left text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 truncate transition cursor-pointer">16. Konsolidasi BUMDes</button>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-end gap-2 pt-1 border-t border-slate-100">
-              <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
-                <i data-lucide="printer" class="w-3.5 h-3.5"></i>
-                <span>Cetak Laporan</span>
-              </button>
-              <button type="button" onclick="downloadReportPDF()" class="px-3.5 py-2 rounded-xl bg-[#e11d48] hover:bg-[#be123c] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
-                <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
-                <span>Unduh PDF</span>
-              </button>
-              <button type="button" onclick="exportReportExcel()" class="px-3.5 py-2 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
-                <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
-                <span>Ekspor Excel (CSV)</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-10 space-y-6 print-container">
-            <div class="border-b-2 border-slate-900 pb-4 text-center space-y-1">
-              <p id="rep-doc-location" class="text-xs font-bold uppercase tracking-wider text-emerald-700">Desa Pantoloan, Kec. Tawaeli, Kota Palu &mdash; Sulawesi Tengah</p>
-              <h2 id="rep-doc-bumdes-name" class="text-lg sm:text-xl font-extrabold text-slate-900">BUMDES MAJU SEJAHTERA</h2>
-              <p id="rep-doc-legal" class="text-[11px] text-slate-500">Jl. Trans Sulawesi Km. 22 &bull; Badan Hukum: AHU-01482.AH.01.33.Tahun 2022</p>
-            </div>
-
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div>
-                <h3 id="rep-doc-title" class="text-base sm:text-lg font-extrabold text-slate-900">1. LAPORAN POSISI KEUANGAN (NERACA)</h3>
-                <p id="rep-doc-entity-sub" class="text-xs text-slate-500">Entitas Pelaporan: Konsolidasi Seluruh Unit Usaha BUMDes</p>
-              </div>
-              <span id="rep-doc-period-badge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold self-start">Periode 2026</span>
-            </div>
-
-            <div id="rep-doc-body" class="space-y-4"></div>
-
-            <div class="pt-6 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center text-xs">
-              <div class="space-y-14">
-                <div>
-                  <p class="text-slate-500">Mengetahui,</p>
-                  <p id="rep-sign-role-penasihat" class="font-bold text-slate-800">Kepala Desa Pantoloan</p>
-                </div>
-                <p id="rep-sign-name-penasihat" class="font-extrabold text-slate-900 underline">H. Muhamad Nasir</p>
-              </div>
-              <div class="space-y-14">
-                <div>
-                  <p class="text-slate-500">Menyetujui,</p>
-                  <p class="font-bold text-slate-800">Direktur BUM Desa</p>
-                </div>
-                <p id="rep-sign-name-direktur" class="font-extrabold text-slate-900 underline">Ahmad Fauzi, S.Sos.</p>
-              </div>
-              <div class="space-y-14">
-                <div>
-                  <p id="rep-sign-date-city" class="text-slate-500">Pantoloan, 31 Desember 2026</p>
-                  <p class="font-bold text-slate-800">Bendahara BUM Desa</p>
-                </div>
-                <p id="rep-sign-name-bendahara" class="font-extrabold text-slate-900 underline">Siti Rahmawati, S.E.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- TAB LPJ TAHUNAN -->
-        <section id="tab-lpjtahunan" class="tab-content hidden space-y-5">
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs flex flex-wrap items-center justify-between gap-3 no-print">
-            <div class="flex flex-wrap items-center gap-3 text-xs">
-              <div>
-                <label class="block font-bold text-slate-600 mb-1">Tahun Buku LPJ</label>
-                <select id="lpj-year-select" onchange="renderLpjTahunanPage()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white font-bold text-slate-800">
-                  <option value="2026" selected>Tahun Buku 2026</option>
-                  <option value="2025">Tahun Buku 2025</option>
-                </select>
-              </div>
-              <div>
-                <label class="block font-bold text-slate-600 mb-1">Status Dokumen Musdes</label>
-                <select id="lpj-status-select" onchange="renderLpjTahunanPage()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white font-semibold text-slate-800">
-                  <option value="FINAL" selected>Dokumen Pertanggungjawaban Resmi</option>
-                  <option value="DRAFT">Draf Pra-Musyawarah Desa</option>
-                </select>
-              </div>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
-                <i data-lucide="printer" class="w-3.5 h-3.5"></i>
-                <span>Cetak LPJ</span>
-              </button>
-              <button type="button" onclick="downloadLpjPdf()" class="px-3.5 py-2 rounded-xl bg-[#e11d48] hover:bg-[#be123c] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
-                <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
-                <span>Unduh PDF</span>
-              </button>
-              <button type="button" onclick="exportLpjExcel()" class="px-3.5 py-2 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
-                <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
-                <span>Ekspor Excel</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-10 space-y-7 print-container">
-            <div class="border-2 border-slate-900 rounded-2xl p-6 sm:p-8 text-center space-y-3 bg-gradient-to-b from-emerald-50/40 to-white">
-              <p id="lpj-cover-pemdes" class="text-xs font-extrabold tracking-widest text-emerald-800 uppercase">PEMERINTAH DESA PANTOLOAN &bull; KEC. TAWAELI</p>
-              <p id="lpj-cover-kabprov" class="text-[11px] font-bold text-slate-500 uppercase">KOTA PALU &mdash; PROVINSI SULAWESI TENGAH</p>
-              <div class="pt-1">
-                <span id="lpj-cover-badge" class="inline-block px-4 py-1.5 rounded-lg bg-[#15803d] text-white text-[11px] font-extrabold uppercase tracking-wider shadow-xs">DOKUMEN PERTANGGUNGJAWABAN RESMI</span>
-              </div>
-              <h2 id="lpj-cover-title" class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-snug pt-2">
-                LAPORAN PERTANGGUNGJAWABAN TAHUNAN<br />BUMDES MAJU SEJAHTERA TAHUN BUKU 2026
-              </h2>
-              <p class="text-xs text-slate-600 max-w-2xl mx-auto">
-                Disampaikan pada Forum Musyawarah Desa (Musdes) sesuai amanat Pasal 58 Peraturan Pemerintah Nomor 11 Tahun 2021 tentang Badan Usaha Milik Desa.
-              </p>
-              <div class="pt-3 border-t border-slate-200 text-xs text-slate-600 space-y-0.5">
-                <p id="lpj-cover-bumdes-name" class="font-extrabold text-slate-900 text-sm">BUMDes Maju Sejahtera</p>
-                <p id="lpj-cover-ahu">Badan Hukum Kemenkumham: <strong>AHU-01482.AH.01.33.Tahun 2022</strong></p>
-                <p id="lpj-cover-address" class="text-slate-500">Jl. Trans Sulawesi Km. 22, Kelurahan/Desa Pantoloan</p>
-              </div>
-            </div>
-
-            <div class="space-y-3">
-              <h3 class="text-sm sm:text-base font-extrabold text-slate-900 border-l-4 border-[#15803d] pl-3">
-                A. IKHTISAR KINERJA KEUANGAN KONSOLIDASI TAHUN BUKU
-              </h3>
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-                <div class="p-4 rounded-xl border border-slate-200 bg-emerald-50/40">
-                  <span class="text-xs font-semibold text-slate-500">Total Pendapatan Usaha</span>
-                  <p id="lpj-stat-pendapatan" class="text-lg font-extrabold text-[#15803d] mt-1">Rp 0</p>
-                </div>
-                <div class="p-4 rounded-xl border border-slate-200 bg-rose-50/40">
-                  <span class="text-xs font-semibold text-slate-500">Total HPP &amp; Beban</span>
-                  <p id="lpj-stat-beban" class="text-lg font-extrabold text-rose-600 mt-1">Rp 0</p>
-                </div>
-                <div class="p-4 rounded-xl border border-slate-200 bg-sky-50/40">
-                  <span class="text-xs font-semibold text-slate-500">Laba Bersih Tahun Buku</span>
-                  <p id="lpj-stat-laba" class="text-lg font-extrabold text-sky-700 mt-1">Rp 0</p>
-                </div>
-                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
-                  <span class="text-xs font-semibold text-slate-500">Total Aset / Kekayaan</span>
-                  <p id="lpj-stat-aset" class="text-lg font-extrabold text-slate-900 mt-1">Rp 0</p>
+                <div class="lg:col-span-4">
+                  <label for="gsheet-sheet-name" class="block font-bold text-slate-700 mb-1">Nama Tab / Sheet Utama</label>
+                  <input type="text" id="gsheet-sheet-name" value="BUMDES_DATABASE" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 font-mono text-xs text-slate-800 bg-white focus:ring-2 focus:ring-emerald-600 outline-none" />
                 </div>
               </div>
-            </div>
 
-            <div class="space-y-3">
-              <h3 class="text-sm sm:text-base font-extrabold text-slate-900 border-l-4 border-[#15803d] pl-3">
-                B. REALISASI KINERJA MASING-MASING UNIT USAHA
-              </h3>
-              <div class="rounded-xl border border-slate-200 overflow-hidden">
-                <div class="overflow-x-auto">
-                  <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                    <thead>
-                      <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-[11px]">
-                        <th class="py-2.5 px-4 font-bold">Kode</th>
-                        <th class="py-2.5 px-4 font-bold">Nama Unit Usaha</th>
-                        <th class="py-2.5 px-4 font-bold">Kepala Unit</th>
-                        <th class="py-2.5 px-4 text-right font-bold">Pendapatan</th>
-                        <th class="py-2.5 px-4 text-right font-bold">Beban</th>
-                        <th class="py-2.5 px-4 text-right font-bold">Laba Unit</th>
-                      </tr>
-                    </thead>
-                    <tbody id="lpj-units-tbody" class="divide-y divide-slate-100"></tbody>
-                    <tfoot id="lpj-units-tfoot"></tfoot>
-                  </table>
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                <div class="flex flex-wrap items-center gap-4">
+                  <label class="inline-flex items-center gap-2 font-semibold text-slate-700 cursor-pointer">
+                    <input type="checkbox" id="gsheet-enabled" class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-600" />
+                    <span>Aktifkan penyimpanan Google Sheets</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 font-semibold text-slate-700 cursor-pointer">
+                    <input type="checkbox" id="gsheet-autosync" class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-600" />
+                    <span>Sinkronisasi otomatis saat data berubah</span>
+                  </label>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="submit" class="px-4 py-2 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
+                    <i data-lucide="save" class="w-3.5 h-3.5"></i>
+                    <span>Simpan Pengaturan</span>
+                  </button>
+                  <button type="button" onclick="syncToGoogleSheet(false)" class="px-4 py-2 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
+                    <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
+                    <span>Kirim ke Google Sheet</span>
+                  </button>
+                  <button type="button" onclick="pullFromGoogleSheet()" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
+                    <i data-lucide="cloud-download" class="w-3.5 h-3.5"></i>
+                    <span>Ambil dari Google Sheet</span>
+                  </button>
                 </div>
               </div>
-            </div>
-
-            <div class="space-y-3">
-              <h3 class="text-sm sm:text-base font-extrabold text-slate-900 border-l-4 border-[#15803d] pl-3">
-                C. RANCANGAN ALOKASI PEMBAGIAN HASIL USAHA BERSIH (AD/ART)
-              </h3>
-              <div class="rounded-xl border border-slate-200 overflow-hidden">
-                <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                  <thead>
-                    <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-[11px]">
-                      <th class="py-2.5 px-4 font-bold">Pos Alokasi Bagi Hasil Usaha</th>
-                      <th class="py-2.5 px-4 text-center font-bold">Porsi (%)</th>
-                      <th class="py-2.5 px-4 text-right font-bold">Nominal Alokasi (Rp)</th>
-                    </tr>
-                  </thead>
-                  <tbody id="lpj-allocation-tbody" class="divide-y divide-slate-100"></tbody>
-                </table>
-              </div>
-            </div>
-
-            <div class="pt-6 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center text-xs">
-              <div class="space-y-14">
-                <div>
-                  <p class="text-slate-500">Mengetahui &amp; Mengesahkan,</p>
-                  <p id="lpj-sign-role-penasihat" class="font-bold text-slate-800">Penasihat / Kepala Desa Pantoloan</p>
-                </div>
-                <p id="lpj-sign-name-penasihat" class="font-extrabold text-slate-900 underline">H. Muhamad Nasir</p>
-              </div>
-              <div class="space-y-14">
-                <div>
-                  <p class="text-slate-500">Pelaksana Operasional,</p>
-                  <p class="font-bold text-slate-800">Direktur BUM Desa</p>
-                </div>
-                <p id="lpj-sign-name-direktur" class="font-extrabold text-slate-900 underline">Ahmad Fauzi, S.Sos.</p>
-              </div>
-              <div class="space-y-14">
-                <div>
-                  <p id="lpj-sign-place-date" class="text-slate-500">Pantoloan, 31 Desember 2026</p>
-                  <p class="font-bold text-slate-800">Bendahara BUM Desa</p>
-                </div>
-                <p id="lpj-sign-name-bendahara" class="font-extrabold text-slate-900 underline">Siti Rahmawati, S.E.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- TAB PENGATURAN & AUDIT -->
-        <section id="tab-pengaturan" class="tab-content hidden space-y-5">
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <h2 class="text-lg font-extrabold text-slate-900">Manajemen Akun Pengguna &amp; Otoritas RBAC (7 Peran)</h2>
-                <p class="text-xs text-slate-500 mt-0.5">Kelola akun pengelola BUMDes, lingkup unit usaha, dan status keaktifan akses.</p>
-              </div>
-              <button type="button" onclick="openSystemUserModal()" class="px-4 py-2 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs cursor-pointer">
-                <i data-lucide="user-plus" class="w-4 h-4"></i>
-                <span>Tambah Pengguna Baru</span>
-              </button>
-            </div>
-
-            <div class="rounded-2xl border border-slate-200 overflow-hidden">
-              <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                  <thead>
-                    <tr class="bg-slate-50 text-slate-600 text-[11px] uppercase tracking-wider border-b border-slate-200">
-                      <th class="py-3 px-5 font-bold">Username</th>
-                      <th class="py-3 px-4 font-bold">Nama Lengkap &amp; Jabatan</th>
-                      <th class="py-3 px-4 font-bold">Peran RBAC</th>
-                      <th class="py-3 px-4 font-bold">Lingkup Unit</th>
-                      <th class="py-3 px-4 font-bold text-center">Status</th>
-                      <th class="py-3 px-5 font-bold text-center">Aksi</th>
-                    </tr>
-                  </thead>
-                  <tbody id="system-users-tbody" class="divide-y divide-slate-200"></tbody>
-                </table>
-              </div>
-            </div>
+              <p id="gsheet-last-sync-label" class="text-[11px] text-slate-500">Status sinkronisasi terakhir: Belum pernah disinkronkan.</p>
+            </form>
           </div>
 
           <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
@@ -1880,20 +1006,20 @@
     const AUTH_SESSION_KEY = 'KEUANGAN_BUMDES_AUTH_USER';
 
     const DEFAULT_PROFILE = {
-      namaBumdes: 'BUMDes Maju Sejahtera',
+      namaBumdes: 'BUMDes Malambora Wani',
       tahunBerdiri: '2021',
-      noAhu: 'AHU-01482.AH.01.33.Tahun 2022',
-      npwp: '94.812.345.6-831.000',
-      desa: 'Desa Pantoloan',
-      kecamatan: 'Kec. Tawaeli',
-      kabupaten: 'Kota Palu',
+      noAhu: 'AHU-06905.AH.01.33.TAHUN 2026',
+      npwp: '40.691.193.3-831.000',
+      desa: 'Desa Wani Dua',
+      kecamatan: 'Kec. Tanantovea',
+      kabupaten: 'Donggala',
       provinsi: 'Sulawesi Tengah',
-      alamat: 'Jl. Trans Sulawesi Km. 22, Kelurahan/Desa Pantoloan, Kec. Tawaeli',
-      direktur: 'Ahmad Fauzi, S.Sos.',
-      bendahara: 'Siti Rahmawati, S.E.',
-      sekretaris: 'Dewi Lestari, S.Kom.',
-      penasihat: 'H. Muhamad Nasir',
-      pengawas: 'Drs. Abdul Rahman',
+      alamat: 'Jl. Mutiara Dusun V, Desa Wani Dua, Kec. Tanantovea',
+      direktur: 'Agung Bambang Sujadmiko',
+      bendahara: '-',
+      sekretaris: '-',
+      penasihat: 'Sunardin Suaib',
+      pengawas: 'Lukman Hadi',
       metodePersediaan: 'Rata-Rata Tertimbang (Average)',
       metodePenyusutan: 'Garis Lurus (Straight Line)',
       pctPades: 35,
@@ -1902,7 +1028,7 @@
     };
 
     const DEMO_ACCOUNTS = {
-      superadmin: { username: 'superadmin', password: '123456', fullName: 'Administrator Ekosistem BEBUMDES', roleKey: 'SUPERADMIN', unitLock: 'ALL' },
+      superadmin: { username: 'superadmin', password: 'Sy@M1975', fullName: 'Administrator Ekosistem BEBUMDES', roleKey: 'SUPERADMIN', unitLock: 'ALL' },
       direktur: { username: 'direktur', password: '123456', fullName: 'Ahmad Fauzi, S.Sos. (Direktur)', roleKey: 'DIREKTUR', unitLock: 'ALL' },
       bendahara: { username: 'bendahara', password: '123456', fullName: 'Siti Rahmawati, S.E. (Bendahara)', roleKey: 'BENDAHARA', unitLock: 'ALL' },
       adminkeu: { username: 'adminkeu', password: '123456', fullName: 'Rina Marlina, A.Md.Ak. (Admin Keuangan)', roleKey: 'ADMIN_KEU', unitLock: 'ALL' },
@@ -2000,7 +1126,7 @@
     ];
 
     const INITIAL_FIXED_ASSETS = [
-      { id: 'AST-01', code: 'AST-2023-001', name: 'Gedung Kantor & Gudang Toko BUMDes', unit: 'PUSAT', location: 'Kompleks Kantor Desa Pantoloan', usefulLifeMonths: 240, acquisitionCost: 120000000, residualValue: 12000000, accumulatedDep: 4500000 },
+      { id: 'AST-01', code: 'AST-2023-001', name: 'Gedung Kantor & Gudang Toko BUMDes', unit: 'PUSAT', location: 'Kompleks Kantor Desa Wani Dua', usefulLifeMonths: 240, acquisitionCost: 120000000, residualValue: 12000000, accumulatedDep: 4500000 },
       { id: 'AST-02', code: 'AST-2024-002', name: 'Motor Roda Tiga Angkutan Distribusi', unit: 'TOKO', location: 'Unit Toko Desa', usefulLifeMonths: 60, acquisitionCost: 40000000, residualValue: 4000000, accumulatedDep: 1500000 }
     ];
 
@@ -2018,9 +1144,9 @@
         journalCategory: 'PENJUALAN',
         desc: 'Penjualan sembako dan beras premium bulan November 2026',
         status: 'POSTED',
-        createdBy: 'Nurul Hidayah (Kepala Unit Mart)',
-        verifiedBy: 'Siti Rahmawati, S.E. (Bendahara)',
-        approvedBy: 'Ahmad Fauzi, S.Sos. (Direktur)',
+        createdBy: 'Syam Digital (Kepala Unit Mart)',
+        verifiedBy: 'Siti  (Bendahara)',
+        approvedBy: 'Agung Bambang Sujadmiko (Direktur)',
         rejectNote: '',
         lines: [
           { code: '1102', debit: 51675000, credit: 0 },
@@ -2037,9 +1163,9 @@
         payee: 'Gapoktan Tani Makmur',
         desc: 'Harga pokok pembelian stok beras dan kopi sangrai',
         status: 'POSTED',
-        createdBy: 'Nurul Hidayah (Kepala Unit Mart)',
-        verifiedBy: 'Siti Rahmawati, S.E. (Bendahara)',
-        approvedBy: 'Ahmad Fauzi, S.Sos. (Direktur)',
+        createdBy: 'Syam Digital (Kepala Unit Mart)',
+        verifiedBy: 'Siti  (Bendahara)',
+        approvedBy: 'Agung Bambang Sujadmiko (Direktur)',
         rejectNote: '',
         lines: [
           { code: '5101', debit: 31200000, credit: 0 },
@@ -2055,9 +1181,9 @@
         journalCategory: 'PENERIMAAN_KAS',
         desc: 'Penerimaan jasa bagi hasil angsuran simpan pinjam anggota',
         status: 'POSTED',
-        createdBy: 'Hendra Wijaya (Kepala Unit USP)',
-        verifiedBy: 'Siti Rahmawati, S.E. (Bendahara)',
-        approvedBy: 'Ahmad Fauzi, S.Sos. (Direktur)',
+        createdBy: 'Syam Digital (Kepala Unit USP)',
+        verifiedBy: 'Siti (Bendahara)',
+        approvedBy: 'Agung Bambang Sujadmiko (Direktur)',
         rejectNote: '',
         lines: [
           { code: '1101', debit: 18500000, credit: 0 },
@@ -2073,9 +1199,9 @@
         journalCategory: 'PENERIMAAN_KAS',
         desc: 'Retribusi layanan air bersih dan tiket wisata desa',
         status: 'POSTED',
-        createdBy: 'Yuliana Sari (Kepala Unit Air)',
-        verifiedBy: 'Siti Rahmawati, S.E. (Bendahara)',
-        approvedBy: 'Ahmad Fauzi, S.Sos. (Direktur)',
+        createdBy: 'Syam Digital (Kepala Unit Air)',
+        verifiedBy: 'Siti  (Bendahara)',
+        approvedBy: 'Agung Bambang Sujadmiko (Direktur)',
         rejectNote: '',
         lines: [
           { code: '1102', debit: 14250000, credit: 0 },
@@ -2092,9 +1218,9 @@
         payee: 'Pengurus & Staf BUMDes',
         desc: 'Pembayaran honorarium pengelola dan operasional kantor pusat',
         status: 'POSTED',
-        createdBy: 'Rina Marlina, A.Md.Ak. (Admin Keuangan)',
-        verifiedBy: 'Siti Rahmawati, S.E. (Bendahara)',
-        approvedBy: 'Ahmad Fauzi, S.Sos. (Direktur)',
+        createdBy: 'Rina (Admin Keuangan)',
+        verifiedBy: 'Siti (Bendahara)',
+        approvedBy: 'Agung Bambang Sujadmiko (Direktur)',
         rejectNote: '',
         lines: [
           { code: '6101', debit: 12500000, credit: 0 },
@@ -2111,7 +1237,7 @@
         payee: 'CV Sumber Pangan Mandiri',
         desc: 'Pengajuan pengadaan stok minyak goreng dan gula pasir kemasan',
         status: 'PENDING_BENDAHARA',
-        createdBy: 'Nurul Hidayah (Kepala Unit Mart)',
+        createdBy: 'Syam Digital (Kepala Unit Mart)',
         verifiedBy: '',
         approvedBy: '',
         rejectNote: '',
@@ -2140,6 +1266,13 @@
       taxRecords: [],
       reconciledRefs: {},
       profile: { ...DEFAULT_PROFILE },
+      googleSheet: {
+        enabled: false,
+        autoSync: false,
+        webAppUrl: '',
+        sheetName: 'BUMDES_DATABASE',
+        lastSync: ''
+      },
       selectedUnit: 'ALL',
       currentRole: 'DIREKTUR',
       currentUser: null,
@@ -2416,6 +1549,13 @@
         taxRecords: Array.isArray(parsed?.taxRecords) ? parsed.taxRecords : JSON.parse(JSON.stringify(INITIAL_TAX_RECORDS)),
         reconciledRefs: parsed?.reconciledRefs && typeof parsed.reconciledRefs === 'object' ? parsed.reconciledRefs : {},
         profile: { ...DEFAULT_PROFILE, ...(parsed?.profile || {}) },
+        googleSheet: {
+          enabled: !!(parsed?.googleSheet?.enabled),
+          autoSync: !!(parsed?.googleSheet?.autoSync),
+          webAppUrl: parsed?.googleSheet?.webAppUrl || '',
+          sheetName: parsed?.googleSheet?.sheetName || 'BUMDES_DATABASE',
+          lastSync: parsed?.googleSheet?.lastSync || ''
+        },
         selectedUnit: parsed?.selectedUnit || 'ALL',
         currentRole: parsed?.currentRole || 'DIREKTUR',
         currentUser: appState.currentUser || null,
@@ -4674,270 +3814,279 @@
         date: paidDate, unit: taxItem.unit, ref: 'NTPN-' + ntpn.slice(0, 8), type: 'PENGELUARAN_KAS', journalCategory: 'PENGELUARAN_KAS',
         desc: `[Setoran Pajak] ${taxItem.taxType} (NTPN: ${ntpn})`, status: 'POSTED',
         createdBy: 'Bendahara', verifiedBy: 'Bendahara', approvedBy: 'Direktur', rejectNote: '',
-        lines: [{ code: '2102', debit: taxItem.taxAmount, credit: 0 }, { code: cashCoa, debit: 0, credit: taxItem.taxAmount }]
+        lines: [{ code: '2102', debit: Number(taxItem.taxAmount) || 0, credit: 0 }, { code: cashCoa, debit: 0, credit: Number(taxItem.taxAmount) || 0 }]
       });
+      logSystemAudit('Pajak BUMDes', `Mencatat setoran ${taxItem.taxType} dengan NTPN ${ntpn}`);
       saveState();
       closeModal();
       refreshAllViews();
-      showToast(`Setoran pajak NTPN ${ntpn} berhasil dibukukan.`, 'success');
+      showToast(`Setoran pajak ${taxItem.taxType} (${ntpn}) berhasil dibukukan.`, 'success');
     }
 
-    // 16 LAPORAN KEUANGAN & LPJ TAHUNAN
-    const REPORT_16_TITLES = {
-      1: '1. LAPORAN POSISI KEUANGAN (NERACA)',
-      2: '2. LAPORAN LABA RUGI',
-      3: '3. LAPORAN PERUBAHAN EKUITAS',
-      4: '4. LAPORAN ARUS KAS',
-      5: '5. CATATAN ATAS LAPORAN KEUANGAN (CALK)',
-      6: '6. NERACA SALDO',
-      7: '7. BUKU BESAR',
-      8: '8. BUKU KAS UMUM',
-      9: '9. BUKU BANK',
-      10: '10. LAPORAN PIUTANG',
-      11: '11. LAPORAN UTANG',
-      12: '12. LAPORAN PERSEDIAAN',
-      13: '13. LAPORAN ASET TETAP',
-      14: '14. LAPORAN PAJAK',
-      15: '15. LAPORAN KEUANGAN PER UNIT USAHA',
-      16: '16. LAPORAN KONSOLIDASI BUMDES'
-    };
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        console.warn('Gagal menyimpan state:', err);
+      }
 
-    function selectFinancialReport(repNum) {
-      appState.activeReport = repNum;
-      document.querySelectorAll('.rep-16-btn').forEach(btn => {
-        btn.className = Number(btn.dataset.rep) === repNum
-          ? 'rep-16-btn px-3.5 py-2.5 rounded-xl text-left text-xs font-bold bg-[#15803d] text-white border border-[#15803d] shadow-xs truncate transition cursor-pointer'
-          : 'rep-16-btn px-3.5 py-2.5 rounded-xl text-left text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 truncate transition cursor-pointer';
-      });
-      renderFinancialReports();
-    }
-
-    function syncReportPeriodDates() {
-      const pType = document.getElementById('rep-period-type')?.value || 'TAHUNAN';
-      const year = document.getElementById('rep-book-year')?.value || '2026';
-      const startEl = document.getElementById('rep-date-start');
-      const endEl = document.getElementById('rep-date-end');
-      if (!startEl || !endEl) return;
-      if (pType === 'TAHUNAN') {
-        startEl.value = `${year}-01-01`;
-        endEl.value = `${year}-12-31`;
+      if (appState.googleSheet?.enabled && appState.googleSheet?.autoSync && appState.googleSheet?.webAppUrl) {
+        syncToGoogleSheet(true);
       }
     }
 
-    function computeReportBalances(unitFilter, dateStart, dateEnd, cumulative = false) {
-      const balances = {};
-      appState.coa.forEach(acc => {
-        const initBal = unitFilter === 'ALL' ? (Number(acc.openingBalance) || 0) : 0;
-        balances[acc.code] = { ...acc, debitTotal: acc.normal === 'DEBET' ? initBal : 0, creditTotal: acc.normal === 'KREDIT' ? initBal : 0, endingBalance: initBal };
-      });
-      getFilteredPostedJournals(unitFilter).filter(j => j.date <= dateEnd && (cumulative || j.date >= dateStart)).forEach(j => {
-        j.lines.forEach(line => {
-          if (!balances[line.code]) {
-            const info = getAccountInfo(line.code);
-            balances[line.code] = { ...info, debitTotal: 0, creditTotal: 0, endingBalance: 0 };
-          }
-          balances[line.code].debitTotal += Number(line.debit) || 0;
-          balances[line.code].creditTotal += Number(line.credit) || 0;
+    function getSerializableDatabasePayload() {
+      const { currentUser, ...persistable } = appState;
+      return {
+        exportedAt: new Date().toISOString(),
+        bumdesName: appState.profile?.namaBumdes || 'BUMDes Maju Sejahtera',
+        data: persistable
+      };
+    }
+
+    function renderGoogleSheetSettings() {
+      const cfg = appState.googleSheet || {
+        enabled: false,
+        autoSync: false,
+        webAppUrl: '',
+        sheetName: 'BUMDES_DATABASE',
+        lastSync: ''
+      };
+
+      const urlEl = document.getElementById('gsheet-webapp-url');
+      const nameEl = document.getElementById('gsheet-sheet-name');
+      const enEl = document.getElementById('gsheet-enabled');
+      const autoEl = document.getElementById('gsheet-autosync');
+      const badgeEl = document.getElementById('gsheet-status-badge');
+      const syncLbl = document.getElementById('gsheet-last-sync-label');
+
+      if (urlEl) urlEl.value = cfg.webAppUrl || '';
+      if (nameEl) nameEl.value = cfg.sheetName || 'BUMDES_DATABASE';
+      if (enEl) enEl.checked = !!cfg.enabled;
+      if (autoEl) autoEl.checked = !!cfg.autoSync;
+
+      if (badgeEl) {
+        if (cfg.enabled && cfg.webAppUrl) {
+          badgeEl.className = 'px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#15803d] text-[11px] font-bold';
+          badgeEl.textContent = cfg.autoSync ? 'Aktif (Auto-Sync)' : 'Aktif (Manual)';
+        } else if (cfg.webAppUrl) {
+          badgeEl.className = 'px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold';
+          badgeEl.textContent = 'Nonaktif';
+        } else {
+          badgeEl.className = 'px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold';
+          badgeEl.textContent = 'Belum Dikonfigurasi';
+        }
+      }
+
+      if (syncLbl) {
+        syncLbl.textContent = cfg.lastSync
+          ? `Status sinkronisasi terakhir: ${cfg.lastSync}`
+          : 'Status sinkronisasi terakhir: Belum pernah disinkronkan.';
+      }
+    }
+
+    function saveGoogleSheetConfig(e) {
+      e.preventDefault();
+      const webAppUrl = (document.getElementById('gsheet-webapp-url')?.value || '').trim();
+      const sheetName = (document.getElementById('gsheet-sheet-name')?.value || 'BUMDES_DATABASE').trim() || 'BUMDES_DATABASE';
+      const enabled = !!document.getElementById('gsheet-enabled')?.checked;
+      const autoSync = !!document.getElementById('gsheet-autosync')?.checked;
+
+      if (enabled && !webAppUrl) {
+        showToast('Masukkan URL Google Apps Script Web App terlebih dahulu.', 'error');
+        return;
+      }
+
+      appState.googleSheet = {
+        ...appState.googleSheet,
+        webAppUrl,
+        sheetName,
+        enabled,
+        autoSync
+      };
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {}
+
+      logSystemAudit('Google Sheets', `Memperbarui konfigurasi Google Sheets (${sheetName})`);
+      renderGoogleSheetSettings();
+      showToast('Pengaturan Google Sheets berhasil disimpan.', 'success');
+    }
+
+    async function testGoogleSheetConnection() {
+      const url = (document.getElementById('gsheet-webapp-url')?.value || appState.googleSheet?.webAppUrl || '').trim();
+      if (!url) {
+        showToast('Isi URL Google Apps Script Web App terlebih dahulu.', 'error');
+        return;
+      }
+      showToast('Menguji koneksi ke Google Apps Script...', 'info');
+      try {
+        const res = await fetch(`${url}?action=ping`, { method: 'GET', mode: 'cors' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const text = await res.text();
+        showToast(`Koneksi berhasil! Respon server: ${text.slice(0, 80)}`, 'success');
+      } catch (err) {
+        showToast('Tidak dapat membaca respon langsung (periksa deployment Web App "Anyone" atau uji kirim data).', 'error');
+      }
+    }
+
+    let isSyncingToSheet = false;
+    async function syncToGoogleSheet(silent = false) {
+      const cfg = appState.googleSheet || {};
+      const url = (document.getElementById('gsheet-webapp-url')?.value || cfg.webAppUrl || '').trim();
+      const sheetName = (document.getElementById('gsheet-sheet-name')?.value || cfg.sheetName || 'BUMDES_DATABASE').trim();
+
+      if (!url) {
+        if (!silent) showToast('URL Google Apps Script Web App belum diisi.', 'error');
+        return;
+      }
+      if (isSyncingToSheet) return;
+      isSyncingToSheet = true;
+
+      if (!silent) showToast('Mengirim data ke Google Sheets...', 'info');
+
+      try {
+        const payload = {
+          action: 'save_state',
+          sheetName,
+          ...getSerializableDatabasePayload()
+        };
+
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
         });
-      });
-      Object.values(balances).forEach(b => {
-        b.endingBalance = b.normal === 'DEBET' ? (b.debitTotal - b.creditTotal) : (b.creditTotal - b.debitTotal);
-      });
-      return balances;
-    }
 
-    function renderFinancialReports() {
-      const repNum = Number(appState.activeReport) || 1;
-      const p = appState.profile || DEFAULT_PROFILE;
-      const repUnitSel = document.getElementById('rep-unit-select');
-      const unitFilter = repNum === 16 ? 'ALL' : (repUnitSel?.value || 'ALL');
-      const dateStart = document.getElementById('rep-date-start')?.value || '2026-01-01';
-      const dateEnd = document.getElementById('rep-date-end')?.value || '2026-12-31';
+        const nowLabel = new Date().toLocaleString('id-ID', {
+          day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit'
+        });
+        appState.googleSheet = {
+          ...cfg,
+          webAppUrl: url,
+          sheetName,
+          lastSync: `Terkirim ke ${sheetName} pada ${nowLabel}`
+        };
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch (err) {}
 
-      document.getElementById('rep-doc-bumdes-name').textContent = p.namaBumdes.toUpperCase();
-      document.getElementById('rep-doc-location').innerHTML = `${p.desa}, ${p.kecamatan}, ${p.kabupaten} &mdash; ${p.provinsi}`;
-      document.getElementById('rep-doc-legal').innerHTML = `${p.alamat} &bull; Badan Hukum: ${p.noAhu}`;
-      document.getElementById('rep-doc-title').textContent = REPORT_16_TITLES[repNum] || REPORT_16_TITLES[1];
-      document.getElementById('rep-doc-entity-sub').innerHTML = `Entitas Pelaporan: <strong class="text-slate-700">${unitFilter === 'ALL' ? 'Konsolidasi Seluruh Unit Usaha BUMDes' : (UNITS[unitFilter] || unitFilter)}</strong>`;
-      document.getElementById('rep-sign-role-penasihat').textContent = `Kepala ${p.desa}`;
-      document.getElementById('rep-sign-name-penasihat').textContent = p.penasihat;
-      document.getElementById('rep-sign-name-direktur').textContent = p.direktur;
-      document.getElementById('rep-sign-name-bendahara').textContent = p.bendahara;
-
-      const bodyEl = document.getElementById('rep-doc-body');
-      const cumBal = computeReportBalances(unitFilter, dateStart, dateEnd, true);
-      const perBal = computeReportBalances(unitFilter, dateStart, dateEnd, false);
-
-      let netProfitCum = 0;
-      Object.values(cumBal).forEach(acc => {
-        if (acc.category === '4') netProfitCum += acc.endingBalance;
-        else if (['5', '6', '7'].includes(acc.category)) netProfitCum += acc.normal === 'KREDIT' ? acc.endingBalance : -acc.endingBalance;
-      });
-
-      if (repNum === 1 || repNum === 16) {
-        const asetLancar = Object.values(cumBal).filter(a => a.category === '1' && a.subcat === 'Aset Lancar' && a.endingBalance !== 0);
-        const asetTetap = Object.values(cumBal).filter(a => a.category === '1' && a.subcat !== 'Aset Lancar' && a.endingBalance !== 0);
-        const kewajiban = Object.values(cumBal).filter(a => a.category === '2' && a.endingBalance !== 0);
-        const ekuitas = Object.values(cumBal).filter(a => a.category === '3' && a.endingBalance !== 0);
-        const totAset = asetLancar.reduce((s, a) => s + a.endingBalance, 0) + asetTetap.reduce((s, a) => s + (a.normal === 'KREDIT' ? -a.endingBalance : a.endingBalance), 0);
-        const totPasiva = kewajiban.reduce((s, a) => s + a.endingBalance, 0) + ekuitas.reduce((s, a) => s + a.endingBalance, 0) + netProfitCum;
-
-        bodyEl.innerHTML = `
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div class="rounded-xl border border-slate-200 overflow-hidden">
-              <div class="px-4 py-2.5 bg-[#0c4a34] text-white text-xs font-extrabold uppercase">ASET (AKTIVA)</div>
-              <table class="w-full text-xs sm:text-sm border-collapse">
-                <tbody>
-                  ${[...asetLancar, ...asetTetap].map(a => `<tr class="border-t border-slate-100"><td class="py-2 px-4">${a.code} - ${a.name}</td><td class="py-2 px-4 text-right font-semibold">${formatRupiah(a.normal === 'KREDIT' ? -a.endingBalance : a.endingBalance)}</td></tr>`).join('')}
-                </tbody>
-                <tfoot><tr class="border-t-2 border-slate-800 bg-slate-100 font-extrabold"><td class="py-3 px-4">TOTAL ASET</td><td class="py-3 px-4 text-right text-[#15803d]">${formatRupiah(totAset)}</td></tr></tfoot>
-              </table>
-            </div>
-            <div class="rounded-xl border border-slate-200 overflow-hidden">
-              <div class="px-4 py-2.5 bg-[#0c4a34] text-white text-xs font-extrabold uppercase">KEWAJIBAN &amp; EKUITAS</div>
-              <table class="w-full text-xs sm:text-sm border-collapse">
-                <tbody>
-                  ${[...kewajiban, ...ekuitas].map(a => `<tr class="border-t border-slate-100"><td class="py-2 px-4">${a.code} - ${a.name}</td><td class="py-2 px-4 text-right font-semibold">${formatRupiah(a.endingBalance)}</td></tr>`).join('')}
-                  <tr class="border-t border-slate-100"><td class="py-2 px-4">Laba / (Rugi) Periode Berjalan</td><td class="py-2 px-4 text-right font-bold text-[#15803d]">${formatRupiah(netProfitCum)}</td></tr>
-                </tbody>
-                <tfoot><tr class="border-t-2 border-slate-800 bg-slate-100 font-extrabold"><td class="py-3 px-4">TOTAL KEWAJIBAN &amp; EKUITAS</td><td class="py-3 px-4 text-right text-blue-700">${formatRupiah(totPasiva)}</td></tr></tfoot>
-              </table>
-            </div>
-          </div>
-        `;
-      } else if (repNum === 2) {
-        const revs = Object.values(perBal).filter(a => a.category === '4' && a.endingBalance !== 0);
-        const hpps = Object.values(perBal).filter(a => a.category === '5' && a.endingBalance !== 0);
-        const exps = Object.values(perBal).filter(a => ['6', '7'].includes(a.category) && a.endingBalance !== 0);
-        const totRev = revs.reduce((s, a) => s + a.endingBalance, 0);
-        const totHpp = hpps.reduce((s, a) => s + a.endingBalance, 0);
-        const totExp = exps.reduce((s, a) => s + a.endingBalance, 0);
-        const net = totRev - totHpp - totExp;
-
-        bodyEl.innerHTML = `
-          <div class="rounded-xl border border-slate-200 overflow-hidden">
-            <table class="w-full text-xs sm:text-sm border-collapse">
-              <tbody>
-                <tr class="bg-slate-50 font-extrabold"><td colspan="2" class="py-2 px-5">PENDAPATAN</td></tr>
-                ${revs.map(a => `<tr class="border-t border-slate-100"><td class="py-2 px-5">${a.code} - ${a.name}</td><td class="py-2 px-5 text-right font-semibold">${formatRupiah(a.endingBalance)}</td></tr>`).join('')}
-                <tr class="bg-slate-50 font-extrabold border-t"><td colspan="2" class="py-2 px-5">HPP &amp; BEBAN</td></tr>
-                ${[...hpps, ...exps].map(a => `<tr class="border-t border-slate-100"><td class="py-2 px-5">${a.code} - ${a.name}</td><td class="py-2 px-5 text-right font-semibold text-rose-600">${formatRupiah(a.endingBalance)}</td></tr>`).join('')}
-              </tbody>
-              <tfoot><tr class="border-t-2 border-slate-800 bg-slate-100 font-extrabold"><td class="py-3 px-5">LABA / (RUGI) BERSIH</td><td class="py-3 px-5 text-right text-[#15803d]">${formatRupiah(net)}</td></tr></tfoot>
-            </table>
-          </div>
-        `;
-      } else {
-        const um = computeFinancialMetrics(unitFilter);
-        bodyEl.innerHTML = `
-          <div class="rounded-xl border border-slate-200 p-5 bg-slate-50/60 space-y-2 text-xs sm:text-sm">
-            <p><strong>Ringkasan Entitas (${REPORT_16_TITLES[repNum]}):</strong></p>
-            <p>Total Pendapatan: <strong class="text-[#15803d]">${formatRupiah(um.totalPendapatan)}</strong> &bull; Total Beban: <strong class="text-rose-600">${formatRupiah(um.totalBeban)}</strong> &bull; Laba Bersih: <strong>${formatRupiah(um.labaBersih)}</strong> &bull; Total Aset: <strong>${formatRupiah(um.totalAset)}</strong></p>
-          </div>
-        `;
+        renderGoogleSheetSettings();
+        if (!silent) {
+          logSystemAudit('Google Sheets', `Mengirim backup data ke sheet ${sheetName}`);
+          showToast(`Data berhasil dikirim ke Google Sheet (${sheetName}).`, 'success');
+        }
+      } catch (err) {
+        if (!silent) showToast('Gagal mengirim data ke Google Sheets. Periksa koneksi internet dan URL Web App.', 'error');
+      } finally {
+        isSyncingToSheet = false;
       }
     }
 
-    function downloadReportPDF() {
-      showToast('Menyiapkan dokumen PDF siap cetak...', 'info');
-      setTimeout(() => window.print(), 200);
+    async function pullFromGoogleSheet() {
+      const cfg = appState.googleSheet || {};
+      const url = (document.getElementById('gsheet-webapp-url')?.value || cfg.webAppUrl || '').trim();
+      const sheetName = (document.getElementById('gsheet-sheet-name')?.value || cfg.sheetName || 'BUMDES_DATABASE').trim();
+
+      if (!url) {
+        showToast('URL Google Apps Script Web App belum diisi.', 'error');
+        return;
+      }
+
+      showToast('Mengambil data terbaru dari Google Sheets...', 'info');
+      try {
+        const res = await fetch(`${url}?action=load&sheetName=${encodeURIComponent(sheetName)}`, { method: 'GET', mode: 'cors' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        const incomingData = json?.data || json;
+
+        if (!incomingData || !Array.isArray(incomingData.coa) || !Array.isArray(incomingData.journals)) {
+          showToast('Data dari Google Sheets tidak memiliki struktur database BUMDes yang valid.', 'error');
+          return;
+        }
+
+        const nowLabel = new Date().toLocaleString('id-ID', {
+          day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+        });
+
+        const merged = {
+          ...incomingData,
+          googleSheet: {
+            ...cfg,
+            webAppUrl: url,
+            sheetName,
+            lastSync: `Diambil dari ${sheetName} pada ${nowLabel}`
+          }
+        };
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+        loadState();
+        logSystemAudit('Google Sheets', `Memuat ulang data dari sheet ${sheetName}`);
+        refreshAllViews();
+        showToast('Data berhasil dimuat ulang dari Google Sheets!', 'success');
+      } catch (err) {
+        showToast('Gagal mengambil data dari Google Sheets. Pastikan script doGet mendukung ?action=load.', 'error');
+      }
     }
 
-    function exportReportExcel() {
-      const repNum = Number(appState.activeReport) || 1;
-      const title = REPORT_16_TITLES[repNum] || 'Laporan_BUMDes';
-      const rows = [[`"${title}"`], []];
-      document.querySelectorAll('#rep-doc-body table tr').forEach(tr => {
-        const cols = Array.from(tr.querySelectorAll('th, td')).map(td => `"${td.innerText.replace(/"/g, '""').trim()}"`);
-        if (cols.length) rows.push(cols);
-      });
-      const blob = new Blob(['\uFEFF' + rows.map(r => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `${title.replace(/[^a-zA-Z0-9]+/g, '_')}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('Laporan berhasil diekspor ke CSV.', 'success');
-    }
+    function openGoogleSheetGuideModal() {
+      const sampleCode = `function doGet(e) {
+  const action = (e.parameter.action || 'ping').toLowerCase();
+  const sheetName = e.parameter.sheetName || 'BUMDES_DATABASE';
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName(sheetName) || ss.insertSheet(sheetName);
 
-    function renderLpjTahunanPage() {
-      const p = appState.profile || DEFAULT_PROFILE;
-      const year = document.getElementById('lpj-year-select')?.value || '2026';
-      const cleanDesa = p.desa.replace(/^Desa\s+/i, '');
-      const m = computeFinancialMetrics('ALL');
+  if (action === 'load') {
+    const raw = sheet.getRange('A1').getValue();
+    return ContentService
+      .createTextOutput(raw || JSON.stringify({ ok: false, message: 'Kosong' }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
 
-      document.getElementById('lpj-cover-pemdes').innerHTML = `PEMERINTAH DESA ${cleanDesa.toUpperCase()} &bull; ${p.kecamatan.toUpperCase()}`;
-      document.getElementById('lpj-cover-kabprov').innerHTML = `${p.kabupaten.toUpperCase()} &mdash; PROVINSI ${p.provinsi.toUpperCase()}`;
-      document.getElementById('lpj-cover-title').innerHTML = `LAPORAN PERTANGGUNGJAWABAN TAHUNAN<br />${p.namaBumdes.toUpperCase()} TAHUN BUKU ${year}`;
-      document.getElementById('lpj-cover-bumdes-name').textContent = p.namaBumdes;
-      document.getElementById('lpj-cover-ahu').innerHTML = `Badan Hukum Kemenkumham: <strong>${p.noAhu}</strong>`;
-      document.getElementById('lpj-cover-address').textContent = p.alamat;
+  return ContentService
+    .createTextOutput(JSON.stringify({ ok: true, status: 'ONLINE', sheet: sheetName }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
 
-      document.getElementById('lpj-stat-pendapatan').textContent = formatRupiah(m.totalPendapatan);
-      document.getElementById('lpj-stat-beban').textContent = formatRupiah(m.totalBeban);
-      document.getElementById('lpj-stat-laba').textContent = formatRupiah(m.labaBersih);
-      document.getElementById('lpj-stat-aset').textContent = formatRupiah(m.totalAset);
+function doPost(e) {
+  const body = JSON.parse(e.postData.contents || '{}');
+  const sheetName = body.sheetName || 'BUMDES_DATABASE';
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName(sheetName) || ss.insertSheet(sheetName);
 
-      let sumRev = 0, sumExp = 0;
-      document.getElementById('lpj-units-tbody').innerHTML = (appState.units || []).map(u => {
-        const um = computeFinancialMetrics(u.id);
-        sumRev += um.totalPendapatan;
-        sumExp += um.totalBeban;
-        return `<tr><td class="py-2.5 px-4 font-mono font-bold">${u.code}</td><td class="py-2.5 px-4 font-bold">${u.name}</td><td class="py-2.5 px-4">${u.headName}</td><td class="py-2.5 px-4 text-right text-[#15803d] font-semibold">${formatRupiah(um.totalPendapatan)}</td><td class="py-2.5 px-4 text-right text-rose-600 font-semibold">${formatRupiah(um.totalBeban)}</td><td class="py-2.5 px-4 text-right font-extrabold">${formatRupiah(um.labaBersih)}</td></tr>`;
-      }).join('');
+  sheet.getRange('A1').setValue(JSON.stringify(body.data || body));
+  sheet.getRange('A2').setValue('Terakhir diperbarui: ' + new Date().toISOString());
 
-      document.getElementById('lpj-units-tfoot').innerHTML = `<tr class="border-t-2 border-slate-800 bg-slate-100 font-extrabold"><td colspan="3" class="py-3 px-4">TOTAL KONSOLIDASI</td><td class="py-3 px-4 text-right text-[#15803d]">${formatRupiah(sumRev)}</td><td class="py-3 px-4 text-right text-rose-600">${formatRupiah(sumExp)}</td><td class="py-3 px-4 text-right">${formatRupiah(sumRev - sumExp)}</td></tr>`;
+  return ContentService
+    .createTextOutput(JSON.stringify({ ok: true, savedAt: new Date().toISOString() }))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
 
-      const net = Math.max(0, m.labaBersih);
-      const pades = Math.round(net * ((p.pctPades ?? 35) / 100));
-      const modal = Math.round(net * ((p.pctModal ?? 40) / 100));
-      const sosial = Math.max(0, net - pades - modal);
+      const escapedCode = sampleCode.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-      document.getElementById('lpj-allocation-tbody').innerHTML = `
-        <tr><td class="py-2.5 px-4 font-semibold">1. Kontribusi PADes</td><td class="py-2.5 px-4 text-center font-bold">${p.pctPades}%</td><td class="py-2.5 px-4 text-right font-extrabold text-[#15803d]">${formatRupiah(pades)}</td></tr>
-        <tr><td class="py-2.5 px-4 font-semibold">2. Penambahan Modal BUMDes</td><td class="py-2.5 px-4 text-center font-bold">${p.pctModal}%</td><td class="py-2.5 px-4 text-right font-extrabold">${formatRupiah(modal)}</td></tr>
-        <tr><td class="py-2.5 px-4 font-semibold">3. Dana Sosial &amp; Cadangan</td><td class="py-2.5 px-4 text-center font-bold">${p.pctSosial}%</td><td class="py-2.5 px-4 text-right font-extrabold">${formatRupiah(sosial)}</td></tr>
-      `;
-
-      document.getElementById('lpj-sign-place-date').textContent = `${cleanDesa}, 31 Desember ${year}`;
-      document.getElementById('lpj-sign-role-penasihat').textContent = `Penasihat / Kepala ${p.desa}`;
-      document.getElementById('lpj-sign-name-penasihat').textContent = p.penasihat;
-      document.getElementById('lpj-sign-name-direktur').textContent = p.direktur;
-      document.getElementById('lpj-sign-name-bendahara').textContent = p.bendahara;
-    }
-
-    function downloadLpjPdf() {
-      showToast('Menyiapkan LPJ Tahunan siap cetak...', 'info');
-      setTimeout(() => window.print(), 200);
-    }
-
-    function exportLpjExcel() {
-      const p = appState.profile || DEFAULT_PROFILE;
-      const year = document.getElementById('lpj-year-select')?.value || '2026';
-      const m = computeFinancialMetrics('ALL');
-      const rows = [
-        [`"LPJ TAHUNAN ${p.namaBumdes.toUpperCase()} ${year}"`],
-        ['"Total Pendapatan"', m.totalPendapatan],
-        ['"Total Beban"', m.totalBeban],
-        ['"Laba Bersih"', m.labaBersih],
-        ['"Total Aset"', m.totalAset]
-      ];
-      const blob = new Blob(['\uFEFF' + rows.map(r => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `LPJ_Tahunan_${year}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('LPJ Tahunan berhasil diekspor ke CSV.', 'success');
+      openModal(
+        'Panduan & Kode Google Apps Script',
+        `
+          <div class="space-y-3 text-xs text-slate-600">
+            <ol class="list-decimal pl-4 space-y-1 text-slate-700">
+              <li>Buka <strong>Google Sheets</strong> baru, lalu klik menu <strong>Extensions &gt; Apps Script</strong>.</li>
+              <li>Salin kode di bawah ini ke editor Apps Script dan simpan (<strong>Save</strong>).</li>
+              <li>Klik <strong>Deploy &gt; New deployment</strong> &rarr; pilih tipe <strong>Web app</strong>.</li>
+              <li>Atur <em>Execute as</em> ke <strong>Me</strong> dan <em>Who has access</em> ke <strong>Anyone</strong>, lalu salin URL Web App ke form pengaturan.</li>
+            </ol>
+            <pre class="p-3 rounded-xl bg-slate-900 text-emerald-200 font-mono text-[11px] overflow-x-auto leading-relaxed"><code>${escapedCode}</code></pre>
+          </div>
+        `,
+        `
+          <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-[#15803d] text-white text-xs font-bold">Tutup</button>
+        `
+      );
     }
 
     function renderSettingsAndAuditPage() {
+      renderGoogleSheetSettings();
       document.getElementById('system-users-tbody').innerHTML = (appState.systemUsers || []).map(u => `
         <tr class="hover:bg-slate-50/80">
           <td class="py-3 px-5 font-mono text-xs font-bold text-slate-900">${u.username}</td>
