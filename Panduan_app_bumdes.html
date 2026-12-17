@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panduan Pengoperasian Aplikasi KEUANGAN BUMDES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald-950: #041d14;
+      --emerald-900: #062c1e;
+      --emerald-800: #093b29;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-500: #10b981;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+      --gold: #facc15;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --white: #ffffff;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 25px -5px rgba(6, 44, 30, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--slate-50);
+      color: var(--slate-800);
+      line-height: 1.65;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.875em;
+      background-color: var(--slate-100);
+      color: var(--emerald-800);
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--slate-200);
+    }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(135deg, var(--emerald-800) 0%, var(--emerald-900) 55%, var(--emerald-950) 100%);
+      color: var(--white);
+      padding: 48px 24px 56px;
+      border-bottom: 4px solid var(--emerald-500);
+    }
+
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .pill-gold {
+      background-color: var(--gold);
+      color: var(--emerald-950);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .pill-glass {
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--emerald-100);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      max-width: 780px;
+      color: rgba(236, 253, 245, 0.88);
+      font-size: 0.98rem;
+    }
+
+    .hero-actions {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background-color: var(--emerald-500);
+      color: var(--emerald-950);
+    }
+
+    .btn-primary:hover {
+      background-color: #34d399;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1180px;
+      margin: -28px auto 64px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Sticky TOC Sidebar */
+    .toc {
+      position: sticky;
+      top: 20px;
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toc-title {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--slate-500);
+      margin-bottom: 12px;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .toc-list a {
+      display: block;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      color: var(--slate-700);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a:hover {
+      background-color: var(--emerald-50);
+      color: var(--emerald-700);
+    }
+
+    /* Content Cards */
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .card {
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--slate-100);
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background-color: var(--emerald-600);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--slate-900);
+      letter-spacing: -0.01em;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--emerald-800);
+      margin: 18px 0 8px;
+    }
+
+    .card p {
+      color: var(--slate-700);
+      font-size: 0.94rem;
+      margin-bottom: 12px;
+    }
+
+    ol.steps, ul.bullets {
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--slate-700);
+      font-size: 0.93rem;
+    }
+
+    ol.steps li::marker {
+      font-weight: 700;
+      color: var(--emerald-700);
+    }
+
+    ul.bullets li::marker {
+      color: var(--emerald-600);
+    }
+
+    .nested-list {
+      margin-top: 6px;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    /* Callout Box */
+    .callout {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background-color: var(--emerald-50);
+      border-left: 4px solid var(--emerald-600);
+      color: var(--slate-800);
+      font-size: 0.88rem;
+    }
+
+    .callout strong {
+      color: var(--emerald-800);
+    }
+
+    /* Flow Diagram Strip */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+
+    .flow-box {
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .flow-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background-color: var(--emerald-100);
+      color: var(--emerald-800);
+      margin-bottom: 6px;
+    }
+
+    .flow-box p {
+      font-size: 0.84rem;
+      margin-bottom: 0;
+      color: var(--slate-600);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 24px 16px 40px;
+      color: var(--slate-500);
+      font-size: 0.84rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .container {
+        grid-template-columns: 1fr;
+        margin-top: -20px;
+      }
+      .toc {
+        position: static;
+      }
+      .flow-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background-color: var(--white);
+      }
+      .hero {
+        background: var(--emerald-900);
+        padding: 28px 20px;
+      }
+      .hero-actions, .toc {
+        display: none;
+      }
+      .container {
+        display: block;
+        margin: 16px auto;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid var(--slate-300);
+        margin-bottom: 16px;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="badge-row">
+        <span class="pill-gold">Dokumentasi Operasional</span>
+        <span class="pill-glass">Double-Entry &bull; RBAC &bull; Konsolidasi Unit</span>
+      </div>
+      <h1>Panduan Pengoperasian Aplikasi KEUANGAN BUMDES</h1>
+      <p>
+        Petunjuk langkah demi langkah untuk mengoperasikan sistem informasi pengelolaan keuangan dan akuntansi
+        <strong>KEUANGAN BUMDES</strong> (berbasis pembukuan berpasangan / <em>double-entry</em>, persetujuan
+        berjenjang, dan konsolidasi unit usaha).
+      </p>
+      <div class="hero-actions">
+        <a href="#bagian-1" class="btn btn-primary">Mulai Membaca Panduan</a>
+        <button type="button" onclick="window.print()" class="btn btn-outline">Cetak / Simpan PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <aside class="toc" aria-label="Daftar Isi Panduan">
+      <div class="toc-title">Daftar Bagian</div>
+      <ul class="toc-list">
+        <li><a href="#bagian-1">1. Masuk &amp; Pemilihan Peran</a></li>
+        <li><a href="#bagian-2">2. Pengaturan Awal</a></li>
+        <li><a href="#bagian-3">3. Transaksi Harian</a></li>
+        <li><a href="#bagian-4">4. Alur Persetujuan</a></li>
+        <li><a href="#bagian-5">5. Buku Pembantu</a></li>
+        <li><a href="#bagian-6">6. Jurnal, Buku Besar &amp; LPJ</a></li>
+        <li><a href="#bagian-7">7. Pengaturan, Cloud &amp; Audit</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <!-- Bagian 1 -->
+      <section id="bagian-1" class="card">
+        <div class="card-header">
+          <span class="step-num">1</span>
+          <h2>Masuk ke Sistem &amp; Pemilihan Peran (RBAC)</h2>
+        </div>
+        <ol class="steps">
+          <li>Buka aplikasi di peramban (<em>browser</em>).</li>
+          <li>
+            Pada layar <strong>Masuk Sistem Keuangan</strong>, masukkan <strong>Username</strong> dan
+            <strong>Password</strong> akun jabatan resmi Anda, atau klik salah satu tombol
+            <strong>Akun Simulasi Demo</strong> untuk mengisi data otomatis (<em>password</em> standar akun demo:
+            <code>123456</code>).
+          </li>
+          <li>Klik tombol <strong>Masuk ke Dashboard Keuangan</strong>.</li>
+          <li>
+            Setelah masuk, Anda dapat:
+            <ul class="nested-list bullets">
+              <li>Memantau peran aktif di pojok kanan atas <em>header</em> (serta berpindah peran simulasi melalui <em>dropdown</em> peran bila diperlukan).</li>
+              <li>Memfilter tampilan data berdasarkan <strong>Unit Usaha</strong> tertentu atau memilih <strong>Semua Unit (Konsolidasi)</strong> pada <em>header</em>.</li>
+              <li>Membuka/menutup menu navigasi samping menggunakan tombol ikon panel di kiri atas (terutama pada layar ponsel/tablet).</li>
+            </ul>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Bagian 2 -->
+      <section id="bagian-2" class="card">
+        <div class="card-header">
+          <span class="step-num">2</span>
+          <h2>Pengaturan Awal (Profil BUMDes, Unit Usaha, COA, Kas/Bank &amp; Periode)</h2>
+        </div>
+        <p>Sebelum pencatatan rutin berjalan, pastikan data induk sudah sesuai:</p>
+        <ul class="bullets">
+          <li>
+            <strong>Profil BUMDes</strong> (<code>UTAMA &gt; Profil BUMDes</code>):
+            <ul class="nested-list bullets">
+              <li>Lengkapi identitas lembaga, nomor badan hukum/AHU, NPWP, alamat, susunan pengurus (Penasihat/Kades, Direktur, Bendahara, Sekretaris, Pengawas), metode persediaan/penyusutan, serta persentase alokasi <strong>PADes</strong>, <strong>Cadangan Modal</strong>, dan <strong>Dana Sosial</strong>.</li>
+              <li>Klik <strong>Simpan Profil BUMDes</strong>.</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Unit Usaha</strong> (<code>UTAMA &gt; Unit Usaha</code>): lihat ringkasan pendapatan, beban, dan laba tiap unit, atau klik <strong>Tambah Unit Usaha</strong> / <strong>Edit</strong> untuk mengelola daftar unit usaha.
+          </li>
+          <li>
+            <strong>Master Akun (COA)</strong> (<code>MASTER &amp; KAS &gt; Master Akun (COA)</code>): saring akun berdasarkan kelompok (<code>1 - Aset</code> hingga <code>6 - Beban</code>) atau kolom pencarian, lalu klik <strong>+ Tambah Akun</strong> atau <strong>Edit</strong> untuk menyesuaikan kode, nama, saldo normal (<code>DEBET</code>/<code>KREDIT</code>), dan saldo awal akun.
+          </li>
+          <li>
+            <strong>Kas &amp; Bank</strong> (<code>MASTER &amp; KAS &gt; Kas &amp; Bank</code>): pantau saldo kas tunai dan rekening bank, tambah rekening/kas baru (<strong>Tambah Kas / Bank</strong>), catat perpindahan dana antar kas/bank (<strong>Transfer Antar Kas/Bank</strong>), serta tandai kecocokan mutasi pada tabel <strong>Mutasi &amp; Rekonsiliasi Kas / Bank</strong>.
+          </li>
+          <li>
+            <strong>Periode Akuntansi</strong> (<code>MASTER &amp; KAS &gt; Periode Akuntansi</code>): buka periode baru (<strong>Buka Periode Baru</strong>) atau ubah status periode (<code>OPEN</code>, <code>CLOSED</code>, <code>LOCKED</code>) sesuai siklus tutup buku bulanan.
+          </li>
+        </ul>
+      </section>
+
+      <!-- Bagian 3 -->
+      <section id="bagian-3" class="card">
+        <div class="card-header">
+          <span class="step-num">3</span>
+          <h2>Pencatatan Transaksi Harian</h2>
+        </div>
+
+        <h3>A. Transaksi Pemasukan</h3>
+        <ol class="steps">
+          <li>Buka menu <strong>Transaksi Pemasukan</strong>.</li>
+          <li>Klik <strong>+ Catat Pemasukan</strong>.</li>
+          <li>Isi nomor transaksi, tanggal, unit usaha, akun kas/bank tujuan (Debet), akun pendapatan (Kredit), nominal, nomor kwitansi, dan uraian penerimaan.</li>
+          <li>Klik <strong>Simpan Pemasukan</strong>. Transaksi yang dibuat oleh peran dengan otoritas penuh langsung terposting (<code>POSTED</code>), sedangkan peran tertentu akan masuk ke antrean persetujuan.</li>
+        </ol>
+
+        <h3>B. Transaksi Pengeluaran</h3>
+        <ol class="steps">
+          <li>Buka menu <strong>Transaksi Pengeluaran</strong>.</li>
+          <li>Klik <strong>+ Ajukan Pengeluaran</strong>.</li>
+          <li>Isi nomor transaksi, tanggal, unit usaha, penerima/vendor, pos beban/HPP (Debet), sumber kas/bank (Kredit), nominal, nomor nota, dan uraian belanja.</li>
+          <li>Klik <strong>Ajukan Pengeluaran</strong> untuk mengirim transaksi ke meja persetujuan.</li>
+        </ol>
+      </section>
+
+      <!-- Bagian 4 -->
+      <section id="bagian-4" class="card">
+        <div class="card-header">
+          <span class="step-num">4</span>
+          <h2>Alur Persetujuan (Maker &rarr; Checker &rarr; Approver)</h2>
+        </div>
+
+        <div class="flow-grid">
+          <div class="flow-box">
+            <span class="flow-tag">Maker</span>
+            <p>Menginput transaksi pemasukan atau pengeluaran beserta bukti pendukung.</p>
+          </div>
+          <div class="flow-box">
+            <span class="flow-tag">Checker</span>
+            <p>Bendahara memeriksa kelengkapan &amp; ketepatan akun sebelum meneruskan ke Direktur.</p>
+          </div>
+          <div class="flow-box">
+            <span class="flow-tag">Approver</span>
+            <p>Direktur menyetujui dan membukukan (<code>POSTED</code>) transaksi ke jurnal &amp; buku besar.</p>
+          </div>
+        </div>
+
+        <ol class="steps">
+          <li>Buka menu <strong>Persetujuan</strong> (jumlah antrean terlihat pada lencana di menu samping).</li>
+          <li>Tinjau detail transaksi yang menunggu tindakan, lalu isi kolom <strong>Catatan pemeriksaan / persetujuan</strong>.</li>
+          <li>
+            Gunakan tombol aksi sesuai hak akses peran aktif:
+            <ul class="nested-list bullets">
+              <li><strong>Periksa Bendahara</strong>: memverifikasi transaksi dan meneruskannya ke tahap persetujuan Direktur.</li>
+              <li><strong>Setujui &amp; Bukukan</strong>: menyetujui transaksi dan membukukannya (<code>POSTED</code>) ke jurnal serta buku besar.</li>
+              <li><strong>Tolak</strong>: menolak transaksi dengan alasan catatan yang wajib diisi.</li>
+            </ul>
+          </li>
+          <li>Pantau seluruh jejak tindakan pada tabel <strong>Riwayat Pemeriksaan, Persetujuan &amp; Catatan Pengawas</strong>.</li>
+        </ol>
+      </section>
+
+      <!-- Bagian 5 -->
+      <section id="bagian-5" class="card">
+        <div class="card-header">
+          <span class="step-num">5</span>
+          <h2>Buku Pembantu (Piutang, Utang, Persediaan, Aset Tetap &amp; Pajak)</h2>
+        </div>
+        <ul class="bullets">
+          <li><strong>Piutang Usaha</strong>: catat tagihan pelanggan (<strong>+ Catat Piutang</strong>), perbarui data piutang, atau catat pembayaran masuk (<strong>Terima Pelunasan</strong>).</li>
+          <li><strong>Utang Usaha</strong>: catat kewajiban kepada pemasok (<strong>+ Catat Utang</strong>), perbarui tagihan, atau catat pelunasan (<strong>Bayar Utang</strong>).</li>
+          <li><strong>Persediaan Barang</strong>: kelola daftar SKU (<strong>+ Tambah SKU</strong>), lalu catat stok masuk, stok keluar, atau stok opname melalui <strong>Mutasi / Opname</strong> sambil memantau <strong>Kartu Stok</strong>.</li>
+          <li><strong>Aset Tetap</strong>: tambahkan aset (<strong>+ Tambah Aset</strong>), klik baris aset untuk mengedit data, atau jalankan <strong>Penyusutan Bulanan</strong> untuk membukukan penyusutan aset tetap.</li>
+          <li><strong>Pajak BUMDes</strong>: hitung kewajiban pajak (<strong>+ Hitung Pajak</strong>) dan catat pembayaran beserta nomor NTPN dan tanggal setor (<strong>Catat Setoran</strong>).</li>
+        </ul>
+      </section>
+
+      <!-- Bagian 6 -->
+      <section id="bagian-6" class="card">
+        <div class="card-header">
+          <span class="step-num">6</span>
+          <h2>Jurnal, Buku Besar, Neraca Saldo, Laporan &amp; LPJ</h2>
+        </div>
+        <ul class="bullets">
+          <li>
+            <strong>Jurnal Akuntansi</strong>: saring berdasarkan jenis jurnal (<code>UMUM</code>, <code>PENERIMAAN_KAS</code>, <code>PENGELUARAN_KAS</code>, <code>PEMBELIAN</code>, <code>PENJUALAN</code>, <code>PENYESUAIAN</code>, <code>KOREKSI</code>) dan status. Untuk input manual/penyesuaian, klik <strong>Input Jurnal Manual / Penyesuaian</strong>, isi baris Debit &amp; Kredit hingga seimbang (<code>Debit = Kredit</code>), lalu klik <strong>Simpan &amp; Proses Jurnal</strong>.
+          </li>
+          <li>
+            <strong>Buku Besar</strong> &amp; <strong>Neraca Saldo</strong>:
+            <ul class="nested-list bullets">
+              <li>Pada <strong>Buku Besar</strong>, pilih akun COA, unit usaha, serta rentang tanggal, lalu klik <strong>Tampil</strong> untuk melihat mutasi dan saldo berjalan.</li>
+              <li>Pada <strong>Neraca Saldo</strong>, pilih mode <strong>Sebelum Penyesuaian</strong> atau <strong>Setelah Penyesuaian</strong>, atur tanggal, klik <strong>Filter</strong>, atau klik <strong>Cetak</strong>.</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Laporan Keuangan</strong> &amp; <strong>LPJ Tahunan BUMDes</strong>: tinjau ringkasan posisi aset/modal, laba rugi, likuiditas kas/bank, serta alokasi PADes, cadangan modal, dan dana sosial, lalu cetak bila diperlukan.
+          </li>
+        </ul>
+        <div class="callout">
+          <strong>Tips Tutup Buku:</strong> Pastikan seluruh jurnal penyesuaian sudah terposting sebelum mencetak Neraca Saldo Setelah Penyesuaian dan menyusun LPJ Tahunan.
+        </div>
+      </section>
+
+      <!-- Bagian 7 -->
+      <section id="bagian-7" class="card">
+        <div class="card-header">
+          <span class="step-num">7</span>
+          <h2>Pengaturan, Google Sheets, Backup &amp; Audit Trail</h2>
+        </div>
+        <p>Buka menu <strong>Pengaturan &amp; Audit</strong> untuk:</p>
+        <ul class="bullets">
+          <li><strong>Integrasi Google Sheets</strong>: masukkan URL <em>Google Apps Script Web App</em> dan nama <em>sheet</em>, aktifkan opsi penyimpanan/sinkronisasi otomatis bila diperlukan, uji koneksi (<strong>Uji Koneksi</strong>), kirim data (<strong>Kirim ke Google Sheet</strong>), ambil data (<strong>Ambil dari Google Sheet</strong>), atau lihat kode skrip melalui <strong>Panduan &amp; Kode Apps Script</strong>.</li>
+          <li><strong>Pengguna RBAC</strong>: tambah atau edit akun pengguna beserta peran dan lingkup unitnya.</li>
+          <li><strong>Backup &amp; Reset</strong>: unduh cadangan data (<strong>Unduh Backup JSON</strong>), pulihkan berkas JSON (<strong>Pulihkan Backup</strong>), atau kembalikan ke data awal (<strong>Reset Data Simulasi</strong>).</li>
+          <li><strong>Log Aktivitas</strong>: periksa riwayat aktivitas sistem pada tabel <strong>Log Aktivitas &amp; Jejak Audit Sistem (Audit Trail)</strong>.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    Panduan Pengoperasian Aplikasi KEUANGAN BUMDES &bull; Siap dibuka di desktop maupun ponsel dan dicetak langsung dari peramban.
+  </footer>
+
+</body>
+</html>
