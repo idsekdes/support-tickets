@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aplikasi SPPD Desa Pro - Administrasi Perjalanan Dinas Desa</title>
+    <!-- Favicon & App Icon Resmi -->
+    <link rel="icon" type="image/png" href="https://wanilumbumpetigo.desa.id/desa/upload/media/Logo-donggala-2026-by-dwebsite_desa-wani-lumbumpetigo.png">
+    <link rel="shortcut icon" href="https://wanilumbumpetigo.desa.id/desa/upload/media/Logo-donggala-2026-by-dwebsite_desa-wani-lumbumpetigo.png">
+    <link rel="apple-touch-icon" href="https://wanilumbumpetigo.desa.id/desa/upload/media/Logo-donggala-2026-by-dwebsite_desa-wani-lumbumpetigo.png">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
@@ -157,8 +161,8 @@
         <!-- Mobile Header -->
         <header class="lg:hidden bg-slate-900 text-white px-4 py-3 flex items-center justify-between sticky top-0 z-40 shadow-md">
             <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-lg bg-emerald-600 flex items-center justify-center font-bold shadow">
-                    <i class="fa-solid fa-landmark text-white"></i>
+                <div class="w-9 h-9 rounded-lg bg-white/95 p-1 flex items-center justify-center shadow overflow-hidden">
+                    <img id="mobile-header-logo" src="https://wanilumbumpetigo.desa.id/desa/upload/media/Logo-donggala-2026-by-dwebsite_desa-wani-lumbumpetigo.png" alt="Logo Desa" class="w-full h-full object-contain" onerror="this.style.display='none'">
                 </div>
                 <div>
                     <h1 class="font-bold text-sm leading-tight">SPPD Desa Pro</h1>
@@ -177,8 +181,8 @@
         <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-64 bg-slate-900 text-slate-100 flex flex-col transition-transform duration-300 -translate-x-full lg:translate-x-0 shadow-xl">
             <!-- Brand -->
             <div class="p-5 border-b border-slate-800 flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shadow-lg">
-                    <i class="fa-solid fa-landmark text-white text-lg"></i>
+                <div class="w-10 h-10 rounded-xl bg-white/95 p-1 flex items-center justify-center shadow-lg overflow-hidden shrink-0">
+                    <img id="sidebar-brand-logo" src="https://wanilumbumpetigo.desa.id/desa/upload/media/Logo-donggala-2026-by-dwebsite_desa-wani-lumbumpetigo.png" alt="Logo Desa" class="w-full h-full object-contain" onerror="this.style.display='none'">
                 </div>
                 <div class="overflow-hidden">
                     <h1 class="font-bold text-base tracking-tight text-white truncate">SPPD Desa Pro</h1>
@@ -662,36 +666,11 @@
                         </div>
                         <div class="md:col-span-2">
                             <label class="block text-xs font-semibold text-slate-600 mb-1">URL Logo Kabupaten/Desa (Opsional)</label>
-                            <input type="url" id="set-logo-url" placeholder="https://... (kosongkan untuk memakai lambang perisai default)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
-                        </div>
-                    </div>
-
-                    <div class="border-t border-slate-100 pt-4">
-                        <h3 class="font-bold text-slate-800 mb-3">Pejabat Penandatangan</h3>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Kepala Desa</label>
-                                <input type="text" id="set-kades-nama" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">NIP / NIAP Kepala Desa</label>
-                                <input type="text" id="set-kades-nip" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Sekretaris Desa</label>
-                                <input type="text" id="set-sekdes-nama" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">NIP / NIAP Sekretaris Desa</label>
-                                <input type="text" id="set-sekdes-nip" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Kaur Keuangan / Bendahara</label>
-                                <input type="text" id="set-bendahara-nama" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">NIP / NIAP Kaur Keuangan</label>
-                                <input type="text" id="set-bendahara-nip" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-xl border border-slate-200 bg-slate-50 p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                                    <img id="set-logo-preview" src="https://wanilumbumpetigo.desa.id/desa/upload/media/Logo-donggala-2026-by-dwebsite_desa-wani-lumbumpetigo.png" alt="Preview Logo" class="w-full h-full object-contain" onerror="this.style.display='none'">
+                                </div>
+                                <input type="url" id="set-logo-url" oninput="document.getElementById('set-logo-preview').src = this.value || DEFAULT_LOGO_URL; document.getElementById('set-logo-preview').style.display='block';" placeholder="https://... (kosongkan untuk memakai logo default)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
                             </div>
                         </div>
                     </div>
@@ -744,49 +723,56 @@
         // ===========================
         // 1. DEFAULT DATA & STATE
         // ===========================
+        const DEFAULT_LOGO_URL = 'https://wanilumbumpetigo.desa.id/desa/upload/media/Logo-donggala-2026-by-dwebsite_desa-wani-lumbumpetigo.png';
+
         const DEFAULT_SETTINGS = {
             kabupaten: 'DONGGALA',
-            kecamatan: 'BANAWA',
-            desa: 'LALOMBI',
-            kodeSurat: 'DS-LLB',
-            alamat: 'Jl. Poros Palu - Donggala No. 45, Kec. Banawa',
-            kodePos: '94351',
-            kontak: 'Email: pemdes.lalombi@gmail.com | Web: lalombi.desa.id',
-            logoUrl: '',
-            kadesNama: 'H. AHMAD SYARIF, S.Sos.',
+            kecamatan: 'TANANTOVEA',
+            desa: 'WANI LUMBUMPETIGO',
+            kodeSurat: 'DS-WLP',
+            alamat: 'Jl. Trans Sulawesi, Desa Wani Lumbumpetigo, Kec. Tanantovea, Prov. Sulawesi Tengah',
+            kodePos: '94352',
+            kontak: 'Email: pemdes.wanilumbumpetigo@gmail.com | Web: wanilumbumpetigo.desa.id',
+            logoUrl: DEFAULT_LOGO_URL,
+            kadesNama: 'AMIR RAMANG',
             kadesNip: '-',
-            sekdesNama: 'BUDI SANTOSO, S.AP.',
-            sekdesNip: '19880412 201502 1 001',
-            bendaharaNama: 'SITI RAHMAWATI',
+            sekdesNama: 'SYAMSUDDIN',
+            sekdesNip: '-',
+            bendaharaNama: 'SUNARTIN',
             bendaharaNip: '-'
         };
 
         const DEFAULT_PEGAWAI = [
-            { id: 'p1', nama: 'H. AHMAD SYARIF, S.Sos.', jabatan: 'Kepala Desa', nip: '-', pangkat: '-', hp: '081234567890' },
-            { id: 'p2', nama: 'BUDI SANTOSO, S.AP.', jabatan: 'Sekretaris Desa', nip: '19880412 201502 1 001', pangkat: 'Penata Muda / III-a', hp: '081345678901' },
-            { id: 'p3', nama: 'SITI RAHMAWATI', jabatan: 'Kaur Keuangan (Bendahara)', nip: '-', pangkat: '-', hp: '085234567892' },
-            { id: 'p4', nama: 'ANDI PRATAMA, S.Kom.', jabatan: 'Kasi Pemerintahan', nip: '-', pangkat: '-', hp: '082134567893' }
+            { id: 'p1', nama: 'AMIR RAMANG', jabatan: 'KEPALA DESA', nip: '-', pangkat: '-', hp: '' },
+            { id: 'p2', nama: 'SYAMSUDDIN', jabatan: 'SEKRETARIS DESA', nip: '-', pangkat: '-', hp: '' },
+            { id: 'p3', nama: 'SAIRMAN', jabatan: 'KASI PEMERINTAHAN', nip: '-', pangkat: '-', hp: '' },
+            { id: 'p4', nama: 'DJIDAL RAGAIYA', jabatan: 'KASI KESEJAHTERAAN', nip: '-', pangkat: '-', hp: '' },
+            { id: 'p5', nama: 'AGUSMAN N R', jabatan: 'KASI PELAYANAN', nip: '-', pangkat: '-', hp: '' },
+            { id: 'p6', nama: 'FITRIA', jabatan: 'KAUR TU DAN UMUM', nip: '-', pangkat: '-', hp: '' },
+            { id: 'p7', nama: 'SUNARTIN', jabatan: 'KAUR KEUANGAN', nip: '-', pangkat: '-', hp: '' },
+            { id: 'p8', nama: 'AL-ZAHRIN LAHASE', jabatan: 'KAUR PERENCANAAN', nip: '-', pangkat: '-', hp: '' }
         ];
 
         const DEFAULT_SPPD = [
             {
                 id: 'sppd-demo-1',
-                noSpt: '094/001/SPT/DS-LLB/XII/2026',
-                noSppd: '094/001/SPPD/DS-LLB/XII/2026',
+                noSpt: '094/001/SPT/DS-WLP/XII/2026',
+                noSppd: '094/001/SPPD/DS-WLP/XII/2026',
                 tglSurat: '2026-12-18',
-                dasar: 'Surat Undangan Camat Banawa Nomor: 005/214/Kec.Bnw tanggal 14 Desember 2026 perihal Rapat Koordinasi Percepatan Penyusunan APBDes Tahun Anggaran 2027.',
-                nama: 'BUDI SANTOSO, S.AP.',
-                nip: '19880412 201502 1 001',
-                jabatan: 'Sekretaris Desa',
-                pangkat: 'Penata Muda / III-a',
+                dasar: 'Surat Undangan Camat Tanantovea Nomor: 005/214/Kec.Tnt tanggal 14 Desember 2026 perihal Rapat Koordinasi Percepatan Penyusunan APBDes Tahun Anggaran 2027.',
+                nama: 'SYAMSUDDIN',
+                nip: '-',
+                jabatan: 'SEKRETARIS DESA',
+                pangkat: '-',
                 tingkat: 'Tingkat C',
                 pengikut: [
-                    { nama: 'SITI RAHMAWATI', tglLahir: '-', ket: 'Kaur Keuangan' }
+                    { nama: 'SUNARTIN', tglLahir: '-', ket: 'KAUR KEUANGAN' },
+                    { nama: 'AL-ZAHRIN LAHASE', tglLahir: '-', ket: 'KAUR PERENCANAAN' }
                 ],
                 maksud: 'Menghadiri Rapat Koordinasi Percepatan Penyusunan APBDes Tahun Anggaran 2027.',
                 angkutan: 'Kendaraan Dinas',
-                berangkat: 'Kantor Desa Lalombi',
-                tujuan: 'Kantor Kecamatan Banawa',
+                berangkat: 'Kantor Desa Wani Lumbumpetigo',
+                tujuan: 'Kantor Kecamatan Tanantovea',
                 tglBerangkat: '2026-12-19',
                 tglKembali: '2026-12-19',
                 lama: 1,
@@ -799,7 +785,7 @@
                 malam: 0,
                 tarifInap: 0,
                 totalBiaya: 250000,
-                lapPelaksanaan: 'Kegiatan rapat dilaksanakan pada hari Sabtu, 19 Desember 2026 pukul 09.00 WITA bertempat di Aula Kantor Kecamatan Banawa.',
+                lapPelaksanaan: 'Kegiatan rapat dilaksanakan pada hari Sabtu, 19 Desember 2026 pukul 09.00 WITA bertempat di Aula Kantor Kecamatan Tanantovea.',
                 lapHasil: '1. Batas akhir input rancangan APBDes TA 2027 di Siskeudes adalah tanggal 28 Desember 2026.\n2. Prioritas Dana Desa wajib memperhatikan BLT Desa, Ketahanan Pangan, dan Pencegahan Stunting.',
                 lapSaran: 'Perlu segera dilaksanakan Musdes penetapan APBDes TA 2027 bersama BPD paling lambat minggu depan.'
             }
@@ -814,13 +800,13 @@
         };
 
         // ===========================
-        // 2. INIT & LOCALSTORAGE
+        // 2. INIT & LOCALSTORAGE (v3)
         // ===========================
         function loadState() {
             try {
-                const s = localStorage.getItem('sppd_desa_settings');
-                const p = localStorage.getItem('sppd_desa_pegawai');
-                const l = localStorage.getItem('sppd_desa_list');
+                const s = localStorage.getItem('sppd_desa_settings_v3');
+                const p = localStorage.getItem('sppd_desa_pegawai_v3');
+                const l = localStorage.getItem('sppd_desa_list_v3');
                 state.settings = s ? JSON.parse(s) : { ...DEFAULT_SETTINGS };
                 state.pegawai = p ? JSON.parse(p) : [...DEFAULT_PEGAWAI];
                 state.sppdList = l ? JSON.parse(l) : [...DEFAULT_SPPD];
@@ -833,9 +819,19 @@
         }
 
         function persistState() {
-            localStorage.setItem('sppd_desa_settings', JSON.stringify(state.settings));
-            localStorage.setItem('sppd_desa_pegawai', JSON.stringify(state.pegawai));
-            localStorage.setItem('sppd_desa_list', JSON.stringify(state.sppdList));
+            localStorage.setItem('sppd_desa_settings_v3', JSON.stringify(state.settings));
+            localStorage.setItem('sppd_desa_pegawai_v3', JSON.stringify(state.pegawai));
+            localStorage.setItem('sppd_desa_list_v3', JSON.stringify(state.sppdList));
+        }
+
+        function syncBrandLogos() {
+            const url = state.settings.logoUrl || DEFAULT_LOGO_URL;
+            const mobileLogo = document.getElementById('mobile-header-logo');
+            const sidebarLogo = document.getElementById('sidebar-brand-logo');
+            const previewLogo = document.getElementById('set-logo-preview');
+            if (mobileLogo) mobileLogo.src = url;
+            if (sidebarLogo) sidebarLogo.src = url;
+            if (previewLogo) previewLogo.src = url;
         }
 
         // ===========================
@@ -940,6 +936,7 @@
         // ===========================
         function renderDashboard() {
             const s = state.settings;
+            syncBrandLogos();
             document.getElementById('mobile-desa-name').textContent = `Desa ${s.desa}, Kec. ${s.kecamatan}`;
             document.getElementById('dash-desa-subtitle').textContent = `Pemerintah Desa ${s.desa}, Kec. ${s.kecamatan}, Kab. ${s.kabupaten}`;
 
@@ -990,7 +987,8 @@
             document.getElementById('set-alamat').value = s.alamat || '';
             document.getElementById('set-kodepos').value = s.kodePos || '';
             document.getElementById('set-kontak').value = s.kontak || '';
-            document.getElementById('set-logo-url').value = s.logoUrl || '';
+            document.getElementById('set-logo-url').value = s.logoUrl || DEFAULT_LOGO_URL;
+            syncBrandLogos();
             document.getElementById('set-kades-nama').value = s.kadesNama || '';
             document.getElementById('set-kades-nip').value = s.kadesNip || '';
             document.getElementById('set-sekdes-nama').value = s.sekdesNama || '';
@@ -1009,7 +1007,7 @@
                 alamat: document.getElementById('set-alamat').value.trim(),
                 kodePos: document.getElementById('set-kodepos').value.trim(),
                 kontak: document.getElementById('set-kontak').value.trim(),
-                logoUrl: document.getElementById('set-logo-url').value.trim(),
+                logoUrl: document.getElementById('set-logo-url').value.trim() || DEFAULT_LOGO_URL,
                 kadesNama: document.getElementById('set-kades-nama').value.trim(),
                 kadesNip: document.getElementById('set-kades-nip').value.trim() || '-',
                 sekdesNama: document.getElementById('set-sekdes-nama').value.trim(),
@@ -1018,6 +1016,7 @@
                 bendaharaNip: document.getElementById('set-bendahara-nip').value.trim() || '-'
             };
             persistState();
+            syncBrandLogos();
             renderDashboard();
             showToast('Pengaturan Pemerintah Desa berhasil disimpan!');
         }
@@ -1389,9 +1388,8 @@
         // ===========================
         function buildKopSuratHTML() {
             const s = state.settings;
-            const logoHTML = s.logoUrl
-                ? `<img src="${s.logoUrl}" alt="Logo" style="width:68px;height:68px;object-fit:contain;" onerror="this.style.display='none'">`
-                : `<div style="width:62px;height:62px;border:2px solid #000;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:28px;"><i class="fa-solid fa-shield-halved"></i></div>`;
+            const logoUrl = s.logoUrl || DEFAULT_LOGO_URL;
+            const logoHTML = `<img src="${logoUrl}" alt="Logo" style="width:68px;height:68px;object-fit:contain;" onerror="this.style.display='none'">`;
 
             return `
                 <div class="kop-border flex items-center gap-4">
