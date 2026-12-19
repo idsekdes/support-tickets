@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aplikasi e-Surat | Sistem Surat Masuk & Keluar</title>
+<!-- FAVICON -->
+  <link rel="icon" type="image/png" href="https://wanilumbumpetigo.desa.id/desa/upload/media/Logo-donggala-2026-by-dwebsite_desa-wani-lumbumpetigo.png">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f3f4f6;
+    }
+    .bg-primary-custom {
+      background-color: #351c75;
+    }
+    .bg-primary-custom:hover {
+      background-color: #28135e;
+    }
+    .text-primary-custom {
+      color: #351c75;
+    }
+    .border-primary-custom {
+      border-color: #351c75;
+    }
+    .btn-accent {
+      background-color: #FF4742;
+      border: 1px solid #FF4742;
+      color: #ffffff;
+      transition: all 0.2s ease;
+    }
+    .btn-accent:hover {
+      background-color: transparent;
+      color: #FF4742;
+    }
+    .card-counter {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-counter:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+    .wave-header {
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23351c75" fill-opacity="1" d="M0,128L60,122.7C120,117,240,107,360,96C480,85,600,75,720,101.3C840,128,960,192,1080,192C1200,192,1320,128,1380,96L1440,64L1440,0L1380,0C1320,0,1200,0,1080,0C960,0,840,0,720,0C600,0,480,0,360,0C240,0,120,0,60,0L0,0Z"></path></svg>') no-repeat top center;
+      background-size: cover;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast / Message Box Notification (Pengganti alert) -->
+  <div id="toastContainer" class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Confirm Modal (Pengganti confirm) -->
+  <div id="confirmModal" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-xl shadow-2xl max-w-sm w-full overflow-hidden">
+      <div class="bg-primary-custom text-white px-5 py-3 font-semibold flex items-center gap-2">
+        <i class="fa-solid fa-triangle-exclamation text-yellow-300"></i> Konfirmasi
+      </div>
+      <div class="p-5">
+        <p id="confirmMessage" class="text-gray-700 text-sm mb-5">Apakah Anda yakin?</p>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-lg bg-gray-200 text-gray-800 text-sm font-medium hover:bg-gray-300">Batal</button>
+          <button type="button" id="confirmYesBtn" class="px-4 py-2 rounded-lg bg-red-600 text-white text-sm font-medium hover:bg-red-700">Ya, Hapus</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= AUTH VIEW (LOGIN & REGISTER) ================= -->
+  <div id="authView" class="min-h-screen flex flex-col bg-gray-50">
+    <div class="wave-header h-48 sm:h-64 w-full flex flex-col items-center pt-8 text-white px-4">
+      <div class="flex items-center gap-3">
+        <i class="fa-solid fa-envelope-open-text text-3xl sm:text-4xl"></i>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">e-Surat</h1>
+      </div>
+      <p class="text-purple-200 text-sm mt-1">Sistem Aplikasi Surat Masuk &amp; Keluar</p>
+    </div>
+
+    <div class="flex-1 flex items-start justify-center px-4 -mt-20 sm:-mt-28 pb-10">
+      <!-- Login Card -->
+      <div id="loginCard" class="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden border border-gray-100">
+        <div class="bg-primary-custom text-white px-6 py-4">
+          <h2 class="text-lg font-bold flex items-center gap-2">
+            <i class="fa-solid fa-right-to-bracket"></i> Login Sistem Surat
+          </h2>
+        </div>
+        <div class="p-6">
+          <div class="text-center mb-5">
+            <i class="fa-solid fa-users text-5xl text-primary-custom"></i>
+          </div>
+
+          <div id="loginAlert" class="hidden mb-4 p-3 rounded-lg text-sm bg-red-100 text-red-700 border border-red-200"></div>
+
+          <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">User ID</label>
+              <div class="flex">
+                <span class="inline-flex items-center px-3 rounded-l-lg border border-r-0 border-gray-300 bg-gray-100 text-gray-600 text-sm">
+                  <i class="fa-solid fa-user w-4 text-center"></i>
+                </span>
+                <input type="text" id="loginUid" required placeholder="Masukkan User ID"
+                  class="flex-1 rounded-r-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-700">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+              <div class="flex">
+                <span class="inline-flex items-center px-3 rounded-l-lg border border-r-0 border-gray-300 bg-gray-100 text-gray-600 text-sm">
+                  <i class="fa-solid fa-lock w-4 text-center"></i>
+                </span>
+                <input type="password" id="loginPass" required placeholder="Masukkan Password"
+                  class="flex-1 rounded-r-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-700">
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2">
+              <button type="button" onclick="toggleAuthMode('register')" class="text-sm font-medium text-primary-custom hover:underline">
+                Register (New User)
+              </button>
+              <button type="submit" class="bg-primary-custom text-white px-6 py-2.5 rounded-lg text-sm font-semibold shadow hover:opacity-95 transition">
+                Login
+              </button>
+            </div>
+          </form>
+
+          <!-- Info Akun Demo -->
+          <div class="mt-6 p-3 bg-purple-50 border border-purple-200 rounded-xl text-xs text-purple-900">
+            <p class="font-bold mb-1"><i class="fa-solid fa-circle-info mr-1"></i> Akun Demo Siap Pakai:</p>
+            <div class="grid grid-cols-2 gap-1">
+              <span>• Admin: <b>admin</b> / <b>admin</b></span>
+              <span>• User: <b>user</b> / <b>user</b></span>
+              <span>• Staff: <b>syam</b> / <b>syam</b></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Register Card -->
+      <div id="registerCard" class="hidden bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden border border-gray-100">
+        <div class="bg-primary-custom text-white px-6 py-4">
+          <h2 class="text-lg font-bold flex items-center gap-2">
+            <i class="fa-solid fa-user-plus"></i> User Registration
+          </h2>
+        </div>
+        <div class="p-6">
+          <div id="registerAlert" class="hidden mb-4 p-3 rounded-lg text-sm"></div>
+
+          <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Nama Lengkap</label>
+              <input type="text" id="regName" required placeholder="Contoh: Budi Santoso"
+                class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-700">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">User ID</label>
+              <input type="text" id="regUid" required placeholder="Contoh: budi"
+                class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-700">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+              <input type="password" id="regPass" required placeholder="Masukkan Password"
+                class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-700">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Ulangi Password</label>
+              <input type="password" id="regRepass" required placeholder="Ketik ulang Password"
+                class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-700">
+            </div>
+            <div class="flex items-center justify-between pt-2">
+              <button type="button" onclick="toggleAuthMode('login')" class="text-sm font-medium text-primary-custom hover:underline">
+                Back to Login
+              </button>
+              <button type="submit" class="bg-primary-custom text-white px-6 py-2.5 rounded-lg text-sm font-semibold shadow hover:opacity-95 transition">
+                Register
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN APP VIEW ================= -->
+  <div id="appView" class="hidden min-h-screen flex-col">
+    <!-- Navbar -->
+    <nav class="bg-primary-custom text-white shadow-lg sticky top-0 z-40">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="flex items-center justify-between h-16">
+          <div class="flex items-center gap-6">
+            <a href="#" onclick="navigate('dashboard'); return false;" class="font-extrabold text-lg tracking-wide flex items-center gap-2">
+              <i class="fa-solid fa-envelope-open-text text-xl"></i> @By Syam
+            </a>
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-1">
+              <button onclick="navigate('dashboard')" data-page="dashboard" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium hover:text-[#FF4742] transition flex items-center gap-2">
+                <i class="fa-solid fa-house"></i> Home
+              </button>
+              <button onclick="navigate('suratkeluar')" data-page="suratkeluar" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium hover:text-[#FF4742] transition flex items-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i> Surat Keluar
+              </button>
+              <button onclick="navigate('suratmasuk')" data-page="suratmasuk" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium hover:text-[#FF4742] transition flex items-center gap-2">
+                <i class="fa-solid fa-envelope"></i> Surat Masuk
+              </button>
+              <button onclick="navigate('tracking')" data-page="tracking" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium hover:text-[#FF4742] transition flex items-center gap-2">
+                <i class="fa-solid fa-magnifying-glass"></i> Tracking Surat
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span class="hidden sm:inline-block text-xs sm:text-sm uppercase tracking-wider bg-white/10 px-3 py-1.5 rounded-lg">
+              Pengguna: <b id="activeUserDisplay" class="text-yellow-300">-</b>
+            </span>
+            <button onclick="handleLogout()" class="btn-accent px-4 py-2 rounded-lg text-sm font-bold shadow cursor-pointer">
+              <i class="fa-solid fa-right-from-bracket mr-1"></i> Log Out
+            </button>
+            <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg hover:bg-white/10">
+              <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 px-4 py-3 space-y-1 bg-[#2a155f]">
+        <div class="text-xs uppercase text-purple-200 px-3 py-1">Pengguna: <b id="activeUserMobile" class="text-yellow-300">-</b></div>
+        <button onclick="navigate('dashboard'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10 flex items-center gap-2">
+          <i class="fa-solid fa-house w-5"></i> Home
+        </button>
+        <button onclick="navigate('suratkeluar'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10 flex items-center gap-2">
+          <i class="fa-solid fa-paper-plane w-5"></i> Surat Keluar
+        </button>
+        <button onclick="navigate('suratmasuk'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10 flex items-center gap-2">
+          <i class="fa-solid fa-envelope w-5"></i> Surat Masuk
+        </button>
+        <button onclick="navigate('tracking'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10 flex items-center gap-2">
+          <i class="fa-solid fa-magnifying-glass w-5"></i> Tracking Surat
+        </button>
+      </div>
+    </nav>
+
+    <!-- Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+
+      <!-- 1. DASHBOARD PAGE -->
+      <section id="page-dashboard" class="space-y-6">
+        <div class="bg-white rounded-2xl p-5 shadow border border-primary-custom/20 space-y-4">
+          <!-- Total Surat -->
+          <div class="card-counter bg-[#007bff] text-white rounded-xl p-5 flex items-center justify-between">
+            <i class="fa-solid fa-database text-4xl sm:text-5xl opacity-80"></i>
+            <div class="text-right">
+              <div id="statTotalSurat" class="text-3xl sm:text-4xl font-extrabold">0</div>
+              <div class="text-sm italic opacity-90">Total Surat</div>
+            </div>
+          </div>
+
+          <!-- Row Surat Masuk -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="card-counter bg-[#26c6da] text-white rounded-xl p-5 flex items-center justify-between">
+              <i class="fa-solid fa-envelope text-4xl opacity-80"></i>
+              <div class="text-right">
+                <div id="statMasukTotal" class="text-3xl font-extrabold">0</div>
+                <div class="text-xs sm:text-sm italic opacity-95">Total Surat Masuk</div>
+              </div>
+            </div>
+            <div class="card-counter bg-[#ef5350] text-white rounded-xl p-5 flex items-center justify-between">
+              <i class="fa-solid fa-bell text-4xl opacity-80"></i>
+              <div class="text-right">
+                <div id="statMasukPending" class="text-3xl font-extrabold">0</div>
+                <div class="text-xs sm:text-sm italic opacity-95">Surat Masuk Belum Approve</div>
+              </div>
+            </div>
+            <div class="card-counter bg-[#66bb6a] text-white rounded-xl p-5 flex items-center justify-between">
+              <i class="fa-solid fa-envelope-open text-4xl opacity-80"></i>
+              <div class="text-right">
+                <div id="statMasukApproved" class="text-3xl font-extrabold">0</div>
+                <div class="text-xs sm:text-sm italic opacity-95">Surat Masuk Sudah Approve</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row Surat Keluar -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="card-counter bg-[#26c6da] text-white rounded-xl p-5 flex items-center justify-between">
+              <i class="fa-solid fa-paper-plane text-4xl opacity-80"></i>
+              <div class="text-right">
+                <div id="statKeluarTotal" class="text-3xl font-extrabold">0</div>
+                <div class="text-xs sm:text-sm italic opacity-95">Total Surat Keluar</div>
+              </div>
+            </div>
+            <div class="card-counter bg-[#ef5350] text-white rounded-xl p-5 flex items-center justify-between">
+              <i class="fa-solid fa-clock text-4xl opacity-80"></i>
+              <div class="text-right">
+                <div id="statKeluarPending" class="text-3xl font-extrabold">0</div>
+                <div class="text-xs sm:text-sm italic opacity-95">Surat Keluar Pending</div>
+              </div>
+            </div>
+            <div class="card-counter bg-[#66bb6a] text-white rounded-xl p-5 flex items-center justify-between">
+              <i class="fa-solid fa-check text-4xl opacity-80"></i>
+              <div class="text-right">
+                <div id="statKeluarSukses" class="text-3xl font-extrabold">0</div>
+                <div class="text-xs sm:text-sm italic opacity-95">Surat Keluar Sukses</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Welcome Card -->
+        <div class="bg-white rounded-2xl p-6 shadow border border-primary-custom/20">
+          <div class="flex flex-col md:flex-row items-center gap-6">
+            <div class="flex flex-col items-center text-center shrink-0">
+              <img src="https://res.cloudinary.com/dpr2vc3b0/image/upload/v1721662410/DONGGALA_sd6zbg.png"
+                onerror="this.src='https://placehold.co/120x120/351c75/ffffff?text=e-Surat'"
+                alt="Logo Desa" class="w-24 h-24 object-contain p-2 border border-primary-custom rounded-xl mb-2">
+              <p class="text-xs font-semibold text-gray-600">Wani Lumbumpetigo</p>
+            </div>
+            <div class="flex-1 text-center md:text-left">
+              <h2 class="text-2xl font-bold text-gray-800">Halo, <span id="welcomeUserName" class="text-primary-custom uppercase">USER</span></h2>
+              <p class="text-gray-600 mt-1">Selamat datang di Web Aplikasi Surat Menyurat. Kelola surat masuk, surat keluar, persetujuan, dan pelacakan dengan mudah.</p>
+              <p id="currentDateText" class="text-sm font-medium text-primary-custom mt-4 md:text-right"></p>
+            </div>
+          </div>
+          <footer class="mt-6 pt-4 border-t border-gray-200 text-center text-xs text-gray-500">
+            &copy; e-Surat @By Syam 2025 | Hak Cipta Dilindungi
+          </footer>
+        </div>
+      </section>
+
+      <!-- 2. SURAT KELUAR PAGE -->
+      <section id="page-suratkeluar" class="hidden space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-primary-custom">SURAT KELUAR</h2>
+          <button onclick="openSuratModal()" class="btn-accent px-5 py-2.5 rounded-lg text-sm font-bold shadow flex items-center justify-center gap-2">
+            <i class="fa-solid fa-plus"></i> Add Record
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow border border-gray-200 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-primary-custom text-white uppercase text-xs">
+                <tr>
+                  <th class="px-4 py-3">ID / No. Surat</th>
+                  <th class="px-4 py-3">Pengirim</th>
+                  <th class="px-4 py-3">Penerima</th>
+                  <th class="px-4 py-3">Tanggal</th>
+                  <th class="px-4 py-3">Perihal</th>
+                  <th class="px-4 py-3">Lampiran</th>
+                  <th class="px-4 py-3">Status</th>
+                  <th class="px-4 py-3 text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="suratKeluarTableBody" class="divide-y divide-gray-200"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SURAT MASUK PAGE -->
+      <section id="page-suratmasuk" class="hidden space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-primary-custom">SURAT MASUK</h2>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow border border-gray-200 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-primary-custom text-white uppercase text-xs">
+                <tr>
+                  <th class="px-4 py-3">ID / No. Surat</th>
+                  <th class="px-4 py-3">Pengirim</th>
+                  <th class="px-4 py-3">Penerima</th>
+                  <th class="px-4 py-3">Tanggal</th>
+                  <th class="px-4 py-3">Perihal</th>
+                  <th class="px-4 py-3">Lampiran</th>
+                  <th class="px-4 py-3">Status</th>
+                  <th class="px-4 py-3 text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="suratMasukTableBody" class="divide-y divide-gray-200"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. TRACKING SURAT PAGE -->
+      <section id="page-tracking" class="hidden space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-primary-custom">TRACKING SURAT</h2>
+          <div class="relative w-full sm:w-64">
+            <i class="fa-solid fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+            <input type="text" id="trackingSearch" oninput="renderTracking()" placeholder="Cari nomor / perihal..."
+              class="w-full pl-9 pr-3 py-2 rounded-lg border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-purple-700">
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow border border-gray-200 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-primary-custom text-white uppercase text-xs">
+                <tr>
+                  <th class="px-4 py-3">ID / No. Surat</th>
+                  <th class="px-4 py-3">Pengirim</th>
+                  <th class="px-4 py-3">Penerima</th>
+                  <th class="px-4 py-3">Status</th>
+                  <th class="px-4 py-3">Tgl. Surat</th>
+                  <th class="px-4 py-3">Perihal</th>
+                  <th class="px-4 py-3">Tgl. Approval</th>
+                  <th class="px-4 py-3">Keterangan</th>
+                  <th class="px-4 py-3">Lampiran</th>
+                </tr>
+              </thead>
+              <tbody id="trackingTableBody" class="divide-y divide-gray-200"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: TAMBAH / EDIT SURAT KELUAR -->
+  <div id="suratModal" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden">
+      <div class="bg-primary-custom text-white px-5 py-3.5 font-bold flex items-center justify-between">
+        <span id="suratModalTitle">Detail Data Surat</span>
+        <button onclick="closeSuratModal()" class="text-white/80 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form id="suratForm" onsubmit="saveSurat(event)" class="p-5 space-y-3.5 max-h-[80vh] overflow-y-auto">
+        <input type="hidden" id="editSuratId">
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">ID / Nomor Surat</label>
+          <input type="text" id="formNomor" required placeholder="Contoh: SRT/2025/004"
+            class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-700">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Pengirim (User Aktif)</label>
+            <input type="text" id="formPengirim" readonly
+              class="w-full rounded-lg border border-gray-200 bg-gray-100 px-3 py-2 text-sm text-gray-600 cursor-not-allowed">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Penerima</label>
+            <select id="formPenerima" required
+              class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-700"></select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">Tanggal Surat</label>
+          <input type="date" id="formTanggal" required
+            class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-700">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">Perihal</label>
+          <textarea id="formPerihal" required rows="2" placeholder="Tuliskan perihal surat..."
+            class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-700"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">Link Lampiran (Opsional)</label>
+          <input type="url" id="formLampiran" placeholder="https://contoh.com/dokumen.pdf"
+            class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-700">
+        </div>
+        <div class="flex justify-end gap-2 pt-3 border-t border-gray-100">
+          <button type="button" onclick="closeSuratModal()" class="px-4 py-2 rounded-lg bg-gray-200 text-gray-800 text-sm font-medium hover:bg-gray-300">Close</button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-primary-custom text-white text-sm font-semibold hover:opacity-95">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: APPROVAL SURAT MASUK -->
+  <div id="approvalModal" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="bg-primary-custom text-white px-5 py-3.5 font-bold flex items-center justify-between">
+        <span>Approval Form</span>
+        <button onclick="closeApprovalModal()" class="text-white/80 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="bg-purple-50 p-3 rounded-lg text-xs text-purple-900">
+          <div><b>Nomor Surat:</b> <span id="appNomor">-</span></div>
+          <div><b>Perihal:</b> <span id="appPerihal">-</span></div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">Tanggal Approval</label>
+          <input type="date" id="approvalDate" required
+            class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-700">
+        </div>
+        <div id="rejectionNoteGroup" class="hidden">
+          <label class="block text-xs font-semibold text-gray-700 mb-1">Keterangan Penolakan</label>
+          <textarea id="rejectionNoteText" rows="2" placeholder="Masukkan alasan penolakan..."
+            class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500"></textarea>
+        </div>
+        <div class="flex flex-wrap gap-2 justify-between pt-2">
+          <div class="flex gap-2">
+            <button type="button" onclick="processApproval('Approved')" class="px-4 py-2 rounded-lg bg-green-600 text-white text-sm font-semibold hover:bg-green-700">
+              <i class="fa-solid fa-check mr-1"></i> Terima
+            </button>
+            <button type="button" id="btnShowReject" onclick="showRejectInput()" class="px-4 py-2 rounded-lg bg-red-600 text-white text-sm font-semibold hover:bg-red-700">
+              <i class="fa-solid fa-xmark mr-1"></i> Tolak
+            </button>
+            <button type="button" id="btnSubmitReject" onclick="processApproval('Rejected')" class="hidden px-4 py-2 rounded-lg bg-red-700 text-white text-sm font-semibold hover:bg-red-800">
+              Submit Tolak
+            </button>
+          </div>
+          <button type="button" onclick="closeApprovalModal()" class="px-4 py-2 rounded-lg bg-gray-200 text-gray-800 text-sm font-medium hover:bg-gray-300">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ================= STORAGE KEYS & SEED DATA =================
+    const STORAGE_USERS = 'esurat_users_v1';
+    const STORAGE_SURAT = 'esurat_data_v1';
+    const STORAGE_SESSION = 'esurat_session_v1';
+
+    let selectedApprovalId = null;
+    let confirmCallback = null;
+
+    function initData() {
+      if (!localStorage.getItem(STORAGE_USERS)) {
+        const defaultUsers = [
+          { uid: 'admin', pass: 'admin', name: 'Administrator' },
+          { uid: 'user', pass: 'user', name: 'Pengguna Umum' },
+          { uid: 'syam', pass: 'syam', name: 'Syamsul' }
+        ];
+        localStorage.setItem(STORAGE_USERS, JSON.stringify(defaultUsers));
+      }
+
+      if (!localStorage.getItem(STORAGE_SURAT)) {
+        const seedSurat = [
+          {
+            id: 'SRT/2025/001',
+            pengirim: 'admin',
+            penerima: 'user',
+            tanggal: '2025-05-10',
+            perihal: 'Undangan Rapat Koordinasi Bulanan',
+            lampiran: 'https://example.com/undangan-001.pdf',
+            status: 'Pending',
+            approvalDate: '',
+            note: ''
+          },
+          {
+            id: 'SRT/2025/002',
+            pengirim: 'user',
+            penerima: 'admin',
+            tanggal: '2025-05-08',
+            perihal: 'Permohonan Izin Penggunaan Aula',
+            lampiran: 'https://example.com/izin-aula.pdf',
+            status: 'Approved',
+            approvalDate: '2025-05-09',
+            note: ''
+          },
+          {
+            id: 'SRT/2025/003',
+            pengirim: 'syam',
+            penerima: 'admin',
+            tanggal: '2025-05-11',
+            perihal: 'Laporan Kegiatan Triwulan I',
+            lampiran: '',
+            status: 'Pending',
+            approvalDate: '',
+            note: ''
+          },
+          {
+            id: 'SRT/2025/004',
+            pengirim: 'admin',
+            penerima: 'syam',
+            tanggal: '2025-05-05',
+            perihal: 'Revisi Anggaran Kegiatan Desa',
+            lampiran: 'https://example.com/revisi-anggaran.pdf',
+            status: 'Rejected',
+            approvalDate: '2025-05-06',
+            note: 'Lampiran RAB belum lengkap.'
+          }
+        ];
+        localStorage.setItem(STORAGE_SURAT, JSON.stringify(seedSurat));
+      }
+    }
+
+    function getUsers() {
+      return JSON.parse(localStorage.getItem(STORAGE_USERS)) || [];
+    }
+
+    function getSuratList() {
+      return JSON.parse(localStorage.getItem(STORAGE_SURAT)) || [];
+    }
+
+    function saveSuratList(list) {
+      localStorage.setItem(STORAGE_SURAT, JSON.stringify(list));
+    }
+
+    function getSession() {
+      return JSON.parse(localStorage.getItem(STORAGE_SESSION));
+    }
+
+    // ================= UI HELPERS =================
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const colors = {
+        success: 'bg-green-600 text-white',
+        error: 'bg-red-600 text-white',
+        info: 'bg-primary-custom text-white'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 transition-all ${colors[type] || colors.info}`;
+      el.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-xmark' : 'fa-circle-check'}"></i><span>${message}</span>`;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    function openConfirmModal(message, onYes) {
+      document.getElementById('confirmMessage').textContent = message;
+      confirmCallback = onYes;
+      const modal = document.getElementById('confirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      confirmCallback = null;
+    }
+
+    document.getElementById('confirmYesBtn').addEventListener('click', () => {
+      if (confirmCallback) confirmCallback();
+      closeConfirmModal();
+    });
+
+    function formatDateID(dateStr) {
+      if (!dateStr) return '-';
+      const parts = dateStr.split('-');
+      if (parts.length !== 3) return dateStr;
+      return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    function renderCurrentDate() {
+      const namaHari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      const namaBulan = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+      const today = new Date();
+      document.getElementById('currentDateText').textContent =
+        `${namaHari[today.getDay()]}, ${today.getDate()} ${namaBulan[today.getMonth()]} ${today.getFullYear()}`;
+    }
+
+    function renderStatusBadge(status) {
+      if (status === 'Approved') {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700"><i class="fa-solid fa-check"></i> Approved</span>`;
+      } else if (status === 'Rejected') {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700"><i class="fa-solid fa-xmark"></i> Rejected</span>`;
+      }
+      return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-700"><i class="fa-solid fa-clock"></i> Pending</span>`;
+    }
+
+    // ================= AUTH =================
+    function toggleAuthMode(mode) {
+      document.getElementById('loginAlert').classList.add('hidden');
+      document.getElementById('registerAlert').classList.add('hidden');
+      if (mode === 'register') {
+        document.getElementById('loginCard').classList.add('hidden');
+        document.getElementById('registerCard').classList.remove('hidden');
+      } else {
+        document.getElementById('registerCard').classList.add('hidden');
+        document.getElementById('loginCard').classList.remove('hidden');
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const uid = document.getElementById('loginUid').value.trim();
+      const pass = document.getElementById('loginPass').value.trim();
+      const users = getUsers();
+      const found = users.find(u => u.uid === uid && u.pass === pass);
+      const alertBox = document.getElementById('loginAlert');
+
+      if (found) {
+        localStorage.setItem(STORAGE_SESSION, JSON.stringify({ uid: found.uid, name: found.name }));
+        alertBox.classList.add('hidden');
+        showToast(`Selamat datang, ${found.name}!`, 'success');
+        checkAuth();
+      } else {
+        alertBox.textContent = 'Invalid User ID or Password';
+        alertBox.classList.remove('hidden');
+      }
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('regName').value.trim();
+      const uid = document.getElementById('regUid').value.trim();
+      const pass = document.getElementById('regPass').value.trim();
+      const repass = document.getElementById('regRepass').value.trim();
+      const alertBox = document.getElementById('registerAlert');
+
+      if (pass !== repass) {
+        alertBox.className = 'mb-4 p-3 rounded-lg text-sm bg-red-100 text-red-700 border border-red-200';
+        alertBox.textContent = 'Password tidak cocok!';
+        alertBox.classList.remove('hidden');
+        return;
+      }
+
+      const users = getUsers();
+      if (users.some(u => u.uid.toLowerCase() === uid.toLowerCase())) {
+        alertBox.className = 'mb-4 p-3 rounded-lg text-sm bg-red-100 text-red-700 border border-red-200';
+        alertBox.textContent = 'User ID sudah terdaftar!';
+        alertBox.classList.remove('hidden');
+        return;
+      }
+
+      users.push({ uid, pass, name });
+      localStorage.setItem(STORAGE_USERS, JSON.stringify(users));
+      alertBox.className = 'mb-4 p-3 rounded-lg text-sm bg-green-100 text-green-700 border border-green-200';
+      alertBox.textContent = 'Registrasi berhasil! Silakan login.';
+      alertBox.classList.remove('hidden');
+      document.getElementById('registerForm').reset();
+      setTimeout(() => toggleAuthMode('login'), 1500);
+    }
+
+    function handleLogout() {
+      localStorage.removeItem(STORAGE_SESSION);
+      document.getElementById('loginForm').reset();
+      showToast('Anda telah keluar.', 'info');
+      checkAuth();
+    }
+
+    function checkAuth() {
+      const sess = getSession();
+      const authView = document.getElementById('authView');
+      const appView = document.getElementById('appView');
+
+      if (sess && sess.uid) {
+        authView.classList.add('hidden');
+        appView.classList.remove('hidden');
+        appView.classList.add('flex');
+        document.getElementById('activeUserDisplay').textContent = sess.uid;
+        document.getElementById('activeUserMobile').textContent = sess.uid;
+        document.getElementById('welcomeUserName').textContent = sess.name || sess.uid;
+        renderCurrentDate();
+        navigate('dashboard');
+      } else {
+        appView.classList.add('hidden');
+        appView.classList.remove('flex');
+        authView.classList.remove('hidden');
+      }
+    }
+
+    // ================= NAVIGATION =================
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    function navigate(page) {
+      ['dashboard', 'suratkeluar', 'suratmasuk', 'tracking'].forEach(p => {
+        document.getElementById(`page-${p}`).classList.add('hidden');
+      });
+      document.getElementById(`page-${page}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.page === page) {
+          btn.classList.add('text-[#FF4742]', 'bg-white/10');
+        } else {
+          btn.classList.remove('text-[#FF4742]', 'bg-white/10');
+        }
+      });
+
+      if (page === 'dashboard') renderDashboard();
+      if (page === 'suratkeluar') renderSuratKeluar();
+      if (page === 'suratmasuk') renderSuratMasuk();
+      if (page === 'tracking') renderTracking();
+    }
+
+    // ================= RENDER DASHBOARD =================
+    function renderDashboard() {
+      const sess = getSession();
+      if (!sess) return;
+      const list = getSuratList();
+      const uid = sess.uid;
+
+      const masuk = list.filter(s => s.penerima === uid);
+      const keluar = list.filter(s => s.pengirim === uid);
+      const total = list.filter(s => s.pengirim === uid || s.penerima === uid);
+
+      document.getElementById('statTotalSurat').textContent = total.length;
+      document.getElementById('statMasukTotal').textContent = masuk.length;
+      document.getElementById('statMasukPending').textContent = masuk.filter(s => s.status === 'Pending').length;
+      document.getElementById('statMasukApproved').textContent = masuk.filter(s => s.status !== 'Pending').length;
+      document.getElementById('statKeluarTotal').textContent = keluar.length;
+      document.getElementById('statKeluarPending').textContent = keluar.filter(s => s.status === 'Pending').length;
+      document.getElementById('statKeluarSukses').textContent = keluar.filter(s => s.status !== 'Pending').length;
+    }
+
+    // ================= SURAT KELUAR =================
+    function renderSuratKeluar() {
+      const sess = getSession();
+      const list = getSuratList().filter(s => s.pengirim === sess.uid);
+      const tbody = document.getElementById('suratKeluarTableBody');
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="px-4 py-8 text-center text-gray-500">Belum ada surat keluar. Klik <b>(+) Add Record</b> untuk membuat.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(s => `
+        <tr class="hover:bg-gray-50">
+          <td class="px-4 py-3 font-semibold text-gray-800 whitespace-nowrap">${s.id}</td>
+          <td class="px-4 py-3">${s.pengirim}</td>
+          <td class="px-4 py-3">${s.penerima}</td>
+          <td class="px-4 py-3 whitespace-nowrap">${formatDateID(s.tanggal)}</td>
+          <td class="px-4 py-3">${s.perihal}</td>
+          <td class="px-4 py-3 whitespace-nowrap">
+            ${s.lampiran ? `<a href="${s.lampiran}" target="_blank" class="text-blue-600 hover:underline"><i class="fa-solid fa-paperclip mr-1"></i>Lihat File</a>` : '-'}
+          </td>
+          <td class="px-4 py-3 whitespace-nowrap">${renderStatusBadge(s.status)}</td>
+          <td class="px-4 py-3 whitespace-nowrap text-center">
+            <div class="inline-flex gap-1.5">
+              <button onclick="openSuratModal('${s.id}')" class="px-2.5 py-1 rounded border border-green-600 text-green-700 hover:bg-green-600 hover:text-white text-xs font-medium transition">Open</button>
+              <button onclick="deleteSurat('${s.id}')" class="px-2.5 py-1 rounded border border-red-600 text-red-700 hover:bg-red-600 hover:text-white text-xs font-medium transition">Delete</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openSuratModal(editId = null) {
+      const sess = getSession();
+      const users = getUsers().filter(u => u.uid !== sess.uid);
+      const select = document.getElementById('formPenerima');
+      select.innerHTML = users.map(u => `<option value="${u.uid}">${u.uid} - ${u.name}</option>`).join('');
+
+      document.getElementById('suratForm').reset();
+      document.getElementById('formPengirim').value = sess.uid;
+
+      if (editId) {
+        const surat = getSuratList().find(s => s.id === editId);
+        if (!surat) return;
+        document.getElementById('suratModalTitle').textContent = 'Edit Data Surat';
+        document.getElementById('editSuratId').value = surat.id;
+        document.getElementById('formNomor').value = surat.id;
+        document.getElementById('formPenerima').value = surat.penerima;
+        document.getElementById('formTanggal').value = surat.tanggal;
+        document.getElementById('formPerihal').value = surat.perihal;
+        document.getElementById('formLampiran').value = surat.lampiran || '';
+      } else {
+        document.getElementById('suratModalTitle').textContent = 'Tambah Surat Keluar';
+        document.getElementById('editSuratId').value = '';
+        document.getElementById('formTanggal').value = new Date().toISOString().split('T')[0];
+      }
+
+      const modal = document.getElementById('suratModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSuratModal() {
+      const modal = document.getElementById('suratModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveSurat(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editSuratId').value;
+      const nomor = document.getElementById('formNomor').value.trim();
+      const pengirim = document.getElementById('formPengirim').value;
+      const penerima = document.getElementById('formPenerima').value;
+      const tanggal = document.getElementById('formTanggal').value;
+      const perihal = document.getElementById('formPerihal').value.trim();
+      const lampiran = document.getElementById('formLampiran').value.trim();
+
+      const list = getSuratList();
+
+      if (editId) {
+        const idx = list.findIndex(s => s.id === editId);
+        if (idx !== -1) {
+          list[idx] = { ...list[idx], id: nomor, penerima, tanggal, perihal, lampiran };
+          showToast('Data surat berhasil diperbarui.', 'success');
+        }
+      } else {
+        if (list.some(s => s.id === nomor)) {
+          showToast('Nomor / ID Surat sudah ada!', 'error');
+          return;
+        }
+        list.unshift({
+          id: nomor, pengirim, penerima, tanggal, perihal, lampiran,
+          status: 'Pending', approvalDate: '', note: ''
+        });
+        showToast('Surat keluar berhasil ditambahkan.', 'success');
+      }
+
+      saveSuratList(list);
+      closeSuratModal();
+      renderSuratKeluar();
+      renderDashboard();
+    }
+
+    function deleteSurat(id) {
+      openConfirmModal(`Yakin ingin menghapus surat "${id}"?`, () => {
+        const list = getSuratList().filter(s => s.id !== id);
+        saveSuratList(list);
+        showToast('Surat berhasil dihapus.', 'success');
+        renderSuratKeluar();
+        renderDashboard();
+      });
+    }
+
+    // ================= SURAT MASUK & APPROVAL =================
+    function renderSuratMasuk() {
+      const sess = getSession();
+      const list = getSuratList().filter(s => s.penerima === sess.uid);
+      const tbody = document.getElementById('suratMasukTableBody');
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="px-4 py-8 text-center text-gray-500">Belum ada surat masuk untuk Anda.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(s => `
+        <tr class="hover:bg-gray-50">
+          <td class="px-4 py-3 font-semibold text-gray-800 whitespace-nowrap">${s.id}</td>
+          <td class="px-4 py-3">${s.pengirim}</td>
+          <td class="px-4 py-3">${s.penerima}</td>
+          <td class="px-4 py-3 whitespace-nowrap">${formatDateID(s.tanggal)}</td>
+          <td class="px-4 py-3">${s.perihal}</td>
+          <td class="px-4 py-3 whitespace-nowrap">
+            ${s.lampiran ? `<a href="${s.lampiran}" target="_blank" class="text-blue-600 hover:underline"><i class="fa-solid fa-paperclip mr-1"></i>Lihat File</a>` : '-'}
+          </td>
+          <td class="px-4 py-3 whitespace-nowrap">${renderStatusBadge(s.status)}</td>
+          <td class="px-4 py-3 whitespace-nowrap text-center">
+            <button onclick="openApprovalModal('${s.id}')" class="px-3 py-1 rounded border border-primary-custom text-primary-custom hover:bg-[#351c75] hover:text-white text-xs font-semibold transition">
+              Approval
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openApprovalModal(id) {
+      const surat = getSuratList().find(s => s.id === id);
+      if (!surat) return;
+      selectedApprovalId = id;
+      document.getElementById('appNomor').textContent = surat.id;
+      document.getElementById('appPerihal').textContent = surat.perihal;
+      document.getElementById('approvalDate').value = surat.approvalDate || new Date().toISOString().split('T')[0];
+      document.getElementById('rejectionNoteText').value = surat.note || '';
+      document.getElementById('rejectionNoteGroup').classList.add('hidden');
+      document.getElementById('btnShowReject').classList.remove('hidden');
+      document.getElementById('btnSubmitReject').classList.add('hidden');
+
+      const modal = document.getElementById('approvalModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function showRejectInput() {
+      document.getElementById('rejectionNoteGroup').classList.remove('hidden');
+      document.getElementById('btnShowReject').classList.add('hidden');
+      document.getElementById('btnSubmitReject').classList.remove('hidden');
+    }
+
+    function closeApprovalModal() {
+      const modal = document.getElementById('approvalModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      selectedApprovalId = null;
+    }
+
+    function processApproval(status) {
+      if (!selectedApprovalId) return;
+      const date = document.getElementById('approvalDate').value;
+      const note = status === 'Rejected' ? document.getElementById('rejectionNoteText').value.trim() : '';
+
+      if (!date) {
+        showToast('Tanggal approval wajib diisi.', 'error');
+        return;
+      }
+
+      const list = getSuratList();
+      const idx = list.findIndex(s => s.id === selectedApprovalId);
+      if (idx !== -1) {
+        list[idx].status = status;
+        list[idx].approvalDate = date;
+        list[idx].note = note;
+        saveSuratList(list);
+        showToast(`Surat berhasil di-${status === 'Approved' ? 'terima' : 'tolak'}.`, 'success');
+      }
+
+      closeApprovalModal();
+      renderSuratMasuk();
+      renderDashboard();
+    }
+
+    // ================= TRACKING =================
+    function renderTracking() {
+      const sess = getSession();
+      const query = (document.getElementById('trackingSearch').value || '').toLowerCase();
+      const list = getSuratList().filter(s => {
+        const isRelated = s.pengirim === sess.uid || s.penerima === sess.uid;
+        const matchQuery = s.id.toLowerCase().includes(query) || s.perihal.toLowerCase().includes(query);
+        return isRelated && matchQuery;
+      });
+
+      const tbody = document.getElementById('trackingTableBody');
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" class="px-4 py-8 text-center text-gray-500">Data tracking surat tidak ditemukan.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(s => `
+        <tr class="hover:bg-gray-50">
+          <td class="px-4 py-3 font-semibold text-gray-800 whitespace-nowrap">${s.id}</td>
+          <td class="px-4 py-3">${s.pengirim}</td>
+          <td class="px-4 py-3">${s.penerima}</td>
+          <td class="px-4 py-3 whitespace-nowrap">${renderStatusBadge(s.status)}</td>
+          <td class="px-4 py-3 whitespace-nowrap">${formatDateID(s.tanggal)}</td>
+          <td class="px-4 py-3">${s.perihal}</td>
+          <td class="px-4 py-3 whitespace-nowrap">${formatDateID(s.approvalDate)}</td>
+          <td class="px-4 py-3 text-xs text-gray-600">${s.note || '-'}</td>
+          <td class="px-4 py-3 whitespace-nowrap">
+            ${s.lampiran ? `<a href="${s.lampiran}" target="_blank" class="text-blue-600 hover:underline"><i class="fa-solid fa-paperclip mr-1"></i>Lihat File</a>` : '-'}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // ================= INIT =================
+    window.onload = function() {
+      initData();
+      checkAuth();
+    };
+  </script>
+</body>
+</html>
