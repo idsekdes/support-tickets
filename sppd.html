@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi SPPD Desa Pro - Administrasi Perjalanan Dinas Desa</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['"Times New Roman"', 'Times', 'serif'],
+                    },
+                    colors: {
+                        gov: {
+                            navy: '#0f172a',
+                            blue: '#1e3a8a',
+                            emerald: '#059669',
+                            gold: '#d97706'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Print Styles - Presisi A4 Standar Pemerintahan */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 1.2cm 1.5cm 1.2cm 1.5cm;
+            }
+            body {
+                background: white !important;
+                color: black !important;
+                font-size: 11pt !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            #print-area {
+                display: block !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                box-shadow: none !important;
+                border: none !important;
+            }
+            .page-break {
+                page-break-before: always;
+            }
+            .avoid-break {
+                page-break-inside: avoid;
+            }
+            .doc-sheet {
+                font-family: 'Times New Roman', Times, serif !important;
+                color: #000 !important;
+                background: #fff !important;
+                padding: 0 !important;
+                box-shadow: none !important;
+                margin: 0 !important;
+                width: 100% !important;
+                min-height: auto !important;
+            }
+            .doc-table {
+                border-collapse: collapse !important;
+                width: 100% !important;
+            }
+            .doc-table th, .doc-table td {
+                border: 1px solid #000 !important;
+                padding: 4px 6px !important;
+            }
+            .doc-table-borderless td, .doc-table-borderless th {
+                border: none !important;
+                padding: 2px 4px !important;
+            }
+        }
+
+        /* Screen Preview Styles for A4 Sheet */
+        .doc-sheet {
+            font-family: 'Times New Roman', Times, serif;
+            color: #000;
+            background: #fff;
+            width: 210mm;
+            min-height: 297mm;
+            padding: 15mm 18mm;
+            margin: 0 auto 24px auto;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+            border: 1px solid #e2e8f0;
+            box-sizing: border-box;
+            line-height: 1.35;
+        }
+        .doc-table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        .doc-table th, .doc-table td {
+            border: 1px solid #000;
+            padding: 5px 7px;
+            vertical-align: top;
+        }
+        .doc-table-borderless {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        .doc-table-borderless td, .doc-table-borderless th {
+            border: none;
+            padding: 2px 4px;
+            vertical-align: top;
+        }
+        .kop-border {
+            border-bottom: 3px double #000;
+            padding-bottom: 8px;
+            margin-bottom: 14px;
+        }
+        @media (max-width: 850px) {
+            .preview-scroll-wrapper {
+                overflow-x: auto;
+                padding-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 no-print">
+        <div class="bg-slate-900 text-white px-5 py-3 rounded-xl shadow-xl flex items-center gap-3 border border-slate-700">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span id="toast-msg" class="text-sm font-medium">Pesan notifikasi</span>
+        </div>
+    </div>
+
+    <!-- Main Layout Wrapper -->
+    <div class="min-h-screen flex flex-col lg:flex-row no-print">
+        
+        <!-- Mobile Header -->
+        <header class="lg:hidden bg-slate-900 text-white px-4 py-3 flex items-center justify-between sticky top-0 z-40 shadow-md">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-lg bg-emerald-600 flex items-center justify-center font-bold shadow">
+                    <i class="fa-solid fa-landmark text-white"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-sm leading-tight">SPPD Desa Pro</h1>
+                    <p class="text-[11px] text-slate-300" id="mobile-desa-name">Pemerintah Desa</p>
+                </div>
+            </div>
+            <button onclick="toggleMobileSidebar()" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white">
+                <i class="fa-solid fa-bars text-lg"></i>
+            </button>
+        </header>
+
+        <!-- Sidebar Backdrop (Mobile) -->
+        <div id="sidebar-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"></div>
+
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-64 bg-slate-900 text-slate-100 flex flex-col transition-transform duration-300 -translate-x-full lg:translate-x-0 shadow-xl">
+            <!-- Brand -->
+            <div class="p-5 border-b border-slate-800 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shadow-lg">
+                    <i class="fa-solid fa-landmark text-white text-lg"></i>
+                </div>
+                <div class="overflow-hidden">
+                    <h1 class="font-bold text-base tracking-tight text-white truncate">SPPD Desa Pro</h1>
+                    <p class="text-[11px] text-emerald-400 font-medium truncate">UU 3/2024 & Permendagri 20/2018</p>
+                </div>
+            </div>
+
+            <!-- Menu Links -->
+            <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1">
+                <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors bg-emerald-600 text-white">
+                    <i class="fa-solid fa-chart-pie w-5 text-center"></i> Dashboard
+                </button>
+                <button onclick="switchTab('form-sppd')" data-tab="form-sppd" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800 hover:text-white">
+                    <i class="fa-solid fa-file-circle-plus w-5 text-center"></i> Input SPT & SPPD
+                </button>
+                <button onclick="switchTab('list-sppd')" data-tab="list-sppd" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800 hover:text-white">
+                    <i class="fa-solid fa-list-check w-5 text-center"></i> Daftar & Riwayat
+                </button>
+                <button onclick="switchTab('pegawai')" data-tab="pegawai" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800 hover:text-white">
+                    <i class="fa-solid fa-users-gear w-5 text-center"></i> Perangkat Desa
+                </button>
+                <button onclick="switchTab('pengaturan')" data-tab="pengaturan" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800 hover:text-white">
+                    <i class="fa-solid fa-building-columns w-5 text-center"></i> Pengaturan Desa
+                </button>
+            </nav>
+
+            <!-- Backup / Restore Footer -->
+            <div class="p-4 border-t border-slate-800 space-y-2">
+                <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold px-1 mb-1">Cadangkan Data</div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="exportDataJSON()" class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-emerald-300 transition">
+                        <i class="fa-solid fa-download"></i> Ekspor
+                    </button>
+                    <label class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-sky-300 transition cursor-pointer">
+                        <i class="fa-solid fa-upload"></i> Impor
+                        <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importDataJSON(event)">
+                    </label>
+                </div>
+                <p class="text-[10px] text-slate-500 text-center pt-1">Data tersimpan aman di browser</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
+
+            <!-- TAB 1: DASHBOARD -->
+            <section id="tab-dashboard" class="tab-content space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">Dashboard Perjalanan Dinas</h2>
+                        <p class="text-sm text-slate-500" id="dash-desa-subtitle">Pemerintah Desa - Tahun Anggaran 2026</p>
+                    </div>
+                    <button onclick="openNewSPPD()" class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl font-semibold text-sm shadow-sm transition">
+                        <i class="fa-solid fa-plus"></i> Buat SPT & SPPD Baru
+                    </button>
+                </div>
+
+                <!-- Stat Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-file-signature"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-medium text-slate-500 uppercase">Total SPPD</p>
+                            <h3 class="text-2xl font-bold text-slate-900" id="stat-total-sppd">0</h3>
+                        </div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-medium text-slate-500 uppercase">Total Anggaran</p>
+                            <h3 class="text-xl font-bold text-slate-900" id="stat-total-biaya">Rp 0</h3>
+                        </div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-medium text-slate-500 uppercase">SPPD Bulan Ini</p>
+                            <h3 class="text-2xl font-bold text-slate-900" id="stat-bulan-ini">0</h3>
+                        </div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-medium text-slate-500 uppercase">Perangkat Desa</p>
+                            <h3 class="text-2xl font-bold text-slate-900" id="stat-total-pegawai">0</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent History -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+                        <h3 class="font-bold text-slate-800">Riwayat Perjalanan Dinas Terbaru</h3>
+                        <button onclick="switchTab('list-sppd')" class="text-sm text-emerald-600 hover:text-emerald-700 font-medium">Lihat Semua &rarr;</button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider">
+                                <tr>
+                                    <th class="px-5 py-3">No. SPPD</th>
+                                    <th class="px-5 py-3">Pelaksana Tugas</th>
+                                    <th class="px-5 py-3">Tujuan</th>
+                                    <th class="px-5 py-3">Tanggal</th>
+                                    <th class="px-5 py-3 text-right">Total Biaya</th>
+                                    <th class="px-5 py-3 text-center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dash-recent-table" class="divide-y divide-slate-100 text-sm">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: FORM INPUT SPT & SPPD -->
+            <section id="tab-form-sppd" class="tab-content hidden space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900" id="form-sppd-title">Buat SPT & SPPD Baru</h2>
+                        <p class="text-sm text-slate-500">Lengkapi data sesuai standar administrasi desa & Permendagri 20/2018.</p>
+                    </div>
+                    <button onclick="switchTab('list-sppd')" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-medium">
+                        <i class="fa-solid fa-arrow-left mr-1"></i> Kembali
+                    </button>
+                </div>
+
+                <form id="sppd-form" onsubmit="saveSPPD(event)" class="space-y-6">
+                    <input type="hidden" id="sppd-id">
+
+                    <!-- Card A: Nomor & Dasar -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                        <h3 class="font-bold text-slate-800 border-b border-slate-100 pb-2 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-700 text-xs flex items-center justify-center">1</span>
+                            Nomor Surat & Dasar Hukum
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Nomor SPT</label>
+                                <input type="text" id="f-no-spt" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Nomor SPPD</label>
+                                <input type="text" id="f-no-sppd" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal Surat Ditetapkan</label>
+                                <input type="date" id="f-tgl-surat" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Dasar / Surat Undangan (SPT)</label>
+                            <textarea id="f-dasar" rows="2" required placeholder="Contoh: Surat Undangan Camat Nomor: 005/120/Kec tanggal 15 Desember 2026 perihal Rapat Koordinasi APBDes 2027" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Card B: Pelaksana & Pengikut -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                        <h3 class="font-bold text-slate-800 border-b border-slate-100 pb-2 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-700 text-xs flex items-center justify-center">2</span>
+                            Pegawai yang Diperintahkan & Pengikut
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Pilih dari Database Perangkat Desa</label>
+                                <select id="f-pegawai-select" onchange="fillMainPegawai()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 text-sm bg-slate-50">
+                                    <option value="">-- Pilih Perangkat Desa --</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap (Utama)</label>
+                                <input type="text" id="f-nama" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">NIP / NIAP</label>
+                                <input type="text" id="f-nip" placeholder="-" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Jabatan</label>
+                                <input type="text" id="f-jabatan" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Pangkat / Golongan (Opsional)</label>
+                                <input type="text" id="f-pangkat" placeholder="Contoh: Penata Muda / III-a atau -" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Tingkat Biaya Perjalanan Dinas</label>
+                                <select id="f-tingkat" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                                    <option value="Tingkat C">Tingkat C (Kepala Desa / Sekdes)</option>
+                                    <option value="Tingkat D" selected>Tingkat D (Perangkat Desa / BPD / Staf)</option>
+                                    <option value="Tingkat E">Tingkat E (Masyarakat / Kader / LPM)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Pengikut Dinamis -->
+                        <div class="pt-3 border-t border-slate-100">
+                            <div class="flex items-center justify-between mb-2">
+                                <label class="text-xs font-semibold text-slate-700">Daftar Pengikut (Jika lebih dari 1 orang)</label>
+                                <button type="button" onclick="addPengikutRow()" class="text-xs bg-blue-50 hover:bg-blue-100 text-blue-700 font-semibold px-3 py-1.5 rounded-lg transition">
+                                    <i class="fa-solid fa-user-plus mr-1"></i> Tambah Pengikut
+                                </button>
+                            </div>
+                            <div id="pengikut-container" class="space-y-2">
+                                <!-- Dynamic rows -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card C: Rincian Perjalanan -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                        <h3 class="font-bold text-slate-800 border-b border-slate-100 pb-2 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-700 text-xs flex items-center justify-center">3</span>
+                            Maksud, Tujuan & Waktu Perjalanan
+                        </h3>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Maksud Perjalanan Dinas</label>
+                            <textarea id="f-maksud" rows="2" required placeholder="Contoh: Menghadiri Rapat Koordinasi Evaluasi APBDes Tahun Anggaran 2026" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Alat Angkutan</label>
+                                <select id="f-angkutan" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                                    <option>Kendaraan Dinas</option>
+                                    <option>Kendaraan Umum</option>
+                                    <option>Kendaraan Pribadi</option>
+                                    <option>Sewa Kendaraan</option>
+                                    <option>Angkutan Laut / Kapal</option>
+                                    <option>Pesawat Udara</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Tempat Berangkat</label>
+                                <input type="text" id="f-berangkat" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Tempat Tujuan</label>
+                                <input type="text" id="f-tujuan" required placeholder="Contoh: Kantor Camat / Ibu Kota Kabupaten" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal Berangkat</label>
+                                <input type="date" id="f-tgl-berangkat" required onchange="hitungLamaHari()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal Harus Kembali</label>
+                                <input type="date" id="f-tgl-kembali" required onchange="hitungLamaHari()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Lamanya Perjalanan (Hari)</label>
+                                <input type="number" id="f-lama" min="1" value="1" required oninput="hitungBiaya()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-slate-50 font-semibold">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Pembebanan Anggaran (Instansi)</label>
+                                <input type="text" id="f-instansi" required value="APBDes Tahun Anggaran 2026" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Akun / Kode Rekening Belanja</label>
+                                <input type="text" id="f-akun" required value="5.2.5.01 - Belanja Perjalanan Dinas Dalam Daerah" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan Lain-lain</label>
+                            <input type="text" id="f-keterangan" placeholder="Contoh: Harap dilaksanakan dengan penuh tanggung jawab dan melaporkan hasilnya." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                    </div>
+
+                    <!-- Card D: Rincian Biaya -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                        <h3 class="font-bold text-slate-800 border-b border-slate-100 pb-2 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 text-xs flex items-center justify-center">4</span>
+                            Rincian Biaya Perjalanan Dinas (Permendagri 20/2018)
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Tarif Uang Harian (per hari)</label>
+                                <input type="number" id="f-tarif-harian" value="150000" min="0" oninput="hitungBiaya()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                                <p class="text-[11px] text-slate-500 mt-1" id="preview-harian">1 hari x Rp 150.000 = Rp 150.000</p>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Biaya Transportasi (PP / Riil)</label>
+                                <input type="number" id="f-transport" value="100000" min="0" oninput="hitungBiaya()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Uang Representasi / Lain-lain</label>
+                                <input type="number" id="f-representasi" value="0" min="0" oninput="hitungBiaya()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Jumlah Malam Menginap</label>
+                                <input type="number" id="f-malam" value="0" min="0" oninput="hitungBiaya()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Tarif Penginapan (per malam)</label>
+                                <input type="number" id="f-tarif-inap" value="0" min="0" oninput="hitungBiaya()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex flex-col justify-center">
+                                <span class="text-xs font-semibold text-emerald-700">TOTAL BIAYA SPPD</span>
+                                <span class="text-xl font-bold text-emerald-900" id="display-total-biaya">Rp 250.000</span>
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                            <span class="text-xs font-semibold text-slate-500">Terbilang:</span>
+                            <span class="text-sm font-medium italic text-slate-800 ml-1" id="display-terbilang">Dua Ratus Lima Puluh Ribu Rupiah</span>
+                        </div>
+                    </div>
+
+                    <!-- Card E: Laporan Hasil Perjalanan Dinas -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                        <h3 class="font-bold text-slate-800 border-b border-slate-100 pb-2 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-700 text-xs flex items-center justify-center">5</span>
+                            Laporan Hasil Perjalanan Dinas (Opsional, bisa diisi setelah selesai)
+                        </h3>
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Pelaksanaan Tugas</label>
+                                <textarea id="f-lap-pelaksanaan" rows="2" placeholder="Uraikan waktu, tempat, dan kegiatan yang dihadiri..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Hasil yang Dicapai</label>
+                                <textarea id="f-lap-hasil" rows="3" placeholder="Poin-poin penting atau keputusan yang diperoleh..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Kesimpulan & Saran / Tindak Lanjut</label>
+                                <textarea id="f-lap-saran" rows="2" placeholder="Rekomendasi tindak lanjut bagi Pemerintah Desa..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Buttons -->
+                    <div class="flex flex-col sm:flex-row justify-end gap-3">
+                        <button type="button" onclick="resetFormSPPD()" class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 font-semibold text-sm">
+                            Reset Form
+                        </button>
+                        <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-md flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-floppy-disk"></i> Simpan Data SPT & SPPD
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- TAB 3: DAFTAR & RIWAYAT SPPD -->
+            <section id="tab-list-sppd" class="tab-content hidden space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">Daftar & Riwayat SPPD</h2>
+                        <p class="text-sm text-slate-500">Kelola, edit, kirim ringkasan WhatsApp, atau cetak dokumen A4.</p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="text" id="search-sppd" oninput="renderSPPDList()" placeholder="Cari nama / nomor / tujuan..." class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm w-full sm:w-64">
+                        <button onclick="openNewSPPD()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap">
+                            <i class="fa-solid fa-plus mr-1"></i> Baru
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider">
+                                <tr>
+                                    <th class="px-5 py-3">Nomor SPT / SPPD</th>
+                                    <th class="px-5 py-3">Pelaksana & Pengikut</th>
+                                    <th class="px-5 py-3">Tujuan & Maksud</th>
+                                    <th class="px-5 py-3">Pelaksanaan</th>
+                                    <th class="px-5 py-3 text-right">Biaya</th>
+                                    <th class="px-5 py-3 text-center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sppd-table-body" class="divide-y divide-slate-100 text-sm">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: DATABASE PERANGKAT DESA -->
+            <section id="tab-pegawai" class="tab-content hidden space-y-6">
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+                    <h2 class="text-xl font-bold text-slate-900">Database Perangkat Desa</h2>
+                    <p class="text-sm text-slate-500">Simpan data Kepala Desa, Sekdes, Kaur, Kasi, Kadus, atau BPD untuk mempercepat input SPPD.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Form Add Pegawai -->
+                    <form id="pegawai-form" onsubmit="savePegawai(event)" class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-3 h-fit">
+                        <h3 class="font-bold text-slate-800 border-b pb-2" id="pegawai-form-title">Tambah Perangkat Desa</h3>
+                        <input type="hidden" id="peg-id">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap & Gelar</label>
+                            <input type="text" id="peg-nama" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Jabatan</label>
+                            <input type="text" id="peg-jabatan" required placeholder="Contoh: Sekretaris Desa" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">NIP / NIAP</label>
+                            <input type="text" id="peg-nip" placeholder="Kosongkan jika tidak ada" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Pangkat / Golongan (Opsional)</label>
+                            <input type="text" id="peg-pangkat" placeholder="Contoh: -" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">No. HP / WhatsApp</label>
+                            <input type="text" id="peg-hp" placeholder="0812xxxxxxxx" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div class="flex gap-2 pt-2">
+                            <button type="submit" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white py-2 rounded-xl text-sm font-semibold">Simpan</button>
+                            <button type="button" onclick="resetPegawaiForm()" class="px-4 py-2 rounded-xl border border-slate-300 text-sm text-slate-600 hover:bg-slate-50">Batal</button>
+                        </div>
+                    </form>
+
+                    <!-- Table Pegawai -->
+                    <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider">
+                                    <tr>
+                                        <th class="px-4 py-3">Nama & NIP/NIAP</th>
+                                        <th class="px-4 py-3">Jabatan</th>
+                                        <th class="px-4 py-3">No. HP</th>
+                                        <th class="px-4 py-3 text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pegawai-table-body" class="divide-y divide-slate-100 text-sm">
+                                    <!-- Populated via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: PENGATURAN DESA -->
+            <section id="tab-pengaturan" class="tab-content hidden space-y-6">
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+                    <h2 class="text-xl font-bold text-slate-900">Pengaturan Identitas Pemerintah Desa</h2>
+                    <p class="text-sm text-slate-500">Data ini otomatis digunakan pada Kop Surat, format penomoran, dan tanda tangan dokumen cetak.</p>
+                </div>
+
+                <form id="settings-form" onsubmit="saveSettings(event)" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Kabupaten / Kota</label>
+                            <input type="text" id="set-kabupaten" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Kecamatan</label>
+                            <input type="text" id="set-kecamatan" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Desa</label>
+                            <input type="text" id="set-desa" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Kode Surat Desa (Untuk Nomor Otomatis)</label>
+                            <input type="text" id="set-kode-surat" required placeholder="Contoh: DS-WLP" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Alamat Lengkap Kantor Desa</label>
+                            <input type="text" id="set-alamat" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Kode Pos</label>
+                            <input type="text" id="set-kodepos" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Email / Website Desa</label>
+                            <input type="text" id="set-kontak" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">URL Logo Kabupaten/Desa (Opsional)</label>
+                            <input type="url" id="set-logo-url" placeholder="https://... (kosongkan untuk memakai lambang perisai default)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                    </div>
+
+                    <div class="border-t border-slate-100 pt-4">
+                        <h3 class="font-bold text-slate-800 mb-3">Pejabat Penandatangan</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Kepala Desa</label>
+                                <input type="text" id="set-kades-nama" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">NIP / NIAP Kepala Desa</label>
+                                <input type="text" id="set-kades-nip" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Sekretaris Desa</label>
+                                <input type="text" id="set-sekdes-nama" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">NIP / NIAP Sekretaris Desa</label>
+                                <input type="text" id="set-sekdes-nip" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Kaur Keuangan / Bendahara</label>
+                                <input type="text" id="set-bendahara-nama" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">NIP / NIAP Kaur Keuangan</label>
+                                <input type="text" id="set-bendahara-nip" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2.5 rounded-xl font-semibold text-sm shadow">
+                            <i class="fa-solid fa-save mr-1"></i> Simpan Pengaturan Desa
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- TAB 6: PRATINJAU & CETAK DOKUMEN A4 -->
+            <section id="tab-print" class="tab-content hidden space-y-4">
+                <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="switchTab('list-sppd')" class="px-3 py-2 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold">
+                            <i class="fa-solid fa-arrow-left mr-1"></i> Kembali
+                        </button>
+                        <div class="flex flex-wrap gap-1.5" id="doc-selector-btns">
+                            <button onclick="selectDocView('all')" data-doc="all" class="doc-tab-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white">Semua (5 Hal)</button>
+                            <button onclick="selectDocView('spt')" data-doc="spt" class="doc-tab-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">1. SPT</button>
+                            <button onclick="selectDocView('sppd1')" data-doc="sppd1" class="doc-tab-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">2. SPPD Depan</button>
+                            <button onclick="selectDocView('sppd2')" data-doc="sppd2" class="doc-tab-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">3. SPPD Belakang</button>
+                            <button onclick="selectDocView('biaya')" data-doc="biaya" class="doc-tab-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">4. Rincian Biaya</button>
+                            <button onclick="selectDocView('laporan')" data-doc="laporan" class="doc-tab-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">5. Laporan</button>
+                        </div>
+                    </div>
+                    <button onclick="window.print()" class="bg-blue-700 hover:bg-blue-800 text-white px-5 py-2.5 rounded-xl text-sm font-semibold shadow flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-print"></i> Cetak / Simpan PDF (A4)
+                    </button>
+                </div>
+
+                <!-- Preview Wrapper (scrollable on mobile) -->
+                <div class="preview-scroll-wrapper bg-slate-200/70 p-4 sm:p-6 rounded-2xl">
+                    <div id="print-preview-container">
+                        <!-- Rendered A4 documents injected here -->
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Dedicated Print Area (Visible ONLY during window.print()) -->
+    <div id="print-area" class="hidden print-only"></div>
+
+    <!-- JAVASCRIPT APPLICATION LOGIC -->
+    <script>
+        // ===========================
+        // 1. DEFAULT DATA & STATE
+        // ===========================
+        const DEFAULT_SETTINGS = {
+            kabupaten: 'DONGGALA',
+            kecamatan: 'BANAWA',
+            desa: 'LALOMBI',
+            kodeSurat: 'DS-LLB',
+            alamat: 'Jl. Poros Palu - Donggala No. 45, Kec. Banawa',
+            kodePos: '94351',
+            kontak: 'Email: pemdes.lalombi@gmail.com | Web: lalombi.desa.id',
+            logoUrl: '',
+            kadesNama: 'H. AHMAD SYARIF, S.Sos.',
+            kadesNip: '-',
+            sekdesNama: 'BUDI SANTOSO, S.AP.',
+            sekdesNip: '19880412 201502 1 001',
+            bendaharaNama: 'SITI RAHMAWATI',
+            bendaharaNip: '-'
+        };
+
+        const DEFAULT_PEGAWAI = [
+            { id: 'p1', nama: 'H. AHMAD SYARIF, S.Sos.', jabatan: 'Kepala Desa', nip: '-', pangkat: '-', hp: '081234567890' },
+            { id: 'p2', nama: 'BUDI SANTOSO, S.AP.', jabatan: 'Sekretaris Desa', nip: '19880412 201502 1 001', pangkat: 'Penata Muda / III-a', hp: '081345678901' },
+            { id: 'p3', nama: 'SITI RAHMAWATI', jabatan: 'Kaur Keuangan (Bendahara)', nip: '-', pangkat: '-', hp: '085234567892' },
+            { id: 'p4', nama: 'ANDI PRATAMA, S.Kom.', jabatan: 'Kasi Pemerintahan', nip: '-', pangkat: '-', hp: '082134567893' }
+        ];
+
+        const DEFAULT_SPPD = [
+            {
+                id: 'sppd-demo-1',
+                noSpt: '094/001/SPT/DS-LLB/XII/2026',
+                noSppd: '094/001/SPPD/DS-LLB/XII/2026',
+                tglSurat: '2026-12-18',
+                dasar: 'Surat Undangan Camat Banawa Nomor: 005/214/Kec.Bnw tanggal 14 Desember 2026 perihal Rapat Koordinasi Percepatan Penyusunan APBDes Tahun Anggaran 2027.',
+                nama: 'BUDI SANTOSO, S.AP.',
+                nip: '19880412 201502 1 001',
+                jabatan: 'Sekretaris Desa',
+                pangkat: 'Penata Muda / III-a',
+                tingkat: 'Tingkat C',
+                pengikut: [
+                    { nama: 'SITI RAHMAWATI', tglLahir: '-', ket: 'Kaur Keuangan' }
+                ],
+                maksud: 'Menghadiri Rapat Koordinasi Percepatan Penyusunan APBDes Tahun Anggaran 2027.',
+                angkutan: 'Kendaraan Dinas',
+                berangkat: 'Kantor Desa Lalombi',
+                tujuan: 'Kantor Kecamatan Banawa',
+                tglBerangkat: '2026-12-19',
+                tglKembali: '2026-12-19',
+                lama: 1,
+                instansi: 'APBDes Tahun Anggaran 2026',
+                akun: '5.2.5.01 - Belanja Perjalanan Dinas Dalam Daerah',
+                keterangan: 'Harap dilaksanakan dengan penuh tanggung jawab dan melaporkan hasilnya kepada Kepala Desa.',
+                tarifHarian: 150000,
+                transport: 100000,
+                representasi: 0,
+                malam: 0,
+                tarifInap: 0,
+                totalBiaya: 250000,
+                lapPelaksanaan: 'Kegiatan rapat dilaksanakan pada hari Sabtu, 19 Desember 2026 pukul 09.00 WITA bertempat di Aula Kantor Kecamatan Banawa.',
+                lapHasil: '1. Batas akhir input rancangan APBDes TA 2027 di Siskeudes adalah tanggal 28 Desember 2026.\n2. Prioritas Dana Desa wajib memperhatikan BLT Desa, Ketahanan Pangan, dan Pencegahan Stunting.',
+                lapSaran: 'Perlu segera dilaksanakan Musdes penetapan APBDes TA 2027 bersama BPD paling lambat minggu depan.'
+            }
+        ];
+
+        let state = {
+            settings: {},
+            pegawai: [],
+            sppdList: [],
+            currentPrintId: null,
+            currentDocView: 'all'
+        };
+
+        // ===========================
+        // 2. INIT & LOCALSTORAGE
+        // ===========================
+        function loadState() {
+            try {
+                const s = localStorage.getItem('sppd_desa_settings');
+                const p = localStorage.getItem('sppd_desa_pegawai');
+                const l = localStorage.getItem('sppd_desa_list');
+                state.settings = s ? JSON.parse(s) : { ...DEFAULT_SETTINGS };
+                state.pegawai = p ? JSON.parse(p) : [...DEFAULT_PEGAWAI];
+                state.sppdList = l ? JSON.parse(l) : [...DEFAULT_SPPD];
+            } catch (e) {
+                console.error('Gagal memuat data:', e);
+                state.settings = { ...DEFAULT_SETTINGS };
+                state.pegawai = [...DEFAULT_PEGAWAI];
+                state.sppdList = [...DEFAULT_SPPD];
+            }
+        }
+
+        function persistState() {
+            localStorage.setItem('sppd_desa_settings', JSON.stringify(state.settings));
+            localStorage.setItem('sppd_desa_pegawai', JSON.stringify(state.pegawai));
+            localStorage.setItem('sppd_desa_list', JSON.stringify(state.sppdList));
+        }
+
+        // ===========================
+        // 3. HELPERS (RUPIAH, TERBILANG, DATE)
+        // ===========================
+        function formatRupiah(num) {
+            const n = parseInt(num) || 0;
+            return 'Rp ' + n.toLocaleString('id-ID');
+        }
+
+        function terbilang(angka) {
+            const n = Math.floor(Math.abs(parseInt(angka) || 0));
+            const huruf = ["", "Satu", "Dua", "Tiga", "Empat", "Lima", "Enam", "Tujuh", "Delapan", "Sembilan", "Sepuluh", "Sebelas"];
+            let temp = "";
+            if (n < 12) {
+                temp = " " + huruf[n];
+            } else if (n < 20) {
+                temp = terbilang(n - 10) + " Belas";
+            } else if (n < 100) {
+                temp = terbilang(Math.floor(n / 10)) + " Puluh" + terbilang(n % 10);
+            } else if (n < 200) {
+                temp = " Seratus" + terbilang(n - 100);
+            } else if (n < 1000) {
+                temp = terbilang(Math.floor(n / 100)) + " Ratus" + terbilang(n % 100);
+            } else if (n < 2000) {
+                temp = " Seribu" + terbilang(n - 1000);
+            } else if (n < 1000000) {
+                temp = terbilang(Math.floor(n / 1000)) + " Ribu" + terbilang(n % 1000);
+            } else if (n < 1000000000) {
+                temp = terbilang(Math.floor(n / 1000000)) + " Juta" + terbilang(n % 1000000);
+            } else if (n < 1000000000000) {
+                temp = terbilang(Math.floor(n / 1000000000)) + " Miliar" + terbilang(n % 1000000000);
+            }
+            return temp.trim();
+        }
+
+        function formatTanggalIndo(dateStr) {
+            if (!dateStr) return '-';
+            const bulan = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+            const d = new Date(dateStr);
+            if (isNaN(d.getTime())) return dateStr;
+            return `${d.getDate()} ${bulan[d.getMonth()]} ${d.getFullYear()}`;
+        }
+
+        function getRomawiBulan(dateStr) {
+            const romawi = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+            const d = dateStr ? new Date(dateStr) : new Date();
+            return romawi[d.getMonth()];
+        }
+
+        function showToast(msg, type = 'success') {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            document.getElementById('toast-msg').textContent = msg;
+            icon.className = type === 'success' 
+                ? 'fa-solid fa-circle-check text-emerald-400' 
+                : 'fa-solid fa-circle-exclamation text-amber-400';
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // ===========================
+        // 4. NAVIGATION
+        // ===========================
+        function toggleMobileSidebar() {
+            const sb = document.getElementById('sidebar');
+            const bd = document.getElementById('sidebar-backdrop');
+            sb.classList.toggle('-translate-x-full');
+            bd.classList.toggle('hidden');
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById('tab-' + tabId);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.className = 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors bg-emerald-600 text-white';
+                } else {
+                    btn.className = 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors text-slate-300 hover:bg-slate-800 hover:text-white';
+                }
+            });
+
+            // Close sidebar on mobile after navigation
+            if (window.innerWidth < 1024) {
+                document.getElementById('sidebar').classList.add('-translate-x-full');
+                document.getElementById('sidebar-backdrop').classList.add('hidden');
+            }
+
+            if (tabId === 'dashboard') renderDashboard();
+            if (tabId === 'list-sppd') renderSPPDList();
+            if (tabId === 'pegawai') renderPegawaiTable();
+            if (tabId === 'pengaturan') loadSettingsForm();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ===========================
+        // 5. DASHBOARD
+        // ===========================
+        function renderDashboard() {
+            const s = state.settings;
+            document.getElementById('mobile-desa-name').textContent = `Desa ${s.desa}, Kec. ${s.kecamatan}`;
+            document.getElementById('dash-desa-subtitle').textContent = `Pemerintah Desa ${s.desa}, Kec. ${s.kecamatan}, Kab. ${s.kabupaten}`;
+
+            const totalSppd = state.sppdList.length;
+            const totalBiaya = state.sppdList.reduce((acc, item) => acc + (parseInt(item.totalBiaya) || 0), 0);
+            const now = new Date();
+            const bulanIni = state.sppdList.filter(item => {
+                const d = new Date(item.tglBerangkat);
+                return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+            }).length;
+
+            document.getElementById('stat-total-sppd').textContent = totalSppd;
+            document.getElementById('stat-total-biaya').textContent = formatRupiah(totalBiaya);
+            document.getElementById('stat-bulan-ini').textContent = bulanIni;
+            document.getElementById('stat-total-pegawai').textContent = state.pegawai.length;
+
+            const tbody = document.getElementById('dash-recent-table');
+            const recent = [...state.sppdList].reverse().slice(0, 5);
+            if (recent.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="px-5 py-8 text-center text-slate-400">Belum ada data perjalanan dinas.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = recent.map(item => `
+                <tr class="hover:bg-slate-50 transition">
+                    <td class="px-5 py-3 font-medium text-slate-900 whitespace-nowrap">${item.noSppd}</td>
+                    <td class="px-5 py-3">${item.nama}<div class="text-xs text-slate-500">${item.jabatan}</div></td>
+                    <td class="px-5 py-3">${item.tujuan}</td>
+                    <td class="px-5 py-3 whitespace-nowrap">${formatTanggalIndo(item.tglBerangkat)}</td>
+                    <td class="px-5 py-3 text-right font-semibold text-emerald-700 whitespace-nowrap">${formatRupiah(item.totalBiaya)}</td>
+                    <td class="px-5 py-3 text-center whitespace-nowrap">
+                        <button onclick="openPrintPreview('${item.id}')" class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold">
+                            <i class="fa-solid fa-print mr-1"></i> Cetak
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // ===========================
+        // 6. SETTINGS
+        // ===========================
+        function loadSettingsForm() {
+            const s = state.settings;
+            document.getElementById('set-kabupaten').value = s.kabupaten || '';
+            document.getElementById('set-kecamatan').value = s.kecamatan || '';
+            document.getElementById('set-desa').value = s.desa || '';
+            document.getElementById('set-kode-surat').value = s.kodeSurat || '';
+            document.getElementById('set-alamat').value = s.alamat || '';
+            document.getElementById('set-kodepos').value = s.kodePos || '';
+            document.getElementById('set-kontak').value = s.kontak || '';
+            document.getElementById('set-logo-url').value = s.logoUrl || '';
+            document.getElementById('set-kades-nama').value = s.kadesNama || '';
+            document.getElementById('set-kades-nip').value = s.kadesNip || '';
+            document.getElementById('set-sekdes-nama').value = s.sekdesNama || '';
+            document.getElementById('set-sekdes-nip').value = s.sekdesNip || '';
+            document.getElementById('set-bendahara-nama').value = s.bendaharaNama || '';
+            document.getElementById('set-bendahara-nip').value = s.bendaharaNip || '';
+        }
+
+        function saveSettings(e) {
+            e.preventDefault();
+            state.settings = {
+                kabupaten: document.getElementById('set-kabupaten').value.trim().toUpperCase(),
+                kecamatan: document.getElementById('set-kecamatan').value.trim().toUpperCase(),
+                desa: document.getElementById('set-desa').value.trim().toUpperCase(),
+                kodeSurat: document.getElementById('set-kode-surat').value.trim().toUpperCase(),
+                alamat: document.getElementById('set-alamat').value.trim(),
+                kodePos: document.getElementById('set-kodepos').value.trim(),
+                kontak: document.getElementById('set-kontak').value.trim(),
+                logoUrl: document.getElementById('set-logo-url').value.trim(),
+                kadesNama: document.getElementById('set-kades-nama').value.trim(),
+                kadesNip: document.getElementById('set-kades-nip').value.trim() || '-',
+                sekdesNama: document.getElementById('set-sekdes-nama').value.trim(),
+                sekdesNip: document.getElementById('set-sekdes-nip').value.trim() || '-',
+                bendaharaNama: document.getElementById('set-bendahara-nama').value.trim(),
+                bendaharaNip: document.getElementById('set-bendahara-nip').value.trim() || '-'
+            };
+            persistState();
+            renderDashboard();
+            showToast('Pengaturan Pemerintah Desa berhasil disimpan!');
+        }
+
+        // ===========================
+        // 7. DATABASE PEGAWAI (CRUD)
+        // ===========================
+        function renderPegawaiTable() {
+            const tbody = document.getElementById('pegawai-table-body');
+            if (state.pegawai.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="px-4 py-6 text-center text-slate-400">Belum ada data perangkat desa.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = state.pegawai.map(p => `
+                <tr class="hover:bg-slate-50">
+                    <td class="px-4 py-3">
+                        <div class="font-semibold text-slate-900">${p.nama}</div>
+                        <div class="text-xs text-slate-500">NIP/NIAP: ${p.nip || '-'} | Gol: ${p.pangkat || '-'}</div>
+                    </td>
+                    <td class="px-4 py-3">${p.jabatan}</td>
+                    <td class="px-4 py-3">${p.hp || '-'}</td>
+                    <td class="px-4 py-3 text-center whitespace-nowrap">
+                        <button onclick="editPegawai('${p.id}')" class="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg mr-1"><i class="fa-solid fa-pen-to-square"></i></button>
+                        <button onclick="deletePegawai('${p.id}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function savePegawai(e) {
+            e.preventDefault();
+            const id = document.getElementById('peg-id').value;
+            const data = {
+                id: id || 'p-' + Date.now(),
+                nama: document.getElementById('peg-nama').value.trim(),
+                jabatan: document.getElementById('peg-jabatan').value.trim(),
+                nip: document.getElementById('peg-nip').value.trim() || '-',
+                pangkat: document.getElementById('peg-pangkat').value.trim() || '-',
+                hp: document.getElementById('peg-hp').value.trim() || '-'
+            };
+            if (id) {
+                const idx = state.pegawai.findIndex(x => x.id === id);
+                if (idx !== -1) state.pegawai[idx] = data;
+                showToast('Data perangkat desa diperbarui.');
+            } else {
+                state.pegawai.push(data);
+                showToast('Perangkat desa baru ditambahkan.');
+            }
+            persistState();
+            resetPegawaiForm();
+            renderPegawaiTable();
+        }
+
+        function editPegawai(id) {
+            const p = state.pegawai.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById('peg-id').value = p.id;
+            document.getElementById('peg-nama').value = p.nama;
+            document.getElementById('peg-jabatan').value = p.jabatan;
+            document.getElementById('peg-nip').value = p.nip;
+            document.getElementById('peg-pangkat').value = p.pangkat;
+            document.getElementById('peg-hp').value = p.hp;
+            document.getElementById('pegawai-form-title').textContent = 'Edit Perangkat Desa';
+        }
+
+        function deletePegawai(id) {
+            state.pegawai = state.pegawai.filter(x => x.id !== id);
+            persistState();
+            renderPegawaiTable();
+            showToast('Data perangkat desa dihapus.');
+        }
+
+        function resetPegawaiForm() {
+            document.getElementById('pegawai-form').reset();
+            document.getElementById('peg-id').value = '';
+            document.getElementById('pegawai-form-title').textContent = 'Tambah Perangkat Desa';
+        }
+
+        // ===========================
+        // 8. FORM SPT & SPPD
+        // ===========================
+        function populatePegawaiSelect() {
+            const sel = document.getElementById('f-pegawai-select');
+            sel.innerHTML = `<option value="">-- Pilih Perangkat Desa --</option>` +
+                state.pegawai.map(p => `<option value="${p.id}">${p.nama} (${p.jabatan})</option>`).join('');
+        }
+
+        function fillMainPegawai() {
+            const id = document.getElementById('f-pegawai-select').value;
+            const p = state.pegawai.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById('f-nama').value = p.nama;
+            document.getElementById('f-nip').value = p.nip || '-';
+            document.getElementById('f-jabatan').value = p.jabatan;
+            document.getElementById('f-pangkat').value = p.pangkat || '-';
+        }
+
+        function addPengikutRow(data = { nama: '', tglLahir: '', ket: '' }) {
+            const container = document.getElementById('pengikut-container');
+            const div = document.createElement('div');
+            div.className = 'pengikut-row grid grid-cols-1 sm:grid-cols-12 gap-2 items-center bg-slate-50 p-2 rounded-xl border border-slate-200';
+            div.innerHTML = `
+                <input type="text" placeholder="Nama Pengikut" value="${data.nama}" class="pg-nama sm:col-span-5 px-3 py-1.5 rounded-lg border border-slate-300 text-sm bg-white">
+                <input type="text" placeholder="Tgl Lahir / NIP (opsional)" value="${data.tglLahir}" class="pg-tgl sm:col-span-3 px-3 py-1.5 rounded-lg border border-slate-300 text-sm bg-white">
+                <input type="text" placeholder="Keterangan / Jabatan" value="${data.ket}" class="pg-ket sm:col-span-3 px-3 py-1.5 rounded-lg border border-slate-300 text-sm bg-white">
+                <button type="button" onclick="this.parentElement.remove()" class="sm:col-span-1 text-rose-600 hover:bg-rose-100 p-1.5 rounded-lg text-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            `;
+            container.appendChild(div);
+        }
+
+        function generateAutoNumber() {
+            const nextNum = String(state.sppdList.length + 1).padStart(3, '0');
+            const today = new Date();
+            const bln = getRomawiBulan(today.toISOString().split('T')[0]);
+            const thn = today.getFullYear();
+            const kode = state.settings.kodeSurat || 'DS';
+            return {
+                spt: `094/${nextNum}/SPT/${kode}/${bln}/${thn}`,
+                sppd: `094/${nextNum}/SPPD/${kode}/${bln}/${thn}`
+            };
+        }
+
+        function openNewSPPD() {
+            resetFormSPPD();
+            populatePegawaiSelect();
+            const nums = generateAutoNumber();
+            const todayStr = new Date().toISOString().split('T')[0];
+            document.getElementById('f-no-spt').value = nums.spt;
+            document.getElementById('f-no-sppd').value = nums.sppd;
+            document.getElementById('f-tgl-surat').value = todayStr;
+            document.getElementById('f-tgl-berangkat').value = todayStr;
+            document.getElementById('f-tgl-kembali').value = todayStr;
+            document.getElementById('f-berangkat').value = `Kantor Desa ${state.settings.desa}`;
+            hitungBiaya();
+            switchTab('form-sppd');
+        }
+
+        function resetFormSPPD() {
+            document.getElementById('sppd-form').reset();
+            document.getElementById('sppd-id').value = '';
+            document.getElementById('pengikut-container').innerHTML = '';
+            document.getElementById('form-sppd-title').textContent = 'Buat SPT & SPPD Baru';
+            hitungBiaya();
+        }
+
+        function hitungLamaHari() {
+            const start = document.getElementById('f-tgl-berangkat').value;
+            const end = document.getElementById('f-tgl-kembali').value;
+            if (start && end) {
+                const d1 = new Date(start);
+                const d2 = new Date(end);
+                const diffTime = d2 - d1;
+                const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24)) + 1;
+                if (diffDays >= 1) {
+                    document.getElementById('f-lama').value = diffDays;
+                    if (diffDays > 1) {
+                        document.getElementById('f-malam').value = diffDays - 1;
+                    } else {
+                        document.getElementById('f-malam').value = 0;
+                    }
+                }
+            }
+            hitungBiaya();
+        }
+
+        function hitungBiaya() {
+            const lama = parseInt(document.getElementById('f-lama').value) || 0;
+            const tarifHarian = parseInt(document.getElementById('f-tarif-harian').value) || 0;
+            const transport = parseInt(document.getElementById('f-transport').value) || 0;
+            const representasi = parseInt(document.getElementById('f-representasi').value) || 0;
+            const malam = parseInt(document.getElementById('f-malam').value) || 0;
+            const tarifInap = parseInt(document.getElementById('f-tarif-inap').value) || 0;
+
+            const totalHarian = lama * tarifHarian;
+            const totalInap = malam * tarifInap;
+            const total = totalHarian + transport + representasi + totalInap;
+
+            document.getElementById('preview-harian').textContent = `${lama} hari x ${formatRupiah(tarifHarian)} = ${formatRupiah(totalHarian)}`;
+            document.getElementById('display-total-biaya').textContent = formatRupiah(total);
+            document.getElementById('display-terbilang').textContent = (total > 0 ? terbilang(total) : 'Nol') + ' Rupiah';
+            return total;
+        }
+
+        function saveSPPD(e) {
+            e.preventDefault();
+            const id = document.getElementById('sppd-id').value;
+            const pengikut = [];
+            document.querySelectorAll('.pengikut-row').forEach(row => {
+                const nama = row.querySelector('.pg-nama').value.trim();
+                if (nama) {
+                    pengikut.push({
+                        nama,
+                        tglLahir: row.querySelector('.pg-tgl').value.trim() || '-',
+                        ket: row.querySelector('.pg-ket').value.trim() || '-'
+                    });
+                }
+            });
+
+            const totalBiaya = hitungBiaya();
+            const item = {
+                id: id || 'sppd-' + Date.now(),
+                noSpt: document.getElementById('f-no-spt').value.trim(),
+                noSppd: document.getElementById('f-no-sppd').value.trim(),
+                tglSurat: document.getElementById('f-tgl-surat').value,
+                dasar: document.getElementById('f-dasar').value.trim(),
+                nama: document.getElementById('f-nama').value.trim(),
+                nip: document.getElementById('f-nip').value.trim() || '-',
+                jabatan: document.getElementById('f-jabatan').value.trim(),
+                pangkat: document.getElementById('f-pangkat').value.trim() || '-',
+                tingkat: document.getElementById('f-tingkat').value,
+                pengikut,
+                maksud: document.getElementById('f-maksud').value.trim(),
+                angkutan: document.getElementById('f-angkutan').value,
+                berangkat: document.getElementById('f-berangkat').value.trim(),
+                tujuan: document.getElementById('f-tujuan').value.trim(),
+                tglBerangkat: document.getElementById('f-tgl-berangkat').value,
+                tglKembali: document.getElementById('f-tgl-kembali').value,
+                lama: parseInt(document.getElementById('f-lama').value) || 1,
+                instansi: document.getElementById('f-instansi').value.trim(),
+                akun: document.getElementById('f-akun').value.trim(),
+                keterangan: document.getElementById('f-keterangan').value.trim(),
+                tarifHarian: parseInt(document.getElementById('f-tarif-harian').value) || 0,
+                transport: parseInt(document.getElementById('f-transport').value) || 0,
+                representasi: parseInt(document.getElementById('f-representasi').value) || 0,
+                malam: parseInt(document.getElementById('f-malam').value) || 0,
+                tarifInap: parseInt(document.getElementById('f-tarif-inap').value) || 0,
+                totalBiaya,
+                lapPelaksanaan: document.getElementById('f-lap-pelaksanaan').value.trim(),
+                lapHasil: document.getElementById('f-lap-hasil').value.trim(),
+                lapSaran: document.getElementById('f-lap-saran').value.trim()
+            };
+
+            if (id) {
+                const idx = state.sppdList.findIndex(x => x.id === id);
+                if (idx !== -1) state.sppdList[idx] = item;
+                showToast('Data SPT & SPPD berhasil diperbarui!');
+            } else {
+                state.sppdList.push(item);
+                showToast('SPT & SPPD baru berhasil disimpan!');
+            }
+            persistState();
+            openPrintPreview(item.id);
+        }
+
+        function editSPPD(id) {
+            const item = state.sppdList.find(x => x.id === id);
+            if (!item) return;
+            populatePegawaiSelect();
+            document.getElementById('sppd-id').value = item.id;
+            document.getElementById('f-no-spt').value = item.noSpt;
+            document.getElementById('f-no-sppd').value = item.noSppd;
+            document.getElementById('f-tgl-surat').value = item.tglSurat;
+            document.getElementById('f-dasar').value = item.dasar;
+            document.getElementById('f-nama').value = item.nama;
+            document.getElementById('f-nip').value = item.nip;
+            document.getElementById('f-jabatan').value = item.jabatan;
+            document.getElementById('f-pangkat').value = item.pangkat;
+            document.getElementById('f-tingkat').value = item.tingkat || 'Tingkat D';
+            document.getElementById('f-maksud').value = item.maksud;
+            document.getElementById('f-angkutan').value = item.angkutan;
+            document.getElementById('f-berangkat').value = item.berangkat;
+            document.getElementById('f-tujuan').value = item.tujuan;
+            document.getElementById('f-tgl-berangkat').value = item.tglBerangkat;
+            document.getElementById('f-tgl-kembali').value = item.tglKembali;
+            document.getElementById('f-lama').value = item.lama;
+            document.getElementById('f-instansi').value = item.instansi;
+            document.getElementById('f-akun').value = item.akun;
+            document.getElementById('f-keterangan').value = item.keterangan;
+            document.getElementById('f-tarif-harian').value = item.tarifHarian;
+            document.getElementById('f-transport').value = item.transport;
+            document.getElementById('f-representasi').value = item.representasi;
+            document.getElementById('f-malam').value = item.malam;
+            document.getElementById('f-tarif-inap').value = item.tarifInap;
+            document.getElementById('f-lap-pelaksanaan').value = item.lapPelaksanaan || '';
+            document.getElementById('f-lap-hasil').value = item.lapHasil || '';
+            document.getElementById('f-lap-saran').value = item.lapSaran || '';
+
+            document.getElementById('pengikut-container').innerHTML = '';
+            (item.pengikut || []).forEach(pg => addPengikutRow(pg));
+
+            document.getElementById('form-sppd-title').textContent = 'Edit SPT & SPPD';
+            hitungBiaya();
+            switchTab('form-sppd');
+        }
+
+        function deleteSPPD(id) {
+            state.sppdList = state.sppdList.filter(x => x.id !== id);
+            persistState();
+            renderSPPDList();
+            showToast('Dokumen SPPD telah dihapus.');
+        }
+
+        function sendWhatsApp(id) {
+            const item = state.sppdList.find(x => x.id === id);
+            if (!item) return;
+            const text = `*RINGKASAN SPPD DESA ${state.settings.desa}*\n\n` +
+                `No. SPT: ${item.noSpt}\n` +
+                `No. SPPD: ${item.noSppd}\n` +
+                `Pelaksana: *${item.nama}* (${item.jabatan})\n` +
+                `Tujuan: ${item.tujuan}\n` +
+                `Maksud: ${item.maksud}\n` +
+                `Tanggal: ${formatTanggalIndo(item.tglBerangkat)} s.d ${formatTanggalIndo(item.tglKembali)} (${item.lama} hari)\n` +
+                `Total Biaya: *${formatRupiah(item.totalBiaya)}*\n\n` +
+                `_Dikirim dari Aplikasi SPPD Desa Pro_`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        // ===========================
+        // 9. LIST SPPD
+        // ===========================
+        function renderSPPDList() {
+            const q = (document.getElementById('search-sppd').value || '').toLowerCase();
+            const tbody = document.getElementById('sppd-table-body');
+            const filtered = [...state.sppdList].reverse().filter(item =>
+                item.nama.toLowerCase().includes(q) ||
+                item.noSppd.toLowerCase().includes(q) ||
+                item.tujuan.toLowerCase().includes(q) ||
+                item.maksud.toLowerCase().includes(q)
+            );
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="px-5 py-8 text-center text-slate-400">Tidak ada data SPPD ditemukan.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(item => `
+                <tr class="hover:bg-slate-50 transition">
+                    <td class="px-5 py-3">
+                        <div class="font-semibold text-slate-900 text-xs">${item.noSppd}</div>
+                        <div class="text-[11px] text-slate-500">SPT: ${item.noSpt}</div>
+                    </td>
+                    <td class="px-5 py-3">
+                        <div class="font-semibold text-slate-900">${item.nama}</div>
+                        <div class="text-xs text-slate-500">${item.jabatan} ${(item.pengikut && item.pengikut.length) ? `(+${item.pengikut.length} pengikut)` : ''}</div>
+                    </td>
+                    <td class="px-5 py-3">
+                        <div class="font-medium text-slate-800">${item.tujuan}</div>
+                        <div class="text-xs text-slate-500 line-clamp-1">${item.maksud}</div>
+                    </td>
+                    <td class="px-5 py-3 whitespace-nowrap text-xs">
+                        <div>${formatTanggalIndo(item.tglBerangkat)}</div>
+                        <div class="text-slate-500">${item.lama} hari</div>
+                    </td>
+                    <td class="px-5 py-3 text-right font-bold text-emerald-700 whitespace-nowrap">${formatRupiah(item.totalBiaya)}</td>
+                    <td class="px-5 py-3 text-center whitespace-nowrap">
+                        <div class="inline-flex items-center gap-1">
+                            <button onclick="openPrintPreview('${item.id}')" title="Cetak A4" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">
+                                <i class="fa-solid fa-print"></i>
+                            </button>
+                            <button onclick="sendWhatsApp('${item.id}')" title="Kirim WA" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </button>
+                            <button onclick="editSPPD('${item.id}')" title="Edit" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </button>
+                            <button onclick="deleteSPPD('${item.id}')" title="Hapus" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // ===========================
+        // 10. PRINT GENERATOR (A4 RESMI)
+        // ===========================
+        function buildKopSuratHTML() {
+            const s = state.settings;
+            const logoHTML = s.logoUrl
+                ? `<img src="${s.logoUrl}" alt="Logo" style="width:68px;height:68px;object-fit:contain;" onerror="this.style.display='none'">`
+                : `<div style="width:62px;height:62px;border:2px solid #000;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:28px;"><i class="fa-solid fa-shield-halved"></i></div>`;
+
+            return `
+                <div class="kop-border flex items-center gap-4">
+                    <div style="width:72px;flex-shrink:0;text-align:center;">${logoHTML}</div>
+                    <div style="flex:1;text-align:center;line-height:1.25;">
+                        <div style="font-size:13pt;font-weight:bold;letter-spacing:0.5px;">PEMERINTAH KABUPATEN ${s.kabupaten}</div>
+                        <div style="font-size:12pt;font-weight:bold;">KECAMATAN ${s.kecamatan}</div>
+                        <div style="font-size:16pt;font-weight:bold;letter-spacing:1px;">PEMERINTAH DESA ${s.desa}</div>
+                        <div style="font-size:9.5pt;margin-top:2px;">Alamat: ${s.alamat} ${s.kodePos ? 'Kode Pos ' + s.kodePos : ''}</div>
+                        ${s.kontak ? `<div style="font-size:9pt;">${s.kontak}</div>` : ''}
+                    </div>
+                    <div style="width:30px;"></div>
+                </div>
+            `;
+        }
+
+        function buildDocSPT(item) {
+            const s = state.settings;
+            const allPerson = [
+                { nama: item.nama, pangkat: item.pangkat, nip: item.nip, jabatan: item.jabatan },
+                ...(item.pengikut || []).map(pg => ({ nama: pg.nama, pangkat: '-', nip: pg.tglLahir, jabatan: pg.ket }))
+            ];
+            const kepadaRows = allPerson.map((p, idx) => `
+                <tr>
+                    <td style="width:28px;">${idx + 1}.</td>
+                    <td style="width:130px;">Nama</td>
+                    <td style="width:10px;">:</td>
+                    <td><b>${p.nama}</b></td>
+                </tr>
+                <tr>
+                    <td></td><td>Pangkat / Gol.</td><td>:</td><td>${p.pangkat}</td>
+                </tr>
+                <tr>
+                    <td></td><td>NIP / NIAP</td><td>:</td><td>${p.nip}</td>
+                </tr>
+                <tr>
+                    <td></td><td style="padding-bottom:8px;">Jabatan</td><td>:</td><td style="padding-bottom:8px;">${p.jabatan}</td>
+                </tr>
+            `).join('');
+
+            return `
+                <div class="doc-sheet">
+                    ${buildKopSuratHTML()}
+                    <div style="text-align:center;margin:14px 0 18px 0;">
+                        <div style="font-size:13pt;font-weight:bold;text-decoration:underline;letter-spacing:1px;">SURAT PERINTAH TUGAS</div>
+                        <div style="font-size:11pt;margin-top:2px;">Nomor: ${item.noSpt}</div>
+                    </div>
+
+                    <table class="doc-table-borderless" style="font-size:11pt;margin-bottom:14px;">
+                        <tr>
+                            <td style="width:100px;font-weight:bold;">Dasar</td>
+                            <td style="width:15px;">:</td>
+                            <td style="text-align:justify;">${item.dasar}</td>
+                        </tr>
+                    </table>
+
+                    <div style="text-align:center;font-weight:bold;letter-spacing:2px;margin:14px 0;">MEMERINTAHKAN :</div>
+
+                    <table class="doc-table-borderless" style="font-size:11pt;margin-bottom:12px;">
+                        <tr>
+                            <td style="width:100px;font-weight:bold;">Kepada</td>
+                            <td style="width:15px;">:</td>
+                            <td>
+                                <table class="doc-table-borderless">${kepadaRows}</table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight:bold;padding-top:6px;">Untuk</td>
+                            <td style="padding-top:6px;">:</td>
+                            <td style="text-align:justify;padding-top:6px;">
+                                1. ${item.maksud} bertempat di ${item.tujuan} selama ${item.lama} (${terbilang(item.lama).toLowerCase()}) hari pada tanggal ${formatTanggalIndo(item.tglBerangkat)} s.d ${formatTanggalIndo(item.tglKembali)}.<br>
+                                2. Melaksanakan perintah ini dengan sebaik-baiknya dan penuh rasa tanggung jawab.<br>
+                                3. Melaporkan hasil pelaksanaan tugas kepada Kepala Desa ${s.desa}.
+                            </td>
+                        </tr>
+                    </table>
+
+                    <div style="margin-top:36px;display:flex;justify-content:flex-end;">
+                        <div style="width:260px;text-align:left;font-size:11pt;">
+                            <div>Ditetapkan di : ${s.desa}</div>
+                            <div>Pada tanggal &nbsp;: ${formatTanggalIndo(item.tglSurat)}</div>
+                            <div style="margin-top:10px;font-weight:bold;">KEPALA DESA ${s.desa},</div>
+                            <div style="height:68px;"></div>
+                            <div style="font-weight:bold;text-decoration:underline;">${s.kadesNama}</div>
+                            ${s.kadesNip && s.kadesNip !== '-' ? `<div>NIP/NIAP. ${s.kadesNip}</div>` : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function buildDocSPPD1(item) {
+            const s = state.settings;
+            const pengikutRows = (item.pengikut && item.pengikut.length > 0)
+                ? item.pengikut.map((pg, i) => `
+                    <tr>
+                        <td style="border:none;padding:1px 4px;">${i + 1}. ${pg.nama}</td>
+                        <td style="border:none;padding:1px 4px;">${pg.tglLahir}</td>
+                        <td style="border:none;padding:1px 4px;">${pg.ket}</td>
+                    </tr>`).join('')
+                : `<tr><td colspan="3" style="border:none;padding:1px 4px;">-</td></tr>`;
+
+            return `
+                <div class="doc-sheet page-break">
+                    ${buildKopSuratHTML()}
+                    <div style="display:flex;justify-content:flex-end;font-size:10pt;margin-bottom:6px;">
+                        <table class="doc-table-borderless" style="width:240px;">
+                            <tr><td style="width:85px;">Lembar ke</td><td>: 1</td></tr>
+                            <tr><td>Kode No.</td><td>: ${s.kodeSurat}</td></tr>
+                            <tr><td>Nomor</td><td>: ${item.noSppd}</td></tr>
+                        </table>
+                    </div>
+                    <div style="text-align:center;font-size:12.5pt;font-weight:bold;text-decoration:underline;margin-bottom:12px;">
+                        SURAT PERINTAH PERJALANAN DINAS (SPPD)
+                    </div>
+
+                    <table class="doc-table" style="font-size:10.5pt;">
+                        <tr>
+                            <td style="width:28px;text-align:center;">1.</td>
+                            <td style="width:42%;">Pejabat yang memberi perintah</td>
+                            <td>Kepala Desa ${s.desa}</td>
+                        </tr>
+                        <tr>
+                            <td style="text-align:center;">2.</td>
+                            <td>Nama / NIP Pegawai yang diperintahkan</td>
+                            <td><b>${item.nama}</b><br>NIP/NIAP: ${item.nip}</td>
+                        </tr>
+                        <tr>
+                            <td style="text-align:center;">3.</td>
+                            <td>a. Pangkat dan Golongan<br>b. Jabatan / Instansi<br>c. Tingkat Biaya Perjalanan Dinas</td>
+                            <td>a. ${item.pangkat}<br>b. ${item.jabatan}<br>c. ${item.tingkat || 'Tingkat D'}</td>
+                        </tr>
+                        <tr>
+                            <td style="text-align:center;">4.</td>
+                            <td>Maksud Perjalanan Dinas</td>
+                            <td style="text-align:justify;">${item.maksud}</td>
+                        </tr>
+                        <tr>
+                            <td style="text-align:center;">5.</td>
+                            <td>Alat angkut yang dipergunakan</td>
+                            <td>${item.angkutan}</td>
+                        </tr>
+                        <tr>
+                            <td style="text-align:center;">6.</td>
+                            <td>a. Tempat berangkat<br>b. Tempat tujuan</td>
+                            <td>a. ${item.berangkat}<br>b. ${item.tujuan}</td>
+                        </tr>
+                        <tr>
+                            <td style="text-align:center;">7.</td>
+                            <td>a. Lamanya Perjalanan Dinas<br>b. Tanggal berangkat<br>c. Tanggal harus kembali</td>
+                            <td>a. ${item.lama} (${terbilang(item.lama).toLowerCase()}) hari<br>b. ${formatTanggalIndo(item.tglBerangkat)}<br>c. ${formatTanggalIndo(item.tglKembali)}</td>
+                        </tr>
+                        <tr>
+                            <td style="text-align:center;">8.</td>
+                            <td>Pengikut : Nama</td>
+                            <td style="padding:0;">
+                                <table style="width:100%;border-collapse:collapse;">
+                                    <tr style="border-bottom:1px solid #000;font-weight:bold;font-size:9.5pt;">
+                                        <td style="border:none;padding:2px 4px;">Nama</td>
+                                        <td style="border:none;padding:2px 4px;">Tgl Lahir/NIP</td>
+                                        <td style="border:none;padding:2px 4px;">Keterangan</td>
+                                    </tr>
+                                    ${pengikutRows}
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="text-align:center;">9.</td>
+                            <td>Pembebanan Anggaran<br>a. Instansi<br>b. Akun / Kode Rekening</td>
+                            <td><br>a. ${item.instansi}<br>b. ${item.akun}</td>
+                        </tr>
+                        <tr>
+                            <td style="text-align:center;">10.</td>
+                            <td>Keterangan Lain-lain</td>
+                            <td>${item.keterangan || '-'}</td>
+                        </tr>
+                    </table>
+
+                    <div style="margin-top:28px;display:flex;justify-content:flex-end;">
+                        <div style="width:260px;font-size:10.5pt;">
+                            <div>Dikeluarkan di : ${s.desa}</div>
+                            <div>Pada tanggal &nbsp;&nbsp;: ${formatTanggalIndo(item.tglSurat)}</div>
+                            <div style="margin-top:8px;font-weight:bold;">KEPALA DESA ${s.desa},</div>
+                            <div style="height:62px;"></div>
+                            <div style="font-weight:bold;text-decoration:underline;">${s.kadesNama}</div>
+                            ${s.kadesNip && s.kadesNip !== '-' ? `<div>NIP/NIAP. ${s.kadesNip}</div>` : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function buildDocSPPD2(item) {
+            const s = state.settings;
+            return `
+                <div class="doc-sheet page-break">
+                    <table class="doc-table" style="font-size:9.5pt;line-height:1.35;">
+                        <tr>
+                            <td style="width:50%;"></td>
+                            <td style="width:50%;">
+                                Berangkat dari : ${item.berangkat}<br>
+                                (Tempat Kedudukan)<br>
+                                Ke &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: ${item.tujuan}<br>
+                                Pada Tanggal &nbsp;: ${formatTanggalIndo(item.tglBerangkat)}<br><br>
+                                <div style="text-align:center;font-weight:bold;">KEPALA DESA ${s.desa}</div>
+                                <div style="height:52px;"></div>
+                                <div style="text-align:center;font-weight:bold;text-decoration:underline;">${s.kadesNama}</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <b>II. Tiba di</b> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: ${item.tujuan}<br>
+                                Pada Tanggal &nbsp;&nbsp;: ${formatTanggalIndo(item.tglBerangkat)}<br>
+                                Kepala / Pejabat :<br>
+                                <div style="height:52px;"></div>
+                                <div style="text-align:center;">(.....................................................)<br>NIP. ..........................................</div>
+                            </td>
+                            <td>
+                                Berangkat dari : ${item.tujuan}<br>
+                                Ke &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: ${item.berangkat}<br>
+                                Pada Tanggal &nbsp;: ${formatTanggalIndo(item.tglKembali)}<br>
+                                Kepala / Pejabat :<br>
+                                <div style="height:38px;"></div>
+                                <div style="text-align:center;">(.....................................................)<br>NIP. ..........................................</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <b>III. Tiba di</b> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: ................................<br>
+                                Pada Tanggal &nbsp;&nbsp;: ................................<br>
+                                Kepala / Pejabat :<br>
+                                <div style="height:52px;"></div>
+                                <div style="text-align:center;">(.....................................................)<br>NIP. ..........................................</div>
+                            </td>
+                            <td>
+                                Berangkat dari : ................................<br>
+                                Ke &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: ................................<br>
+                                Pada Tanggal &nbsp;: ................................<br>
+                                Kepala / Pejabat :<br>
+                                <div style="height:38px;"></div>
+                                <div style="text-align:center;">(.....................................................)<br>NIP. ..........................................</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <b>IV. Tiba di</b> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: ................................<br>
+                                Pada Tanggal &nbsp;&nbsp;: ................................<br>
+                                Kepala / Pejabat :<br>
+                                <div style="height:52px;"></div>
+                                <div style="text-align:center;">(.....................................................)<br>NIP. ..........................................</div>
+                            </td>
+                            <td>
+                                Berangkat dari : ................................<br>
+                                Ke &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: ................................<br>
+                                Pada Tanggal &nbsp;: ................................<br>
+                                Kepala / Pejabat :<br>
+                                <div style="height:38px;"></div>
+                                <div style="text-align:center;">(.....................................................)<br>NIP. ..........................................</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <b>V. Tiba di</b> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: ${item.berangkat}<br>
+                                (Tempat Kedudukan)<br>
+                                Pada Tanggal &nbsp;&nbsp;: ${formatTanggalIndo(item.tglKembali)}<br><br>
+                                <div style="text-align:center;font-weight:bold;">KEPALA DESA ${s.desa}</div>
+                                <div style="height:52px;"></div>
+                                <div style="text-align:center;font-weight:bold;text-decoration:underline;">${s.kadesNama}</div>
+                            </td>
+                            <td style="text-align:justify;">
+                                Telah diperiksa dengan keterangan bahwa perjalanan tersebut atas perintahnya dan semata-mata untuk kepentingan jabatan dalam waktu yang sesingkat-singkatnya.<br><br>
+                                <div style="text-align:center;font-weight:bold;">KEPALA DESA ${s.desa}</div>
+                                <div style="height:40px;"></div>
+                                <div style="text-align:center;font-weight:bold;text-decoration:underline;">${s.kadesNama}</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2"><b>VI. Catatan Lain-lain :</b><br>&nbsp;</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="text-align:justify;font-size:9pt;">
+                                <b>VII. PERHATIAN :</b><br>
+                                Pejabat yang menerbitkan SPPD, pegawai yang melakukan perjalanan dinas, para pejabat yang mengesahkan tanggal berangkat/tiba, serta bendahara pengeluaran bertanggung jawab berdasarkan peraturan-peraturan Keuangan Negara apabila negara menderita rugi akibat kesalahan, kelalaian, dan kealpaannya.
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            `;
+        }
+
+        function buildDocBiaya(item) {
+            const s = state.settings;
+            const totalHarian = (item.lama || 0) * (item.tarifHarian || 0);
+            const totalInap = (item.malam || 0) * (item.tarifInap || 0);
+            return `
+                <div class="doc-sheet page-break">
+                    ${buildKopSuratHTML()}
+                    <div style="text-align:center;font-size:12.5pt;font-weight:bold;text-decoration:underline;margin:12px 0 14px 0;">
+                        RINCIAN BIAYA PERJALANAN DINAS
+                    </div>
+                    <table class="doc-table-borderless" style="font-size:10.5pt;margin-bottom:12px;">
+                        <tr><td style="width:180px;">Lampiran SPPD Nomor</td><td style="width:12px;">:</td><td>${item.noSppd}</td></tr>
+                        <tr><td>Tanggal</td><td>:</td><td>${formatTanggalIndo(item.tglSurat)}</td></tr>
+                        <tr><td>Nama Pelaksana</td><td>:</td><td><b>${item.nama}</b></td></tr>
+                        <tr><td>Jabatan</td><td>:</td><td>${item.jabatan}</td></tr>
+                    </table>
+
+                    <table class="doc-table" style="font-size:10.5pt;">
+                        <thead>
+                            <tr style="background:#f1f5f9;">
+                                <th style="width:35px;text-align:center;">NO</th>
+                                <th>PERINCIAN BIAYA</th>
+                                <th style="width:140px;text-align:right;">JUMLAH (Rp)</th>
+                                <th style="width:160px;">KETERANGAN</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="text-align:center;">1.</td>
+                                <td>Uang Harian (${item.lama} hari x ${formatRupiah(item.tarifHarian)})</td>
+                                <td style="text-align:right;">${formatRupiah(totalHarian)}</td>
+                                <td>Lumpsum</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align:center;">2.</td>
+                                <td>Biaya Transportasi (PP / Riil)</td>
+                                <td style="text-align:right;">${formatRupiah(item.transport)}</td>
+                                <td>${item.angkutan}</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align:center;">3.</td>
+                                <td>Biaya Penginapan (${item.malam} malam x ${formatRupiah(item.tarifInap)})</td>
+                                <td style="text-align:right;">${formatRupiah(totalInap)}</td>
+                                <td>${item.malam > 0 ? 'At Cost / Riil' : '-'}</td>
+                            </tr>
+                            <tr>
+                                <td style="text-align:center;">4.</td>
+                                <td>Uang Representasi / Lain-lain</td>
+                                <td style="text-align:right;">${formatRupiah(item.representasi)}</td>
+                                <td>-</td>
+                            </tr>
+                            <tr style="font-weight:bold;background:#f8fafc;">
+                                <td colspan="2" style="text-align:center;">JUMLAH TOTAL</td>
+                                <td style="text-align:right;">${formatRupiah(item.totalBiaya)}</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" style="font-style:italic;padding:8px;">
+                                    Terbilang: <b>${terbilang(item.totalBiaya)} Rupiah</b>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div style="margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:20px;font-size:10.5pt;">
+                        <div>
+                            Telah dibayar sejumlah,<br><b>${formatRupiah(item.totalBiaya)}</b><br><br>
+                            <div style="text-align:center;font-weight:bold;">Bendahara / Kaur Keuangan,</div>
+                            <div style="height:62px;"></div>
+                            <div style="text-align:center;font-weight:bold;text-decoration:underline;">${s.bendaharaNama}</div>
+                        </div>
+                        <div>
+                            ${s.desa}, ${formatTanggalIndo(item.tglKembali)}<br>
+                            Telah menerima jumlah uang sebesar,<br><b>${formatRupiah(item.totalBiaya)}</b><br><br>
+                            <div style="text-align:center;font-weight:bold;">Yang Menerima,</div>
+                            <div style="height:44px;"></div>
+                            <div style="text-align:center;font-weight:bold;text-decoration:underline;">${item.nama}</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:36px;text-align:center;font-size:10.5pt;">
+                        <div>Mengetahui &amp; Menyetujui,</div>
+                        <div style="font-weight:bold;">KEPALA DESA ${s.desa}</div>
+                        <div style="height:64px;"></div>
+                        <div style="font-weight:bold;text-decoration:underline;">${s.kadesNama}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function buildDocLaporan(item) {
+            const s = state.settings;
+            return `
+                <div class="doc-sheet page-break">
+                    ${buildKopSuratHTML()}
+                    <div style="text-align:center;font-size:12.5pt;font-weight:bold;text-decoration:underline;margin:12px 0 18px 0;">
+                        LAPORAN HASIL PERJALANAN DINAS
+                    </div>
+                    <div style="font-size:11pt;line-height:1.5;text-align:justify;">
+                        <p><b>I. DASAR</b><br>
+                        1. Surat Perintah Tugas (SPT) Nomor: ${item.noSpt} tanggal ${formatTanggalIndo(item.tglSurat)}.<br>
+                        2. Surat Perintah Perjalanan Dinas (SPPD) Nomor: ${item.noSppd}.</p>
+
+                        <p style="margin-top:12px;"><b>II. MAKSUD DAN TUJUAN</b><br>
+                        ${item.maksud} bertempat di ${item.tujuan}.</p>
+
+                        <p style="margin-top:12px;"><b>III. WAKTU DAN PELAKSANAAN</b><br>
+                        ${item.lapPelaksanaan ? item.lapPelaksanaan.replace(/\n/g, '<br>') : `Kegiatan dilaksanakan pada tanggal ${formatTanggalIndo(item.tglBerangkat)} s.d ${formatTanggalIndo(item.tglKembali)} di ${item.tujuan}.`}</p>
+
+                        <p style="margin-top:12px;"><b>IV. HASIL YANG DICAPAI</b><br>
+                        ${item.lapHasil ? item.lapHasil.replace(/\n/g, '<br>') : '(Belum diisi - dapat dilengkapi pada menu Edit SPPD)'}</p>
+
+                        <p style="margin-top:12px;"><b>V. KESIMPULAN DAN SARAN</b><br>
+                        ${item.lapSaran ? item.lapSaran.replace(/\n/g, '<br>') : '(Belum diisi - dapat dilengkapi pada menu Edit SPPD)'}</p>
+
+                        <p style="margin-top:16px;">Demikian laporan hasil perjalanan dinas ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.</p>
+                    </div>
+
+                    <div style="margin-top:42px;display:flex;justify-content:flex-end;">
+                        <div style="width:260px;font-size:11pt;text-align:center;">
+                            <div>${s.desa}, ${formatTanggalIndo(item.tglKembali)}</div>
+                            <div style="margin-top:6px;font-weight:bold;">Yang Melaksanakan Tugas,</div>
+                            <div style="height:68px;"></div>
+                            <div style="font-weight:bold;text-decoration:underline;">${item.nama}</div>
+                            <div>${item.jabatan}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openPrintPreview(id) {
+            state.currentPrintId = id;
+            state.currentDocView = 'all';
+            renderPrintDocuments();
+            switchTab('print');
+        }
+
+        function selectDocView(docType) {
+            state.currentDocView = docType;
+            document.querySelectorAll('.doc-tab-btn').forEach(btn => {
+                if (btn.dataset.doc === docType) {
+                    btn.className = 'doc-tab-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white';
+                } else {
+                    btn.className = 'doc-tab-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+                }
+            });
+            renderPrintDocuments();
+        }
+
+        function renderPrintDocuments() {
+            const item = state.sppdList.find(x => x.id === state.currentPrintId);
+            if (!item) return;
+
+            let html = '';
+            const v = state.currentDocView;
+            if (v === 'all' || v === 'spt') html += buildDocSPT(item);
+            if (v === 'all' || v === 'sppd1') html += buildDocSPPD1(item);
+            if (v === 'all' || v === 'sppd2') html += buildDocSPPD2(item);
+            if (v === 'all' || v === 'biaya') html += buildDocBiaya(item);
+            if (v === 'all' || v === 'laporan') html += buildDocLaporan(item);
+
+            document.getElementById('print-preview-container').innerHTML = html;
+            document.getElementById('print-area').innerHTML = html;
+        }
+
+        // ===========================
+        // 11. BACKUP & RESTORE (JSON)
+        // ===========================
+        function exportDataJSON() {
+            const payload = JSON.stringify({
+                app: 'SPPD Desa Pro',
+                exportedAt: new Date().toISOString(),
+                settings: state.settings,
+                pegawai: state.pegawai,
+                sppdList: state.sppdList
+            }, null, 2);
+            const blob = new Blob([payload], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `backup-sppd-desa-${state.settings.desa.toLowerCase()}-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Backup JSON berhasil diunduh!');
+        }
+
+        function importDataJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (data.settings && data.pegawai && data.sppdList) {
+                        state.settings = data.settings;
+                        state.pegawai = data.pegawai;
+                        state.sppdList = data.sppdList;
+                        persistState();
+                        renderDashboard();
+                        showToast('Data backup berhasil dipulihkan!');
+                    } else {
+                        showToast('Format file backup tidak valid.', 'warning');
+                    }
+                } catch (err) {
+                    showToast('Gagal membaca file JSON.', 'warning');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        // ===========================
+        // BOOTSTRAP APP
+        // ===========================
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            renderDashboard();
+        });
+    </script>
+</body>
+</html>
