@@ -1449,6 +1449,12 @@
 
         function buildDocSPT(item) {
             const s = state.settings;
+            const isKades = (item.jabatan || '').toUpperCase().includes('KEPALA DESA');
+            const ttdTitle = isKades
+                ? `a.n. KEPALA DESA ${s.desa}<br>SEKRETARIS DESA`
+                : `KEPALA DESA ${s.desa},`;
+            const ttdNama = isKades ? (s.sekdesNama || s.kadesNama) : s.kadesNama;
+            const ttdNip = isKades ? (s.sekdesNip || '-') : s.kadesNip;
             const allPerson = [
                 { nama: item.nama, pangkat: item.pangkat, nip: item.nip, jabatan: item.jabatan },
                 ...(item.pengikut || []).map(pg => ({ nama: pg.nama, pangkat: '-', nip: pg.tglLahir, jabatan: pg.ket }))
@@ -1512,10 +1518,10 @@
                         <div style="width:260px;text-align:left;font-size:11pt;">
                             <div>Ditetapkan di : ${s.desa}</div>
                             <div>Pada tanggal &nbsp;: ${formatTanggalIndo(item.tglSurat)}</div>
-                            <div style="margin-top:10px;font-weight:bold;">KEPALA DESA ${s.desa},</div>
+                            <div style="margin-top:10px;font-weight:bold;">${ttdTitle}</div>
                             <div style="height:68px;"></div>
-                            <div style="font-weight:bold;text-decoration:underline;">${s.kadesNama}</div>
-                            ${s.kadesNip && s.kadesNip !== '-' ? `<div>NIP/NIAP. ${s.kadesNip}</div>` : ''}
+                            <div style="font-weight:bold;text-decoration:underline;">${ttdNama}</div>
+                            ${ttdNip && ttdNip !== '-' ? `<div>NIP/NIAP. ${ttdNip}</div>` : ''}
                         </div>
                     </div>
                 </div>
@@ -1524,6 +1530,12 @@
 
         function buildDocSPPD1(item) {
             const s = state.settings;
+            const isKades = (item.jabatan || '').toUpperCase().includes('KEPALA DESA');
+            const ttdTitle = isKades
+                ? `a.n. KEPALA DESA ${s.desa}<br>SEKRETARIS DESA`
+                : `KEPALA DESA ${s.desa},`;
+            const ttdNama = isKades ? (s.sekdesNama || s.kadesNama) : s.kadesNama;
+            const ttdNip = isKades ? (s.sekdesNip || '-') : s.kadesNip;
             const pengikutRows = (item.pengikut && item.pengikut.length > 0)
                 ? item.pengikut.map((pg, i) => `
                     <tr>
@@ -1613,10 +1625,10 @@
                         <div style="width:260px;font-size:10.5pt;">
                             <div>Dikeluarkan di : ${s.desa}</div>
                             <div>Pada tanggal &nbsp;&nbsp;: ${formatTanggalIndo(item.tglSurat)}</div>
-                            <div style="margin-top:8px;font-weight:bold;">KEPALA DESA ${s.desa},</div>
+                            <div style="margin-top:8px;font-weight:bold;">${ttdTitle}</div>
                             <div style="height:62px;"></div>
-                            <div style="font-weight:bold;text-decoration:underline;">${s.kadesNama}</div>
-                            ${s.kadesNip && s.kadesNip !== '-' ? `<div>NIP/NIAP. ${s.kadesNip}</div>` : ''}
+                            <div style="font-weight:bold;text-decoration:underline;">${ttdNama}</div>
+                            ${ttdNip && ttdNip !== '-' ? `<div>NIP/NIAP. ${ttdNip}</div>` : ''}
                         </div>
                     </div>
                 </div>
@@ -1625,6 +1637,11 @@
 
         function buildDocSPPD2(item) {
             const s = state.settings;
+            const isKades = (item.jabatan || '').toUpperCase().includes('KEPALA DESA');
+            const ttdTitle = isKades
+                ? `a.n. KEPALA DESA ${s.desa}<br>SEKRETARIS DESA`
+                : `KEPALA DESA ${s.desa}`;
+            const ttdNama = isKades ? (s.sekdesNama || s.kadesNama) : s.kadesNama;
             return `
                 <div class="doc-sheet page-break">
                     <table class="doc-table" style="font-size:9.5pt;line-height:1.35;">
@@ -1635,9 +1652,9 @@
                                 (Tempat Kedudukan)<br>
                                 Ke &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: ${item.tujuan}<br>
                                 Pada Tanggal &nbsp;: ${formatTanggalIndo(item.tglBerangkat)}<br><br>
-                                <div style="text-align:center;font-weight:bold;">KEPALA DESA ${s.desa}</div>
+                                <div style="text-align:center;font-weight:bold;">${ttdTitle}</div>
                                 <div style="height:52px;"></div>
-                                <div style="text-align:center;font-weight:bold;text-decoration:underline;">${s.kadesNama}</div>
+                                <div style="text-align:center;font-weight:bold;text-decoration:underline;">${ttdNama}</div>
                             </td>
                         </tr>
                         <tr>
@@ -1696,15 +1713,15 @@
                                 <b>V. Tiba di</b> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: ${item.berangkat}<br>
                                 (Tempat Kedudukan)<br>
                                 Pada Tanggal &nbsp;&nbsp;: ${formatTanggalIndo(item.tglKembali)}<br><br>
-                                <div style="text-align:center;font-weight:bold;">KEPALA DESA ${s.desa}</div>
+                                <div style="text-align:center;font-weight:bold;">${ttdTitle}</div>
                                 <div style="height:52px;"></div>
-                                <div style="text-align:center;font-weight:bold;text-decoration:underline;">${s.kadesNama}</div>
+                                <div style="text-align:center;font-weight:bold;text-decoration:underline;">${ttdNama}</div>
                             </td>
                             <td style="text-align:justify;">
                                 Telah diperiksa dengan keterangan bahwa perjalanan tersebut atas perintahnya dan semata-mata untuk kepentingan jabatan dalam waktu yang sesingkat-singkatnya.<br><br>
-                                <div style="text-align:center;font-weight:bold;">KEPALA DESA ${s.desa}</div>
+                                <div style="text-align:center;font-weight:bold;">${ttdTitle}</div>
                                 <div style="height:40px;"></div>
-                                <div style="text-align:center;font-weight:bold;text-decoration:underline;">${s.kadesNama}</div>
+                                <div style="text-align:center;font-weight:bold;text-decoration:underline;">${ttdNama}</div>
                             </td>
                         </tr>
                         <tr>
