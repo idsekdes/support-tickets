@@ -675,6 +675,36 @@
                         </div>
                     </div>
 
+                    <div class="border-t border-slate-200 pt-5">
+                        <h3 class="font-bold text-slate-800 text-sm mb-3">Pejabat Penandatangan Dokumen</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Kepala Desa</label>
+                                <input type="text" id="set-kades-nama" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">NIP / NIAP Kepala Desa</label>
+                                <input type="text" id="set-kades-nip" placeholder="-" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Sekretaris Desa</label>
+                                <input type="text" id="set-sekdes-nama" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">NIP / NIAP Sekretaris Desa</label>
+                                <input type="text" id="set-sekdes-nip" placeholder="-" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Bendahara / Kaur Keuangan</label>
+                                <input type="text" id="set-bendahara-nama" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">NIP / NIAP Bendahara</label>
+                                <input type="text" id="set-bendahara-nip" placeholder="-" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="flex justify-end">
                         <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2.5 rounded-xl font-semibold text-sm shadow">
                             <i class="fa-solid fa-save mr-1"></i> Simpan Pengaturan Desa
@@ -978,42 +1008,53 @@
         // ===========================
         // 6. SETTINGS
         // ===========================
+        function getInputVal(id, fallback = '') {
+            const el = document.getElementById(id);
+            return el ? el.value : fallback;
+        }
+
+        function setInputVal(id, val) {
+            const el = document.getElementById(id);
+            if (el) el.value = val;
+        }
+
         function loadSettingsForm() {
             const s = state.settings;
-            document.getElementById('set-kabupaten').value = s.kabupaten || '';
-            document.getElementById('set-kecamatan').value = s.kecamatan || '';
-            document.getElementById('set-desa').value = s.desa || '';
-            document.getElementById('set-kode-surat').value = s.kodeSurat || '';
-            document.getElementById('set-alamat').value = s.alamat || '';
-            document.getElementById('set-kodepos').value = s.kodePos || '';
-            document.getElementById('set-kontak').value = s.kontak || '';
-            document.getElementById('set-logo-url').value = s.logoUrl || DEFAULT_LOGO_URL;
+            setInputVal('set-kabupaten', s.kabupaten || '');
+            setInputVal('set-kecamatan', s.kecamatan || '');
+            setInputVal('set-desa', s.desa || '');
+            setInputVal('set-kode-surat', s.kodeSurat || '');
+            setInputVal('set-alamat', s.alamat || '');
+            setInputVal('set-kodepos', s.kodePos || '');
+            setInputVal('set-kontak', s.kontak || '');
+            setInputVal('set-logo-url', s.logoUrl || DEFAULT_LOGO_URL);
             syncBrandLogos();
-            document.getElementById('set-kades-nama').value = s.kadesNama || '';
-            document.getElementById('set-kades-nip').value = s.kadesNip || '';
-            document.getElementById('set-sekdes-nama').value = s.sekdesNama || '';
-            document.getElementById('set-sekdes-nip').value = s.sekdesNip || '';
-            document.getElementById('set-bendahara-nama').value = s.bendaharaNama || '';
-            document.getElementById('set-bendahara-nip').value = s.bendaharaNip || '';
+            setInputVal('set-kades-nama', s.kadesNama || '');
+            setInputVal('set-kades-nip', s.kadesNip || '');
+            setInputVal('set-sekdes-nama', s.sekdesNama || '');
+            setInputVal('set-sekdes-nip', s.sekdesNip || '');
+            setInputVal('set-bendahara-nama', s.bendaharaNama || '');
+            setInputVal('set-bendahara-nip', s.bendaharaNip || '');
         }
 
         function saveSettings(e) {
             e.preventDefault();
+            const prev = state.settings;
             state.settings = {
-                kabupaten: document.getElementById('set-kabupaten').value.trim().toUpperCase(),
-                kecamatan: document.getElementById('set-kecamatan').value.trim().toUpperCase(),
-                desa: document.getElementById('set-desa').value.trim().toUpperCase(),
-                kodeSurat: document.getElementById('set-kode-surat').value.trim().toUpperCase(),
-                alamat: document.getElementById('set-alamat').value.trim(),
-                kodePos: document.getElementById('set-kodepos').value.trim(),
-                kontak: document.getElementById('set-kontak').value.trim(),
-                logoUrl: document.getElementById('set-logo-url').value.trim() || DEFAULT_LOGO_URL,
-                kadesNama: document.getElementById('set-kades-nama').value.trim(),
-                kadesNip: document.getElementById('set-kades-nip').value.trim() || '-',
-                sekdesNama: document.getElementById('set-sekdes-nama').value.trim(),
-                sekdesNip: document.getElementById('set-sekdes-nip').value.trim() || '-',
-                bendaharaNama: document.getElementById('set-bendahara-nama').value.trim(),
-                bendaharaNip: document.getElementById('set-bendahara-nip').value.trim() || '-'
+                kabupaten: getInputVal('set-kabupaten', prev.kabupaten).trim().toUpperCase(),
+                kecamatan: getInputVal('set-kecamatan', prev.kecamatan).trim().toUpperCase(),
+                desa: getInputVal('set-desa', prev.desa).trim().toUpperCase(),
+                kodeSurat: getInputVal('set-kode-surat', prev.kodeSurat).trim().toUpperCase(),
+                alamat: getInputVal('set-alamat', prev.alamat).trim(),
+                kodePos: getInputVal('set-kodepos', prev.kodePos).trim(),
+                kontak: getInputVal('set-kontak', prev.kontak).trim(),
+                logoUrl: getInputVal('set-logo-url', prev.logoUrl).trim() || DEFAULT_LOGO_URL,
+                kadesNama: getInputVal('set-kades-nama', prev.kadesNama).trim(),
+                kadesNip: getInputVal('set-kades-nip', prev.kadesNip).trim() || '-',
+                sekdesNama: getInputVal('set-sekdes-nama', prev.sekdesNama).trim(),
+                sekdesNip: getInputVal('set-sekdes-nip', prev.sekdesNip).trim() || '-',
+                bendaharaNama: getInputVal('set-bendahara-nama', prev.bendaharaNama).trim(),
+                bendaharaNip: getInputVal('set-bendahara-nip', prev.bendaharaNip).trim() || '-'
             };
             persistState();
             syncBrandLogos();
