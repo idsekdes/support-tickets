@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Absensi Perangkat Desa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-100 min-h-screen text-slate-800 font-sans pb-10">
+
+  <header class="bg-emerald-800 text-white shadow-md">
+    <div class="max-w-md mx-auto px-4 py-5 flex items-center justify-between">
+      <div>
+        <h1 class="text-lg font-bold leading-tight">ABSENSI PERANGKAT DESA</h1>
+        <p class="text-emerald-200 text-xs">Pemdes Wani Lumbumpetigo • Kec. Tanantovea</p>
+      </div>
+      <div class="bg-emerald-700 p-2 rounded-lg text-center min-w-[75px]">
+        <div id="clock" class="text-sm font-mono font-bold">00:00:00</div>
+        <div class="text-[10px] text-emerald-200">WITA</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-md mx-auto px-4 mt-5 space-y-5">
+
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+      <div class="flex items-center justify-between mb-4 border-b pb-2">
+        <h2 class="font-bold text-slate-700 flex items-center gap-2">
+          <i class="fa-solid fa-fingerprint text-emerald-600"></i> Formulir Kehadiran
+        </h2>
+        <span id="tanggalHariIni" class="text-xs font-medium text-slate-500"></span>
+      </div>
+
+      <form id="absenForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Perangkat Desa</label>
+          <select id="nama" required class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-white">
+            <option value="">-- Memuat data perangkat... --</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">NIK (16 Digit)</label>
+            <input type="text" id="nik" readonly placeholder="Otomatis terisi" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-mono text-slate-700">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Jabatan</label>
+            <input type="text" id="jabatan" readonly placeholder="Otomatis terisi" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-600">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Jenis Absen</label>
+            <select id="jenis" required class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+              <option value="Masuk">Absen Masuk</option>
+              <option value="Pulang">Absen Pulang</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Status</label>
+            <select id="status" required class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+              <option value="Hadir">Hadir</option>
+              <option value="Dinas Luar">Dinas Luar</option>
+              <option value="Izin">Izin</option>
+              <option value="Sakit">Sakit</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan / Agenda (Opsional)</label>
+          <input type="text" id="keterangan" placeholder="Contoh: Rapat di Kec. / Sakit demam" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+        </div>
+
+        <div class="flex items-center justify-between text-xs bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+          <span class="text-slate-600 flex items-center gap-1.5">
+            <i class="fa-solid fa-location-dot text-rose-500"></i>
+            <span id="statusLokasi">Mencari titik GPS...</span>
+          </span>
+          <button type="button" onclick="ambilLokasi()" class="text-emerald-700 font-semibold hover:underline">Refresh</button>
+        </div>
+
+        <button type="submit" id="btnSubmit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-lg shadow transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-paper-plane"></i> SIMPAN ABSENSI
+        </button>
+      </form>
+
+      <div id="notif" class="hidden mt-4 p-3 rounded-lg text-xs font-medium"></div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+      <div class="flex items-center justify-between mb-3 border-b pb-2">
+        <h2 class="font-bold text-slate-700 text-sm flex items-center gap-2">
+          <i class="fa-solid fa-clock-rotate-left text-emerald-600"></i> Riwayat Hari Ini
+        </h2>
+        <button onclick="muatRiwayat()" class="text-xs text-emerald-700 font-semibold hover:underline">
+          <i class="fa-solid fa-rotate"></i> Muat Ulang
+        </button>
+      </div>
+      <div id="listRiwayat" class="space-y-2 text-xs">
+        <p class="text-slate-400 text-center py-3">Memuat riwayat...</p>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let dataPerangkat = [];
+    let koordinatGPS = '';
+
+    function maskNik(nik) {
+      const s = String(nik || '');
+      if (s.length < 10) return s;
+      return s.slice(0, 6) + '******' + s.slice(-4);
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const options = { timeZone: 'Asia/Makassar', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' };
+      const dateOptions = { timeZone: 'Asia/Makassar', weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' };
+      document.getElementById('clock').textContent = now.toLocaleTimeString('id-ID', options);
+      document.getElementById('tanggalHariIni').textContent = now.toLocaleDateString('id-ID', dateOptions);
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    function ambilLokasi() {
+      const statusEl = document.getElementById('statusLokasi');
+      if (navigator.geolocation) {
+        statusEl.textContent = 'Mengambil koordinat...';
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            koordinatGPS = `${pos.coords.latitude.toFixed(6)}, ${pos.coords.longitude.toFixed(6)}`;
+            statusEl.textContent = `GPS Terkunci (${koordinatGPS})`;
+          },
+          () => {
+            koordinatGPS = 'Akses lokasi ditolak';
+            statusEl.textContent = 'GPS tidak aktif (Izinkan lokasi)';
+          }
+        );
+      } else {
+        statusEl.textContent = 'Browser tidak mendukung GPS';
+      }
+    }
+
+    function muatPerangkat() {
+      google.script.run.withSuccessHandler((res) => {
+        dataPerangkat = res;
+        const select = document.getElementById('nama');
+        select.innerHTML = '<option value="">-- Pilih Nama Anda --</option>';
+        res.forEach((p) => {
+          const opt = document.createElement('option');
+          opt.value = p.nama;
+          opt.textContent = `${p.nama} — ${p.jabatan}`;
+          select.appendChild(opt);
+        });
+      }).getDaftarPerangkat();
+    }
+
+    document.getElementById('nama').addEventListener('change', function() {
+      const dipilih = dataPerangkat.find(p => p.nama === this.value);
+      document.getElementById('nik').value = dipilih ? dipilih.nik : '';
+      document.getElementById('jabatan').value = dipilih ? dipilih.jabatan : '';
+    });
+
+    function muatRiwayat() {
+      const container = document.getElementById('listRiwayat');
+      google.script.run.withSuccessHandler((data) => {
+        if (!data || data.length === 0) {
+          container.innerHTML = '<p class="text-slate-400 text-center py-3">Belum ada yang absen hari ini.</p>';
+          return;
+        }
+        container.innerHTML = data.map(r => `
+          <div class="flex items-center justify-between p-2.5 bg-slate-50 rounded-lg border border-slate-100">
+            <div>
+              <div class="font-bold text-slate-700">${r.nama}</div>
+              <div class="text-[11px] text-slate-500">${r.jabatan} • <span class="font-semibold text-emerald-700">${r.jenis}</span></div>
+              <div class="text-[10px] font-mono text-slate-400">NIK: ${maskNik(r.nik)}</div>
+            </div>
+            <div class="text-right">
+              <div class="font-mono font-bold text-slate-700">${r.jam}</div>
+              <div class="text-[10px] px-2 py-0.5 rounded-full inline-block mt-0.5 ${r.status.includes('Terlambat') ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">
+                ${r.status}
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }).getRiwayatHariIni();
+    }
+
+    document.getElementById('absenForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSubmit');
+      const notif = document.getElementById('notif');
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> MENYIMPAN...';
+      notif.className = 'hidden';
+
+      const payload = {
+        nik: document.getElementById('nik').value,
+        nama: document.getElementById('nama').value,
+        jabatan: document.getElementById('jabatan').value,
+        jenis: document.getElementById('jenis').value,
+        status: document.getElementById('status').value,
+        keterangan: document.getElementById('keterangan').value,
+        lokasi: koordinatGPS
+      };
+
+      google.script.run.withSuccessHandler((res) => {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> SIMPAN ABSENSI';
+        notif.textContent = res.pesan;
+        notif.className = res.sukses
+          ? 'mt-4 p-3 rounded-lg text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200 block'
+          : 'mt-4 p-3 rounded-lg text-xs font-medium bg-rose-50 text-rose-800 border border-rose-200 block';
+
+        if (res.sukses) {
+          document.getElementById('keterangan').value = '';
+          muatRiwayat();
+        }
+      }).simpanAbsensi(payload);
+    });
+
+    ambilLokasi();
+    muatPerangkat();
+    muatRiwayat();
+  </script>
+</body>
+</html>
