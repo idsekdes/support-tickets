@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Absensi Perangkat Pemerintah Desa</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#090e1a',
+                        },
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Animasi Halus */
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Styling Cetak Resmi (PDF) */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                font-size: 11pt;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .print-container {
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                box-shadow: none !important;
+                border: none !important;
+            }
+            table {
+                border-collapse: collapse !important;
+                width: 100% !important;
+            }
+            th, td {
+                border: 1px solid #000000 !important;
+                padding: 6px 8px !important;
+                color: #000000 !important;
+            }
+            thead th {
+                background-color: #e2e8f0 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .page-break {
+                page-break-before: always;
+            }
+        }
+        .print-only {
+            display: none;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none no-print"></div>
+
+    <!-- Mobile Overlay -->
+    <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-30 hidden lg:hidden no-print"></div>
+
+    <!-- Sidebar Navigasi -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 h-screen w-72 bg-navy-900 text-white z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out flex flex-col shadow-xl no-print">
+        <!-- Header Logo & Instansi -->
+        <div class="p-5 border-b border-slate-800 flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center shadow-lg shadow-emerald-900/40 shrink-0">
+                <i class="fa-solid fa-landmark text-white text-xl"></i>
+            </div>
+            <div class="overflow-hidden">
+                <h1 class="font-bold text-sm tracking-wide uppercase leading-tight text-emerald-400">E-Absensi Desa</h1>
+                <p id="sidebar-village-name" class="text-xs text-slate-300 truncate font-medium mt-0.5">Pemerintah Desa</p>
+            </div>
+        </div>
+
+        <!-- Menu Navigasi -->
+        <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1">
+            <div class="px-3 mb-2 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Menu Utama</div>
+            
+            <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 bg-emerald-600 text-white shadow-md">
+                <i class="fa-solid fa-chart-pie w-5 text-center"></i>
+                <span>Dashboard Ringkasan</span>
+            </button>
+            
+            <button onclick="switchTab('absensi')" data-tab="absensi" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 text-slate-300 hover:bg-slate-800 hover:text-white">
+                <i class="fa-solid fa-fingerprint w-5 text-center"></i>
+                <span>Absensi Harian</span>
+            </button>
+            
+            <button onclick="switchTab('perangkat')" data-tab="perangkat" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 text-slate-300 hover:bg-slate-800 hover:text-white">
+                <i class="fa-solid fa-users-gear w-5 text-center"></i>
+                <span>Data Perangkat Desa</span>
+            </button>
+
+            <div class="px-3 pt-4 mb-2 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Administrasi & Laporan</div>
+
+            <button onclick="switchTab('izin')" data-tab="izin" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 text-slate-300 hover:bg-slate-800 hover:text-white">
+                <i class="fa-solid fa-file-signature w-5 text-center"></i>
+                <span>Pengajuan Izin / Cuti</span>
+                <span id="badge-pending-izin" class="ml-auto bg-amber-500 text-slate-900 text-[10px] font-bold px-2 py-0.5 rounded-full hidden">0</span>
+            </button>
+            
+            <button onclick="switchTab('rekap')" data-tab="rekap" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 text-slate-300 hover:bg-slate-800 hover:text-white">
+                <i class="fa-solid fa-print w-5 text-center"></i>
+                <span>Rekapitulasi & Laporan</span>
+            </button>
+            
+            <button onclick="switchTab('pengaturan')" data-tab="pengaturan" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 text-slate-300 hover:bg-slate-800 hover:text-white">
+                <i class="fa-solid fa-scale-balanced w-5 text-center"></i>
+                <span>Pengaturan & Hukum</span>
+            </button>
+        </nav>
+
+        <!-- Footer Info Regulasi -->
+        <div class="p-4 border-t border-slate-800 bg-navy-950/60">
+            <div class="flex items-start gap-2.5 text-[11px] text-slate-400">
+                <i class="fa-solid fa-shield-halved text-emerald-500 mt-0.5"></i>
+                <div>
+                    <p class="font-semibold text-slate-300">Sesuai Regulasi</p>
+                    <p class="leading-relaxed">UU No. 6/2014 jo. UU No. 3/2024 tentang Desa</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+        <!-- Topbar Header -->
+        <header class="bg-white border-b border-slate-200 sticky top-0 z-20 px-4 lg:px-8 py-3.5 flex items-center justify-between gap-4 shadow-xs no-print">
+            <div class="flex items-center gap-3">
+                <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+                <div>
+                    <h2 id="page-title" class="text-lg font-bold text-slate-900 leading-tight">Dashboard Ringkasan</h2>
+                    <p id="header-date" class="text-xs text-slate-500 font-medium">Memuat tanggal...</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <!-- Indikator Jam Kerja -->
+                <div id="work-status-pill" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span id="work-status-text">Status Jam Kerja</span>
+                </div>
+                <!-- Jam Digital Real-Time WITA -->
+                <div class="bg-navy-900 text-white px-3.5 py-1.5 rounded-xl flex items-center gap-2 shadow-sm">
+                    <i class="fa-regular fa-clock text-emerald-400 text-sm"></i>
+                    <span id="live-clock" class="font-mono font-bold text-sm tracking-wider">00:00:00</span>
+                    <span class="text-[10px] font-semibold text-emerald-400 border-l border-slate-700 pl-2">WITA</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Container Konten Utama -->
+        <main class="flex-1 p-4 lg:p-8 max-w-7xl w-full mx-auto">
+
+            <!-- ================= TAB 1: DASHBOARD RINGKASAN ================= -->
+            <section id="tab-dashboard" class="tab-content fade-in space-y-6">
+                <!-- Banner Selamat Datang & Regulasi Jam Kerja -->
+                <div class="bg-gradient-to-r from-navy-900 via-navy-800 to-emerald-900 rounded-2xl p-6 text-white shadow-lg relative overflow-hidden">
+                    <div class="absolute right-0 top-0 bottom-0 w-1/3 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-emerald-500/20 to-transparent pointer-events-none"></div>
+                    <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-emerald-300 text-xs font-medium mb-3 backdrop-blur-xs">
+                                <i class="fa-solid fa-building-columns"></i>
+                                <span id="banner-instansi">Pemerintah Desa</span>
+                            </div>
+                            <h3 class="text-xl md:text-2xl font-bold mb-1">Sistem Informasi Absensi Perangkat Desa</h3>
+                            <p class="text-slate-300 text-sm max-w-2xl">Pencatatan kehadiran terpadu berdasarkan disiplin kerja perangkat desa sesuai amanat UU No. 6 Tahun 2014 jo. UU No. 3 Tahun 2024.</p>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-4 shrink-0 text-xs space-y-1.5">
+                            <div class="font-semibold text-emerald-300 flex items-center gap-1.5">
+                                <i class="fa-solid fa-business-time"></i> Jadwal Jam Kerja Resmi
+                            </div>
+                            <div class="flex justify-between gap-6 text-slate-200">
+                                <span>Senin – Kamis</span>
+                                <span id="info-jadwal-senin" class="font-mono font-semibold">08:00 – 16:00</span>
+                            </div>
+                            <div class="flex justify-between gap-6 text-slate-200">
+                                <span>Jumat</span>
+                                <span id="info-jadwal-jumat" class="font-mono font-semibold">08:00 – 11:30</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartu Statistik Harian -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">Total Perangkat</p>
+                            <h4 id="stat-total" class="text-2xl font-bold text-slate-900 mt-0.5">11</h4>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-5 border border-emerald-200 shadow-xs flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-medium text-emerald-700 uppercase tracking-wide">Hadir (Tepat)</p>
+                            <h4 id="stat-hadir" class="text-2xl font-bold text-emerald-800 mt-0.5">0</h4>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-5 border border-amber-200 shadow-xs flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-user-clock"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-medium text-amber-700 uppercase tracking-wide">Terlambat</p>
+                            <h4 id="stat-terlambat" class="text-2xl font-bold text-amber-800 mt-0.5">0</h4>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-5 border border-blue-200 shadow-xs flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-medium text-blue-700 uppercase tracking-wide">Izin/Sakit/DL/Cuti</p>
+                            <h4 id="stat-izin" class="text-2xl font-bold text-blue-800 mt-0.5">0</h4>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-5 border border-rose-200 shadow-xs flex items-center gap-4 sm:col-span-2 lg:col-span-1">
+                        <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-user-xmark"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-medium text-rose-700 uppercase tracking-wide">Belum / Alpa</p>
+                            <h4 id="stat-belum" class="text-2xl font-bold text-rose-800 mt-0.5">11</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ringkasan Kehadiran Hari Ini & Akses Cepat -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                        <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+                            <div>
+                                <h4 class="font-bold text-slate-900">Status Kehadiran Hari Ini</h4>
+                                <p class="text-xs text-slate-500">Pemantauan langsung seluruh perangkat pemerintah desa</p>
+                            </div>
+                            <button onclick="switchTab('absensi')" class="text-xs font-semibold text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-lg transition-colors">
+                                Kelola Absensi <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-slate-50 text-slate-600 text-xs uppercase font-semibold">
+                                    <tr>
+                                        <th class="px-6 py-3">Perangkat Desa</th>
+                                        <th class="px-4 py-3">Jabatan</th>
+                                        <th class="px-4 py-3 text-center">Masuk</th>
+                                        <th class="px-4 py-3 text-center">Pulang</th>
+                                        <th class="px-6 py-3 text-center">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dashboard-table-body" class="divide-y divide-slate-100">
+                                    <!-- Diisi oleh JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Panel Kanan: Aksi Cepat & Persentase -->
+                    <div class="space-y-6">
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6">
+                            <h4 class="font-bold text-slate-900 mb-4 flex items-center gap-2">
+                                <i class="fa-solid fa-bolt text-amber-500"></i> Tingkat Kehadiran Hari Ini
+                            </h4>
+                            <div class="flex items-end justify-between mb-2">
+                                <span id="dash-percent-text" class="text-3xl font-extrabold text-emerald-700">0%</span>
+                                <span id="dash-percent-sub" class="text-xs text-slate-500 font-medium">0 dari 11 perangkat</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                                <div id="dash-progress-bar" class="bg-gradient-to-r from-emerald-500 to-emerald-600 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-3 leading-relaxed">
+                                Dihitung berdasarkan perangkat yang tercatat <strong>Hadir</strong>, <strong>Terlambat</strong>, atau <strong>Dinas Luar (DL)</strong> pada hari ini.
+                            </p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6">
+                            <h4 class="font-bold text-slate-900 mb-3">Aksi Cepat</h4>
+                            <div class="space-y-2.5">
+                                <button onclick="switchTab('absensi')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-all shadow-sm">
+                                    <span class="flex items-center gap-2.5"><i class="fa-solid fa-fingerprint"></i> Catat Absen Masuk / Pulang</span>
+                                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                                </button>
+                                <button onclick="switchTab('izin')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition-all">
+                                    <span class="flex items-center gap-2.5"><i class="fa-solid fa-file-signature text-blue-600"></i> Ajukan Izin / Cuti / DL</span>
+                                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                                </button>
+                                <button onclick="switchTab('rekap')" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition-all">
+                                    <span class="flex items-center gap-2.5"><i class="fa-solid fa-print text-navy-900"></i> Cetak Laporan Bulanan</span>
+                                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TAB 2: ABSENSI HARIAN ================= -->
+            <section id="tab-absensi" class="tab-content hidden fade-in space-y-6">
+                <!-- Panel Input Absensi -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Form Check-In / Check-Out -->
+                    <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-xs p-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900">Pencatatan Absensi Harian</h3>
+                                <p class="text-xs text-slate-500">Pilih perangkat desa lalu tekan tombol Absen Masuk, Pulang, atau tetapkan status khusus.</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <label for="absensi-date-picker" class="text-xs font-semibold text-slate-600">Tanggal:</label>
+                                <input type="date" id="absensi-date-picker" onchange="renderAbsensiTab()" class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Pilih Perangkat Desa</label>
+                                <select id="absen-select-perangkat" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-800 bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none">
+                                    <!-- Diisi JS -->
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Status Khusus (Opsional)</label>
+                                <select id="absen-select-status" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-800 bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none">
+                                    <option value="H">Hadir (H) - Otomatis Cek Jam</option>
+                                    <option value="DL">Dinas Luar (DL)</option>
+                                    <option value="I">Izin (I)</option>
+                                    <option value="S">Sakit (S)</option>
+                                    <option value="C">Cuti (C)</option>
+                                    <option value="A">Alpa / Tanpa Keterangan (A)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-5">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Keterangan / Alasan / Lokasi Tugas</label>
+                            <input type="text" id="absen-keterangan" placeholder="Contoh: Rapat Koordinasi di Kecamatan, Surat Dokter, dll." class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none">
+                        </div>
+
+                        <!-- Tombol Aksi Utama -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <button onclick="handleAbsenMasuk()" class="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-semibold py-3 px-4 rounded-xl shadow-sm transition-all">
+                                <i class="fa-solid fa-right-to-bracket"></i>
+                                <span>Absen Masuk</span>
+                            </button>
+                            <button onclick="handleAbsenPulang()" class="flex items-center justify-center gap-2 bg-navy-900 hover:bg-navy-800 active:scale-[0.98] text-white font-semibold py-3 px-4 rounded-xl shadow-sm transition-all">
+                                <i class="fa-solid fa-right-from-bracket"></i>
+                                <span>Absen Pulang</span>
+                            </button>
+                            <button onclick="handleSimpanStatusKhusus()" class="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white font-semibold py-3 px-4 rounded-xl shadow-sm transition-all">
+                                <i class="fa-solid fa-floppy-disk"></i>
+                                <span>Simpan Status</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Panel Simulasi GPS / Radius Kantor Desa -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-bold text-slate-900 mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-location-dot text-emerald-600"></i> Validasi Lokasi (GPS)
+                            </h4>
+                            <p class="text-xs text-slate-500 mb-4">Simulasi deteksi radius presensi di lingkungan Kantor Pemerintah Desa.</p>
+                            
+                            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 space-y-2">
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="text-slate-600 font-medium">Status Jarak</span>
+                                    <span class="inline-flex items-center gap-1 font-bold text-emerald-700">
+                                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Dalam Radius
+                                    </span>
+                                </div>
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="text-slate-600 font-medium">Estimasi Jarak</span>
+                                    <span class="font-mono font-bold text-slate-800" id="gps-distance">12 meter</span>
+                                </div>
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="text-slate-600 font-medium">Batas Radius</span>
+                                    <span class="font-mono text-slate-700">50 meter</span>
+                                </div>
+                                <div class="pt-2 border-t border-emerald-200/70 text-[11px] font-mono text-slate-600">
+                                    Lat: -0.710421 | Lng: 119.863205
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-4 border-t border-slate-100">
+                            <button onclick="markAllPresent()" class="w-full py-2 px-3 rounded-lg border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-check-double text-emerald-600"></i>
+                                Simulasi: Hadirkan Semua Tepat Waktu
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabel Daftar Absensi Tanggal Terpilih -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                    <div class="px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <h4 class="font-bold text-slate-900">Daftar Hadir Tanggal <span id="absensi-label-date" class="text-emerald-700"></span></h4>
+                        <span class="text-xs text-slate-500">Klik baris perangkat untuk memilih ke formulir atas</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left">
+                            <thead class="bg-slate-50 text-slate-600 text-xs uppercase font-semibold">
+                                <tr>
+                                    <th class="px-4 py-3 text-center w-12">No</th>
+                                    <th class="px-4 py-3">NIK</th>
+                                    <th class="px-4 py-3">Nama Lengkap</th>
+                                    <th class="px-4 py-3">Jabatan</th>
+                                    <th class="px-4 py-3 text-center">Masuk</th>
+                                    <th class="px-4 py-3 text-center">Pulang</th>
+                                    <th class="px-4 py-3 text-center">Status</th>
+                                    <th class="px-4 py-3">Keterangan</th>
+                                    <th class="px-4 py-3 text-center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="absensi-table-body" class="divide-y divide-slate-100">
+                                <!-- Diisi JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TAB 3: DATA PERANGKAT DESA ================= -->
+            <section id="tab-perangkat" class="tab-content hidden fade-in space-y-6">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                    <div class="p-6 border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900">Master Data Perangkat Pemerintah Desa</h3>
+                            <p class="text-xs text-slate-500">Daftar resmi aparatur pemerintah desa yang terdaftar dalam sistem absensi.</p>
+                        </div>
+                        <button onclick="openPerangkatModal()" class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-all shrink-0">
+                            <i class="fa-solid fa-user-plus"></i>
+                            <span>Tambah Perangkat</span>
+                        </button>
+                    </div>
+
+                    <!-- Filter & Pencarian -->
+                    <div class="px-6 py-4 bg-slate-50 border-b border-slate-100 flex flex-col sm:flex-row gap-3">
+                        <div class="relative flex-1">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                            <input type="text" id="search-perangkat" oninput="renderPerangkatTable()" placeholder="Cari berdasarkan NIK atau Nama..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none bg-white">
+                        </div>
+                        <select id="filter-jabatan" onchange="renderPerangkatTable()" class="border border-slate-300 rounded-xl px-4 py-2 text-sm bg-white text-slate-700 font-medium focus:ring-2 focus:ring-emerald-500 outline-none">
+                            <option value="">Semua Jabatan</option>
+                            <option value="KEPALA DESA">Kepala Desa</option>
+                            <option value="SEKRETARIS DESA">Sekretaris Desa</option>
+                            <option value="KASI">Kasi (Pemerintahan/Kesejahteraan/Pelayanan)</option>
+                            <option value="KAUR">Kaur (TU/Keuangan/Perencanaan)</option>
+                            <option value="KEPALA DUSUN">Kepala Dusun</option>
+                        </select>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left">
+                            <thead class="bg-slate-50 text-slate-600 text-xs uppercase font-semibold">
+                                <tr>
+                                    <th class="px-4 py-3 text-center w-12">No</th>
+                                    <th class="px-4 py-3">NIK</th>
+                                    <th class="px-4 py-3">Nama Lengkap</th>
+                                    <th class="px-4 py-3">Jabatan</th>
+                                    <th class="px-4 py-3 text-center">Status Hari Ini</th>
+                                    <th class="px-4 py-3 text-center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="perangkat-table-body" class="divide-y divide-slate-100">
+                                <!-- Diisi JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TAB 4: PENGAJUAN IZIN / CUTI / DL ================= -->
+            <section id="tab-izin" class="tab-content hidden fade-in space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Formulir Pengajuan -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6">
+                        <h3 class="text-lg font-bold text-slate-900 mb-1">Form Pengajuan Ketidakhadiran</h3>
+                        <p class="text-xs text-slate-500 mb-5">Sesuai hak cuti dan izin perangkat desa dalam regulasi yang berlaku.</p>
+
+                        <form id="form-izin" onsubmit="handleSubmitIzin(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Perangkat Desa</label>
+                                <select id="izin-perangkat" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                                    <!-- Diisi JS -->
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Jenis Pengajuan</label>
+                                <select id="izin-jenis" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                                    <option value="DL">Dinas Luar (DL)</option>
+                                    <option value="I">Izin Alasan Penting (I)</option>
+                                    <option value="S">Sakit (S)</option>
+                                    <option value="C">Cuti Tahunan (C)</option>
+                                </select>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Mulai</label>
+                                    <input type="date" id="izin-mulai" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Selesai</label>
+                                    <input type="date" id="izin-selesai" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Alasan / Keterangan Lengkap</label>
+                                <textarea id="izin-alasan" rows="3" required placeholder="Jelaskan alasan izin/cuti atau nomor surat tugas dinas luar..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none resize-none"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Kirim Pengajuan</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Daftar Riwayat & Persetujuan -->
+                    <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden flex flex-col">
+                        <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+                            <div>
+                                <h4 class="font-bold text-slate-900">Riwayat & Persetujuan Pengajuan</h4>
+                                <p class="text-xs text-slate-500">Persetujuan dilakukan oleh Kepala Desa. Pengajuan yang disetujui otomatis tercatat ke absensi.</p>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto flex-1">
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-slate-50 text-slate-600 text-xs uppercase font-semibold">
+                                    <tr>
+                                        <th class="px-4 py-3">Perangkat</th>
+                                        <th class="px-4 py-3">Jenis</th>
+                                        <th class="px-4 py-3">Tanggal</th>
+                                        <th class="px-4 py-3">Alasan</th>
+                                        <th class="px-4 py-3 text-center">Status</th>
+                                        <th class="px-4 py-3 text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="izin-table-body" class="divide-y divide-slate-100">
+                                    <!-- Diisi JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TAB 5: REKAPITULASI & LAPORAN (SIAP CETAK) ================= -->
+            <section id="tab-rekap" class="tab-content hidden fade-in space-y-6">
+                <!-- Filter Bulan/Tahun & Tombol Ekspor -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 no-print">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="flex items-center gap-2">
+                            <label class="text-xs font-semibold text-slate-600">Bulan:</label>
+                            <select id="rekap-bulan" onchange="renderRekapTable()" class="border border-slate-300 rounded-xl px-3 py-2 text-sm font-medium bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                                <option value="1">Januari</option>
+                                <option value="2">Februari</option>
+                                <option value="3">Maret</option>
+                                <option value="4">April</option>
+                                <option value="5">Mei</option>
+                                <option value="6">Juni</option>
+                                <option value="7">Juli</option>
+                                <option value="8">Agustus</option>
+                                <option value="9">September</option>
+                                <option value="10">Oktober</option>
+                                <option value="11">November</option>
+                                <option value="12">Desember</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <label class="text-xs font-semibold text-slate-600">Tahun:</label>
+                            <select id="rekap-tahun" onchange="renderRekapTable()" class="border border-slate-300 rounded-xl px-3 py-2 text-sm font-medium bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                                <option value="2025">2025</option>
+                                <option value="2026" selected>2026</option>
+                                <option value="2027">2027</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button onclick="exportRekapCSV()" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2 rounded-xl shadow-sm transition-all">
+                            <i class="fa-solid fa-file-csv"></i>
+                            <span>Export CSV / Excel</span>
+                        </button>
+                        <button onclick="window.print()" class="inline-flex items-center gap-2 bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold px-4 py-2 rounded-xl shadow-sm transition-all">
+                            <i class="fa-solid fa-print"></i>
+                            <span>Cetak Laporan (PDF)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Area Laporan Resmi Siap Cetak -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 lg:p-10 print-container">
+                    <!-- KOP SURAT RESMI PEMERINTAH DESA (Tampil saat Cetak & Preview) -->
+                    <div class="mb-6 w-full">
+                        <img src="https://wanilumbumpetigo.desa.id/desa/upload/media/Kop-Surat-Resmi-Desa_Wani_Lumbumpetigo.png" 
+                             alt="Kop Surat Pemerintah Desa Wani Lumbumpetigo" 
+                             style="width: 100%; height: auto; display: block;"
+                             class="w-full h-auto block max-w-full"
+                             onerror="this.style.display='none'; document.getElementById('kop-fallback').classList.remove('hidden');">
+                        <!-- Fallback teks jika gambar gagal dimuat -->
+                        <div id="kop-fallback" class="hidden border-b-4 border-double border-slate-900 pb-4 text-center">
+                            <h3 class="text-base md:text-lg font-bold uppercase tracking-wide text-slate-900">PEMERINTAH KABUPATEN <span id="kop-kabupaten">DONGGALA</span></h3>
+                            <h4 class="text-sm md:text-base font-bold uppercase tracking-wide text-slate-800">KECAMATAN <span id="kop-kecamatan">TANANTOVEA</span></h4>
+                            <h2 class="text-lg md:text-xl font-extrabold uppercase tracking-wider text-slate-900">PEMERINTAH DESA <span id="kop-desa">WANI LUMBUMPETIGO</span></h2>
+                            <p id="kop-alamat" class="text-xs text-slate-600 mt-0.5 italic">Alamat: Jl. Trans Sulawesi, Desa Wani Lumbumpetigo, Kab. Donggala</p>
+                        </div>
+                    </div>
+
+                    <div class="text-center mb-6">
+                        <h3 class="text-base font-bold uppercase underline text-slate-900">REKAPITULASI ABSENSI PERANGKAT PEMERINTAH DESA</h3>
+                        <p class="text-sm font-medium text-slate-700 mt-1">Periode Bulan: <span id="rekap-periode-label" class="font-bold">Desember 2026</span></p>
+                    </div>
+
+                    <!-- Tabel Rekapitulasi -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs md:text-sm text-left border border-slate-300">
+                            <thead class="bg-slate-100 text-slate-800 uppercase font-bold">
+                                <tr>
+                                    <th class="px-3 py-2.5 border border-slate-300 text-center w-10">No</th>
+                                    <th class="px-3 py-2.5 border border-slate-300">NIK</th>
+                                    <th class="px-3 py-2.5 border border-slate-300">Nama Lengkap</th>
+                                    <th class="px-3 py-2.5 border border-slate-300">Jabatan</th>
+                                    <th class="px-2 py-2.5 border border-slate-300 text-center w-10" title="Hadir">H</th>
+                                    <th class="px-2 py-2.5 border border-slate-300 text-center w-10" title="Terlambat">T</th>
+                                    <th class="px-2 py-2.5 border border-slate-300 text-center w-10" title="Sakit">S</th>
+                                    <th class="px-2 py-2.5 border border-slate-300 text-center w-10" title="Izin">I</th>
+                                    <th class="px-2 py-2.5 border border-slate-300 text-center w-10" title="Dinas Luar">DL</th>
+                                    <th class="px-2 py-2.5 border border-slate-300 text-center w-10" title="Cuti">C</th>
+                                    <th class="px-2 py-2.5 border border-slate-300 text-center w-10" title="Alpa">A</th>
+                                    <th class="px-3 py-2.5 border border-slate-300 text-center w-20">% Hadir</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rekap-table-body" class="divide-y divide-slate-200">
+                                <!-- Diisi JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Keterangan Singkatan -->
+                    <div class="mt-4 text-[11px] text-slate-600 flex flex-wrap gap-x-4 gap-y-1">
+                        <span><strong>H</strong> = Hadir Tepat Waktu</span>
+                        <span><strong>T</strong> = Terlambat</span>
+                        <span><strong>S</strong> = Sakit</span>
+                        <span><strong>I</strong> = Izin</span>
+                        <span><strong>DL</strong> = Dinas Luar</span>
+                        <span><strong>C</strong> = Cuti</span>
+                        <span><strong>A</strong> = Alpa / Tanpa Keterangan</span>
+                    </div>
+
+                    <!-- Kolom Tanda Tangan Resmi -->
+                    <div class="grid grid-cols-2 gap-8 mt-12 text-center text-sm text-slate-900">
+                        <div class="flex flex-col justify-between min-h-[120px]">
+                            <div>
+                                <p class="mb-1">Mengetahui,</p>
+                                <p class="font-bold uppercase">KEPALA DESA</p>
+                            </div>
+                            <div class="mt-16">
+                                <p class="font-bold underline uppercase">AMIR RAMANG</p>
+                                <p class="text-xs text-slate-600">NIK. 7203190507730001</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col justify-between min-h-[120px]">
+                            <div>
+                                <p class="mb-1"><span id="ttd-desa">Desa Wani Lumbumpetigo</span>, <span id="ttd-tanggal">20 Desember 2026</span></p>
+                                <p class="font-bold uppercase">SEKRETARIS DESA</p>
+                            </div>
+                            <div class="mt-16">
+                                <p class="font-bold underline uppercase">SYAMSUDDIN</p>
+                                <p class="text-xs text-slate-600">NIK. 7203090501750002</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TAB 6: PENGATURAN & DASAR HUKUM ================= -->
+            <section id="tab-pengaturan" class="tab-content hidden fade-in space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Form Pengaturan Instansi & Jam Kerja -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6">
+                        <h3 class="text-lg font-bold text-slate-900 mb-1 flex items-center gap-2">
+                            <i class="fa-solid fa-gear text-emerald-600"></i> Pengaturan Instansi & Jam Kerja
+                        </h3>
+                        <p class="text-xs text-slate-500 mb-5">Perubahan akan langsung diterapkan pada kop surat laporan dan deteksi keterlambatan.</p>
+
+                        <form id="form-pengaturan" onsubmit="saveSettings(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Desa</label>
+                                    <input type="text" id="set-desa" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Kecamatan</label>
+                                    <input type="text" id="set-kecamatan" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Kabupaten / Kota</label>
+                                <input type="text" id="set-kabupaten" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Alamat Kantor Desa</label>
+                                <input type="text" id="set-alamat" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-100">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Jam Masuk (WITA)</label>
+                                    <input type="time" id="set-jam-masuk" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono focus:ring-2 focus:ring-emerald-500 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Pulang (Sen–Kam)</label>
+                                    <input type="time" id="set-jam-pulang" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono focus:ring-2 focus:ring-emerald-500 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Pulang (Jumat)</label>
+                                    <input type="time" id="set-jam-jumat" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono focus:ring-2 focus:ring-emerald-500 outline-none">
+                                </div>
+                            </div>
+
+                            <div class="pt-3 flex flex-wrap gap-3">
+                                <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-5 py-2.5 rounded-xl shadow-sm text-sm transition-all flex items-center gap-2">
+                                    <i class="fa-solid fa-floppy-disk"></i> Simpan Pengaturan
+                                </button>
+                                <button type="button" onclick="confirmResetData()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-semibold px-4 py-2.5 rounded-xl text-sm transition-all flex items-center gap-2">
+                                    <i class="fa-solid fa-rotate-left"></i> Reset Data Simulasi
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Dasar Hukum & Regulasi -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 space-y-4">
+                        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-scale-balanced text-navy-800"></i> Dasar Hukum & Regulasi Disiplin
+                        </h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Sistem absensi ini dirancang untuk mendukung akuntabilitas kinerja, pelayanan publik, dan tata kelola pemerintahan desa yang bersih berdasarkan peraturan perundang-undangan:
+                        </p>
+
+                        <div class="space-y-3 text-xs">
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                <h5 class="font-bold text-slate-900 mb-1">1. UU No. 6 Tahun 2014 jo. UU No. 3 Tahun 2024 tentang Desa</h5>
+                                <p class="text-slate-600 leading-relaxed">Mengatur kedudukan, tugas, fungsi, hak, dan kewajiban Kepala Desa dan Perangkat Desa dalam menyelenggarakan pemerintahan desa yang profesional dan bertanggung jawab.</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                <h5 class="font-bold text-slate-900 mb-1">2. PP No. 11 Tahun 2019 (Perubahan PP No. 43 Tahun 2014)</h5>
+                                <p class="text-slate-600 leading-relaxed">Peraturan pelaksanaan UU Desa yang mengatur disiplin kerja, penghasilan tetap (Siltap), tunjangan, serta pembinaan dan pengawasan perangkat desa.</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                <h5 class="font-bold text-slate-900 mb-1">3. Ketentuan Jam Kerja & Disiplin Perangkat Desa</h5>
+                                <p class="text-slate-600 leading-relaxed">Perangkat desa wajib menaati jam kerja pelayanan kantor desa (Senin–Kamis 08:00–16:00 dan Jumat 08:00–11:30 atau sesuai Perbup/Perdes setempat). Keterlambatan melewati jam masuk dicatat secara otomatis oleh sistem.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Modal Tambah / Edit Perangkat Desa -->
+    <div id="modal-perangkat" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden fade-in">
+            <div class="px-6 py-4 bg-navy-900 text-white flex items-center justify-between">
+                <h4 id="modal-perangkat-title" class="font-bold text-base">Tambah Perangkat Desa</h4>
+                <button onclick="closePerangkatModal()" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="form-perangkat" onsubmit="savePerangkat(event)" class="p-6 space-y-4">
+                <input type="hidden" id="perangkat-edit-index" value="-1">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">NIK (16 Digit)</label>
+                    <input type="text" id="input-nik" required maxlength="16" pattern="[0-9]{16}" placeholder="7203..." class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-mono focus:ring-2 focus:ring-emerald-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap</label>
+                    <input type="text" id="input-nama" required placeholder="Nama sesuai KTP" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm uppercase focus:ring-2 focus:ring-emerald-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Jabatan</label>
+                    <input type="text" id="input-jabatan" required placeholder="Contoh: KASI PELAYANAN" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm uppercase focus:ring-2 focus:ring-emerald-500 outline-none">
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closePerangkatModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">Batal</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm">Simpan Data</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Reset Data -->
+    <div id="modal-confirm" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 text-center fade-in">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-3 text-xl">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h4 class="font-bold text-slate-900 text-lg mb-1">Reset Data Simulasi?</h4>
+            <p class="text-xs text-slate-500 mb-5">Semua catatan absensi dan pengajuan izin akan dikembalikan ke kondisi awal default. Data 11 perangkat desa tetap aman.</p>
+            <div class="flex gap-3 justify-center">
+                <button onclick="closeConfirmModal()" class="flex-1 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">Batal</button>
+                <button onclick="executeResetData()" class="flex-1 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">Ya, Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================================
+         * DATA DEFAULT & MANAJEMEN STATE (LOCAL STORAGE)
+         * ===================================================================== */
+        const STORAGE_KEYS = {
+            perangkat: 'desa_absensi_perangkat_v1',
+            absensi: 'desa_absensi_records_v1',
+            izin: 'desa_absensi_izin_v1',
+            settings: 'desa_absensi_settings_v1'
+        };
+
+        const DEFAULT_PERANGKAT = [
+            { nik: '7203190507730001', nama: 'AMIR RAMANG', jabatan: 'KEPALA DESA' },
+            { nik: '7203090501750002', nama: 'SYAMSUDDIN', jabatan: 'SEKRETARIS DESA' },
+            { nik: '7203190703820003', nama: 'SAIRMAN', jabatan: 'KASI PEMERINTAHAN' },
+            { nik: '7203192005660001', nama: 'DJIDAL RAGAIYA', jabatan: 'KASI KESEJAHTERAAN' },
+            { nik: '7203191408000002', nama: 'AGUSMAN N R', jabatan: 'KASI PELAYANAN' },
+            { nik: '7203196608810003', nama: 'FITRIA', jabatan: 'KAUR TU DAN UMUM' },
+            { nik: '7203194203930002', nama: 'SUNARTIN', jabatan: 'KAUR KEUANGAN' },
+            { nik: '7203192407820002', nama: 'AL-ZAHRIN LAHASE', jabatan: 'KAUR PERENCANAAN' },
+            { nik: '7203091208730004', nama: 'HERMAN L', jabatan: 'KEPALA DUSUN I' },
+            { nik: '7203191505680004', nama: 'TAJRIN A.L', jabatan: 'KEPALA DUSUN II' },
+            { nik: '7203191706650003', nama: 'RUSLIN DG MAROTJA', jabatan: 'KEPALA DUSUN III' }
+        ];
+
+        const DEFAULT_SETTINGS = {
+            desa: 'WANI LUMBUMPETIGO',
+            kecamatan: 'TANANTOVEA',
+            kabupaten: 'DONGGALA',
+            alamat: 'Jl. Trans Sulawesi, Desa Wani Lumbumpetigo, Kab. Donggala',
+            jamMasuk: '08:00',
+            jamPulang: '16:00',
+            jamPulangJumat: '11:30'
+        };
+
+        let state = {
+            perangkat: [],
+            absensi: {}, // Format: { "YYYY-MM-DD": { "NIK": { masuk, pulang, status, keterangan } } }
+            izin: [],
+            settings: { ...DEFAULT_SETTINGS }
+        };
+
+        const NAMA_BULAN = [
+            'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+            'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+        ];
+        const NAMA_HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+
+        function getTodayStr() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function getNowTimeStr() {
+            const now = new Date();
+            return now.toTimeString().slice(0, 5); // HH:MM
+        }
+
+        function formatDateIndo(dateStr) {
+            if (!dateStr) return '-';
+            const parts = dateStr.split('-');
+            if (parts.length !== 3) return dateStr;
+            return `${parseInt(parts[2], 10)} ${NAMA_BULAN[parseInt(parts[1], 10) - 1]} ${parts[0]}`;
+        }
+
+        function loadState() {
+            try {
+                const p = localStorage.getItem(STORAGE_KEYS.perangkat);
+                state.perangkat = p ? JSON.parse(p) : [...DEFAULT_PERANGKAT];
+
+                const a = localStorage.getItem(STORAGE_KEYS.absensi);
+                state.absensi = a ? JSON.parse(a) : {};
+
+                const i = localStorage.getItem(STORAGE_KEYS.izin);
+                state.izin = i ? JSON.parse(i) : [];
+
+                const s = localStorage.getItem(STORAGE_KEYS.settings);
+                state.settings = s ? { ...DEFAULT_SETTINGS, ...JSON.parse(s) } : { ...DEFAULT_SETTINGS };
+            } catch (err) {
+                console.error('Gagal memuat localStorage:', err);
+                state.perangkat = [...DEFAULT_PERANGKAT];
+                state.absensi = {};
+                state.izin = [];
+                state.settings = { ...DEFAULT_SETTINGS };
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.perangkat, JSON.stringify(state.perangkat));
+                localStorage.setItem(STORAGE_KEYS.absensi, JSON.stringify(state.absensi));
+                localStorage.setItem(STORAGE_KEYS.izin, JSON.stringify(state.izin));
+                localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(state.settings));
+            } catch (err) {
+                showToast('Gagal menyimpan data ke penyimpanan lokal.', 'error');
+            }
+        }
+
+        /* =====================================================================
+         * NOTIFIKASI TOAST
+         * ===================================================================== */
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const colors = {
+                success: 'bg-emerald-600 text-white border-emerald-500',
+                warning: 'bg-amber-500 text-white border-amber-400',
+                error: 'bg-rose-600 text-white border-rose-500',
+                info: 'bg-navy-900 text-white border-slate-700'
+            };
+            const icons = {
+                success: 'fa-circle-check',
+                warning: 'fa-triangle-exclamation',
+                error: 'fa-circle-xmark',
+                info: 'fa-circle-info'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg border text-sm font-medium transition-all duration-300 translate-x-full opacity-0 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base shrink-0"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-x-full', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-x-full', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        /* =====================================================================
+         * JAM DIGITAL REAL-TIME (WITA) & STATUS JAM KERJA
+         * ===================================================================== */
+        function updateClock() {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const ss = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('live-clock').textContent = `${hh}:${mm}:${ss}`;
+
+            const dayName = NAMA_HARI[now.getDay()];
+            const dateIndo = `${dayName}, ${now.getDate()} ${NAMA_BULAN[now.getMonth()]} ${now.getFullYear()}`;
+            document.getElementById('header-date').textContent = dateIndo;
+
+            // Cek Status Jam Kerja
+            const day = now.getDay(); // 0=Minggu, 6=Sabtu
+            const pill = document.getElementById('work-status-pill');
+            const text = document.getElementById('work-status-text');
+            const currentMinutes = now.getHours() * 60 + now.getMinutes();
+
+            const [mH, mM] = state.settings.jamMasuk.split(':').map(Number);
+            const masukMin = mH * 60 + mM;
+            const [pH, pM] = (day === 5 ? state.settings.jamPulangJumat : state.settings.jamPulang).split(':').map(Number);
+            const pulangMin = pH * 60 + pM;
+
+            if (day === 0 || day === 6) {
+                pill.className = 'hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200';
+                text.textContent = 'Hari Libur Akhir Pekan';
+            } else if (currentMinutes >= masukMin && currentMinutes <= pulangMin) {
+                pill.className = 'hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+                text.textContent = `Jam Kerja Aktif (${state.settings.jamMasuk}–${day === 5 ? state.settings.jamPulangJumat : state.settings.jamPulang})`;
+            } else {
+                pill.className = 'hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200';
+                text.textContent = 'Di Luar Jam Kerja';
+            }
+        }
+
+        /* =====================================================================
+         * NAVIGASI TAB & SIDEBAR RESPONSIVE
+         * ===================================================================== */
+        const TAB_TITLES = {
+            dashboard: 'Dashboard Ringkasan',
+            absensi: 'Absensi Harian Perangkat',
+            perangkat: 'Data Perangkat Pemerintah Desa',
+            izin: 'Pengajuan Izin, Sakit, Cuti & DL',
+            rekap: 'Rekapitulasi & Laporan Resmi',
+            pengaturan: 'Pengaturan & Dasar Hukum'
+        };
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById(`tab-${tabId}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.className = 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 bg-emerald-600 text-white shadow-md';
+                } else {
+                    btn.className = 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 text-slate-300 hover:bg-slate-800 hover:text-white';
+                }
+            });
+
+            document.getElementById('page-title').textContent = TAB_TITLES[tabId] || 'E-Absensi Desa';
+
+            // Tutup sidebar di mobile
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            if (!sidebar.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            }
+
+            // Refresh tampilan tab aktif
+            if (tabId === 'dashboard') renderDashboard();
+            if (tabId === 'absensi') renderAbsensiTab();
+            if (tabId === 'perangkat') renderPerangkatTable();
+            if (tabId === 'izin') renderIzinTab();
+            if (tabId === 'rekap') renderRekapTable();
+            if (tabId === 'pengaturan') renderSettingsForm();
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        /* =====================================================================
+         * HELPER BADGE STATUS
+         * ===================================================================== */
+        function getStatusBadge(status) {
+            const map = {
+                H: { label: 'Hadir', cls: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
+                T: { label: 'Terlambat', cls: 'bg-amber-100 text-amber-800 border-amber-200' },
+                DL: { label: 'Dinas Luar', cls: 'bg-blue-100 text-blue-800 border-blue-200' },
+                I: { label: 'Izin', cls: 'bg-indigo-100 text-indigo-800 border-indigo-200' },
+                S: { label: 'Sakit', cls: 'bg-purple-100 text-purple-800 border-purple-200' },
+                C: { label: 'Cuti', cls: 'bg-cyan-100 text-cyan-800 border-cyan-200' },
+                A: { label: 'Alpa', cls: 'bg-rose-100 text-rose-800 border-rose-200' },
+                BELUM: { label: 'Belum Absen', cls: 'bg-slate-100 text-slate-600 border-slate-200' }
+            };
+            const item = map[status] || map.BELUM;
+            return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${item.cls}">${item.label}</span>`;
+        }
+
+        function applySettingsToUI() {
+            const s = state.settings;
+            document.getElementById('sidebar-village-name').textContent = `Desa ${s.desa}`;
+            document.getElementById('banner-instansi').textContent = `Pemerintah Desa ${s.desa}, Kec. ${s.kecamatan}`;
+            document.getElementById('info-jadwal-senin').textContent = `${s.jamMasuk} – ${s.jamPulang}`;
+            document.getElementById('info-jadwal-jumat').textContent = `${s.jamMasuk} – ${s.jamPulangJumat}`;
+
+            document.getElementById('kop-desa').textContent = s.desa;
+            document.getElementById('kop-kecamatan').textContent = s.kecamatan;
+            document.getElementById('kop-kabupaten').textContent = s.kabupaten;
+            document.getElementById('kop-alamat').textContent = `Alamat: ${s.alamat}`;
+            document.getElementById('ttd-desa').textContent = `Desa ${s.desa}`;
+            document.getElementById('ttd-tanggal').textContent = formatDateIndo(getTodayStr());
+        }
+
+        function populateSelectPerangkat() {
+            const opts = state.perangkat.map(p => `<option value="${p.nik}">${p.nama} — ${p.jabatan}</option>`).join('');
+            document.getElementById('absen-select-perangkat').innerHTML = opts;
+            document.getElementById('izin-perangkat').innerHTML = opts;
+        }
+
+        function updatePendingBadge() {
+            const pending = state.izin.filter(x => x.status === 'Menunggu').length;
+            const badge = document.getElementById('badge-pending-izin');
+            if (pending > 0) {
+                badge.textContent = pending;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        /* =====================================================================
+         * TAB 1: DASHBOARD RINGKASAN
+         * ===================================================================== */
+        function renderDashboard() {
+            const today = getTodayStr();
+            const dayRecords = state.absensi[today] || {};
+
+            let countH = 0, countT = 0, countIzin = 0, countBelum = 0;
+            const tbody = document.getElementById('dashboard-table-body');
+            let rows = '';
+
+            state.perangkat.forEach(p => {
+                const rec = dayRecords[p.nik];
+                const status = rec ? rec.status : 'BELUM';
+                if (status === 'H') countH++;
+                else if (status === 'T') countT++;
+                else if (['DL', 'I', 'S', 'C'].includes(status)) countIzin++;
+                else countBelum++;
+
+                rows += `
+                    <tr class="hover:bg-slate-50 transition-colors">
+                        <td class="px-6 py-3 font-semibold text-slate-900">${p.nama}</td>
+                        <td class="px-4 py-3 text-xs text-slate-600">${p.jabatan}</td>
+                        <td class="px-4 py-3 text-center font-mono text-xs">${rec?.masuk || '-'}</td>
+                        <td class="px-4 py-3 text-center font-mono text-xs">${rec?.pulang || '-'}</td>
+                        <td class="px-6 py-3 text-center">${getStatusBadge(status)}</td>
+                    </tr>
+                `;
+            });
+
+            const total = state.perangkat.length;
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-hadir').textContent = countH;
+            document.getElementById('stat-terlambat').textContent = countT;
+            document.getElementById('stat-izin').textContent = countIzin;
+            document.getElementById('stat-belum').textContent = countBelum;
+            tbody.innerHTML = rows;
+
+            // Persentase kehadiran (Hadir + Terlambat + DL)
+            let presentEffective = 0;
+            state.perangkat.forEach(p => {
+                const st = dayRecords[p.nik]?.status;
+                if (['H', 'T', 'DL'].includes(st)) presentEffective++;
+            });
+            const pct = total > 0 ? Math.round((presentEffective / total) * 100) : 0;
+            document.getElementById('dash-percent-text').textContent = `${pct}%`;
+            document.getElementById('dash-percent-sub').textContent = `${presentEffective} dari ${total} perangkat`;
+            document.getElementById('dash-progress-bar').style.width = `${pct}%`;
+        }
+
+        /* =====================================================================
+         * TAB 2: ABSENSI HARIAN
+         * ===================================================================== */
+        function renderAbsensiTab() {
+            const dateInput = document.getElementById('absensi-date-picker');
+            if (!dateInput.value) dateInput.value = getTodayStr();
+            const selectedDate = dateInput.value;
+            document.getElementById('absensi-label-date').textContent = formatDateIndo(selectedDate);
+
+            const dayRecords = state.absensi[selectedDate] || {};
+            const tbody = document.getElementById('absensi-table-body');
+            let rows = '';
+
+            state.perangkat.forEach((p, idx) => {
+                const rec = dayRecords[p.nik];
+                const status = rec ? rec.status : 'BELUM';
+                rows += `
+                    <tr onclick="selectPerangkatForAbsen('${p.nik}')" class="hover:bg-emerald-50/60 cursor-pointer transition-colors">
+                        <td class="px-4 py-3 text-center text-slate-500 text-xs">${idx + 1}</td>
+                        <td class="px-4 py-3 font-mono text-xs text-slate-600">${p.nik}</td>
+                        <td class="px-4 py-3 font-semibold text-slate-900">${p.nama}</td>
+                        <td class="px-4 py-3 text-xs text-slate-600">${p.jabatan}</td>
+                        <td class="px-4 py-3 text-center font-mono text-xs">${rec?.masuk || '-'}</td>
+                        <td class="px-4 py-3 text-center font-mono text-xs">${rec?.pulang || '-'}</td>
+                        <td class="px-4 py-3 text-center">${getStatusBadge(status)}</td>
+                        <td class="px-4 py-3 text-xs text-slate-600 max-w-[180px] truncate">${rec?.keterangan || '-'}</td>
+                        <td class="px-4 py-3 text-center">
+                            <button onclick="event.stopPropagation(); deleteAbsensiRecord('${selectedDate}', '${p.nik}')" class="text-slate-400 hover:text-rose-600 p-1 rounded-lg transition-colors" title="Hapus catatan">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+            tbody.innerHTML = rows;
+        }
+
+        function selectPerangkatForAbsen(nik) {
+            document.getElementById('absen-select-perangkat').value = nik;
+            showToast('Perangkat dipilih pada formulir.', 'info');
+        }
+
+        function handleAbsenMasuk() {
+            const date = document.getElementById('absensi-date-picker').value || getTodayStr();
+            const nik = document.getElementById('absen-select-perangkat').value;
+            const ket = document.getElementById('absen-keterangan').value.trim();
+            const nowTime = getNowTimeStr();
+
+            const isLate = nowTime > state.settings.jamMasuk;
+            const status = isLate ? 'T' : 'H';
+
+            if (!state.absensi[date]) state.absensi[date] = {};
+            const existing = state.absensi[date][nik] || {};
+            state.absensi[date][nik] = {
+                ...existing,
+                masuk: nowTime,
+                status,
+                keterangan: ket || (isLate ? `Terlambat (${nowTime} > ${state.settings.jamMasuk})` : 'Tepat waktu (Radius Kantor Desa)')
+            };
+
+            saveState();
+            renderAbsensiTab();
+            renderDashboard();
+            const p = state.perangkat.find(x => x.nik === nik);
+            showToast(`${p?.nama || 'Perangkat'} berhasil Absen Masuk pukul ${nowTime} (${isLate ? 'Terlambat' : 'Tepat Waktu'}).`, isLate ? 'warning' : 'success');
+            document.getElementById('absen-keterangan').value = '';
+        }
+
+        function handleAbsenPulang() {
+            const date = document.getElementById('absensi-date-picker').value || getTodayStr();
+            const nik = document.getElementById('absen-select-perangkat').value;
+            const nowTime = getNowTimeStr();
+
+            if (!state.absensi[date]) state.absensi[date] = {};
+            const existing = state.absensi[date][nik] || { masuk: '-', status: 'H', keterangan: '' };
+            state.absensi[date][nik] = {
+                ...existing,
+                pulang: nowTime
+            };
+
+            saveState();
+            renderAbsensiTab();
+            renderDashboard();
+            const p = state.perangkat.find(x => x.nik === nik);
+            showToast(`${p?.nama || 'Perangkat'} berhasil Absen Pulang pukul ${nowTime}.`, 'success');
+        }
+
+        function handleSimpanStatusKhusus() {
+            const date = document.getElementById('absensi-date-picker').value || getTodayStr();
+            const nik = document.getElementById('absen-select-perangkat').value;
+            const status = document.getElementById('absen-select-status').value;
+            const ket = document.getElementById('absen-keterangan').value.trim();
+
+            if (!state.absensi[date]) state.absensi[date] = {};
+            state.absensi[date][nik] = {
+                masuk: status === 'H' ? state.settings.jamMasuk : '-',
+                pulang: '-',
+                status,
+                keterangan: ket || `Status ditetapkan: ${status}`
+            };
+
+            saveState();
+            renderAbsensiTab();
+            renderDashboard();
+            const p = state.perangkat.find(x => x.nik === nik);
+            showToast(`Status ${p?.nama || 'Perangkat'} diperbarui menjadi ${status}.`, 'success');
+            document.getElementById('absen-keterangan').value = '';
+        }
+
+        function deleteAbsensiRecord(date, nik) {
+            if (state.absensi[date] && state.absensi[date][nik]) {
+                delete state.absensi[date][nik];
+                saveState();
+                renderAbsensiTab();
+                renderDashboard();
+                showToast('Catatan absensi dihapus.', 'info');
+            }
+        }
+
+        function markAllPresent() {
+            const date = document.getElementById('absensi-date-picker').value || getTodayStr();
+            if (!state.absensi[date]) state.absensi[date] = {};
+            state.perangkat.forEach(p => {
+                state.absensi[date][p.nik] = {
+                    masuk: '07:55',
+                    pulang: state.settings.jamPulang,
+                    status: 'H',
+                    keterangan: 'Tepat waktu (Radius Kantor Desa)'
+                };
+            });
+            saveState();
+            renderAbsensiTab();
+            renderDashboard();
+            showToast('Seluruh perangkat desa berhasil ditandai Hadir Tepat Waktu.', 'success');
+        }
+
+        /* =====================================================================
+         * TAB 3: DATA PERANGKAT DESA
+         * ===================================================================== */
+        function renderPerangkatTable() {
+            const query = document.getElementById('search-perangkat').value.toLowerCase();
+            const filterJab = document.getElementById('filter-jabatan').value.toUpperCase();
+            const todayRecords = state.absensi[getTodayStr()] || {};
+
+            const filtered = state.perangkat.filter((p, index) => {
+                const matchText = p.nama.toLowerCase().includes(query) || p.nik.includes(query) || p.jabatan.toLowerCase().includes(query);
+                const matchJab = !filterJab || p.jabatan.toUpperCase().includes(filterJab);
+                return matchText && matchJab;
+            });
+
+            const tbody = document.getElementById('perangkat-table-body');
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-slate-400 text-sm">Tidak ada data perangkat yang sesuai pencarian.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map((p, idx) => {
+                const origIdx = state.perangkat.findIndex(x => x.nik === p.nik);
+                const status = todayRecords[p.nik]?.status || 'BELUM';
+                return `
+                    <tr class="hover:bg-slate-50 transition-colors">
+                        <td class="px-4 py-3 text-center text-slate-500 text-xs">${idx + 1}</td>
+                        <td class="px-4 py-3 font-mono text-xs text-slate-700">${p.nik}</td>
+                        <td class="px-4 py-3 font-semibold text-slate-900">${p.nama}</td>
+                        <td class="px-4 py-3 text-xs font-medium text-slate-700">${p.jabatan}</td>
+                        <td class="px-4 py-3 text-center">${getStatusBadge(status)}</td>
+                        <td class="px-4 py-3 text-center">
+                            <button onclick="openPerangkatModal(${origIdx})" class="text-blue-600 hover:bg-blue-50 p-1.5 rounded-lg transition-colors mr-1" title="Edit">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </button>
+                            <button onclick="deletePerangkat(${origIdx})" class="text-rose-600 hover:bg-rose-50 p-1.5 rounded-lg transition-colors" title="Hapus">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openPerangkatModal(editIndex = -1) {
+            const modal = document.getElementById('modal-perangkat');
+            const title = document.getElementById('modal-perangkat-title');
+            document.getElementById('perangkat-edit-index').value = editIndex;
+
+            if (editIndex >= 0) {
+                const p = state.perangkat[editIndex];
+                title.textContent = 'Edit Data Perangkat Desa';
+                document.getElementById('input-nik').value = p.nik;
+                document.getElementById('input-nama').value = p.nama;
+                document.getElementById('input-jabatan').value = p.jabatan;
+            } else {
+                title.textContent = 'Tambah Perangkat Desa';
+                document.getElementById('form-perangkat').reset();
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePerangkatModal() {
+            const modal = document.getElementById('modal-perangkat');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function savePerangkat(e) {
+            e.preventDefault();
+            const idx = parseInt(document.getElementById('perangkat-edit-index').value, 10);
+            const nik = document.getElementById('input-nik').value.trim();
+            const nama = document.getElementById('input-nama').value.trim().toUpperCase();
+            const jabatan = document.getElementById('input-jabatan').value.trim().toUpperCase();
+
+            if (idx >= 0) {
+                state.perangkat[idx] = { nik, nama, jabatan };
+                showToast('Data perangkat desa diperbarui.', 'success');
+            } else {
+                if (state.perangkat.some(p => p.nik === nik)) {
+                    showToast('NIK sudah terdaftar dalam sistem.', 'error');
+                    return;
+                }
+                state.perangkat.push({ nik, nama, jabatan });
+                showToast('Perangkat desa baru ditambahkan.', 'success');
+            }
+
+            saveState();
+            populateSelectPerangkat();
+            renderPerangkatTable();
+            renderDashboard();
+            closePerangkatModal();
+        }
+
+        function deletePerangkat(idx) {
+            const p = state.perangkat[idx];
+            state.perangkat.splice(idx, 1);
+            saveState();
+            populateSelectPerangkat();
+            renderPerangkatTable();
+            renderDashboard();
+            showToast(`Data ${p.nama} dihapus.`, 'info');
+        }
+
+        /* =====================================================================
+         * TAB 4: PENGAJUAN IZIN / CUTI / DL
+         * ===================================================================== */
+        function renderIzinTab() {
+            const mulaiInput = document.getElementById('izin-mulai');
+            const selesaiInput = document.getElementById('izin-selesai');
+            if (!mulaiInput.value) mulaiInput.value = getTodayStr();
+            if (!selesaiInput.value) selesaiInput.value = getTodayStr();
+
+            const tbody = document.getElementById('izin-table-body');
+            if (state.izin.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-slate-400 text-sm">Belum ada riwayat pengajuan izin/cuti/dinas luar.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = state.izin.map((item, idx) => {
+                const statusBadge = item.status === 'Disetujui'
+                    ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">Disetujui</span>`
+                    : item.status === 'Ditolak'
+                        ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 text-rose-800">Ditolak</span>`
+                        : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">Menunggu</span>`;
+
+                return `
+                    <tr class="hover:bg-slate-50 transition-colors">
+                        <td class="px-4 py-3">
+                            <div class="font-semibold text-slate-900 text-xs">${item.nama}</div>
+                            <div class="text-[11px] text-slate-500">${item.jabatan}</div>
+                        </td>
+                        <td class="px-4 py-3">${getStatusBadge(item.jenis)}</td>
+                        <td class="px-4 py-3 text-xs text-slate-600 whitespace-nowrap">${formatDateIndo(item.mulai)}<br><span class="text-[10px] text-slate-400">s/d</span> ${formatDateIndo(item.selesai)}</td>
+                        <td class="px-4 py-3 text-xs text-slate-600 max-w-[160px] truncate">${item.alasan}</td>
+                        <td class="px-4 py-3 text-center">${statusBadge}</td>
+                        <td class="px-4 py-3 text-center whitespace-nowrap">
+                            ${item.status === 'Menunggu' ? `
+                                <button onclick="approveIzin(${idx}, 'Disetujui')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs px-2.5 py-1 rounded-lg mr-1" title="Setujui Kepala Desa"><i class="fa-solid fa-check"></i></button>
+                                <button onclick="approveIzin(${idx}, 'Ditolak')" class="bg-rose-600 hover:bg-rose-700 text-white text-xs px-2.5 py-1 rounded-lg" title="Tolak"><i class="fa-solid fa-xmark"></i></button>
+                            ` : `<span class="text-xs text-slate-400">Selesai</span>`}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function handleSubmitIzin(e) {
+            e.preventDefault();
+            const nik = document.getElementById('izin-perangkat').value;
+            const p = state.perangkat.find(x => x.nik === nik);
+            const jenis = document.getElementById('izin-jenis').value;
+            const mulai = document.getElementById('izin-mulai').value;
+            const selesai = document.getElementById('izin-selesai').value;
+            const alasan = document.getElementById('izin-alasan').value.trim();
+
+            if (selesai < mulai) {
+                showToast('Tanggal selesai tidak boleh lebih awal dari tanggal mulai.', 'error');
+                return;
+            }
+
+            state.izin.unshift({
+                id: Date.now(),
+                nik,
+                nama: p.nama,
+                jabatan: p.jabatan,
+                jenis,
+                mulai,
+                selesai,
+                alasan,
+                status: 'Menunggu'
+            });
+
+            saveState();
+            updatePendingBadge();
+            renderIzinTab();
+            document.getElementById('izin-alasan').value = '';
+            showToast('Pengajuan berhasil dikirim, menunggu persetujuan Kepala Desa.', 'success');
+        }
+
+        function approveIzin(idx, decision) {
+            const item = state.izin[idx];
+            item.status = decision;
+
+            if (decision === 'Disetujui') {
+                // Otomatis masukkan ke catatan absensi dari tanggal mulai s/d selesai
+                let cur = new Date(item.mulai);
+                const end = new Date(item.selesai);
+                while (cur <= end) {
+                    const y = cur.getFullYear();
+                    const m = String(cur.getMonth() + 1).padStart(2, '0');
+                    const d = String(cur.getDate()).padStart(2, '0');
+                    const dStr = `${y}-${m}-${d}`;
+                    if (!state.absensi[dStr]) state.absensi[dStr] = {};
+                    state.absensi[dStr][item.nik] = {
+                        masuk: '-',
+                        pulang: '-',
+                        status: item.jenis,
+                        keterangan: `[Disetujui Kades] ${item.alasan}`
+                    };
+                    cur.setDate(cur.getDate() + 1);
+                }
+            }
+
+            saveState();
+            updatePendingBadge();
+            renderIzinTab();
+            renderDashboard();
+            showToast(`Pengajuan ${item.nama} telah ${decision}.`, decision === 'Disetujui' ? 'success' : 'info');
+        }
+
+        /* =====================================================================
+         * TAB 5: REKAPITULASI & LAPORAN (SIAP CETAK & CSV)
+         * ===================================================================== */
+        function computeMonthlyRekap(bulan, tahun) {
+            const prefix = `${tahun}-${String(bulan).padStart(2, '0')}-`;
+            const results = state.perangkat.map(p => {
+                const counts = { H: 0, T: 0, S: 0, I: 0, DL: 0, C: 0, A: 0 };
+                Object.keys(state.absensi).forEach(dateKey => {
+                    if (dateKey.startsWith(prefix)) {
+                        const rec = state.absensi[dateKey][p.nik];
+                        if (rec && counts.hasOwnProperty(rec.status)) {
+                            counts[rec.status]++;
+                        }
+                    }
+                });
+                const totalRecorded = counts.H + counts.T + counts.S + counts.I + counts.DL + counts.C + counts.A;
+                const effectivePresent = counts.H + counts.T + counts.DL;
+                const pct = totalRecorded > 0 ? Math.round((effectivePresent / totalRecorded) * 100) : 0;
+                return { ...p, ...counts, pct };
+            });
+            return results;
+        }
+
+        function renderRekapTable() {
+            const bulan = parseInt(document.getElementById('rekap-bulan').value, 10);
+            const tahun = parseInt(document.getElementById('rekap-tahun').value, 10);
+            document.getElementById('rekap-periode-label').textContent = `${NAMA_BULAN[bulan - 1]} ${tahun}`;
+
+            const data = computeMonthlyRekap(bulan, tahun);
+            const tbody = document.getElementById('rekap-table-body');
+            tbody.innerHTML = data.map((row, idx) => `
+                <tr class="hover:bg-slate-50">
+                    <td class="px-3 py-2 border border-slate-300 text-center">${idx + 1}</td>
+                    <td class="px-3 py-2 border border-slate-300 font-mono text-xs">${row.nik}</td>
+                    <td class="px-3 py-2 border border-slate-300 font-semibold">${row.nama}</td>
+                    <td class="px-3 py-2 border border-slate-300 text-xs">${row.jabatan}</td>
+                    <td class="px-2 py-2 border border-slate-300 text-center font-semibold text-emerald-700">${row.H}</td>
+                    <td class="px-2 py-2 border border-slate-300 text-center font-semibold text-amber-700">${row.T}</td>
+                    <td class="px-2 py-2 border border-slate-300 text-center">${row.S}</td>
+                    <td class="px-2 py-2 border border-slate-300 text-center">${row.I}</td>
+                    <td class="px-2 py-2 border border-slate-300 text-center text-blue-700">${row.DL}</td>
+                    <td class="px-2 py-2 border border-slate-300 text-center">${row.C}</td>
+                    <td class="px-2 py-2 border border-slate-300 text-center text-rose-700">${row.A}</td>
+                    <td class="px-3 py-2 border border-slate-300 text-center font-bold">${row.pct}%</td>
+                </tr>
+            `).join('');
+        }
+
+        function exportRekapCSV() {
+            const bulan = parseInt(document.getElementById('rekap-bulan').value, 10);
+            const tahun = parseInt(document.getElementById('rekap-tahun').value, 10);
+            const data = computeMonthlyRekap(bulan, tahun);
+
+            const headers = ['No', 'NIK', 'Nama Lengkap', 'Jabatan', 'Hadir (H)', 'Terlambat (T)', 'Sakit (S)', 'Izin (I)', 'Dinas Luar (DL)', 'Cuti (C)', 'Alpa (A)', 'Persentase Hadir'];
+            const rows = data.map((r, i) => [
+                i + 1, `'${r.nik}`, `"${r.nama}"`, `"${r.jabatan}"`,
+                r.H, r.T, r.S, r.I, r.DL, r.C, r.A, `${r.pct}%`
+            ].join(','));
+
+            const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows].join('\n');
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement('a');
+            link.setAttribute('href', encodedUri);
+            link.setAttribute('download', `Rekap_Absensi_Desa_${state.settings.desa}_${NAMA_BULAN[bulan - 1]}_${tahun}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('File CSV berhasil diunduh.', 'success');
+        }
+
+        /* =====================================================================
+         * TAB 6: PENGATURAN & RESET DATA
+         * ===================================================================== */
+        function renderSettingsForm() {
+            const s = state.settings;
+            document.getElementById('set-desa').value = s.desa;
+            document.getElementById('set-kecamatan').value = s.kecamatan;
+            document.getElementById('set-kabupaten').value = s.kabupaten;
+            document.getElementById('set-alamat').value = s.alamat;
+            document.getElementById('set-jam-masuk').value = s.jamMasuk;
+            document.getElementById('set-jam-pulang').value = s.jamPulang;
+            document.getElementById('set-jam-jumat').value = s.jamPulangJumat;
+        }
+
+        function saveSettings(e) {
+            e.preventDefault();
+            state.settings = {
+                desa: document.getElementById('set-desa').value.trim().toUpperCase(),
+                kecamatan: document.getElementById('set-kecamatan').value.trim().toUpperCase(),
+                kabupaten: document.getElementById('set-kabupaten').value.trim().toUpperCase(),
+                alamat: document.getElementById('set-alamat').value.trim(),
+                jamMasuk: document.getElementById('set-jam-masuk').value,
+                jamPulang: document.getElementById('set-jam-pulang').value,
+                jamPulangJumat: document.getElementById('set-jam-jumat').value
+            };
+            saveState();
+            applySettingsToUI();
+            updateClock();
+            showToast('Pengaturan instansi & jam kerja berhasil disimpan.', 'success');
+        }
+
+        function confirmResetData() {
+            const modal = document.getElementById('modal-confirm');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('modal-confirm');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function executeResetData() {
+            state.absensi = {};
+            state.izin = [];
+            saveState();
+            closeConfirmModal();
+            updatePendingBadge();
+            renderDashboard();
+            showToast('Data simulasi absensi & izin berhasil direset.', 'info');
+        }
+
+        /* =====================================================================
+         * INISIALISASI APLIKASI
+         * ===================================================================== */
+        window.onload = function () {
+            loadState();
+
+            // Set bulan default pada filter rekap ke bulan saat ini
+            const now = new Date();
+            document.getElementById('rekap-bulan').value = now.getMonth() + 1;
+            document.getElementById('rekap-tahun').value = now.getFullYear();
+
+            applySettingsToUI();
+            populateSelectPerangkat();
+            updatePendingBadge();
+            renderDashboard();
+            updateClock();
+            setInterval(updateClock, 1000);
+        };
+    </script>
+</body>
+</html>
