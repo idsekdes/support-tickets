@@ -340,6 +340,86 @@
       background: var(--primary-dark);
     }
 
+    /* Modal Sukses Salin */
+    #wl-cek-status-page .wl-copy-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999999;
+    }
+
+    #wl-cek-status-page .wl-copy-modal-backdrop.is-open {
+      display: flex;
+    }
+
+    #wl-cek-status-page .wl-copy-modal {
+      width: 100%;
+      max-width: 340px;
+      background: #ffffff;
+      border-radius: 12px;
+      border-top: 6px solid #16a34a;
+      box-shadow: 0 22px 48px rgba(15, 23, 42, 0.28);
+      padding: 26px 22px 22px;
+      text-align: center;
+      animation: wlModalPop 0.18s ease-out;
+    }
+
+    @keyframes wlModalPop {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    #wl-cek-status-page .wl-copy-modal-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 999px;
+      background: #e8f7ee;
+      color: #16a34a;
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+    }
+
+    #wl-cek-status-page .wl-copy-modal-title {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #14532d;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    #wl-cek-status-page .wl-copy-modal-value {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #334155;
+      word-break: break-word;
+    }
+
+    #wl-cek-status-page .wl-copy-modal-ok {
+      min-width: 96px;
+      padding: 10px 22px;
+      border: 0;
+      border-radius: 8px;
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+
+    #wl-cek-status-page .wl-copy-modal-ok:hover {
+      background: #15803d;
+    }
+
     @media (max-width: 640px) {
       #wl-cek-status-page {
         padding: 12px;
@@ -466,6 +546,18 @@
     </div>
   </section>
 
+  <!-- Modal Sukses Disalin -->
+  <div class="wl-copy-modal-backdrop" id="wlCopyModal" role="dialog" aria-modal="true" aria-labelledby="wlCopyModalTitle">
+    <div class="wl-copy-modal">
+      <div class="wl-copy-modal-icon">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h2 class="wl-copy-modal-title" id="wlCopyModalTitle">BERHASIL DISALIN</h2>
+      <p class="wl-copy-modal-value" id="wlCopyModalValue">-</p>
+      <button class="wl-copy-modal-ok" id="wlCopyModalOk" type="button">OK</button>
+    </div>
+  </div>
+
   <script>
   //<![CDATA[
   (function () {
@@ -483,6 +575,10 @@
     var btnCopyKode = root.querySelector('#wlBtnCopyKode');
     var msgBox = root.querySelector('#wlCekMsg');
     var detailBox = root.querySelector('#wlDetailBox');
+
+    var copyModal = root.querySelector('#wlCopyModal');
+    var copyModalValue = root.querySelector('#wlCopyModalValue');
+    var copyModalOk = root.querySelector('#wlCopyModalOk');
 
     var outKode = root.querySelector('#wlOutKode');
     var outBadge = root.querySelector('#wlOutBadge');
@@ -512,6 +608,25 @@
       if (qKode && kodeInput) kodeInput.value = qKode.trim().toUpperCase();
       if (qNik && nikInput) nikInput.value = qNik.replace(/\D/g, '').slice(0, 16);
     } catch (e) {}
+
+    function openCopyModal(text) {
+      if (!copyModal) return;
+      if (copyModalValue) copyModalValue.textContent = text;
+      copyModal.classList.add('is-open');
+      if (copyModalOk) copyModalOk.focus();
+    }
+
+    function closeCopyModal() {
+      if (!copyModal) return;
+      copyModal.classList.remove('is-open');
+    }
+
+    if (copyModalOk) copyModalOk.addEventListener('click', closeCopyModal);
+    if (copyModal) {
+      copyModal.addEventListener('click', function (ev) {
+        if (ev.target === copyModal) closeCopyModal();
+      });
+    }
 
     function setBadgeStyle(statusText) {
       var low = String(statusText || '').toLowerCase();
@@ -590,6 +705,7 @@
         var done = function () {
           var prev = btnCopyKode.innerHTML;
           btnCopyKode.innerHTML = '<i class="fa-solid fa-check"></i> Tersalin';
+          openCopyModal(text);
           setTimeout(function () { btnCopyKode.innerHTML = prev; }, 1600);
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {

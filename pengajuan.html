@@ -480,6 +480,7 @@
       font-size: 13px;
       text-decoration: none !important;
       margin-top: 10px;
+      transition: background 0.2s ease;
     }
 
     #wl-surat-page .wl-btn-wa:hover { background: var(--primary-dark); }
@@ -514,7 +515,7 @@
 
     #wl-surat-page .wl-hasil-label { font-size: 11.5px; font-weight: 800; color: var(--primary-dark); text-transform: uppercase; letter-spacing: 0.04em; }
     #wl-surat-page .wl-hasil-kode { margin: 6px 0 8px; font-size: 20px; font-weight: 800; color: #173b31; letter-spacing: 0.04em; }
-    #wl-surat-page .wl-hasil-detail { font-size: 13px; color: #264d41; margin-bottom: 12px; line-height: 1.5; }
+    #wl-surat-page .wl-hasil-detail { font-size: 13px; color: #264d41; margin-bottom: 12px; }
     #wl-surat-page .wl-hasil-aksi { display: flex; flex-wrap: wrap; gap: 8px; }
 
     #wl-surat-page .wl-btn-salin {
@@ -541,18 +542,91 @@
       text-decoration: none !important;
     }
 
-    #wl-surat-page .wl-btn-cek-hasil {
-      display: inline-flex;
+    /* Popup Sukses (Salin & Ajukan) */
+    #wl-surat-page .wl-popup-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      display: none;
       align-items: center;
-      gap: 6px;
-      border-radius: 9px;
-      padding: 8px 14px;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999999;
+    }
+
+    #wl-surat-page .wl-popup-backdrop.is-open {
+      display: flex;
+    }
+
+    #wl-surat-page .wl-popup-card {
+      width: 100%;
+      max-width: 350px;
       background: #ffffff;
-      border: 1px solid var(--primary-border);
-      color: #23332d !important;
+      border-radius: 12px;
+      border-top: 6px solid #16a34a;
+      box-shadow: 0 22px 48px rgba(15, 23, 42, 0.28);
+      padding: 26px 22px 22px;
+      text-align: center;
+      animation: wlPopupIn 0.18s ease-out;
+    }
+
+    @keyframes wlPopupIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    #wl-surat-page .wl-popup-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 999px;
+      background: #e8f7ee;
+      color: #16a34a;
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+    }
+
+    #wl-surat-page .wl-popup-title {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #14532d;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    #wl-surat-page .wl-popup-value {
+      margin: 0 0 6px;
+      font-size: 14px;
       font-weight: 700;
+      color: #1e293b;
+      word-break: break-word;
+    }
+
+    #wl-surat-page .wl-popup-sub {
+      margin: 0 0 18px;
       font-size: 12.5px;
-      text-decoration: none !important;
+      color: #475569;
+      line-height: 1.45;
+    }
+
+    #wl-surat-page .wl-popup-ok {
+      min-width: 96px;
+      padding: 10px 22px;
+      border: 0;
+      border-radius: 8px;
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+
+    #wl-surat-page .wl-popup-ok:hover {
+      background: #15803d;
     }
 
     @media (max-width: 900px) {
@@ -571,7 +645,7 @@
       <i class="fa-solid fa-paper-plane"></i>
       <span>Ajukan Surat</span>
     </button>
-    <a class="wl-tab-link" href="https://appdesa.my.id/cek" id="wlTabCekStatus">
+    <a class="wl-tab-link" href="https://www.lumbumpetigo.web.id/p/ajukan-surat-cek-status.html" id="wlTabCekStatus">
       <i class="fa-solid fa-magnifying-glass"></i>
       <span>Cek Status</span>
     </a>
@@ -733,23 +807,6 @@
           <span>Ajukan &amp; Kirim ke WhatsApp Desa</span>
         </button>
       </form>
-
-      <div class="wl-hasil-box" id="wlHasilBox">
-        <div class="wl-hasil-label">Pengajuan Tercatat di Sistem Desa</div>
-        <div class="wl-hasil-kode" id="wlKodeOutput">-</div>
-        <div class="wl-hasil-detail" id="wlDetailOutput"></div>
-        <div class="wl-hasil-aksi">
-          <button class="wl-btn-salin" id="wlSalinKode" type="button">
-            <i class="fa-regular fa-copy"></i> Salin Kode
-          </button>
-          <a class="wl-btn-wa-hasil" href="#" id="wlKirimWaHasil" rel="noopener noreferrer" target="_blank">
-            <i class="fa-brands fa-whatsapp"></i> Konfirmasi ke WhatsApp Desa
-          </a>
-          <a class="wl-btn-cek-hasil" href="#" id="wlLinkCekHasil">
-            <i class="fa-solid fa-magnifying-glass"></i> Cek Status
-          </a>
-        </div>
-      </div>
     </div>
 
     <aside class="ps-side">
@@ -780,6 +837,33 @@
     </aside>
   </div>
 
+  <div class="wl-hasil-box" id="wlHasilBox">
+    <div class="wl-hasil-label">Pengajuan Tercatat di Sistem Desa</div>
+    <div class="wl-hasil-kode" id="wlKodeOutput">-</div>
+    <div class="wl-hasil-detail" id="wlDetailOutput"></div>
+    <div class="wl-hasil-aksi">
+      <button class="wl-btn-salin" id="wlSalinKode" type="button">
+        <i class="fa-regular fa-copy"></i> Salin Kode
+      </button>
+      <a class="wl-btn-wa-hasil" href="#" id="wlKirimWaHasil" rel="noopener noreferrer" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i> Konfirmasi ke WhatsApp Desa
+      </a>
+    </div>
+  </div>
+
+  <!-- Popup Sukses -->
+  <div class="wl-popup-backdrop" id="wlPopupSukses" role="dialog" aria-modal="true" aria-labelledby="wlPopupTitle">
+    <div class="wl-popup-card">
+      <div class="wl-popup-icon">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h2 class="wl-popup-title" id="wlPopupTitle">BERHASIL DISALIN</h2>
+      <p class="wl-popup-value" id="wlPopupValue">-</p>
+      <p class="wl-popup-sub" id="wlPopupSub"></p>
+      <button class="wl-popup-ok" id="wlPopupOk" type="button">OK</button>
+    </div>
+  </div>
+
   <script>
   //<![CDATA[
   (function () {
@@ -789,7 +873,6 @@
 
     var GAS_URL = 'https://script.google.com/macros/s/AKfycby8TgYk3fd1eWThSmKZxpgmUl_-Ryapu6aYlICwEvnPZbfYdkf8qlCbrjYKvLllXW9I/exec';
     var WA_ADMIN = '6285150531572';
-    var CEK_STATUS_URL = 'https://www.lumbumpetigo.web.id/p/ajukan-surat-cek-status.html';
 
     var RT_BY_DUSUN = {
       'Dusun I Petigo': ['RT 00', 'RT 01', 'RT 02', 'RT 03'],
@@ -834,7 +917,6 @@
     var syaratList = root.querySelector('#wlSyaratList');
     var perluInput = root.querySelector('#wlPerlu');
     var waInput = root.querySelector('#wlWa');
-    var setujuInput = root.querySelector('#wlSetuju');
 
     if (nikInput && nikHit) {
       nikInput.addEventListener('input', function () {
@@ -917,64 +999,59 @@
     var kodeOutput = root.querySelector('#wlKodeOutput');
     var detailOutput = root.querySelector('#wlDetailOutput');
     var kirimWaHasil = root.querySelector('#wlKirimWaHasil');
-    var cekHasilLink = root.querySelector('#wlLinkCekHasil');
     var salinKodeBtn = root.querySelector('#wlSalinKode');
 
-    function copyText(txt, cb) {
-      var done = function () {
-        if (cb) cb();
-      };
-      if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(done).catch(done);
-      } else {
-        var ta = document.createElement('textarea');
-        ta.value = txt;
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); } catch (e) {}
-        document.body.removeChild(ta);
-        done();
+    var popupEl = root.querySelector('#wlPopupSukses');
+    var popupTitle = root.querySelector('#wlPopupTitle');
+    var popupValue = root.querySelector('#wlPopupValue');
+    var popupSub = root.querySelector('#wlPopupSub');
+    var popupOk = root.querySelector('#wlPopupOk');
+
+    function openPopup(title, value, sub) {
+      if (!popupEl) return;
+      if (popupTitle) popupTitle.textContent = title || 'BERHASIL';
+      if (popupValue) popupValue.textContent = value || '';
+      if (popupSub) {
+        popupSub.textContent = sub || '';
+        popupSub.style.display = sub ? 'block' : 'none';
       }
+      popupEl.classList.add('is-open');
+      if (popupOk) popupOk.focus();
+    }
+
+    function closePopup() {
+      if (!popupEl) return;
+      popupEl.classList.remove('is-open');
+    }
+
+    if (popupOk) popupOk.addEventListener('click', closePopup);
+    if (popupEl) {
+      popupEl.addEventListener('click', function (ev) {
+        if (ev.target === popupEl) closePopup();
+      });
     }
 
     if (salinKodeBtn && kodeOutput) {
       salinKodeBtn.addEventListener('click', function () {
         var txt = kodeOutput.textContent.trim();
         if (!txt || txt === '-') return;
-        copyText(txt, function () {
+        var done = function () {
           salinKodeBtn.innerHTML = '<i class="fa-solid fa-check"></i> Tersalin';
+          openPopup('BERHASIL DISALIN', txt, 'Kode pengajuan siap ditempel.');
           setTimeout(function () { salinKodeBtn.innerHTML = '<i class="fa-regular fa-copy"></i> Salin Kode'; }, 1800);
-        });
+        };
+        if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(done).catch(done);
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = txt;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          done();
+        }
       });
-    }
-
-    function kirimKeGas(payload) {
-      var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 12000) : null;
-
-      return fetch(GAS_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload),
-        signal: ctrl ? ctrl.signal : undefined
-      })
-        .then(function (res) {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          return res.json();
-        })
-        .catch(function () {
-          return fetch(GAS_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(payload)
-          }).then(function () {
-            return { ok: true, unverified: true, message: 'Pengajuan dikirim ke antrean sistem desa.' };
-          });
-        })
-        .finally(function () {
-          if (timer) clearTimeout(timer);
-        });
     }
 
     var isSubmitting = false;
@@ -994,7 +1071,7 @@
         var jenis = jenisSel.value;
         var perlu = (perluInput.value || '').trim();
         var wa = (waInput.value || '').trim();
-        var setuju = setujuInput && setujuInput.checked;
+        var setuju = root.querySelector('#wlSetuju').checked;
 
         if (nik.length !== 16 || nama.length < 3 || !dusun || !rt || !jenis || perlu.length < 4 || !/^8\d{7,12}$/.test(wa) || !setuju) {
           alertBox.className = 'ps-alert err';
@@ -1008,7 +1085,6 @@
         submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Mengirim ke Sistem Desa...</span>';
 
         var payload = {
-          aksi: 'ajukan_surat',
           nik: nik,
           nama: nama,
           dusun: dusun,
@@ -1018,13 +1094,18 @@
           no_wa: wa
         };
 
-        kirimKeGas(payload)
+        fetch(GAS_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        })
+          .then(function (res) { return res.json(); })
           .then(function (resp) {
             if (!resp || !resp.ok) {
               throw new Error((resp && resp.message) || 'Gagal menyimpan data pengajuan.');
             }
 
-            var kode = resp.kode_pengajuan || ('WLP-' + Date.now().toString().slice(-6));
+            var kode = resp.kode_pengajuan;
             var pesanWa = [
               'Halo Pemerintah Desa Wani Lumbumpetigo,',
               'Pengajuan surat saya sudah tercatat di sistem:',
@@ -1038,11 +1119,6 @@
               'No. WA : +62' + wa
             ].join('\n');
 
-            try {
-              sessionStorage.setItem('wl_last_kode', kode);
-              sessionStorage.setItem('wl_last_nik', nik);
-            } catch (err) {}
-
             alertBox.className = 'ps-alert ok';
             alertBox.textContent = resp.message || 'Pengajuan surat berhasil dikirim ke Google Sheets desa.';
 
@@ -1051,16 +1127,19 @@
               detailOutput.textContent = nama + ' \u2014 ' + jenis + ' (' + dusun + ', ' + rt + ')';
               kirimWaHasil.href = 'https://wa.me/' + WA_ADMIN + '?text=' + encodeURIComponent(pesanWa);
               kirimWaHasil.style.setProperty('color', '#ffffff', 'important');
-              if (cekHasilLink) {
-                cekHasilLink.href = CEK_STATUS_URL + '?kode=' + encodeURIComponent(kode) + '&nik=' + encodeURIComponent(nik);
-              }
               hasilBox.style.display = 'block';
               hasilBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
+
+            openPopup(
+              'BERHASIL DIAJUKAN',
+              kode,
+              nama + ' — ' + jenis + ' (' + dusun + ', ' + rt + ')'
+            );
           })
           .catch(function (err) {
             alertBox.className = 'ps-alert err';
-            alertBox.textContent = 'Pengiriman ke server belum berhasil (' + (err && err.message ? err.message : 'kesalahan jaringan') + '). Periksa deployment Web App GAS atau coba lagi.';
+            alertBox.textContent = 'Pengiriman ke server belum berhasil (' + err.message + '). Periksa deployment Web App GAS atau coba lagi.';
           })
           .finally(function () {
             isSubmitting = false;
