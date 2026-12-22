@@ -1,0 +1,658 @@
+<div id="wl-cek-status-page">
+  <script>
+    (function () {
+      if (!document.querySelector('link[href*="font-awesome"], link[href*="fontawesome"]')) {
+        var fa = document.createElement('link');
+        fa.rel = 'stylesheet';
+        fa.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css';
+        document.head.appendChild(fa);
+      }
+    })();
+  </script>
+
+  <style>
+    #wl-cek-status-page,
+    #wl-cek-status-page * {
+      box-sizing: border-box;
+    }
+
+    #wl-cek-status-page {
+      --primary: #2f6f5e;
+      --primary-dark: #235447;
+      --primary-terang: #458b78;
+      --primary-light: #e2eee9;
+      --primary-soft: #f5f8f6;
+      --primary-border: #cfe0d8;
+      --primary-rgb: 47, 111, 94;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      color: #23332d;
+      background: linear-gradient(180deg, var(--primary-soft) 0%, #f9fbfa 260px, #ffffff 100%);
+      padding: 18px;
+      border-radius: 14px;
+      border: 1px solid var(--primary-border);
+      box-shadow: 0 10px 26px -18px rgba(24, 48, 41, 0.22);
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* Tab navigasi atas */
+    #wl-cek-status-page .wl-tab-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #ffffff;
+      border: 1px solid var(--primary-border);
+      border-radius: 10px;
+      padding: 4px;
+      margin-bottom: 16px;
+    }
+
+    #wl-cek-status-page .wl-tab-link,
+    #wl-cek-status-page .wl-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none !important;
+      border: 0;
+      cursor: pointer;
+      background: transparent;
+      color: #465a52 !important;
+      transition: all 0.2s ease;
+    }
+
+    #wl-cek-status-page .wl-tab-link.is-active,
+    #wl-cek-status-page .wl-tab-btn.is-active {
+      background: var(--primary);
+      color: #f7fbf9 !important;
+      box-shadow: 0 6px 14px -8px rgba(var(--primary-rgb), 0.7);
+    }
+
+    #wl-cek-status-page .wl-tab-link:hover:not(.is-active) {
+      background: var(--primary-soft);
+      color: var(--primary-dark) !important;
+    }
+
+    /* Kartu utama cek status */
+    #wl-cek-status-page .wl-status-card {
+      background: #f9fbfa;
+      border: 1px solid var(--primary-border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 8px 20px -16px rgba(24, 48, 41, 0.2);
+    }
+
+    #wl-cek-status-page .wl-card-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed #c7d9d1;
+    }
+
+    #wl-cek-status-page .wl-card-icon {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      border: 1px solid var(--primary-border);
+    }
+
+    #wl-cek-status-page .wl-card-head h1,
+    #wl-cek-status-page .wl-card-head h2 {
+      margin: 0;
+      font-size: 17.5px;
+      font-weight: 800;
+      color: #1c2e28;
+      line-height: 1.25;
+    }
+
+    #wl-cek-status-page .wl-card-head p {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: #5c7067;
+      font-weight: 500;
+    }
+
+    #wl-cek-status-page .wl-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    #wl-cek-status-page .wl-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #263a33;
+      margin-bottom: 7px;
+    }
+
+    #wl-cek-status-page .wl-control {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 10px;
+      border: 1.5px solid #c5d7cf;
+      background: #ffffff;
+      color: #1c2e28;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 13px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #wl-cek-status-page .wl-control::placeholder {
+      color: #849990;
+      font-weight: 500;
+    }
+
+    #wl-cek-status-page .wl-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.14);
+    }
+
+    #wl-cek-status-page .wl-btn-cek {
+      width: 100%;
+      min-height: 48px;
+      border: 0;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary-terang), var(--primary) 50%, var(--primary-dark));
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 10px 20px -10px rgba(var(--primary-rgb), 0.8);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    #wl-cek-status-page .wl-btn-cek:hover {
+      transform: translateY(-1px);
+    }
+
+    #wl-cek-status-page .wl-btn-cek:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Alert & Hasil */
+    #wl-cek-status-page .wl-msg {
+      display: none;
+      margin-top: 16px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    #wl-cek-status-page .wl-msg.err {
+      display: block;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    #wl-cek-status-page .wl-detail-box {
+      display: none;
+      margin-top: 18px;
+      border-top: 1px dashed #c7d9d1;
+      padding-top: 18px;
+    }
+
+    #wl-cek-status-page .wl-detail-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+
+    #wl-cek-status-page .wl-kode-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #wl-cek-status-page .wl-kode-tag {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: 0.04em;
+    }
+
+    #wl-cek-status-page .wl-copy-btn {
+      border: 1px solid var(--primary-border);
+      background: #ffffff;
+      color: var(--primary-dark);
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #wl-cek-status-page .wl-copy-btn:hover {
+      background: var(--primary-light);
+    }
+
+    #wl-cek-status-page .wl-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    #wl-cek-status-page .wl-badge.selesai {
+      background: #e2eee9;
+      color: var(--primary-dark);
+    }
+
+    #wl-cek-status-page .wl-badge.diproses {
+      background: #e0f2fe;
+      color: #075985;
+    }
+
+    #wl-cek-status-page .wl-badge.ditolak {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    #wl-cek-status-page .wl-info-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-bottom: 16px;
+      background: #ffffff;
+      border: 1px solid var(--primary-border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    #wl-cek-status-page .wl-info-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #edf3f0;
+      vertical-align: top;
+    }
+
+    #wl-cek-status-page .wl-info-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    #wl-cek-status-page .wl-info-table td:first-child {
+      width: 145px;
+      color: #5c7067;
+      font-weight: 600;
+      background: #fafcfb;
+    }
+
+    #wl-cek-status-page .wl-info-table td:last-child {
+      color: #1c2e28;
+      font-weight: 700;
+    }
+
+    #wl-cek-status-page .wl-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    #wl-cek-status-page .wl-wa-tanya {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 15px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff !important;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none !important;
+      transition: background 0.2s ease;
+    }
+
+    #wl-cek-status-page .wl-wa-tanya:hover {
+      background: var(--primary-dark);
+    }
+
+    @media (max-width: 640px) {
+      #wl-cek-status-page {
+        padding: 12px;
+        border-radius: 12px;
+      }
+      #wl-cek-status-page .wl-status-card {
+        padding: 16px 14px;
+      }
+      #wl-cek-status-page .wl-form-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      #wl-cek-status-page .wl-info-table td:first-child {
+        width: 115px;
+      }
+    }
+  </style>
+
+  <!-- Tab Ajukan Surat & Cek Status -->
+  <div class="wl-tab-bar">
+    <a class="wl-tab-link" href="https://www.lumbumpetigo.web.id/p/ajukan-surat-tanpa-login.html">
+      <i class="fa-solid fa-paper-plane"></i>
+      <span>Ajukan Surat</span>
+    </a>
+    <button class="wl-tab-btn is-active" id="wlTabCek" type="button">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <span>Cek Status</span>
+    </button>
+  </div>
+
+  <!-- Kartu Utama -->
+  <section class="wl-status-card">
+    <div class="wl-card-head">
+      <div class="wl-card-icon">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </div>
+      <div>
+        <h1>Cek Status Pengajuan</h1>
+        <p>Masukkan nomor pengajuan dari WhatsApp dan 16 digit NIK Anda.</p>
+      </div>
+    </div>
+
+    <form id="wlCekForm" novalidate="novalidate">
+      <div class="wl-form-grid">
+        <div>
+          <label class="wl-label" for="wlNoPengajuan">Nomor Pengajuan</label>
+          <input
+            autocomplete="off"
+            class="wl-control"
+            id="wlNoPengajuan"
+            name="kode_pengajuan"
+            placeholder="Contoh: WLP-20261209-5921"
+            required="required"
+            type="text"
+          />
+        </div>
+
+        <div>
+          <label class="wl-label" for="wlCekNik">NIK</label>
+          <input
+            autocomplete="off"
+            class="wl-control"
+            id="wlCekNik"
+            inputmode="numeric"
+            maxlength="16"
+            name="nik"
+            placeholder="16 angka NIK"
+            required="required"
+            type="text"
+          />
+        </div>
+      </div>
+
+      <button class="wl-btn-cek" id="wlBtnCekStatus" type="submit">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <span>Cek Status</span>
+      </button>
+    </form>
+
+    <div class="wl-msg" id="wlCekMsg" role="alert"></div>
+
+    <div class="wl-detail-box" id="wlDetailBox">
+      <div class="wl-detail-top">
+        <div class="wl-kode-group">
+          <span class="wl-kode-tag" id="wlOutKode">-</span>
+          <button class="wl-copy-btn" id="wlBtnCopyKode" type="button">
+            <i class="fa-regular fa-copy"></i> Salin
+          </button>
+        </div>
+        <span class="wl-badge" id="wlOutBadge">Menunggu Verifikasi</span>
+      </div>
+
+      <table class="wl-info-table">
+        <tbody>
+          <tr>
+            <td>Nama Pemohon</td>
+            <td id="wlOutNama">-</td>
+          </tr>
+          <tr>
+            <td>Wilayah</td>
+            <td id="wlOutWilayah">-</td>
+          </tr>
+          <tr>
+            <td>Jenis Surat</td>
+            <td id="wlOutJenis">-</td>
+          </tr>
+          <tr>
+            <td>Keperluan</td>
+            <td id="wlOutPerlu">-</td>
+          </tr>
+          <tr>
+            <td>Waktu Pengajuan</td>
+            <td id="wlOutWaktu">-</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="wl-actions">
+        <a class="wl-wa-tanya" href="#" id="wlOutWaBtn" rel="noopener noreferrer" target="_blank">
+          <i class="fa-brands fa-whatsapp"></i>
+          <span>Tanyakan ke Petugas Desa</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+  //<![CDATA[
+  (function () {
+    var root = document.getElementById('wl-cek-status-page');
+    if (!root || root.getAttribute('data-wl-cek-init') === '1') return;
+    root.setAttribute('data-wl-cek-init', '1');
+
+    var GAS_URL = 'https://script.google.com/macros/s/AKfycby8TgYk3fd1eWThSmKZxpgmUl_-Ryapu6aYlICwEvnPZbfYdkf8qlCbrjYKvLllXW9I/exec';
+    var WA_ADMIN = '6285150531572';
+
+    var form = root.querySelector('#wlCekForm');
+    var kodeInput = root.querySelector('#wlNoPengajuan');
+    var nikInput = root.querySelector('#wlCekNik');
+    var btnCek = root.querySelector('#wlBtnCekStatus');
+    var btnCopyKode = root.querySelector('#wlBtnCopyKode');
+    var msgBox = root.querySelector('#wlCekMsg');
+    var detailBox = root.querySelector('#wlDetailBox');
+
+    var outKode = root.querySelector('#wlOutKode');
+    var outBadge = root.querySelector('#wlOutBadge');
+    var outNama = root.querySelector('#wlOutNama');
+    var outWilayah = root.querySelector('#wlOutWilayah');
+    var outJenis = root.querySelector('#wlOutJenis');
+    var outPerlu = root.querySelector('#wlOutPerlu');
+    var outWaktu = root.querySelector('#wlOutWaktu');
+    var outWaBtn = root.querySelector('#wlOutWaBtn');
+
+    if (nikInput) {
+      nikInput.addEventListener('input', function () {
+        this.value = this.value.replace(/\D/g, '').slice(0, 16);
+      });
+    }
+
+    if (kodeInput) {
+      kodeInput.addEventListener('input', function () {
+        this.value = this.value.toUpperCase().replace(/\s+/g, '');
+      });
+    }
+
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var qKode = params.get('kode');
+      var qNik = params.get('nik');
+      if (qKode && kodeInput) kodeInput.value = qKode.trim().toUpperCase();
+      if (qNik && nikInput) nikInput.value = qNik.replace(/\D/g, '').slice(0, 16);
+    } catch (e) {}
+
+    function setBadgeStyle(statusText) {
+      var low = String(statusText || '').toLowerCase();
+      outBadge.className = 'wl-badge';
+      if (low.indexOf('selesai') > -1 || low.indexOf('terbit') > -1) {
+        outBadge.classList.add('selesai');
+      } else if (low.indexOf('proses') > -1 || low.indexOf('verifikasi') > -1) {
+        outBadge.classList.add('diproses');
+      } else if (low.indexOf('tolak') > -1) {
+        outBadge.classList.add('ditolak');
+      }
+      outBadge.textContent = statusText || 'Menunggu Verifikasi';
+    }
+
+    function requestJsonp(url, timeoutMs) {
+      return new Promise(function (resolve, reject) {
+        var cbName = 'wlCekCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+        var script = document.createElement('script');
+        var done = false;
+
+        var timer = setTimeout(function () {
+          if (done) return;
+          done = true;
+          cleanup();
+          reject(new Error('Waktu pemeriksaan habis. Coba lagi.'));
+        }, timeoutMs || 12000);
+
+        function cleanup() {
+          clearTimeout(timer);
+          try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+          if (script && script.parentNode) script.parentNode.removeChild(script);
+        }
+
+        window[cbName] = function (data) {
+          if (done) return;
+          done = true;
+          cleanup();
+          resolve(data);
+        };
+
+        script.onerror = function () {
+          if (done) return;
+          done = true;
+          cleanup();
+          reject(new Error('Gagal terhubung ke server layanan desa.'));
+        };
+
+        script.src = url + (url.indexOf('?') > -1 ? '&' : '?') + 'callback=' + cbName;
+        document.body.appendChild(script);
+      });
+    }
+
+    function renderResult(res, kode) {
+      if (!res || !res.ok || !res.data) {
+        throw new Error((res && res.message) || 'Data pengajuan tidak ditemukan.');
+      }
+      var d = res.data;
+      outKode.textContent = d.kode_pengajuan || kode;
+      setBadgeStyle(d.status);
+      outNama.textContent = d.nama || '-';
+      outWilayah.textContent = (d.dusun || '-') + (d.rt ? ', ' + d.rt : '');
+      outJenis.textContent = d.jenis_surat || '-';
+      outPerlu.textContent = d.keperluan || '-';
+      outWaktu.textContent = d.waktu || '-';
+
+      var msgWa = 'Halo Admin Desa Wani Lumbumpetigo, saya ingin menanyakan status pengajuan surat dengan kode ' +
+        (d.kode_pengajuan || kode) + ' atas nama ' + (d.nama || '') + '.';
+      outWaBtn.href = 'https://wa.me/' + WA_ADMIN + '?text=' + encodeURIComponent(msgWa);
+      detailBox.style.display = 'block';
+    }
+
+    if (btnCopyKode) {
+      btnCopyKode.addEventListener('click', function () {
+        var text = (outKode.textContent || '').trim();
+        if (!text || text === '-') return;
+        var done = function () {
+          var prev = btnCopyKode.innerHTML;
+          btnCopyKode.innerHTML = '<i class="fa-solid fa-check"></i> Tersalin';
+          setTimeout(function () { btnCopyKode.innerHTML = prev; }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(done);
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          done();
+        }
+      });
+    }
+
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        msgBox.className = 'wl-msg';
+        msgBox.textContent = '';
+        detailBox.style.display = 'none';
+
+        var kode = (kodeInput.value || '').trim().toUpperCase();
+        var nik = (nikInput.value || '').trim();
+
+        if (!kode || nik.length !== 16) {
+          msgBox.className = 'wl-msg err';
+          msgBox.textContent = 'Masukkan nomor pengajuan dan 16 angka NIK dengan benar.';
+          return;
+        }
+
+        var oldHtml = btnCek.innerHTML;
+        btnCek.disabled = true;
+        btnCek.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Memeriksa Status...</span>';
+
+        var endpoint = GAS_URL + (GAS_URL.indexOf('?') > -1 ? '&' : '?') +
+          'aksi=cek_status&kode=' + encodeURIComponent(kode) + '&nik=' + encodeURIComponent(nik);
+
+        fetch(endpoint, { cache: 'no-store' })
+          .then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+          })
+          .then(function (res) {
+            renderResult(res, kode);
+          })
+          .catch(function () {
+            return requestJsonp(endpoint, 12000).then(function (res) {
+              renderResult(res, kode);
+            });
+          })
+          .catch(function (err) {
+            msgBox.className = 'wl-msg err';
+            msgBox.textContent = err.message || 'Gagal memeriksa status pengajuan.';
+          })
+          .finally(function () {
+            btnCek.disabled = false;
+            btnCek.innerHTML = oldHtml;
+          });
+      });
+    }
+  })();
+  //]]>
+  </script>
+</div>
