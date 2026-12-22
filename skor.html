@@ -1,8 +1,18 @@
-<!-- Favicon (letakkan di <head> tema jika editor posting mengabaikannya) -->
-<link rel="icon" type="image/x-icon" href="https://wanilumbumpetigo.desa.id/desa/upload/media/favicon.ico" />
-<link rel="shortcut icon" type="image/x-icon" href="https://wanilumbumpetigo.desa.id/desa/upload/media/favicon.ico" />
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skor Konvergensi Stunting - Desa Wani Lumbumpetigo (TW 4 2026)</title>
 
-<div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 100%;">
+  <!-- Favicon (.ico + fallback PNG) -->
+  <link rel="icon" type="image/x-icon" href="https://wanilumbumpetigo.desa.id/desa/upload/media/favicon.ico" />
+  <link rel="shortcut icon" type="image/x-icon" href="https://wanilumbumpetigo.desa.id/desa/upload/media/favicon.ico" />
+  <link rel="icon" type="image/png" href="https://wanilumbumpetigo.desa.id/desa/upload/media/images.png" />
+</head>
+<body style="margin: 0; padding: 16px; background-color: #f4f6f9;">
+
+<div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 960px; margin: 0 auto; background-color: #ffffff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.06);">
   <!-- Header Artikel + Logo Desa -->
   <div style="background-color: #0b5ed7; color: #ffffff; padding: 20px; border-radius: 8px; text-align: center; margin-bottom: 20px;">
     <img src="https://wanilumbumpetigo.desa.id/desa/upload/media/images.png" alt="Logo Desa Wani Lumbumpetigo" style="width: 72px; height: 72px; object-fit: contain; background: #ffffff; padding: 6px; border-radius: 50%; display: block; margin: 0 auto 12px auto; box-shadow: 0 2px 6px rgba(0,0,0,0.2);" onerror="this.style.display='none';" />
@@ -413,11 +423,21 @@
   <!-- LAMPIRAN DOKUMEN -->
   <h3 style="color: #0b5ed7; border-bottom: 2px solid #0b5ed7; padding-bottom: 5px; margin-top: 25px;">LAMPIRAN DOKUMEN</h3>
   <div style="text-align: center; margin: 20px 0;">
-    <iframe src="https://drive.google.com/file/d/1QeGl_tpEqEB5l2uCa2MM-sInwr--puSk/preview" style="width: 100%; max-width: 640px; height: 480px; border: 1px solid #ccc; border-radius: 6px;" allowfullscreen></iframe>
+    <iframe id="stunting-pdf-frame" src="https://drive.google.com/file/d/1QeGl_tpEqEB5l2uCa2MM-sInwr--puSk/preview" style="width: 100%; max-width: 640px; height: 480px; border: 1px solid #ccc; border-radius: 6px;" allowfullscreen></iframe>
+
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin-top: 15px;">
+      <button type="button" onclick="var f=document.getElementById('stunting-pdf-frame');f.src=f.src;" style="display: inline-block; padding: 10px 18px; border-radius: 6px; font-weight: bold; font-size: 14px; border: none; cursor: pointer; background-color: #6c757d; color: #fff; font-family: inherit;">&#8635; Refresh</button>
+      <a href="https://docs.google.com/spreadsheets/d/1io35lL5txxo9qFHeRzFbrEefvFs0F5CoufFPRubkSq8/edit?usp=sharing" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 10px 18px; border-radius: 6px; font-weight: bold; font-size: 14px; text-decoration: none; background-color: #198754; color: #fff;">&#128202; Buka Spreadsheet</a>
+    </div>
+
     <div style="margin-top: 15px;">
-      <a href="https://docs.google.com/uc?export=download&id=1QeGl_tpEqEB5l2uCa2MM-sInwr--puSk" target="_blank" rel="noopener noreferrer">
-        <img src="https://wanilumbumpetigo.desa.id/desa/upload/media/button1.gif" alt="Download Dokumen" style="max-width: 220px; height: auto; border: 0;" />
+      <a href="https://docs.google.com/uc?export=download&amp;id=1QeGl_tpEqEB5l2uCa2MM-sInwr--puSk" target="_blank" rel="noopener noreferrer" style="display: inline-block; text-decoration: none;">
+        <img src="https://wanilumbumpetigo.desa.id/desa/upload/media/button1.gif" alt="Download Dokumen" style="max-width: 220px; height: auto; border: 0;" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block';" />
+        <span style="display: none; background-color: #0b5ed7; color: #fff; padding: 10px 18px; border-radius: 6px; font-weight: bold; font-size: 14px;">Unduh Dokumen PDF</span>
       </a>
     </div>
   </div>
 </div>
+
+</body>
+</html>
