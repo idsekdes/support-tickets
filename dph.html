@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DPH PBB - Wani Lumbumpetigo</title>
     <!-- FAVICON -->
-  <link rel="icon" type="image/png" href="https://wanilumbumpetigo.desa.id/desa/upload/media/logo_donggala_2026.jpg">
+  <link rel="icon" type="image/png" href="https://wanilumbumpetigo.desa.id/desa/upload/media/Logo-donggala-2026-by-dwebsite_desa-wani-lumbumpetigo.png">
     <!-- Menggunakan Font Inter dari Google Fonts untuk tampilan modern & rapi -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -334,6 +334,54 @@
         .w-jumlah { width: 12.5%; }
         .w-ket { width: 10%; }
 
+        /* Styling Sel Nomor Induk/Seri dengan Tombol Salin */
+        .induk-cell-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            width: 100%;
+            min-height: 16px;
+        }
+
+        .induk-text {
+            flex: 1;
+            min-width: 0;
+            outline: none;
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            background: transparent;
+            border: none;
+            padding: 1px;
+            margin: 0;
+            cursor: pointer;
+            color: #64748b;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border-radius: 3px;
+            opacity: 0.45;
+            transition: all 0.15s ease;
+            line-height: 1;
+        }
+
+        .induk-cell-wrap:hover .copy-btn,
+        .copy-btn:hover,
+        .copy-btn:focus {
+            opacity: 1;
+            color: #2563eb;
+            background-color: rgba(37, 99, 235, 0.1);
+        }
+
+        .copy-btn.copied {
+            opacity: 1;
+            color: #16a34a;
+            background-color: rgba(22, 163, 74, 0.12);
+        }
+
         /* --- BAGIAN BAWAH / FOOTER --- */
         .footer-container {
             display: flex;
@@ -495,7 +543,9 @@
             }
 
             .toolbar,
-            .modal-overlay {
+            .modal-overlay,
+            .no-print,
+            .copy-btn {
                 display: none !important;
             }
 
@@ -571,7 +621,7 @@
     <div id="resetModal" class="modal-overlay">
         <div class="modal-card">
             <div class="modal-title">Reset Data Formulir?</div>
-            <div class="modal-text">Semua perubahan yang Anda buat akan dikembalikan ke data awal s.</div>
+            <div class="modal-text">Semua perubahan yang Anda buat akan dikembalikan ke data awal sesuai contoh.</div>
             <div class="modal-actions">
                 <button class="btn" style="background:#e2e8f0; color:#1e293b;" onclick="hideResetModal()">Batal</button>
                 <button class="btn btn-danger" onclick="confirmReset()">Ya, Reset</button>
@@ -588,7 +638,7 @@
                 <!-- Kolom Kiri -->
                 <div class="header-left">
                     <!-- Logo Kabupaten Donggala (logo_donggala_2026.jpg) -->
-                    <img src="https://wanilumbumpetigo.desa.id/desa/upload/media/logo_donggala_2026.jpg" alt="Logo Kabupaten Donggala" class="logo-img" />
+                    <img src="https://wanilumbumpetigo.desa.id/desa/upload/media/Logo-donggala-2026-by-dwebsite_desa-wani-lumbumpetigo.png" alt="Logo Kabupaten Donggala" class="logo-img" />
                     <div class="instansi-text">
                         <div class="instansi-pemkab" contenteditable="true">PEMERINTAH KABUPATEN DONGGALA</div>
                         <div class="instansi-badan" contenteditable="true">BADAN PENDAPATAN DAERAH</div>
@@ -743,13 +793,69 @@
             return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
         }
 
+        // SVG Ikon Salin & Centang
+        const COPY_ICON_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`;
+        const CHECK_ICON_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+
+        // Fungsi Salin Nomor Induk/Seri ke Clipboard
+        function copyIndukText(btn) {
+            const wrap = btn.closest(".induk-cell-wrap");
+            const textEl = wrap ? wrap.querySelector(".induk-text") : null;
+            const textToCopy = textEl ? textEl.innerText.trim() : "";
+
+            if (!textToCopy) return;
+
+            const showCopiedFeedback = () => {
+                btn.innerHTML = CHECK_ICON_SVG;
+                btn.classList.add("copied");
+                btn.setAttribute("title", "Tersalin!");
+
+                clearTimeout(btn._copyTimer);
+                btn._copyTimer = setTimeout(() => {
+                    btn.innerHTML = COPY_ICON_SVG;
+                    btn.classList.remove("copied");
+                    btn.setAttribute("title", "Salin Nomor Induk/Seri");
+                }, 1200);
+            };
+
+            // Gunakan navigator.clipboard dengan fallback textarea/execCommand
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(textToCopy).then(showCopiedFeedback).catch(() => {
+                    fallbackCopyText(textToCopy, showCopiedFeedback);
+                });
+            } else {
+                fallbackCopyText(textToCopy, showCopiedFeedback);
+            }
+        }
+
+        function fallbackCopyText(text, callback) {
+            const tempTextarea = document.createElement("textarea");
+            tempTextarea.value = text;
+            tempTextarea.style.position = "fixed";
+            tempTextarea.style.left = "-9999px";
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            try {
+                document.execCommand("copy");
+                if (typeof callback === "function") callback();
+            } catch (err) {
+                // Gagal menyalin secara diam-diam tanpa alert
+            }
+            document.body.removeChild(tempTextarea);
+        }
+
         // Buat elemen <tr> baru
         function createRowElement(data = {}) {
             const tr = document.createElement("tr");
 
             tr.innerHTML = `
                 <td class="text-center col-no" contenteditable="true">${data.no || ""}</td>
-                <td class="text-left" contenteditable="true">${data.induk || ""}</td>
+                <td class="text-left">
+                    <div class="induk-cell-wrap">
+                        <span class="induk-text" contenteditable="true">${data.induk || ""}</span>
+                        <button type="button" class="copy-btn no-print" title="Salin Nomor Induk/Seri" contenteditable="false" onclick="copyIndukText(this)">${COPY_ICON_SVG}</button>
+                    </div>
+                </td>
                 <td class="text-center" contenteditable="true">${data.tahun || ""}</td>
                 <td class="text-right calc-input col-4" contenteditable="true">${data.sppt || ""}</td>
                 <td class="text-right calc-input col-5" contenteditable="true">${data.skp || ""}</td>
@@ -854,11 +960,11 @@
         }
 
         function confirmReset() {
-            document.getElementById("meta-desa").innerText = "Siboang";
-            document.getElementById("meta-kec").innerText = "Sojol";
+            document.getElementById("meta-desa").innerText = "Wani_Lumbumpetigo";
+            document.getElementById("meta-kec").innerText = "Tanantovea";
             document.getElementById("meta-kab").innerText = "Donggala";
-            document.getElementById("meta-dusun").innerText = "DUSUN IV";
-            document.getElementById("petugas-nama").innerText = "MAHYUDIN";
+            document.getElementById("meta-dusun").innerText = "DUSUN I";
+            document.getElementById("petugas-nama").innerText = "SAIRMAN";
             initTable();
             hideResetModal();
         }
