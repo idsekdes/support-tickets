@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pesan WhatsApp DPH PBB - Ibu Rini Indriani</title>
+  <style>
+    :root {
+      --bg: #eef2f5;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --wa: #16a34a;
+      --wa-hover: #15803d;
+      --accent: #0f766e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px 16px;
+    }
+
+    .wa-box {
+      max-width: 640px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .wa-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .wa-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .wa-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 2px 0 0;
+    }
+
+    .wa-field {
+      margin-bottom: 12px;
+    }
+
+    .wa-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 4px;
+    }
+
+    .wa-input,
+    .wa-textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text);
+      background: #fafafa;
+    }
+
+    .wa-textarea {
+      min-height: 270px;
+      line-height: 1.55;
+      resize: vertical;
+    }
+
+    .wa-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #fff;
+    }
+
+    .btn-wa:hover {
+      background: var(--wa-hover);
+    }
+
+    .btn-copy {
+      background: #f3f4f6;
+      color: #111827;
+      border: 1px solid var(--border);
+    }
+
+    .btn-reset {
+      background: #fff;
+      color: #4b5563;
+      border: 1px solid var(--border);
+    }
+
+    .wa-status {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--accent);
+      min-height: 18px;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .wa-box {
+        box-shadow: none;
+        border: none;
+      }
+      .wa-actions,
+      .wa-status {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="wa-box" aria-label="Pesan WhatsApp DPH">
+    <div class="wa-header">
+      <div>
+        <h2 class="wa-title">Kirim Pesan WhatsApp (DPH PBB)</h2>
+        <p class="wa-subtitle">Modul terpisah — dapat diedit langsung sebelum disalin atau dikirim</p>
+      </div>
+    </div>
+
+    <div class="wa-field">
+      <label for="waPhone">Nomor WhatsApp Tujuan (format internasional, opsional)</label>
+      <input
+        id="waPhone"
+        class="wa-input"
+        type="text"
+        placeholder="Contoh: 6281234567890 (kosongkan jika ingin memilih kontak di WA)"
+      />
+    </div>
+
+    <div class="wa-field">
+      <label for="waMessage">Isi Pesan</label>
+      <textarea id="waMessage" class="wa-textarea"> 
+
+Daftar Penerimaan Harian (DPH) PBB Desa Wani Lumbumpetigo
+
+Kepada
+
+Yth. Ibu Rini Indriani,
+
+Berikut kami sampaikan tautan Daftar Penerimaan Harian (DPH) PBB Desa Wani Lumbumpetigo untuk memudahkan proses penginputan data:
+https://appdesa.my.id/dph
+
+Pada kolom Nomor Induk/Seri telah tersedia ikon salin kecil di sisi kanan agar operator dapat langsung menyalin kode NOP dengan cepat.
+
+Atas perhatian dan kerja samanya, kami ucapkan terima kasih.
+
+Hormat kami,
+Syamsuddin
+Sekretaris Desa Wani Lumbumpetigo</textarea>
+    </div>
+
+    <div class="wa-actions">
+      <button type="button" class="btn btn-wa" id="btnSendWa">Kirim ke WhatsApp</button>
+      <button type="button" class="btn btn-copy" id="btnCopyWa">Salin Pesan</button>
+      <button type="button" class="btn btn-reset" id="btnResetWa">Reset Teks</button>
+    </div>
+
+    <div class="wa-status" id="waStatus"></div>
+  </section>
+
+  <script>
+    (function () {
+      const phoneEl = document.getElementById("waPhone");
+      const msgEl = document.getElementById("waMessage");
+      const statusEl = document.getElementById("waStatus");
+      const defaultMsg = msgEl.value;
+
+      function setStatus(text) {
+        statusEl.textContent = text;
+        clearTimeout(setStatus._t);
+        setStatus._t = setTimeout(() => {
+          statusEl.textContent = "";
+        }, 3000);
+      }
+
+      document.getElementById("btnSendWa").addEventListener("click", function () {
+        const cleanPhone = phoneEl.value.replace(/\D/g, "");
+        const encoded = encodeURIComponent(msgEl.value.trim());
+        const url = cleanPhone
+          ? `https://wa.me/${cleanPhone}?text=${encoded}`
+          : `https://wa.me/?text=${encoded}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+      });
+
+      document.getElementById("btnCopyWa").addEventListener("click", async function () {
+        try {
+          await navigator.clipboard.writeText(msgEl.value);
+          setStatus("Pesan WhatsApp berhasil disalin.");
+        } catch {
+          msgEl.select();
+          document.execCommand("copy");
+          setStatus("Pesan WhatsApp berhasil disalin.");
+        }
+      });
+
+      document.getElementById("btnResetWa").addEventListener("click", function () {
+        msgEl.value = defaultMsg;
+        setStatus("Teks dikembalikan ke awal.");
+      });
+    })();
+  </script>
+</body>
+</html>
