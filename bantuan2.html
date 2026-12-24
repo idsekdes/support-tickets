@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program Bantuan &amp; Bansos Desa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/opensid_admin_ui.css?v=2.2">
+    <style>
+        :root {
+            --bg: #F1F5F9;
+            --surface: #FFFFFF;
+            --surface-subtle: #F8FAFC;
+            --text: #0F172A;
+            --muted: #64748B;
+            --border: #E2E8F0;
+            --primary: #0F766E;
+            --primary-hover: #115E59;
+            --danger: #DC2626;
+            --danger-hover: #B91C1C;
+            --warn: #D97706;
+            --radius: 12px;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+        .topbar {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .topbar h1 { margin: 0; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+        .topbar h1 i { color: var(--primary); }
+        .btn-back {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 8px 12px; border-radius: 8px; background: #334155;
+            color: #fff; text-decoration: none; font-size: 13px; font-weight: 600;
+        }
+        .container { max-width: 1280px; margin: 22px auto; padding: 0 20px 36px; }
+        .kpi-grid {
+            display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px; margin-bottom: 20px;
+        }
+        .kpi {
+            background: var(--surface); border: 1px solid var(--border);
+            border-left: 4px solid var(--primary); border-radius: var(--radius); padding: 14px 16px;
+        }
+        .kpi.warn { border-left-color: var(--warn); }
+        .kpi .lbl { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+        .kpi .val { font-size: 26px; font-weight: 800; margin-top: 4px; }
+        .layout { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 20px; align-items: start; }
+        .layout > div { display: flex; flex-direction: column; gap: 18px; }
+        .card {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 18px;
+        }
+        .card h2 { margin: 0 0 12px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+        .prog-item {
+            display: block; text-decoration: none; color: inherit;
+            border: 1px solid var(--border); border-radius: 10px;
+            padding: 11px 12px; margin-bottom: 8px; background: var(--surface-subtle);
+        }
+        .prog-item:last-child { margin-bottom: 0; }
+        .prog-item.active { border-color: var(--primary); background: #F0FDFA; box-shadow: inset 3px 0 0 var(--primary); }
+        .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+        .b-aktif { background: #CCFBF1; color: #0F766E; }
+        .b-selesai { background: #E2E8F0; color: #334155; }
+        label { display: block; font-size: 12.5px; font-weight: 600; color: #334155; margin-bottom: 4px; }
+        input[type="text"], input[type="number"], select, textarea {
+            width: 100%; padding: 8px 10px; border: 1px solid #CBD5E1;
+            border-radius: 8px; background: #fff; font-size: 13.5px; font-family: inherit;
+        }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px;
+            border-radius: 8px; border: 1px solid transparent; font-size: 13px; font-weight: 600; cursor: pointer;
+        }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover { background: var(--primary-hover); }
+        .btn-outline { background: #fff; color: #334155; border-color: #CBD5E1; }
+        .btn-danger { background: var(--danger); color: #fff; }
+        .btn-danger:hover { background: var(--danger-hover); }
+        .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+        table { width: 100%; border-collapse: collapse; min-width: 640px; background: #fff; }
+        th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; font-size: 13px; }
+        th { background: var(--surface-subtle); font-weight: 700; }
+        code { background: #F1F5F9; border: 1px solid var(--border); border-radius: 6px; padding: 2px 6px; }
+        @media (max-width: 960px) {
+            .layout { grid-template-columns: 1fr; }
+            .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+<div class="topbar">
+    <h1><i class="fa-solid fa-hand-holding-heart"></i> Modul Program Bantuan &amp; Bansos Desa</h1>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a href="modul_bantuan.php?export=csv&amp;program_id=2" class="btn-back" style="background:#0F766E;"><i class="fa-solid fa-file-csv"></i> Ekspor CSV</a>
+        <a href="dashboard_admin.php" class="btn-back"><i class="fa-solid fa-arrow-left"></i> Kembali ke Dashboard</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="kpi-grid">
+        <div class="kpi"><div class="lbl">Total Program Bantuan</div><div class="val">2</div></div>
+        <div class="kpi"><div class="lbl">Program Aktif</div><div class="val">1</div></div>
+        <div class="kpi"><div class="lbl">Total Penerima Terdata</div><div class="val">3</div></div>
+        <div class="kpi warn"><div class="lbl">Penerima Dobel (Lintas Program)</div><div class="val">0</div></div>
+    </div>
+
+    <div class="layout">
+        <div>
+            <div class="card">
+                <h2><i class="fa-solid fa-list-ul"></i> Daftar Program Bantuan</h2>
+                <a class="prog-item" href="modul_bantuan.php?program_id=1">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                        <strong style="font-size:14px;">BLT Dana Desa 2026</strong>
+                        <span class="badge b-aktif">Aktif</span>
+                    </div>
+                    <div style="font-size:12px; color:#64748B; margin-top:4px;">
+                        Keluarga (KK) &bull; Dana Desa (DD) (2026) &bull; <strong>2 penerima</strong>
+                    </div>
+                </a>
+                <a class="prog-item active" href="modul_bantuan.php?program_id=2">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                        <strong style="font-size:14px;">Program Keluarga Harapan (PKH)</strong>
+                        <span class="badge b-selesai">Selesai</span>
+                    </div>
+                    <div style="font-size:12px; color:#64748B; margin-top:4px;">
+                        Keluarga (KK) &bull; APBN / Kemensos (2026) &bull; <strong>1 penerima</strong>
+                    </div>
+                </a>
+            </div>
+
+            <div class="card">
+                <h2><i class="fa-solid fa-plus-circle"></i> Buat Program Bantuan Baru</h2>
+                <form method="POST" action="modul_bantuan.php?program_id=2">
+                    <input type="hidden" name="csrf_token" value="4f2f24be12595e270d3177b3c6896a4eb80a82f4552e792047d8a82c6e1e3f56">
+                    <input type="hidden" name="aksi" value="tambah_program">
+                    <div style="margin-bottom:10px;">
+                        <label for="nama_program">Nama Program *</label>
+                        <input id="nama_program" type="text" name="nama_program" placeholder="Contoh: BLT Dana Desa 2026" required>
+                    </div>
+                    <div class="form-grid" style="margin-bottom:10px;">
+                        <div>
+                            <label for="sasaran">Sasaran</label>
+                            <select id="sasaran" name="sasaran">
+                                <option value="Individu">Individu (NIK)</option>
+                                <option value="Keluarga (KK)">Keluarga (No. KK)</option>
+                                <option value="Kelompok">Kelompok</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="tahun">Tahun</label>
+                            <input id="tahun" type="number" name="tahun" value="2026" min="2020" max="2035">
+                        </div>
+                    </div>
+                    <div style="margin-bottom:10px;">
+                        <label for="asal_dana">Asal Dana</label>
+                        <input id="asal_dana" type="text" name="asal_dana" value="Dana Desa (DD)" placeholder="APBN / APBD / Dana Desa">
+                    </div>
+                    <div style="margin-bottom:10px;">
+                        <label for="nominal_keterangan">Nominal / Bentuk Bantuan</label>
+                        <input id="nominal_keterangan" type="text" name="nominal_keterangan" placeholder="Contoh: Rp 300.000 / bulan">
+                    </div>
+                    <div style="margin-bottom:12px;">
+                        <label for="deskripsi">Deskripsi Singkat</label>
+                        <textarea id="deskripsi" name="deskripsi" rows="2" placeholder="Kriteria penerima atau catatan program..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;"><i class="fa-solid fa-floppy-disk"></i> Simpan Program</button>
+                </form>
+            </div>
+        </div>
+
+        <div>
+            <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                    <div>
+                        <h2 style="margin-bottom:4px;">Program Keluarga Harapan (PKH)</h2>
+                        <div style="font-size:13px; color:#475569;">
+                            Sasaran: <strong>Keluarga (KK)</strong> &bull;
+                            Dana: <strong>APBN / Kemensos</strong> (2026)
+                            &bull; Sesuai Komponen PKH
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                        <form method="POST" action="modul_bantuan.php?program_id=2" style="display:inline;">
+                            <input type="hidden" name="csrf_token" value="4f2f24be12595e270d3177b3c6896a4eb80a82f4552e792047d8a82c6e1e3f56">
+                            <input type="hidden" name="aksi" value="toggle_status_program">
+                            <input type="hidden" name="id" value="2">
+                            <input type="hidden" name="status_baru" value="Aktif">
+                            <button type="submit" class="btn btn-outline">Aktifkan Lagi</button>
+                        </form>
+                        <form method="POST" action="modul_bantuan.php?program_id=2" style="display:inline;" onsubmit="return confirm('Hapus program ini beserta seluruh penerimanya?');">
+                            <input type="hidden" name="csrf_token" value="4f2f24be12595e270d3177b3c6896a4eb80a82f4552e792047d8a82c6e1e3f56">
+                            <input type="hidden" name="aksi" value="hapus_program">
+                            <input type="hidden" name="id" value="2">
+                            <button type="submit" class="btn btn-danger"><i class="fa-solid fa-trash"></i> Hapus</button>
+                        </form>
+                    </div>
+                </div>
+
+                <form method="POST" action="modul_bantuan.php?program_id=2" style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:14px; margin-bottom:16px;">
+                    <input type="hidden" name="csrf_token" value="4f2f24be12595e270d3177b3c6896a4eb80a82f4552e792047d8a82c6e1e3f56">
+                    <input type="hidden" name="aksi" value="tambah_peserta">
+                    <input type="hidden" name="program_id" value="2">
+                    <div style="font-weight:700; font-size:13px; margin-bottom:10px; color:#0F766E;"><i class="fa-solid fa-user-plus"></i> Tambah Penerima Bantuan (Otomatis Cek Anti-Dobel)</div>
+                    <div class="form-grid" style="margin-bottom:10px;">
+                        <div>
+                            <label for="nik_atau_kk">NIK / No. KK *</label>
+                            <input id="nik_atau_kk" type="text" name="nik_atau_kk" placeholder="16 digit NIK atau No. KK" required>
+                        </div>
+                        <div>
+                            <label for="nama_penerima">Nama Penerima (Kosongkan utk auto-ambil dari data warga)</label>
+                            <input id="nama_penerima" type="text" name="nama_penerima" placeholder="Nama lengkap penerima">
+                        </div>
+                        <div>
+                            <label for="alamat">Alamat / Dusun</label>
+                            <input id="alamat" type="text" name="alamat" placeholder="Dusun / RT / RW">
+                        </div>
+                    </div>
+                    <div class="form-grid" style="margin-bottom:10px;">
+                        <div>
+                            <label for="no_kartu">No. Kartu / Rekening</label>
+                            <input id="no_kartu" type="text" name="no_kartu" placeholder="Opsional">
+                        </div>
+                        <div>
+                            <label for="status_salur">Status Penyaluran</label>
+                            <select id="status_salur" name="status_salur">
+                                <option value="Terdaftar">Terdaftar</option>
+                                <option value="Tersalurkan">Tersalurkan</option>
+                                <option value="Dibatalkan">Dibatalkan</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="keterangan">Keterangan</label>
+                            <input id="keterangan" type="text" name="keterangan" placeholder="Tahap 1 / catatan">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Tambahkan Penerima</button>
+                </form>
+
+                <form method="GET" action="modul_bantuan.php" style="display:flex; gap:8px; margin-bottom:12px;">
+                    <input type="hidden" name="program_id" value="2">
+                    <input type="text" name="q" value="" placeholder="Cari NIK, Nama Penerima, atau Alamat..." aria-label="Cari penerima bantuan">
+                    <button type="submit" class="btn btn-outline"><i class="fa-solid fa-magnifying-glass"></i> Cari</button>
+                </form>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>NIK / No. KK</th>
+                                <th>Nama &amp; Alamat</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td><code>3511000000000104</code></td>
+                                <td>
+                                    <strong>Joko Susilo</strong>
+                                    <div style="font-size:12px; color:#64748B;">Dusun Tengah RT 01 RW 02</div>
+                                    <div style="font-size:11.5px; color:#475569;">Ket: Verifikasi triwulan IV</div>
+                                </td>
+                                <td>
+                                    <form method="POST" action="modul_bantuan.php?program_id=2" style="display:flex; gap:4px; align-items:center;">
+                                        <input type="hidden" name="csrf_token" value="4f2f24be12595e270d3177b3c6896a4eb80a82f4552e792047d8a82c6e1e3f56">
+                                        <input type="hidden" name="aksi" value="ubah_status_peserta">
+                                        <input type="hidden" name="program_id" value="2">
+                                        <input type="hidden" name="id" value="3">
+                                        <select name="status_salur" aria-label="Status penyaluran Joko Susilo" style="width:auto; padding:4px 6px; font-size:12px;">
+                                            <option value="Terdaftar" selected>Terdaftar</option>
+                                            <option value="Tersalurkan">Tersalurkan</option>
+                                            <option value="Dibatalkan">Dibatalkan</option>
+                                        </select>
+                                        <button type="submit" class="btn btn-outline" style="padding:4px 8px; font-size:12px;">Simpan</button>
+                                    </form>
+                                </td>
+                                <td>
+                                    <form method="POST" action="modul_bantuan.php?program_id=2" onsubmit="return confirm('Hapus penerima ini?');">
+                                        <input type="hidden" name="csrf_token" value="4f2f24be12595e270d3177b3c6896a4eb80a82f4552e792047d8a82c6e1e3f56">
+                                        <input type="hidden" name="aksi" value="hapus_peserta">
+                                        <input type="hidden" name="program_id" value="2">
+                                        <input type="hidden" name="id" value="3">
+                                        <button type="submit" class="btn btn-danger" aria-label="Hapus Joko Susilo"><i class="fa-solid fa-trash"></i></button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
