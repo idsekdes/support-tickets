@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GreenNest — Find Eco-Friendly Homes Easily</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg-outer: #6c8862;
+      --bg-cream: #f8f9f5;
+      --bg-sage-light: #e9f0df;
+      --bg-sage-bar: #9fb87e;
+      --green-dark: #436c2e;
+      --green-hover: #355723;
+      --green-accent: #5d8a42;
+      --text-dark: #1f2b1b;
+      --text-muted: #5a6655;
+      --white: #ffffff;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 12px 30px rgba(31, 43, 27, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-outer);
+      color: var(--text-dark);
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    /* Container Utama Bergaya Kartu Referensi */
+    .page-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--bg-cream);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: rgba(248, 249, 245, 0.96);
+      padding: 16px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(67, 108, 46, 0.08);
+    }
+
+    .brand {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--green-dark);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--green-dark);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(67, 108, 46, 0.18);
+      background: var(--white);
+      color: var(--text-dark);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-sage-light);
+      color: var(--green-dark);
+    }
+
+    .btn-primary {
+      background: var(--green-dark);
+      color: var(--white);
+      border: none;
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--green-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--white);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      padding: 11px 24px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: var(--green-dark);
+      border-color: var(--green-dark);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      position: relative;
+      min-height: 490px;
+      display: flex;
+      align-items: center;
+      padding: 60px 48px 90px;
+      background-image:
+        linear-gradient(90deg, rgba(20, 32, 16, 0.72) 0%, rgba(20, 32, 16, 0.35) 55%, rgba(20, 32, 16, 0.15) 100%),
+        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85');
+      background-size: cover;
+      background-position: center;
+      color: var(--white);
+    }
+
+    .hero-content {
+      max-width: 520px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 46px;
+      line-height: 1.12;
+      font-weight: 800;
+      margin-bottom: 14px;
+      letter-spacing: -1px;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 26px;
+    }
+
+    /* FLOATING SEARCH BAR (Sesuai Referensi) */
+    .search-wrapper {
+      padding: 0 36px;
+      margin-top: -42px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .search-bar-outer {
+      background: var(--bg-sage-bar);
+      padding: 14px 18px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 14px 32px rgba(67, 108, 46, 0.22);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .search-pill {
+      flex: 1;
+      background: var(--white);
+      border-radius: var(--radius-pill);
+      display: flex;
+      align-items: center;
+      padding: 6px 18px;
+      gap: 12px;
+    }
+
+    .search-field {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+    }
+
+    .search-field i {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .search-field input,
+    .search-field select {
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--text-dark);
+      width: 100%;
+    }
+
+    .search-divider {
+      width: 1px;
+      height: 24px;
+      background: #dce3d5;
+    }
+
+    .search-btn {
+      background: var(--green-dark);
+      color: var(--white);
+      border: none;
+      padding: 14px 28px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .search-btn:hover {
+      background: var(--green-hover);
+    }
+
+    /* ABOUT / WELCOME SECTION */
+    .welcome-section {
+      padding: 68px 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .welcome-media {
+      position: relative;
+    }
+
+    .welcome-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .eco-badge-float {
+      position: absolute;
+      top: -18px;
+      left: -14px;
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: var(--green-dark);
+      color: var(--white);
+      border: 4px solid var(--bg-cream);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      box-shadow: 0 8px 20px rgba(67, 108, 46, 0.3);
+    }
+
+    .eco-badge-float i {
+      font-size: 18px;
+      margin-bottom: 3px;
+    }
+
+    .leaf-accent {
+      position: absolute;
+      bottom: -14px;
+      right: -12px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #e6f2dc;
+      color: var(--green-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      border: 3px solid var(--bg-cream);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .welcome-content h2 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      letter-spacing: -0.5px;
+    }
+
+    .welcome-content p {
+      color: var(--text-muted);
+      font-size: 14.5px;
+      margin-bottom: 24px;
+    }
+
+    .welcome-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .text-link {
+      color: var(--green-dark);
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .text-link:hover {
+      text-decoration: underline;
+    }
+
+    /* LISTINGS SECTION */
+    .listings-section {
+      background: var(--bg-sage-light);
+      padding: 58px 40px 64px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .section-header h2 {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-bottom: 8px;
+    }
+
+    .filter-chips {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .chip {
+      border: 1px solid rgba(67, 108, 46, 0.25);
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--text-dark);
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .chip.active,
+    .chip:hover {
+      background: var(--green-dark);
+      color: var(--white);
+      border-color: var(--green-dark);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .property-card {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .property-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 36px rgba(31, 43, 27, 0.12);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      height: 190px;
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .property-card:hover .card-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(67, 108, 46, 0.9);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .card-fav {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      border: none;
+      color: #6b7280;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-fav.liked {
+      color: #e11d48;
+    }
+
+    .card-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-body h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .card-price {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    .dots-nav {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 28px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #bfd0aa;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .dot.active {
+      width: 26px;
+      border-radius: var(--radius-pill);
+      background: var(--green-dark);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+    }
+
+    /* FOOTER */
+    .footer {
+      background: var(--green-dark);
+      color: rgba(255, 255, 255, 0.88);
+      padding: 36px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 13.5px;
+    }
+
+    .footer-brand {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--white);
+      text-decoration: underline;
+    }
+
+    /* MODALS */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 24, 12, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--white);
+      width: 100%;
+      max-width: 520px;
+      border-radius: 22px;
+      padding: 26px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #f1f5ed;
+      color: var(--text-dark);
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .modal-img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+
+    .feature-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    .feature-tag {
+      background: var(--bg-sage-light);
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #d4ddcb;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--green-dark);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--green-dark);
+      color: var(--white);
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      display: none;
+      z-index: 200;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      .welcome-section {
+        grid-template-columns: 1fr;
+        padding: 48px 28px;
+      }
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .search-bar-outer {
+        flex-direction: column;
+        border-radius: 22px;
+      }
+      .search-pill {
+        width: 100%;
+        flex-wrap: wrap;
+        border-radius: 16px;
+      }
+      .search-divider {
+        display: none;
+      }
+      .search-btn {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 680px) {
+      body {
+        padding: 8px;
+      }
+      .navbar {
+        padding: 14px 20px;
+      }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg-cream);
+        flex-direction: column;
+        padding: 16px;
+        gap: 14px;
+        border-bottom: 1px solid #dce3d5;
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .hero {
+        padding: 44px 24px 80px;
+      }
+      .hero h1 {
+        font-size: 34px;
+      }
+      .search-wrapper {
+        padding: 0 16px;
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .listings-section {
+        padding: 44px 20px;
+      }
+      .footer {
+        padding: 28px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-shell">
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <a href="#home" class="brand">
+        <i class="fa-solid fa-leaf"></i> GreenNest
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#listings">Find Home</a></li>
+        <li><a href="#about">Real Estate</a></li>
+        <li><a href="#listings" onclick="filterByCategory('Eco Villa')">Eco Villas</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="openSearchModalBtn" title="Cari Cepat">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <button class="btn-primary" id="openContactModalBtn">
+          <i class="fa-solid fa-envelope"></i> Get in Touch
+        </button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fa-solid fa-seedling"></i> 100% Eco-Certified Homes
+        </div>
+        <h1>Find Eco-Friendly Homes Easily</h1>
+        <p>Temukan hunian modern bernuansa alam yang hemat energi, ramah lingkungan, dan dirancang untuk kenyamanan keluarga Anda.</p>
+        <button class="btn-outline" onclick="document.getElementById('listings').scrollIntoView({behavior:'smooth'})">
+          Explore Properties <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- FLOATING SEARCH BAR -->
+    <div class="search-wrapper">
+      <div class="search-bar-outer">
+        <div class="search-pill">
+          <div class="search-field">
+            <i class="fa-solid fa-location-dot"></i>
+            <input type="text" id="searchLocation" placeholder="Lokasi atau nama properti (mis. Ubud, Bandung)..." />
+          </div>
+          <div class="search-divider"></div>
+          <div class="search-field">
+            <i class="fa-solid fa-house-chimney"></i>
+            <select id="searchCategory">
+              <option value="all">Semua Tipe Properti</option>
+              <option value="Eco House">Eco House</option>
+              <option value="Eco Villa">Eco Villa</option>
+              <option value="Timber Cabin">Timber Cabin</option>
+            </select>
+          </div>
+          <div class="search-divider"></div>
+          <div class="search-field" style="max-width: 140px;">
+            <i class="fa-solid fa-bed"></i>
+            <select id="searchBeds">
+              <option value="0">Kamar: Semua</option>
+              <option value="2">Min. 2 Kamar</option>
+              <option value="3">Min. 3 Kamar</option>
+              <option value="4">Min. 4 Kamar</option>
+            </select>
+          </div>
+        </div>
+        <button class="search-btn" id="runSearchBtn">
+          <i class="fa-solid fa-magnifying-glass"></i> Cari Rumah
+        </button>
+      </div>
+    </div>
+
+    <!-- WELCOME / ABOUT SECTION -->
+    <section class="welcome-section" id="about">
+      <div class="welcome-media">
+        <img
+          src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80"
+          alt="Modern Eco Home"
+          class="welcome-img"
+        />
+        <div class="eco-badge-float">
+          <i class="fa-solid fa-solar-panel"></i>
+          Green<br/>Homes
+        </div>
+        <div class="leaf-accent">
+          <i class="fa-solid fa-leaf"></i>
+        </div>
+      </div>
+
+      <div class="welcome-content">
+        <h2>Welcome to GreenNest</h2>
+        <p>
+          Kami menghubungkan Anda dengan pengembang dan pemilik rumah berkelanjutan terbaik.
+          Setiap properti dilengkapi sistem pencahayaan alami, panel surya, taman resapan air hujan,
+          serta material kayu bersertifikat yang menyatu harmonis dengan lingkungan.
+        </p>
+        <div class="welcome-actions">
+          <button class="btn-primary" onclick="document.getElementById('listings').scrollIntoView({behavior:'smooth'})">
+            <i class="fa-solid fa-compass"></i> Jelajahi Unit
+          </button>
+          <span class="text-link" id="learnMoreBtn">
+            Pelajari Selengkapnya <i class="fa-solid fa-arrow-right"></i>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED ECO HOMES LISTINGS -->
+    <section class="listings-section" id="listings">
+      <div class="section-header">
+        <h2>10+ Sustainable Eco Homes</h2>
+        <div class="filter-chips" id="filterChips">
+          <button class="chip active" data-cat="all">Semua</button>
+          <button class="chip" data-cat="Eco House">Eco House</button>
+          <button class="chip" data-cat="Eco Villa">Eco Villa</button>
+          <button class="chip" data-cat="Timber Cabin">Timber Cabin</button>
+        </div>
+      </div>
+
+      <div class="cards-grid" id="cardsGrid"></div>
+
+      <div class="dots-nav" id="dotsNav"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-brand">
+        <i class="fa-solid fa-leaf"></i> GreenNest
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#about">Tentang Kami</a>
+        <a href="#listings">Properti</a>
+        <a href="#" onclick="openContactModal(); return false;">Hubungi Agen</a>
+      </div>
+      <div>&copy; 2026 GreenNest Eco Real Estate.</div>
+    </footer>
+  </div>
+
+  <!-- MODAL: DETAIL PROPERTI -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('detailModal')">&times;</button>
+      <img src="" alt="" class="modal-img" id="detailImg" />
+      <h3 id="detailTitle" style="font-size: 22px; margin-bottom: 6px;"></h3>
+      <div id="detailMeta" style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;"></div>
+      <div id="detailPrice" style="font-size: 20px; font-weight: 800; color: var(--green-dark); margin-bottom: 12px;"></div>
+      <p id="detailDesc" style="font-size: 14px; color: var(--text-muted);"></p>
+      <div class="feature-tags" id="detailFeatures"></div>
+      <button class="btn-primary" style="width: 100%; justify-content: center;" id="detailContactBtn">
+        <i class="fa-solid fa-phone"></i> Hubungi Agen untuk Unit Ini
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL: KONTAK / GET IN TOUCH -->
+  <div class="modal-backdrop" id="contactModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('contactModal')">&times;</button>
+      <h3 style="font-size: 22px; margin-bottom: 6px;">Get in Touch</h3>
+      <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 18px;">
+        Tim agen GreenNest siap membantu Anda menjadwalkan kunjungan atau konsultasi properti ramah lingkungan.
+      </p>
+      <form id="contactForm">
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" id="contactName" required placeholder="Masukkan nama Anda" />
+        </div>
+        <div class="form-group">
+          <label>Email / No. WhatsApp</label>
+          <input type="text" id="contactInfo" required placeholder="contoh@email.com / 0812..." />
+        </div>
+        <div class="form-group">
+          <label>Pesan / Minat Properti</label>
+          <textarea id="contactMsg" rows="3" required placeholder="Saya tertarik dengan unit..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+          <i class="fa-solid fa-paper-plane"></i> Kirim Pesan
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const properties = [
+      {
+        id: 1,
+        title: "Well Eco-Friendly Home",
+        category: "Eco House",
+        location: "Ubud, Bali",
+        price: "Rp 2,4 Miliar",
+        beds: 3,
+        area: "180 m²",
+        img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
+        desc: "Hunian kayu modern dikelilingi taman hijau asri dengan ventilasi silang maksimal dan panel surya atap.",
+        features: ["Panel Surya 5kWp", "Rainwater Harvesting", "Taman Organik", "Smart Home"]
+      },
+      {
+        id: 2,
+        title: "Sustainably Living House",
+        category: "Eco House",
+        location: "Lembang, Bandung",
+        price: "Rp 3,1 Miliar",
+        beds: 4,
+        area: "240 m²",
+        img: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80",
+        desc: "Rumah dua lantai berdesain tropis kontemporer dengan kaca insulasi panas dan halaman belakang luas.",
+        features: ["Kaca Low-E", "Kompos Terpadu", "Carport EV Charger", "Sertifikat Green"]
+      },
+      {
+        id: 3,
+        title: "Comfortable Timber Villa",
+        category: "Eco Villa",
+        location: "Sentul, Bogor",
+        price: "Rp 2,8 Miliar",
+        beds: 3,
+        area: "210 m²",
+        img: "https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=800&q=80",
+        desc: "Vila bernuansa kabin kayu alami dengan teras lebar menghadap perbukitan sejuk dan udara segar.",
+        features: ["Kayu Sertifikasi FSC", "Pencahayaan Alami", "Pemandangan Bukit", "Air Mata Air"]
+      },
+      {
+        id: 4,
+        title: "Pine Ridge Eco Cabin",
+        category: "Timber Cabin",
+        location: "Batu, Malang",
+        price: "Rp 1,6 Miliar",
+        beds: 2,
+        area: "120 m²",
+        img: "https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=800&q=80",
+        desc: "Kabin minimalis ramah lingkungan cocok untuk hunian akhir pekan atau investasi sewa wisata alam.",
+        features: ["Energi Mandiri", "Dek Kayu Outdoor", "Dekat Hutan Pinus", "Hemat Air"]
+      },
+      {
+        id: 5,
+        title: "Emerald Courtyard Villa",
+        category: "Eco Villa",
+        location: "Canggu, Bali",
+        price: "Rp 4,2 Miliar",
+        beds: 4,
+        area: "300 m²",
+        img: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80",
+        desc: "Vila mewah berkelanjutan dengan kolam alami bebas kaporit dan taman tengah yang menyejukkan.",
+        features: ["Kolam Alami", "Solar Water Heater", "Material Daur Ulang", "Keamanan 24 Jam"]
+      },
+      {
+        id: 6,
+        title: "Serenity Green Retreat",
+        category: "Timber Cabin",
+        location: "Puncak, Bogor",
+        price: "Rp 1,9 Miliar",
+        beds: 2,
+        area: "145 m²",
+        img: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=800&q=80",
+        desc: "Rumah retret hangat berbahan alami yang memadukan ketenangan hutan dengan fasilitas modern.",
+        features: ["Isolasi Termal", "Kebun Sayur Mini", "Akses Jalan Hijau", "Wi-Fi Fiber"]
+      }
+    ];
+
+    let activeCategory = "all";
+    let searchQuery = "";
+    let minBeds = 0;
+    let currentPage = 0;
+    const perPage = 3;
+    const favorites = new Set();
+
+    const cardsGrid = document.getElementById("cardsGrid");
+    const dotsNav = document.getElementById("dotsNav");
+
+    function getFilteredProperties() {
+      return properties.filter((p) => {
+        const matchCat = activeCategory === "all" || p.category === activeCategory;
+        const matchBeds = p.beds >= minBeds;
+        const q = searchQuery.trim().toLowerCase();
+        const matchQuery = !q ||
+          p.title.toLowerCase().includes(q) ||
+          p.location.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q);
+        return matchCat && matchBeds && matchQuery;
+      });
+    }
+
+    function renderListings() {
+      const filtered = getFilteredProperties();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+      if (currentPage >= totalPages) currentPage = 0;
+
+      const start = currentPage * perPage;
+      const items = filtered.slice(start, start + perPage);
+
+      if (items.length === 0) {
+        cardsGrid.innerHTML = `
+          <div class="empty-state">
+            <i class="fa-solid fa-seedling" style="font-size:28px; color:var(--green-dark); margin-bottom:10px;"></i>
+            <p><strong>Tidak ada properti yang cocok dengan pencarian Anda.</strong></p>
+            <button class="btn-primary" style="margin-top:12px;" onclick="resetFilters()">Reset Filter</button>
+          </div>
+        `;
+        dotsNav.innerHTML = "";
+        return;
+      }
+
+      cardsGrid.innerHTML = items.map((p) => `
+        <article class="property-card">
+          <div class="card-img-wrap">
+            <img src="${p.img}" alt="${p.title}" loading="lazy" />
+            <span class="card-tag">${p.category}</span>
+            <button class="card-fav ${favorites.has(p.id) ? 'liked' : ''}" onclick="toggleFav(${p.id})" title="Simpan Favorit">
+              <i class="${favorites.has(p.id) ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+            </button>
+          </div>
+          <div class="card-body">
+            <h3>${p.title}</h3>
+            <div class="card-meta">
+              <span><i class="fa-solid fa-location-dot"></i> ${p.location}</span>
+              <span><i class="fa-solid fa-bed"></i> ${p.beds} KT</span>
+              <span><i class="fa-solid fa-ruler-combined"></i> ${p.area}</span>
+            </div>
+            <p class="card-desc">${p.desc}</p>
+            <div class="card-footer">
+              <span class="card-price">${p.price}</span>
+              <button class="btn-primary" style="padding:8px 16px; font-size:12.5px;" onclick="openDetail(${p.id})">
+                Detail & Agen
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      dotsNav.innerHTML = Array.from({ length: totalPages }, (_, idx) => `
+        <button class="dot ${idx === currentPage ? 'active' : ''}" onclick="goToPage(${idx})" aria-label="Halaman ${idx + 1}"></button>
+      `).join("");
+    }
+
+    function goToPage(idx) {
+      currentPage = idx;
+      renderListings();
+    }
+
+    function toggleFav(id) {
+      if (favorites.has(id)) {
+        favorites.delete(id);
+        showToast("Dihapus dari daftar favorit");
+      } else {
+        favorites.add(id);
+        showToast("Disimpan ke daftar favorit");
+      }
+      renderListings();
+    }
+
+    function filterByCategory(cat) {
+      activeCategory = cat;
+      currentPage = 0;
+      document.getElementById("searchCategory").value = cat;
+      document.querySelectorAll(".chip").forEach((c) => {
+        c.classList.toggle("active", c.dataset.cat === cat);
+      });
+      renderListings();
+    }
+
+    function resetFilters() {
+      activeCategory = "all";
+      searchQuery = "";
+      minBeds = 0;
+      currentPage = 0;
+      document.getElementById("searchLocation").value = "";
+      document.getElementById("searchCategory").value = "all";
+      document.getElementById("searchBeds").value = "0";
+      document.querySelectorAll(".chip").forEach((c) => {
+        c.classList.toggle("active", c.dataset.cat === "all");
+      });
+      renderListings();
+    }
+
+    function openDetail(id) {
+      const p = properties.find((x) => x.id === id);
+      if (!p) return;
+      document.getElementById("detailImg").src = p.img;
+      document.getElementById("detailTitle").textContent = p.title;
+      document.getElementById("detailMeta").innerHTML = `<i class="fa-solid fa-location-dot"></i> ${p.location} &nbsp;•&nbsp; ${p.beds} Kamar Tidur &nbsp;•&nbsp; ${p.area}`;
+      document.getElementById("detailPrice").textContent = p.price;
+      document.getElementById("detailDesc").textContent = p.desc;
+      document.getElementById("detailFeatures").innerHTML = p.features.map((f) => `<span class="feature-tag"><i class="fa-solid fa-check"></i> ${f}</span>`).join("");
+      document.getElementById("detailContactBtn").onclick = () => {
+        closeModal("detailModal");
+        openContactModal(`Saya tertarik dengan unit "${p.title}" (${p.location}) seharga ${p.price}.`);
+      };
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function openContactModal(prefillMsg = "") {
+      document.getElementById("contactMsg").value = prefillMsg;
+      document.getElementById("contactModal").classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    // Event Listeners
+    document.getElementById("runSearchBtn").addEventListener("click", () => {
+      searchQuery = document.getElementById("searchLocation").value;
+      activeCategory = document.getElementById("searchCategory").value;
+      minBeds = parseInt(document.getElementById("searchBeds").value, 10) || 0;
+      currentPage = 0;
+      document.querySelectorAll(".chip").forEach((c) => {
+        c.classList.toggle("active", c.dataset.cat === activeCategory);
+      });
+      renderListings();
+      document.getElementById("listings").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => filterByCategory(chip.dataset.cat));
+    });
+
+    document.getElementById("openContactModalBtn").addEventListener("click", () => openContactModal());
+    document.getElementById("learnMoreBtn").addEventListener("click", () => openContactModal("Halo, saya ingin mengetahui lebih lanjut tentang konsep rumah ramah lingkungan GreenNest."));
+    document.getElementById("openSearchModalBtn").addEventListener("click", () => {
+      document.getElementById("searchLocation").focus();
+      document.getElementById("searchLocation").scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+      document.getElementById("navLinks").classList.toggle("open");
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      closeModal("contactModal");
+      e.target.reset();
+      showToast("Pesan Anda terkirim! Agen kami akan segera menghubungi Anda.");
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) backdrop.classList.remove("open");
+      });
+    });
+
+    renderListings();
+  </script>
+</body>
+</html>
