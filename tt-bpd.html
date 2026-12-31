@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bukti Tanda Terima Pembayaran Tunjangan Perangkat Desa Tahun 2026</title>
+    <style>
+        body {
+            font-family: "Times New Roman", Times, serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+            color: #000;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 30px 40px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* Judul */
+        h1 {
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            margin-top: 0;
+        }
+
+        /* Tabel Utama */
+        table.main-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        table.main-table th,
+        table.main-table td {
+            border: 1px solid #000;
+            padding: 8px 10px;
+            vertical-align: middle;
+        }
+
+        /* Garis ganda di bawah header */
+        table.main-table thead th {
+            text-align: center;
+            font-weight: bold;
+            padding: 12px 8px;
+            border-bottom: 3px double #000;
+            font-size: 15px;
+        }
+
+        /* Lebar & Perataan Kolom */
+        .col-no { width: 5%; text-align: center; }
+        .col-nama { width: 20%; text-align: left; font-weight: bold; }
+        .col-jabatan { width: 20%; text-align: left; }
+        .col-volume { width: 12%; text-align: center; }
+        .col-harga { width: 14%; }
+        .col-jumlah { width: 14%; font-weight: bold; }
+        .col-ttd { width: 15%; }
+
+        /* Tinggi baris data */
+        tbody tr.data-row td {
+            height: 35px;
+        }
+
+        /* Format Mata Uang (Rp di kiri, angka di kanan) */
+        .currency {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* Baris Jumlah Total */
+        .total-row td {
+            font-weight: bold;
+            padding: 10px;
+            font-size: 15px;
+        }
+
+        .total-label {
+            text-align: right;
+            padding-right: 30px !important;
+        }
+
+        /* Bagian Tanda Tangan */
+        .date-section {
+            text-align: right;
+            margin-bottom: 5px;
+            font-size: 14px;
+            padding-right: 25px;
+        }
+
+        .signature-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .signature-table td {
+            width: 33.33%;
+            vertical-align: top;
+            padding: 0 10px;
+        }
+
+        .sig-title {
+            height: 20px;
+        }
+
+        .sig-space {
+            height: 60px;
+        }
+
+        .sig-name {
+            font-weight: bold;
+            text-decoration: underline;
+            letter-spacing: 0.5px;
+        }
+
+        /* Efek saat diedit */
+        [contenteditable="true"]:hover {
+            background-color: #fffde7;
+            outline: 1px dashed #ccc;
+            cursor: text;
+        }
+
+        [contenteditable="true"]:focus {
+            background-color: #fff9c4;
+            outline: 1px solid #007bff;
+        }
+
+        /* Tombol Kontrol */
+        .controls {
+            max-width: 1100px;
+            margin: 0 auto 15px auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-success {
+            background-color: #28a745;
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+        }
+
+        .hint {
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            color: #555;
+        }
+
+        /* Pengaturan Cetak / Print */
+        @media print {
+            body {
+                background-color: #fff;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                padding: 0;
+                max-width: 100%;
+            }
+            .controls {
+                display: none;
+            }
+            [contenteditable="true"]:hover,
+            [contenteditable="true"]:focus {
+                background-color: transparent;
+                outline: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="controls">
+        <span class="hint">💡 Klik pada teks atau angka mana saja untuk mengedit langsung.</span>
+        <div class="btn-group">
+            <button class="btn btn-success" onclick="tambahBaris()">+ Tambah Baris</button>
+            <button class="btn" onclick="window.print()">Cetak / Simpan PDF</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1 contenteditable="true">BUKTI TANDA TERIMA PEMBAYARAN TUNJANGAN PERANGKAT DESA TAHUN 2026</h1>
+
+        <table class="main-table">
+            <thead>
+                <tr>
+                    <th class="col-no">No.</th>
+                    <th class="col-nama" style="text-align: center;">Nama</th>
+                    <th class="col-jabatan" style="text-align: center;">Jabatan</th>
+                    <th class="col-volume">Volume Tunjangan</th>
+                    <th class="col-harga">Harga Satuan</th>
+                    <th class="col-jumlah">Jumlah diterima</th>
+                    <th class="col-ttd">Tanda Tangan</th>
+                </tr>
+            </thead>
+            <tbody id="table-body">
+                <tr class="data-row">
+                    <td class="col-no" contenteditable="true">1</td>
+                    <td class="col-nama" contenteditable="true">SYAMSUDDIN</td>
+                    <td class="col-jabatan" contenteditable="true">SEKRETARIS DESA</td>
+                    <td class="col-volume"><span class="vol" contenteditable="true" oninput="hitungSemua()">3</span> <span contenteditable="true">Bulan</span></td>
+                    <td class="col-harga"><div class="currency"><span>Rp</span><span class="harga" contenteditable="true" oninput="hitungSemua()">600,000</span></div></td>
+                    <td class="col-jumlah"><div class="currency"><span>Rp</span><span class="jumlah" contenteditable="true" oninput="hitungTotalSaja()">1,800,000</span></div></td>
+                    <td class="col-ttd" contenteditable="true"></td>
+                </tr>
+                <tr class="data-row">
+                    <td class="col-no" contenteditable="true">2</td>
+                    <td class="col-nama" contenteditable="true">FITRIA</td>
+                    <td class="col-jabatan" contenteditable="true">KAUR TU DAN UMUM</td>
+                    <td class="col-volume"><span class="vol" contenteditable="true" oninput="hitungSemua()">3</span> <span contenteditable="true">Bulan</span></td>
+                    <td class="col-harga"><div class="currency"><span>Rp</span><span class="harga" contenteditable="true" oninput="hitungSemua()">408,333</span></div></td>
+                    <td class="col-jumlah"><div class="currency"><span>Rp</span><span class="jumlah" contenteditable="true" oninput="hitungTotalSaja()">1,225,000</span></div></td>
+                    <td class="col-ttd" contenteditable="true"></td>
+                </tr>
+                <tr class="data-row">
+                    <td class="col-no" contenteditable="true">3</td>
+                    <td class="col-nama" contenteditable="true">SUNARTIN</td>
+                    <td class="col-jabatan" contenteditable="true">KAUR KEUANGAN</td>
+                    <td class="col-volume"><span class="vol" contenteditable="true" oninput="hitungSemua()">3</span> <span contenteditable="true">Bulan</span></td>
+                    <td class="col-harga"><div class="currency"><span>Rp</span><span class="harga" contenteditable="true" oninput="hitungSemua()">408,333</span></div></td>
+                    <td class="col-jumlah"><div class="currency"><span>Rp</span><span class="jumlah" contenteditable="true" oninput="hitungTotalSaja()">1,225,000</span></div></td>
+                    <td class="col-ttd" contenteditable="true"></td>
+                </tr>
+                <tr class="data-row">
+                    <td class="col-no" contenteditable="true">4</td>
+                    <td class="col-nama" contenteditable="true">AL-ZAHRIN LAHASE</td>
+                    <td class="col-jabatan" contenteditable="true">KAUR PERENCANAAN</td>
+                    <td class="col-volume"><span class="vol" contenteditable="true" oninput="hitungSemua()">3</span> <span contenteditable="true">Bulan</span></td>
+                    <td class="col-harga"><div class="currency"><span>Rp</span><span class="harga" contenteditable="true" oninput="hitungSemua()">408,333</span></div></td>
+                    <td class="col-jumlah"><div class="currency"><span>Rp</span><span class="jumlah" contenteditable="true" oninput="hitungTotalSaja()">1,225,000</span></div></td>
+                    <td class="col-ttd" contenteditable="true"></td>
+                </tr>
+                <tr class="data-row">
+                    <td class="col-no" contenteditable="true">5</td>
+                    <td class="col-nama" contenteditable="true">SAIRMAN</td>
+                    <td class="col-jabatan" contenteditable="true">KASI PEMERINTAHAN</td>
+                    <td class="col-volume"><span class="vol" contenteditable="true" oninput="hitungSemua()">3</span> <span contenteditable="true">Bulan</span></td>
+                    <td class="col-harga"><div class="currency"><span>Rp</span><span class="harga" contenteditable="true" oninput="hitungSemua()">408,333</span></div></td>
+                    <td class="col-jumlah"><div class="currency"><span>Rp</span><span class="jumlah" contenteditable="true" oninput="hitungTotalSaja()">1,225,000</span></div></td>
+                    <td class="col-ttd" contenteditable="true"></td>
+                </tr>
+                <tr class="data-row">
+                    <td class="col-no" contenteditable="true">6</td>
+                    <td class="col-nama" contenteditable="true">DJIDAL RAGAIYA</td>
+                    <td class="col-jabatan" contenteditable="true">KASI KESEJAHTERAAN</td>
+                    <td class="col-volume"><span class="vol" contenteditable="true" oninput="hitungSemua()">3</span> <span contenteditable="true">Bulan</span></td>
+                    <td class="col-harga"><div class="currency"><span>Rp</span><span class="harga" contenteditable="true" oninput="hitungSemua()">408,333</span></div></td>
+                    <td class="col-jumlah"><div class="currency"><span>Rp</span><span class="jumlah" contenteditable="true" oninput="hitungTotalSaja()">1,225,000</span></div></td>
+                    <td class="col-ttd" contenteditable="true"></td>
+                </tr>
+                <tr class="data-row">
+                    <td class="col-no" contenteditable="true">7</td>
+                    <td class="col-nama" contenteditable="true">AGUSMAN N R</td>
+                    <td class="col-jabatan" contenteditable="true">KASI PELAYANAN</td>
+                    <td class="col-volume"><span class="vol" contenteditable="true" oninput="hitungSemua()">3</span> <span contenteditable="true">Bulan</span></td>
+                    <td class="col-harga"><div class="currency"><span>Rp</span><span class="harga" contenteditable="true" oninput="hitungSemua()">408,333</span></div></td>
+                    <td class="col-jumlah"><div class="currency"><span>Rp</span><span class="jumlah" contenteditable="true" oninput="hitungTotalSaja()">1,225,000</span></div></td>
+                    <td class="col-ttd" contenteditable="true"></td>
+                </tr>
+                <tr class="data-row">
+                    <td class="col-no" contenteditable="true">8</td>
+                    <td class="col-nama" contenteditable="true">HERMAN L</td>
+                    <td class="col-jabatan" contenteditable="true">KEPALA DUSUN I</td>
+                    <td class="col-volume"><span class="vol" contenteditable="true" oninput="hitungSemua()">3</span> <span contenteditable="true">Bulan</span></td>
+                    <td class="col-harga"><div class="currency"><span>Rp</span><span class="harga" contenteditable="true" oninput="hitungSemua()">300,000</span></div></td>
+                    <td class="col-jumlah"><div class="currency"><span>Rp</span><span class="jumlah" contenteditable="true" oninput="hitungTotalSaja()">900,000</span></div></td>
+                    <td class="col-ttd" contenteditable="true"></td>
+                </tr>
+                <tr class="data-row">
+                    <td class="col-no" contenteditable="true">9</td>
+                    <td class="col-nama" contenteditable="true">TAJRIN A.L</td>
+                    <td class="col-jabatan" contenteditable="true">KEPALA DUSUN II</td>
+                    <td class="col-volume"><span class="vol" contenteditable="true" oninput="hitungSemua()">3</span> <span contenteditable="true">Bulan</span></td>
+                    <td class="col-harga"><div class="currency"><span>Rp</span><span class="harga" contenteditable="true" oninput="hitungSemua()">300,000</span></div></td>
+                    <td class="col-jumlah"><div class="currency"><span>Rp</span><span class="jumlah" contenteditable="true" oninput="hitungTotalSaja()">900,000</span></div></td>
+                    <td class="col-ttd" contenteditable="true"></td>
+                </tr>
+                <tr class="data-row">
+                    <td class="col-no" contenteditable="true">10</td>
+                    <td class="col-nama" contenteditable="true">RUSLIN DG MAROTJA</td>
+                    <td class="col-jabatan" contenteditable="true">KEPALA DUSUN III</td>
+                    <td class="col-volume"><span class="vol" contenteditable="true" oninput="hitungSemua()">3</span> <span contenteditable="true">Bulan</span></td>
+                    <td class="col-harga"><div class="currency"><span>Rp</span><span class="harga" contenteditable="true" oninput="hitungSemua()">300,000</span></div></td>
+                    <td class="col-jumlah"><div class="currency"><span>Rp</span><span class="jumlah" contenteditable="true" oninput="hitungTotalSaja()">900,000</span></div></td>
+                    <td class="col-ttd" contenteditable="true"></td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr class="total-row">
+                    <td colspan="5" class="total-label" contenteditable="true">JUMLAH TOTAL</td>
+                    <td>
+                        <div class="currency">
+                            <span>Rp</span>
+                            <span contenteditable="true" id="grand-total">11,850,000</span>
+                        </div>
+                    </td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <!-- Tanggal di sebelah kanan -->
+        <div class="date-section">
+            <span contenteditable="true">Wani Lumbumpetigo,31 Desember 2026</span>
+        </div>
+
+        <!-- Tabel Tanda Tangan -->
+        <table class="signature-table">
+            <tr>
+                <td class="sig-title" contenteditable="true">DiSetujui untuk dibayarkan</td>
+                <td class="sig-title"></td>
+                <td class="sig-title"></td>
+            </tr>
+            <tr>
+                <td contenteditable="true">KEPALA DESA</td>
+                <td contenteditable="true">Kaur Keuangan</td>
+                <td contenteditable="true">Pelaksana Kegiatan</td>
+            </tr>
+            <tr>
+                <td class="sig-space"></td>
+                <td class="sig-space"></td>
+                <td class="sig-space"></td>
+            </tr>
+            <tr>
+                <td class="sig-name" contenteditable="true">AMIR RAMANG</td>
+                <td class="sig-name" contenteditable="true">SUNARTIN</td>
+                <td class="sig-name" contenteditable="true">F I T R I A</td>
+            </tr>
+        </table>
+    </div>
+
+    <script>
+        // Hitung ulang per baris (Volume x Harga Satuan) dan Grand Total
+        function hitungSemua() {
+            const rows = document.querySelectorAll('#table-body tr.data-row');
+            let grandTotal = 0;
+
+            rows.forEach(row => {
+                const volText = row.querySelector('.vol').innerText.replace(/[^0-9]/g, '');
+                const hargaText = row.querySelector('.harga').innerText.replace(/[^0-9]/g, '');
+
+                const vol = parseInt(volText) || 0;
+                const harga = parseInt(hargaText) || 0;
+                const subtotal = vol * harga;
+
+                row.querySelector('.jumlah').innerText = subtotal.toLocaleString('en-US');
+                grandTotal += subtotal;
+            });
+
+            document.getElementById('grand-total').innerText = grandTotal.toLocaleString('en-US');
+        }
+
+        // Hitung ulang Grand Total saja (jika kolom Jumlah Diterima diedit manual, misal karena pembulatan)
+        function hitungTotalSaja() {
+            const rows = document.querySelectorAll('#table-body tr.data-row');
+            let grandTotal = 0;
+
+            rows.forEach(row => {
+                const jumlahText = row.querySelector('.jumlah').innerText.replace(/[^0-9]/g, '');
+                grandTotal += parseInt(jumlahText) || 0;
+            });
+
+            document.getElementById('grand-total').innerText = grandTotal.toLocaleString('en-US');
+        }
+
+        // Tambah baris baru ke dalam tabel
+        function tambahBaris() {
+            const tbody = document.getElementById('table-body');
+            const nextNo = tbody.rows.length + 1;
+            const tr = document.createElement('tr');
+            tr.className = 'data-row';
+            tr.innerHTML = `
+                <td class="col-no" contenteditable="true">${nextNo}</td>
+                <td class="col-nama" contenteditable="true">NAMA BARU</td>
+                <td class="col-jabatan" contenteditable="true">JABATAN</td>
+                <td class="col-volume"><span class="vol" contenteditable="true" oninput="hitungSemua()">3</span> <span contenteditable="true">Bulan</span></td>
+                <td class="col-harga"><div class="currency"><span>Rp</span><span class="harga" contenteditable="true" oninput="hitungSemua()">0</span></div></td>
+                <td class="col-jumlah"><div class="currency"><span>Rp</span><span class="jumlah" contenteditable="true" oninput="hitungTotalSaja()">0</span></div></td>
+                <td class="col-ttd" contenteditable="true"></td>
+            `;
+            tbody.appendChild(tr);
+        }
+    </script>
+
+</body>
+</html>
