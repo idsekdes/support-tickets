@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Data Perjalanan</title>
+</head>
+<body>
+  <h2>Rekap Perjalanan</h2>
+  <div id="tampil-data">Memuat data...</div>
+
+  <script>
+    // Mengambil data dari file JSON
+    fetch('maprecap-trip-2027-01-01.json')
+      .then(response => response.json())
+      .then(data => {
+        // Menampilkan seluruh isi JSON dalam format rapi di halaman
+        const wadah = document.getElementById('tampil-data');
+        wadah.innerHTML = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+        
+        // Catatan: Jika sudah tahu nama field-nya, Anda bisa memanggilnya spesifik,
+        // misalnya: data.nama_tempat atau data.jarak
+      })
+      .catch(error => {
+        console.error('Gagal memuat JSON:', error);
+      });
+  </script>
+</body>
+</html>

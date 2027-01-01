@@ -1,0 +1,65 @@
+{
+  "format": "maprecap.trip",
+  "version": 1,
+  "exportedAt": "2027-01-01T17:13:57.234Z",
+  "tripName": "",
+  "recap": {
+    "on": true,
+    "lead": "Rekap",
+    "year": "2026",
+    "tail": "perjalananku",
+    "kmCounter": true,
+    "countryCounter": true,
+    "countStart": true,
+    "finale": true,
+    "finaleSec": 4,
+    "finaleStyle": "glass",
+    "finaleLook": "card",
+    "tiles": {
+      "km": true,
+      "countries": true,
+      "world": true,
+      "stops": false,
+      "flights": true
+    },
+    "manual": {
+      "km": null,
+      "countries": null,
+      "stops": null,
+      "flights": null
+    },
+    "line": "",
+    "flags": "strip"
+  },
+  "freeView": {
+    "lon": 120.34314,
+    "lat": -2.2942,
+    "z": 5.027,
+    "pitch": 40,
+    "bearing": 0
+  },
+  "stops": [
+    {
+      "name": "Palu",
+      "flag": "🇮🇩",
+      "lat": -0.907,
+      "lon": 119.833
+    },
+    {
+      "name": "Soppeng",
+      "flag": "🇮🇩",
+      "lat": -4.3188696,
+      "lon": 119.9185062
+    }
+  ],
+  "connectors": [
+    {
+      "mode": "car",
+      "vehicleModel": "suv",
+      "lineStyle": "dotted",
+      "noVehicle": true,
+      "photoOff": true,
+      "speed": 0.6
+    }
+  ]
+}
